@@ -1,0 +1,1776 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0b6b82"><link rel="manifest" href="/manifest.webmanifest"><title>1. DevOps: cultura e práticas</title><style>
+:root{--bg:#f6f7f9;--surface:#fff;--ink:#1b2430;--muted:#5b6675;--line:#dfe3e9;--accent:#0b6b82;--soft:#e3f1f5;--code:#eef1f4;--fs:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#12161b;--surface:#1a2027;--ink:#e6eaf0;--muted:#9aa6b4;--line:#2b343e;--accent:#58b6cf;--soft:#173038;--code:#222a33}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;padding:8px 12px}
+.bar a.b,.bar button{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;text-decoration:none;cursor:pointer}
+.bar .sp{flex:1;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+h1.t{font-size:24px;margin:8px 0 4px}p.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+article{font-size:var(--fs);line-height:1.65;overflow-wrap:anywhere}
+article h1{font-size:1.5em;line-height:1.25;margin:1.2em 0 .5em}article h2{font-size:1.28em;margin:1.8em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}
+article h3{font-size:1.1em;margin:1.4em 0 .4em}article h4{font-size:1em;margin:1.2em 0 .3em}
+article p,article li{text-wrap:pretty}article img{max-width:100%}
+article code{font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:.1em .35em;border-radius:4px}
+article pre{background:var(--code);border-radius:8px;padding:12px 14px;overflow-x:auto;line-height:1.5}
+article pre code{background:none;padding:0;font-size:.82em;white-space:pre}
+article blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+.tw{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;font-size:.88em;min-width:100%}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--code)}
+details.toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0 6px}
+details.toc summary{cursor:pointer;font-weight:600;font-size:15px}details.toc ol{margin:8px 0 2px;padding-left:0;list-style:none;font-size:15px}
+details.toc li.l3{padding-left:16px;font-size:14px}details.toc li{padding:3px 0}
+.sbar{position:sticky;top:49px;z-index:4;display:none;gap:6px;align-items:center;background:var(--surface);border-bottom:1px solid var(--line);padding:8px 12px}
+.sbar.on{display:flex}.sbar input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.sbar button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}
+.sbar .n{font-size:13px;color:var(--muted);min-width:42px;text-align:center;white-space:nowrap}
+mark.f{background:#ffe38a;color:#000;border-radius:2px}mark.f.cur{background:#ff9f43;outline:2px solid #ff9f43}
+@media(max-width:480px){.bar .sp{font-size:0}}
+.pn{display:flex;gap:10px;justify-content:space-between;margin-top:34px;font-size:15px}.pn a{flex:1;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;text-decoration:none}
+.pn span{display:block;font-size:12px;color:var(--muted)}
+input[type=search]{width:100%;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.g{margin:22px 0 6px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.li{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:7px 0;text-decoration:none;color:var(--ink)}
+.li small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.li mark,.sn mark{background:#ffe38a;color:#000;border-radius:2px}
+.sn{font-size:14px;color:var(--muted);margin-top:4px}
+.cont{display:block;background:var(--soft);border:1px solid var(--accent);border-radius:10px;padding:11px 14px;margin:12px 0;text-decoration:none;color:var(--ink)}
+</style></head><body>
+<div class="bar"><a class="b" href="/docs/">Biblioteca</a><a class="b" href="/">Caderno</a><span class="sp">1. DevOps: cultura e práticas</span><button id="sb" aria-label="Buscar neste documento">Buscar</button><button id="am" aria-label="Diminuir letra">A-</button><button id="ap" aria-label="Aumentar letra">A+</button></div>
+<div class="sbar" id="sbar"><input id="si" type="search" placeholder="Buscar neste documento" autocomplete="off"><span class="n" id="sn">0/0</span><button id="sp" aria-label="Anterior">&#8249;</button><button id="sx" aria-label="Próximo">&#8250;</button><button id="sc" aria-label="Fechar">&#215;</button></div>
+<div class="wrap"><details class="toc"><summary>Sumário (65)</summary><ol><li class="l2"><a href="#1-1-o-problema-que-o-devops-resolve">1.1 O problema que o DevOps resolve</a></li><li class="l2"><a href="#1-2-calms">1.2 CALMS</a></li><li class="l2"><a href="#1-3-as-tres-maneiras-the-three-ways">1.3 As três maneiras (The Three Ways)</a></li><li class="l2"><a href="#1-4-o-ciclo-devops-o-quot-oito-quot">1.4 O ciclo DevOps (o &quot;oito&quot;)</a></li><li class="l2"><a href="#1-5-metricas-dora-as-quatro-chaves">1.5 Métricas DORA (as quatro chaves)</a></li><li class="l2"><a href="#1-6-devsecops">1.6 DevSecOps</a></li><li class="l2"><a href="#1-7-sre-site-reliability-engineering">1.7 SRE (Site Reliability Engineering)</a></li><li class="l2"><a href="#1-8-como-isso-cai-em-prova">1.8 Como isso cai em prova</a></li><li class="l2"><a href="#2-1-tres-conceitos-que-se-confundem">2.1 Três conceitos que se confundem</a></li><li class="l2"><a href="#2-2-integracao-continua-ci">2.2 Integração contínua (CI)</a></li><li class="l2"><a href="#2-3-o-pipeline">2.3 O pipeline</a></li><li class="l2"><a href="#2-4-ambientes">2.4 Ambientes</a></li><li class="l2"><a href="#2-5-estrategias-de-implantacao">2.5 Estratégias de implantação</a></li><li class="l2"><a href="#2-6-gerencia-de-artefatos-e-versionamento">2.6 Gerência de artefatos e versionamento</a></li><li class="l2"><a href="#2-7-como-isso-cai-em-prova">2.7 Como isso cai em prova</a></li><li class="l2"><a href="#3-1-o-que-e-e-por-que">3.1 O que é e por que</a></li><li class="l2"><a href="#3-2-como-o-git-pensa">3.2 Como o Git pensa</a></li><li class="l3"><a href="#as-quatro-areas">As quatro áreas</a></li><li class="l3"><a href="#estados-de-um-arquivo">Estados de um arquivo</a></li><li class="l3"><a href="#objetos-do-git">Objetos do Git</a></li><li class="l3"><a href="#ponteiros">Ponteiros</a></li><li class="l2"><a href="#3-3-comandos-essenciais">3.3 Comandos essenciais</a></li><li class="l2"><a href="#3-4-desfazendo-coisas-muito-cobrado">3.4 Desfazendo coisas (muito cobrado)</a></li><li class="l3"><a href="#git-reset-tres-modos">git reset: três modos</a></li><li class="l3"><a href="#revert-x-reset">revert x reset</a></li><li class="l2"><a href="#3-5-merge-x-rebase">3.5 Merge x rebase</a></li><li class="l3"><a href="#merge">Merge</a></li><li class="l3"><a href="#rebase">Rebase</a></li><li class="l2"><a href="#3-6-conflitos">3.6 Conflitos</a></li><li class="l2"><a href="#3-7-fluxos-de-trabalho-branching-strategies">3.7 Fluxos de trabalho (branching strategies)</a></li><li class="l2"><a href="#3-8-pull-request-merge-request-e-revisao">3.8 Pull request / merge request e revisão</a></li><li class="l2"><a href="#3-9-boas-praticas-de-commit">3.9 Boas práticas de commit</a></li><li class="l2"><a href="#3-10-como-isso-cai-em-prova">3.10 Como isso cai em prova</a></li><li class="l2"><a href="#4-1-o-problema">4.1 O problema</a></li><li class="l2"><a href="#4-2-conteiner-x-maquina-virtual">4.2 Contêiner x máquina virtual</a></li><li class="l3"><a href="#como-o-linux-isola-conteineres">Como o Linux isola contêineres</a></li><li class="l2"><a href="#4-3-conceitos-do-docker">4.3 Conceitos do Docker</a></li><li class="l2"><a href="#4-4-dockerfile">4.4 Dockerfile</a></li><li class="l3"><a href="#multi-stage-build">Multi-stage build</a></li><li class="l2"><a href="#4-5-comandos-essenciais">4.5 Comandos essenciais</a></li><li class="l2"><a href="#4-6-docker-compose">4.6 Docker Compose</a></li><li class="l2"><a href="#4-7-como-isso-cai-em-prova">4.7 Como isso cai em prova</a></li><li class="l2"><a href="#5-1-por-que-orquestrar">5.1 Por que orquestrar</a></li><li class="l2"><a href="#5-2-arquitetura">5.2 Arquitetura</a></li><li class="l2"><a href="#5-3-objetos-principais">5.3 Objetos principais</a></li><li class="l3"><a href="#tipos-de-service">Tipos de Service</a></li><li class="l3"><a href="#probes">Probes</a></li><li class="l2"><a href="#5-4-exemplo-deployment-service">5.4 Exemplo: Deployment + Service</a></li><li class="l2"><a href="#5-5-kubectl-essencial">5.5 kubectl essencial</a></li><li class="l2"><a href="#5-6-helm-ingress-e-outros">5.6 Helm, Ingress e outros</a></li><li class="l2"><a href="#5-7-como-isso-cai-em-prova">5.7 Como isso cai em prova</a></li><li class="l2"><a href="#6-1-infraestrutura-como-codigo">6.1 Infraestrutura como código</a></li><li class="l3"><a href="#declarativo-x-imperativo">Declarativo x imperativo</a></li><li class="l3"><a href="#ferramentas">Ferramentas</a></li><li class="l2"><a href="#6-2-computacao-em-nuvem-nist">6.2 Computação em nuvem (NIST)</a></li><li class="l3"><a href="#modelos-de-servico">Modelos de serviço</a></li><li class="l3"><a href="#modelos-de-implantacao">Modelos de implantação</a></li><li class="l3"><a href="#modelo-de-responsabilidade-compartilhada">Modelo de responsabilidade compartilhada</a></li><li class="l3"><a href="#conceitos-de-infraestrutura-em-nuvem">Conceitos de infraestrutura em nuvem</a></li><li class="l2"><a href="#6-3-como-isso-cai-em-prova">6.3 Como isso cai em prova</a></li><li class="l2"><a href="#7-1-comandos-mais-cobrados">7.1 Comandos mais cobrados</a></li><li class="l2"><a href="#7-2-permissoes">7.2 Permissões</a></li><li class="l2"><a href="#7-3-redirecionamento-e-pipes">7.3 Redirecionamento e pipes</a></li><li class="l2"><a href="#7-4-shell-script-basico">7.4 Shell script básico</a></li><li class="l2"><a href="#7-5-como-isso-cai-em-prova">7.5 Como isso cai em prova</a></li></ol></details><article id="art"><h1 id="1-devops-cultura-e-praticas">1. DevOps: cultura e práticas</h1>
+<h2 id="1-1-o-problema-que-o-devops-resolve">1.1 O problema que o DevOps resolve</h2>
+<p>Tradicionalmente, <strong>desenvolvimento (Dev)</strong> queria <strong>mudar rápido</strong> (novas funcionalidades) e <strong>operações (Ops)</strong> queria <strong>estabilidade</strong> (não mexer no que funciona). Esses objetivos opostos geravam atrito: o dev &quot;joga o código por cima do muro&quot; e a operação sofre para colocá-lo no ar.</p>
+<p><strong>DevOps</strong> é uma <strong>cultura e um conjunto de práticas</strong> que <strong>une desenvolvimento e operações</strong>, com foco em <strong>entregar software com mais frequência, mais rapidez e mais confiabilidade</strong>, por meio de <strong>colaboração, automação e feedback contínuo</strong>.</p>
+<p>Não é um cargo nem uma ferramenta. É uma <strong>mentalidade</strong> apoiada em ferramentas.</p>
+<h2 id="1-2-calms">1.2 CALMS</h2>
+<p>Estrutura para avaliar a adoção de DevOps:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Letra</th>
+<th>Pilar</th>
+<th>Significa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>C</strong></td>
+<td><strong>Culture</strong> (cultura)</td>
+<td>Colaboração, responsabilidade compartilhada, sem culpados</td>
+</tr>
+<tr>
+<td><strong>A</strong></td>
+<td><strong>Automation</strong> (automação)</td>
+<td>Automatizar build, teste, deploy, infraestrutura</td>
+</tr>
+<tr>
+<td><strong>L</strong></td>
+<td><strong>Lean</strong></td>
+<td>Eliminar desperdício, fluxo contínuo, lotes pequenos</td>
+</tr>
+<tr>
+<td><strong>M</strong></td>
+<td><strong>Measurement</strong> (medição)</td>
+<td>Métricas e dados para decidir</td>
+</tr>
+<tr>
+<td><strong>S</strong></td>
+<td><strong>Sharing</strong> (compartilhamento)</td>
+<td>Conhecimento e feedback abertos</td>
+</tr>
+</tbody></table></div>
+<h2 id="1-3-as-tres-maneiras-the-three-ways">1.3 As três maneiras (The Three Ways)</h2>
+<ol>
+<li><strong>Fluxo</strong>: acelerar o fluxo de trabalho da esquerda (dev) para a direita (produção).</li>
+<li><strong>Feedback</strong>: criar ciclos de feedback rápidos da direita para a esquerda.</li>
+<li><strong>Aprendizado contínuo e experimentação</strong>: cultura de melhoria e tolerância a erro.</li>
+</ol>
+<h2 id="1-4-o-ciclo-devops-o-quot-oito-quot">1.4 O ciclo DevOps (o &quot;oito&quot;)</h2>
+<p><strong>Planejar -&gt; Codificar -&gt; Construir (build) -&gt; Testar -&gt; Liberar (release) -&gt; Implantar (deploy) -&gt; Operar -&gt; Monitorar</strong> e volta ao planejamento, com o feedback de produção alimentando o próximo ciclo.</p>
+<h2 id="1-5-metricas-dora-as-quatro-chaves">1.5 Métricas DORA (as quatro chaves)</h2>
+<p>Medem o desempenho de entrega de software:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Métrica</th>
+<th>O que mede</th>
+<th>Bom =</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Frequência de deploy</strong></td>
+<td>Com que frequência se implanta em produção</td>
+<td><strong>Alta</strong></td>
+</tr>
+<tr>
+<td><strong>Lead time de mudanças</strong></td>
+<td>Do commit ao código rodando em produção</td>
+<td><strong>Baixo</strong></td>
+</tr>
+<tr>
+<td><strong>Taxa de falha de mudanças</strong> (<em>change failure rate</em>)</td>
+<td>% de deploys que causam falha</td>
+<td><strong>Baixa</strong></td>
+</tr>
+<tr>
+<td><strong>Tempo de recuperação</strong> (<em>MTTR</em>, time to restore)</td>
+<td>Quanto leva para se recuperar de uma falha</td>
+<td><strong>Baixo</strong></td>
+</tr>
+</tbody></table></div>
+<p>As duas primeiras medem <strong>velocidade</strong>, as duas últimas medem <strong>estabilidade</strong>. A pesquisa DORA mostra que equipes de alto desempenho são <strong>boas nas duas</strong>, e não precisam trocar uma pela outra.</p>
+<p><strong>MTBF</strong> (tempo médio entre falhas) e <strong>MTTR</strong> (tempo médio de reparo) completam: <code>disponibilidade = MTBF / (MTBF + MTTR)</code>.</p>
+<h2 id="1-6-devsecops">1.6 DevSecOps</h2>
+<p><strong>Segurança integrada em todo o ciclo</strong> (<em>shift left</em>), e não só no final. Práticas:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Prática</th>
+<th>O que faz</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>SAST</strong> (<em>Static Application Security Testing</em>)</td>
+<td>Analisa o <strong>código-fonte</strong> sem executar (SonarQube, Semgrep)</td>
+</tr>
+<tr>
+<td><strong>DAST</strong> (<em>Dynamic</em>)</td>
+<td>Testa a <strong>aplicação em execução</strong> (OWASP ZAP)</td>
+</tr>
+<tr>
+<td><strong>SCA</strong> (<em>Software Composition Analysis</em>)</td>
+<td>Verifica <strong>dependências</strong> vulneráveis (Dependabot, Snyk, OWASP Dependency-Check)</td>
+</tr>
+<tr>
+<td><strong>IAST</strong></td>
+<td>Instrumenta a aplicação durante os testes</td>
+</tr>
+<tr>
+<td><strong>Secret scanning</strong></td>
+<td>Procura <strong>senhas/chaves</strong> no repositório</td>
+</tr>
+<tr>
+<td><strong>Container scanning</strong></td>
+<td>Vasculha <strong>imagens</strong> (Trivy)</td>
+</tr>
+<tr>
+<td><strong>IaC scanning</strong></td>
+<td>Vasculha Terraform/Kubernetes</td>
+</tr>
+<tr>
+<td><strong>SBOM</strong></td>
+<td>Lista de <strong>componentes</strong> do software</td>
+</tr>
+<tr>
+<td><strong>Assinatura de artefatos</strong></td>
+<td>Garante a procedência</td>
+</tr>
+</tbody></table></div>
+<h2 id="1-7-sre-site-reliability-engineering">1.7 SRE (Site Reliability Engineering)</h2>
+<p>Abordagem do Google: aplicar <strong>engenharia de software à operação</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>SLI</strong> (<em>Service Level Indicator</em>)</td>
+<td><strong>Métrica</strong> medida (por exemplo, % de requisições com sucesso, latência p99)</td>
+</tr>
+<tr>
+<td><strong>SLO</strong> (<em>Service Level Objective</em>)</td>
+<td><strong>Meta</strong> interna para o SLI (por exemplo, 99,9% de sucesso no mês)</td>
+</tr>
+<tr>
+<td><strong>SLA</strong> (<em>Service Level Agreement</em>)</td>
+<td><strong>Acordo formal com o cliente</strong>, com <strong>consequências</strong> (multa, crédito) se descumprido</td>
+</tr>
+<tr>
+<td><strong>Error budget</strong> (orçamento de erro)</td>
+<td><code>100% - SLO</code>: a <strong>quantidade de falha permitida</strong>. Se acabou, <strong>congela-se novas funcionalidades</strong> e foca-se em confiabilidade</td>
+</tr>
+<tr>
+<td><strong>Toil</strong></td>
+<td>Trabalho operacional <strong>manual, repetitivo</strong>, automatizável</td>
+</tr>
+<tr>
+<td><strong>Postmortem sem culpa</strong></td>
+<td>Análise de incidentes focada em <strong>aprender</strong>, não em punir</td>
+</tr>
+</tbody></table></div>
+<p>Relação: <strong>SLI</strong> (medida) -&gt; <strong>SLO</strong> (meta) -&gt; <strong>SLA</strong> (contrato). O SLO costuma ser <strong>mais rigoroso</strong> que o SLA.</p>
+<p>Exemplo: SLO de 99,9% em 30 dias dá orçamento de erro de 0,1%, ou cerca de <strong>43 minutos</strong> de indisponibilidade.</p>
+<h2 id="1-8-como-isso-cai-em-prova">1.8 Como isso cai em prova</h2>
+<ul>
+<li>DevOps é <strong>cultura</strong> que une Dev e Ops, não ferramenta.</li>
+<li>CALMS. Quatro métricas DORA (frequência, lead time, taxa de falha, MTTR).</li>
+<li>SLI (medida), SLO (meta), SLA (contrato). Error budget.</li>
+<li>DevSecOps: SAST (código), DAST (execução), SCA (dependências).</li>
+</ul>
+<hr>
+<h1 id="2-integracao-entrega-e-implantacao-continuas-ci-cd">2. Integração, entrega e implantação contínuas (CI/CD)</h1>
+<h2 id="2-1-tres-conceitos-que-se-confundem">2.1 Três conceitos que se confundem</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Sigla</th>
+<th>Nome</th>
+<th>O que faz</th>
+<th>Intervenção humana</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>CI</strong></td>
+<td><strong>Integração Contínua</strong></td>
+<td>A cada commit, <strong>compila e roda testes</strong> automaticamente</td>
+<td>Nenhuma</td>
+</tr>
+<tr>
+<td><strong>CD</strong></td>
+<td><strong>Entrega Contínua</strong> (<em>Continuous Delivery</em>)</td>
+<td>O código está <strong>sempre pronto para ir a produção</strong>, mas o <strong>deploy exige aprovação manual</strong></td>
+<td><strong>Aprovação</strong> antes de produção</td>
+</tr>
+<tr>
+<td><strong>CD</strong></td>
+<td><strong>Implantação Contínua</strong> (<em>Continuous Deployment</em>)</td>
+<td><strong>Todo commit que passa nos testes vai direto a produção</strong>, sem aprovação</td>
+<td>Nenhuma</td>
+</tr>
+</tbody></table></div>
+<p>Memória: <strong>Delivery</strong> = &quot;entrega <strong>pronta</strong>, botão manual&quot;. <strong>Deployment</strong> = &quot;<strong>vai sozinho</strong> até produção&quot;.</p>
+<h2 id="2-2-integracao-continua-ci">2.2 Integração contínua (CI)</h2>
+<p>Os desenvolvedores <strong>integram o código ao ramo principal várias vezes ao dia</strong>. A cada integração, um servidor roda <strong>build + testes</strong>. Falhou? <strong>Corrige imediatamente</strong> (um build quebrado é prioridade).</p>
+<p>Benefícios: acha conflitos e defeitos <strong>cedo</strong>, reduz o &quot;inferno da integração&quot;, dá feedback rápido.</p>
+<p>Boas práticas: um repositório, <strong>build automatizado</strong>, <strong>testes automatizados</strong> no build, <strong>build rápido</strong> (minutos), todo mundo faz commit ao tronco com frequência, build quebrado se conserta já.</p>
+<h2 id="2-3-o-pipeline">2.3 O pipeline</h2>
+<p>Uma <strong>esteira automatizada</strong> de etapas (<em>stages</em>):</p>
+<pre><code> commit -&gt; [ Build ] -&gt; [ Testes unitários ] -&gt; [ Análise estática / SAST ]
+        -&gt; [ Empacotar (artefato/imagem) ] -&gt; [ Deploy em HML ]
+        -&gt; [ Testes de integração/aceitação ] -&gt; (aprovação?) -&gt; [ Deploy em PRD ]
+        -&gt; [ Monitoramento ]
+</code></pre>
+<p>Princípios:</p>
+<ul>
+<li><strong>Construa o artefato uma vez</strong> e <strong>promova o mesmo artefato</strong> entre ambientes (não recompile para produção). O que foi testado é o que vai ao ar.</li>
+<li><strong>Falhe rápido</strong>: etapas mais rápidas e baratas primeiro.</li>
+<li><strong>Pipeline como código</strong> (<code>Jenkinsfile</code>, <code>.gitlab-ci.yml</code>, workflow do GitHub Actions), versionado com o projeto.</li>
+<li><strong>Artefato</strong> guardado em um <strong>repositório de artefatos</strong> (Nexus, Artifactory, registry de imagens).</li>
+</ul>
+<p>Exemplo (GitHub Actions):</p>
+<pre><code class="language-yaml">name: CI
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Build e testes
+        run: mvn -B verify
+      - name: Imagem Docker
+        run: docker build -t minha-app:${{ github.sha }} .
+</code></pre>
+<p>Exemplo (GitLab CI):</p>
+<pre><code class="language-yaml">stages: [build, test, deploy]
+
+build:
+  stage: build
+  script: mvn -B package -DskipTests
+
+test:
+  stage: test
+  script: mvn -B test
+
+deploy_hml:
+  stage: deploy
+  script: ./deploy.sh hml
+  environment: hml
+  only: [main]
+</code></pre>
+<p>Ferramentas: <strong>Jenkins</strong>, <strong>GitLab CI/CD</strong>, <strong>GitHub Actions</strong>, Azure DevOps, CircleCI, Travis CI, <strong>Argo CD</strong> e <strong>Flux</strong> (GitOps).</p>
+<h2 id="2-4-ambientes">2.4 Ambientes</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ambiente</th>
+<th>Para quê</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Desenvolvimento (DEV)</strong></td>
+<td>Desenvolvedores testam</td>
+</tr>
+<tr>
+<td><strong>Testes / QA</strong></td>
+<td>Testes funcionais</td>
+</tr>
+<tr>
+<td><strong>Homologação (HML / staging)</strong></td>
+<td>Validação final, o mais <strong>parecido com produção</strong></td>
+</tr>
+<tr>
+<td><strong>Produção (PRD)</strong></td>
+<td>Usuários reais</td>
+</tr>
+</tbody></table></div>
+<p><strong>Paridade</strong> entre ambientes reduz o &quot;na minha máquina funciona&quot;.</p>
+<h2 id="2-5-estrategias-de-implantacao">2.5 Estratégias de implantação</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Estratégia</th>
+<th>Como funciona</th>
+<th>Vantagem</th>
+<th>Desvantagem</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Recreate</strong></td>
+<td>Derruba a versão antiga e sobe a nova</td>
+<td>Simples</td>
+<td><strong>Indisponibilidade</strong> (downtime)</td>
+</tr>
+<tr>
+<td><strong>Rolling update</strong></td>
+<td>Substitui as instâncias <strong>aos poucos</strong>, em lotes</td>
+<td>Sem downtime, usa poucos recursos extras</td>
+<td>Duas versões convivem, rollback mais lento</td>
+</tr>
+<tr>
+<td><strong>Blue-green</strong></td>
+<td>Dois ambientes idênticos: <strong>blue</strong> (atual) e <strong>green</strong> (nova). Testa o green e <strong>troca o tráfego de uma vez</strong></td>
+<td><strong>Rollback instantâneo</strong> (volta para o blue), sem downtime</td>
+<td><strong>Dobra a infraestrutura</strong>, cuidado com o banco</td>
+</tr>
+<tr>
+<td><strong>Canary</strong></td>
+<td>Libera a nova versão para <strong>uma pequena parcela</strong> (por exemplo, 5%) e <strong>amplia</strong> se estiver saudável</td>
+<td><strong>Reduz o risco</strong>, testa com usuários reais</td>
+<td>Mais complexo, exige monitoramento</td>
+</tr>
+<tr>
+<td><strong>A/B testing</strong></td>
+<td>Duas versões para <strong>grupos</strong> distintos, para <strong>comparar métricas de negócio</strong></td>
+<td>Decisão por dados</td>
+<td>Não é só uma técnica de implantação</td>
+</tr>
+<tr>
+<td><strong>Shadow (espelhamento)</strong></td>
+<td>A nova versão recebe uma <strong>cópia</strong> do tráfego real, sem afetar o usuário</td>
+<td>Teste realista seguro</td>
+<td>Custo, cuidado com efeitos colaterais</td>
+</tr>
+<tr>
+<td><strong>Feature flags (toggles)</strong></td>
+<td><strong>Separa deploy de release</strong>: o código vai ao ar <strong>desligado</strong> e se liga por configuração</td>
+<td>Libera aos poucos, &quot;kill switch&quot;</td>
+<td>Acumula complexidade se não limpar as flags</td>
+</tr>
+</tbody></table></div>
+<p><strong>Deploy x release</strong>: <em>deploy</em> é colocar o código no ambiente. <em>Release</em> é <strong>expor a funcionalidade</strong> aos usuários. Feature flags separam os dois.</p>
+<p><strong>Rollback</strong>: voltar para a versão anterior. <strong>Roll-forward</strong>: corrigir e subir uma nova versão. <strong>Migrações de banco</strong> devem ser <strong>compatíveis com a versão anterior</strong> (padrão <strong>expand/contract</strong>) para permitir rollback.</p>
+<h2 id="2-6-gerencia-de-artefatos-e-versionamento">2.6 Gerência de artefatos e versionamento</h2>
+<ul>
+<li><strong>Artefato</strong>: resultado do build (JAR, imagem Docker, pacote).</li>
+<li><strong>Repositório de artefatos</strong>: Nexus, Artifactory, GitHub Packages, Docker Registry.</li>
+<li><strong>SemVer</strong>: <code>MAJOR.MINOR.PATCH</code>.</li>
+<li><strong>Imutabilidade</strong>: um artefato com uma versão <strong>nunca é alterado</strong>. Tags <code>latest</code> são perigosas em produção.</li>
+</ul>
+<h2 id="2-7-como-isso-cai-em-prova">2.7 Como isso cai em prova</h2>
+<ul>
+<li>CI = integra e testa a cada commit. Continuous <strong>Delivery</strong> = pronto, deploy <strong>manual</strong>. Continuous <strong>Deployment</strong> = <strong>automático</strong>.</li>
+<li>Pipeline como código. Build uma vez, promove o mesmo artefato.</li>
+<li>Blue-green: rollback imediato, dobra infraestrutura. Canary: parcela pequena de usuários. Rolling: aos poucos. Recreate: downtime.</li>
+<li>Feature flag separa deploy de release.</li>
+</ul>
+<hr>
+<h1 id="3-controle-de-versao-e-git">3. Controle de versão e Git</h1>
+<h2 id="3-1-o-que-e-e-por-que">3.1 O que é e por que</h2>
+<p><strong>Controle de versão</strong> registra o <strong>histórico</strong> de mudanças dos arquivos, permitindo <strong>voltar</strong>, <strong>comparar</strong>, <strong>trabalhar em paralelo</strong> e saber <strong>quem mudou o quê e por quê</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Como</th>
+<th>Exemplos</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Centralizado (CVCS)</strong></td>
+<td><strong>Um servidor central</strong> guarda o histórico; os clientes pedem cópias</td>
+<td><strong>SVN</strong>, CVS</td>
+</tr>
+<tr>
+<td><strong>Distribuído (DVCS)</strong></td>
+<td><strong>Cada clone</strong> tem o <strong>histórico completo</strong></td>
+<td><strong>Git</strong>, Mercurial</td>
+</tr>
+</tbody></table></div>
+<p>Vantagens do distribuído: trabalha <strong>offline</strong>, operações rápidas (locais), <strong>sem ponto único de falha</strong>, ramificação barata.</p>
+<p>Git ≠ GitHub. <strong>Git</strong> é a ferramenta. <strong>GitHub, GitLab, Bitbucket</strong> são plataformas que hospedam repositórios Git e oferecem colaboração (pull requests, issues, CI).</p>
+<h2 id="3-2-como-o-git-pensa">3.2 Como o Git pensa</h2>
+<p>O Git guarda <strong>instantâneos (snapshots)</strong> do projeto, e não diferenças. Cada <strong>commit</strong> é identificado por um <strong>hash SHA-1</strong> (40 caracteres hex).</p>
+<h3 id="as-quatro-areas">As quatro áreas</h3>
+<pre><code> Diretório de trabalho  --git add--&gt;  Área de preparação  --git commit--&gt;  Repositório local  --git push--&gt;  Remoto
+   (working directory)               (staging area / index)                  (.git)                          (origin)
+        ^                                                                       |
+        +------------------------- git checkout / restore ----------------------+
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Área</th>
+<th>O que é</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Working directory</strong></td>
+<td>Seus arquivos como estão agora</td>
+</tr>
+<tr>
+<td><strong>Staging (index)</strong></td>
+<td>O que <strong>vai entrar no próximo commit</strong></td>
+</tr>
+<tr>
+<td><strong>Repositório local</strong></td>
+<td>Histórico de commits (<code>.git</code>)</td>
+</tr>
+<tr>
+<td><strong>Repositório remoto</strong></td>
+<td>Cópia no servidor (<code>origin</code>)</td>
+</tr>
+</tbody></table></div>
+<h3 id="estados-de-um-arquivo">Estados de um arquivo</h3>
+<p><strong>Untracked</strong> (não rastreado), <strong>Modified</strong> (modificado), <strong>Staged</strong> (preparado), <strong>Committed</strong> (confirmado).</p>
+<h3 id="objetos-do-git">Objetos do Git</h3>
+<p><strong>blob</strong> (conteúdo do arquivo), <strong>tree</strong> (diretório), <strong>commit</strong> (instantâneo com autor, mensagem, pai) e <strong>tag</strong>.</p>
+<h3 id="ponteiros">Ponteiros</h3>
+<ul>
+<li><strong>Branch</strong>: um <strong>ponteiro móvel</strong> para um commit (leve, só 41 bytes). Criar ramos é <strong>barato</strong>.</li>
+<li><strong>HEAD</strong>: ponteiro para o <strong>commit/branch atual</strong>.</li>
+<li><strong>Tag</strong>: ponteiro <strong>fixo</strong> (marca uma versão, <code>v1.0.0</code>).</li>
+</ul>
+<h2 id="3-3-comandos-essenciais">3.3 Comandos essenciais</h2>
+<pre><code class="language-bash"># Começar
+git init                            # cria um repositório novo
+git clone &lt;url&gt;                     # copia um repositório remoto
+
+# Ver o estado
+git status                          # o que mudou
+git log --oneline --graph --all     # histórico resumido
+git diff                            # diferenças ainda não preparadas
+git diff --staged                   # diferenças preparadas
+
+# Gravar mudanças
+git add arquivo.txt                 # prepara um arquivo
+git add .                           # prepara tudo
+git commit -m &quot;feat: adiciona login&quot;
+git commit --amend                  # altera o ÚLTIMO commit
+
+# Ramos
+git branch                          # lista ramos
+git branch nova                     # cria
+git switch nova                     # muda para o ramo (ou: git checkout nova)
+git switch -c nova                  # cria e já muda
+git branch -d nova                  # apaga (já integrada)
+
+# Integrar
+git merge nova                      # junta &#39;nova&#39; no ramo atual
+git rebase main                     # reaplica meus commits sobre a main
+
+# Remoto
+git remote -v                       # lista remotos
+git fetch                           # baixa, SEM alterar o seu trabalho
+git pull                            # fetch + merge (ou rebase)
+git push origin nome-do-ramo        # envia
+git push -u origin nome-do-ramo     # envia e vincula o ramo
+</code></pre>
+<h2 id="3-4-desfazendo-coisas-muito-cobrado">3.4 Desfazendo coisas (muito cobrado)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Situação</th>
+<th>Comando</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Descartar mudanças <strong>não preparadas</strong> de um arquivo</td>
+<td><code>git restore arquivo</code></td>
+<td>Volta ao último commit/stage</td>
+</tr>
+<tr>
+<td><strong>Tirar do stage</strong> (manter a alteração)</td>
+<td><code>git restore --staged arquivo</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Corrigir o <strong>último commit</strong> (mensagem ou conteúdo)</td>
+<td><code>git commit --amend</code></td>
+<td>Reescreve o último commit</td>
+</tr>
+<tr>
+<td><strong>Desfazer um commit criando outro</strong> (seguro, histórico público)</td>
+<td><code>git revert &lt;hash&gt;</code></td>
+<td>Cria um commit que <strong>inverte</strong> o outro. <strong>Não reescreve</strong> o histórico</td>
+</tr>
+<tr>
+<td>Mover o ramo para trás</td>
+<td><code>git reset</code></td>
+<td>Depende do modo (abaixo)</td>
+</tr>
+<tr>
+<td>Guardar mudanças sem commitar</td>
+<td><code>git stash</code> / <code>git stash pop</code></td>
+<td>&quot;Gaveta&quot; temporária</td>
+</tr>
+<tr>
+<td>Apanhar um commit específico de outro ramo</td>
+<td><code>git cherry-pick &lt;hash&gt;</code></td>
+<td>Copia aquele commit</td>
+</tr>
+<tr>
+<td>Achar quem mudou cada linha</td>
+<td><code>git blame arquivo</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Recuperar commits &quot;perdidos&quot;</td>
+<td><code>git reflog</code></td>
+<td>Histórico de movimentos do HEAD</td>
+</tr>
+</tbody></table></div>
+<h3 id="git-reset-tres-modos">git reset: três modos</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Modo</th>
+<th>Move o ponteiro do ramo?</th>
+<th>Mexe no stage?</th>
+<th>Mexe nos arquivos?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--soft</code></td>
+<td>Sim</td>
+<td><strong>Não</strong> (mantém tudo preparado)</td>
+<td>Não</td>
+</tr>
+<tr>
+<td><code>--mixed</code> (padrão)</td>
+<td>Sim</td>
+<td><strong>Sim</strong> (limpa o stage)</td>
+<td>Não (mantém as alterações)</td>
+</tr>
+<tr>
+<td><code>--hard</code></td>
+<td>Sim</td>
+<td>Sim</td>
+<td><strong>Sim</strong> (<strong>apaga</strong> as alterações)</td>
+</tr>
+</tbody></table></div>
+<p><code>--hard</code> é <strong>destrutivo</strong> para o trabalho não commitado.</p>
+<h3 id="revert-x-reset">revert x reset</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th><code>git revert</code></th>
+<th><code>git reset</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Histórico</td>
+<td><strong>Preserva</strong> (cria um commit novo)</td>
+<td><strong>Reescreve</strong> (apaga commits do ramo)</td>
+</tr>
+<tr>
+<td>Seguro em ramo <strong>compartilhado</strong>?</td>
+<td><strong>Sim</strong></td>
+<td><strong>Não</strong> (exige push forçado)</td>
+</tr>
+</tbody></table></div>
+<p><strong>Regra de ouro</strong>: <strong>nunca reescreva histórico que já foi publicado</strong> (<code>reset</code>, <code>rebase</code>, <code>amend</code> seguidos de <code>push --force</code>), porque quebra o repositório dos colegas. Se precisar, use <code>--force-with-lease</code>.</p>
+<h2 id="3-5-merge-x-rebase">3.5 Merge x rebase</h2>
+<p>Situação: <code>main</code> avançou depois que você criou <code>feature</code>.</p>
+<pre><code>Antes:
+        A---B---C        feature
+       /
+  D---E---F---G          main
+</code></pre>
+<h3 id="merge">Merge</h3>
+<pre><code class="language-bash">git switch main
+git merge feature
+</code></pre>
+<pre><code>        A---B---C
+       /         \
+  D---E---F---G---M     &lt;- M é o &quot;commit de merge&quot; (dois pais)
+</code></pre>
+<ul>
+<li><strong>Preserva</strong> o histórico real (com a bifurcação).</li>
+<li>Pode gerar um commit de merge.</li>
+<li><strong>Fast-forward</strong>: se a <code>main</code> <strong>não</strong> avançou, o Git apenas <strong>move o ponteiro</strong> (sem commit de merge).</li>
+<li><code>--no-ff</code> força o commit de merge.</li>
+</ul>
+<h3 id="rebase">Rebase</h3>
+<pre><code class="language-bash">git switch feature
+git rebase main
+</code></pre>
+<pre><code>                  A&#39;--B&#39;--C&#39;      &lt;- commits RECRIADOS (novos hashes)
+                 /
+  D---E---F---G
+</code></pre>
+<ul>
+<li><strong>Reaplica</strong> seus commits sobre o topo da main, gerando um histórico <strong>linear</strong>.</li>
+<li><strong>Reescreve</strong> os commits (novos hashes). <strong>Não faça rebase de ramo compartilhado/publicado.</strong></li>
+<li><code>git rebase -i</code> permite <strong>editar, juntar (squash), reordenar</strong> commits.</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Merge</th>
+<th>Rebase</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Histórico</td>
+<td>Mantém a ramificação</td>
+<td><strong>Linear</strong></td>
+</tr>
+<tr>
+<td>Reescreve commits?</td>
+<td><strong>Não</strong></td>
+<td><strong>Sim</strong></td>
+</tr>
+<tr>
+<td>Seguro em ramo público</td>
+<td><strong>Sim</strong></td>
+<td><strong>Não</strong></td>
+</tr>
+<tr>
+<td>Conflitos</td>
+<td>Resolve <strong>uma vez</strong></td>
+<td>Pode resolver <strong>commit a commit</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>Squash merge</strong>: junta todos os commits da feature em <strong>um só</strong> na main (histórico limpo).</p>
+<h2 id="3-6-conflitos">3.6 Conflitos</h2>
+<p>Acontecem quando <strong>duas mudanças tocam o mesmo trecho</strong>. O Git marca o arquivo:</p>
+<pre><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+valor = 10;           (versão do ramo atual)
+=======
+valor = 20;           (versão do ramo que está entrando)
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature
+</code></pre>
+<p>Resolução: <strong>edite o arquivo</strong> deixando a versão correta, remova as marcas, depois:</p>
+<pre><code class="language-bash">git add arquivo.txt
+git commit              # (no merge)   ou   git rebase --continue   (no rebase)
+</code></pre>
+<p><code>git merge --abort</code> ou <code>git rebase --abort</code> cancelam.</p>
+<h2 id="3-7-fluxos-de-trabalho-branching-strategies">3.7 Fluxos de trabalho (branching strategies)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Estratégia</th>
+<th>Como funciona</th>
+<th>Quando</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Git Flow</strong></td>
+<td>Ramos de longa duração: <code>main</code> (produção), <strong><code>develop</code></strong> (integração), mais <code>feature/*</code>, <code>release/*</code>, <code>hotfix/*</code></td>
+<td>Releases <strong>planejadas</strong> e versões múltiplas</td>
+</tr>
+<tr>
+<td><strong>GitHub Flow</strong></td>
+<td><code>main</code> sempre implantável, ramos curtos de feature e <strong>pull request</strong></td>
+<td>Entrega <strong>contínua</strong> simples</td>
+</tr>
+<tr>
+<td><strong>GitLab Flow</strong></td>
+<td>GitHub Flow com ramos de <strong>ambiente</strong> (<code>staging</code>, <code>production</code>)</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Trunk-Based Development</strong></td>
+<td>Todos commitam em <strong><code>main</code> (trunk)</strong> com ramos de <strong>muito curta duração</strong> (horas), usa <strong>feature flags</strong></td>
+<td><strong>CI/CD maduro</strong>, alto desempenho</td>
+</tr>
+</tbody></table></div>
+<p>Git Flow:</p>
+<pre><code>main     o-----------------o-----------o   (só versões lançadas, com tags)
+          \               /           /
+develop    o---o---o---o---o---o---o---o
+                \     /
+ feature/login   o---o
+                            \     /
+ hotfix/bug                  o---o  (parte da main, volta para main e develop)
+</code></pre>
+<p>O Trunk-Based é o que mais combina com <strong>integração contínua verdadeira</strong>.</p>
+<h2 id="3-8-pull-request-merge-request-e-revisao">3.8 Pull request / merge request e revisão</h2>
+<p>Pedido para <strong>integrar</strong> um ramo, com <strong>revisão de código</strong>, discussão e <strong>verificações automáticas</strong> (CI). Boas práticas: PR <strong>pequeno</strong>, descrição clara, ao menos uma aprovação, CI verde, proteção do ramo principal (<code>branch protection</code>).</p>
+<h2 id="3-9-boas-praticas-de-commit">3.9 Boas práticas de commit</h2>
+<ul>
+<li><strong>Commits pequenos e atômicos</strong> (uma mudança lógica).</li>
+<li><strong>Mensagem clara</strong>: resumo curto no imperativo + detalhe se precisar.</li>
+<li><strong>Conventional Commits</strong>: <code>tipo(escopo): descrição</code>.</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>feat</code></td>
+<td>Nova funcionalidade (sobe MINOR no SemVer)</td>
+</tr>
+<tr>
+<td><code>fix</code></td>
+<td>Correção de bug (sobe PATCH)</td>
+</tr>
+<tr>
+<td><code>docs</code>, <code>style</code>, <code>refactor</code>, <code>test</code>, <code>chore</code>, <code>perf</code>, <code>build</code>, <code>ci</code></td>
+<td>Demais</td>
+</tr>
+<tr>
+<td><code>feat!</code> ou <code>BREAKING CHANGE:</code></td>
+<td>Quebra de compatibilidade (sobe MAJOR)</td>
+</tr>
+</tbody></table></div>
+<p>Exemplo: <code>fix(pagamento): corrige arredondamento do desconto</code>.</p>
+<ul>
+<li><strong><code>.gitignore</code></strong>: lista o que o Git <strong>ignora</strong> (<code>target/</code>, <code>node_modules/</code>, <code>.env</code>). <strong>Nunca</strong> versione segredos.</li>
+<li><strong>Não</strong> commite binários grandes (use Git LFS).</li>
+</ul>
+<h2 id="3-10-como-isso-cai-em-prova">3.10 Como isso cai em prova</h2>
+<ul>
+<li>Git é <strong>distribuído</strong>. Cada clone tem o histórico completo. SVN é centralizado.</li>
+<li>Áreas: working directory, staging, repositório local, remoto.</li>
+<li><code>fetch</code> baixa sem integrar. <code>pull</code> = fetch + merge.</li>
+<li><code>revert</code> cria commit inverso (seguro). <code>reset --hard</code> apaga alterações.</li>
+<li>Rebase reescreve histórico: <strong>não em ramo público</strong>.</li>
+<li>Git Flow tem <code>develop</code>. Trunk-based tem ramos curtos e feature flags.</li>
+<li>Branch é um <strong>ponteiro</strong>.</li>
+</ul>
+<hr>
+<h1 id="4-conteineres-e-docker">4. Contêineres e Docker</h1>
+<h2 id="4-1-o-problema">4.1 O problema</h2>
+<p>&quot;Na minha máquina funciona!&quot; Diferenças de sistema, bibliotecas e versões entre os ambientes quebram a aplicação. A solução é <strong>empacotar a aplicação com tudo o que ela precisa</strong> (dependências, runtime, configurações) em uma unidade <strong>portátil</strong> e <strong>isolada</strong>: o <strong>contêiner</strong>.</p>
+<h2 id="4-2-conteiner-x-maquina-virtual">4.2 Contêiner x máquina virtual</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Máquina virtual (VM)</strong></th>
+<th><strong>Contêiner</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Virtualiza</td>
+<td>O <strong>hardware</strong> (cada VM tem <strong>seu próprio SO completo</strong>)</td>
+<td>O <strong>sistema operacional</strong> (compartilha o <strong>kernel do host</strong>)</td>
+</tr>
+<tr>
+<td>Camada</td>
+<td><strong>Hypervisor</strong> (VMware, KVM, Hyper-V, VirtualBox)</td>
+<td><strong>Container runtime</strong> (Docker, containerd)</td>
+</tr>
+<tr>
+<td>Tamanho</td>
+<td><strong>GBs</strong></td>
+<td><strong>MBs</strong></td>
+</tr>
+<tr>
+<td>Inicialização</td>
+<td><strong>Minutos</strong></td>
+<td><strong>Segundos ou menos</strong></td>
+</tr>
+<tr>
+<td>Isolamento</td>
+<td><strong>Forte</strong> (SO próprio)</td>
+<td><strong>Menor</strong> (kernel compartilhado)</td>
+</tr>
+<tr>
+<td>Densidade</td>
+<td>Menos por servidor</td>
+<td><strong>Muito mais</strong></td>
+</tr>
+<tr>
+<td>Portabilidade</td>
+<td>Boa</td>
+<td>Excelente</td>
+</tr>
+</tbody></table></div>
+<pre><code>      VM                              Contêiner
++---------+---------+          +---------+---------+---------+
+| App A   | App B   |          | App A   | App B   | App C   |
+| Libs    | Libs    |          | Libs    | Libs    | Libs    |
+| SO conv.| SO conv.|          +---------+---------+---------+
++---------+---------+          |       Docker Engine         |
+|      Hypervisor     |        |       SO do hospedeiro      |
+|      Hardware       |        |          Hardware           |
++---------------------+        +-----------------------------+
+</code></pre>
+<p>Hypervisor <strong>tipo 1</strong> (<em>bare metal</em>, direto no hardware: ESXi, Hyper-V, KVM, Xen) x <strong>tipo 2</strong> (<em>hosted</em>, sobre um SO: VirtualBox, VMware Workstation).</p>
+<h3 id="como-o-linux-isola-conteineres">Como o Linux isola contêineres</h3>
+<ul>
+<li><strong>Namespaces</strong>: dão a cada contêiner uma <strong>visão isolada</strong> de processos (PID), rede, sistema de arquivos (mount), usuários, hostname.</li>
+<li><strong>cgroups</strong> (<em>control groups</em>): <strong>limitam e medem recursos</strong> (CPU, memória, I/O).</li>
+<li><strong>Union file system</strong> (OverlayFS): camadas de arquivos sobrepostas.</li>
+</ul>
+<h2 id="4-3-conceitos-do-docker">4.3 Conceitos do Docker</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>O que é</th>
+<th>Analogia</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Imagem</strong></td>
+<td><strong>Modelo somente leitura</strong>, em <strong>camadas</strong>, com a aplicação e suas dependências</td>
+<td>A <strong>receita</strong>/a <strong>planta</strong></td>
+</tr>
+<tr>
+<td><strong>Contêiner</strong></td>
+<td><strong>Instância em execução</strong> de uma imagem (adiciona uma camada gravável)</td>
+<td>O <strong>bolo</strong> feito da receita</td>
+</tr>
+<tr>
+<td><strong>Dockerfile</strong></td>
+<td>Arquivo de <strong>texto com as instruções</strong> para construir a imagem</td>
+<td>A receita escrita</td>
+</tr>
+<tr>
+<td><strong>Registry</strong></td>
+<td><strong>Repositório de imagens</strong> (Docker Hub, GHCR, ECR, Harbor)</td>
+<td>Biblioteca de imagens</td>
+</tr>
+<tr>
+<td><strong>Volume</strong></td>
+<td><strong>Armazenamento persistente</strong> fora do ciclo de vida do contêiner</td>
+<td>Pendrive</td>
+</tr>
+<tr>
+<td><strong>Rede</strong></td>
+<td>Comunicação entre contêineres</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Docker Engine / daemon</strong></td>
+<td>O serviço que gerencia imagens e contêineres</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p>Contêineres são <strong>efêmeros</strong>: ao remover, o que estava na camada gravável <strong>se perde</strong>, a menos que esteja em um <strong>volume</strong>.</p>
+<h2 id="4-4-dockerfile">4.4 Dockerfile</h2>
+<pre><code class="language-dockerfile"># Imagem base
+FROM eclipse-temurin:21-jre-alpine
+
+# Diretório de trabalho dentro do contêiner
+WORKDIR /app
+
+# Copia o artefato gerado pelo build
+COPY target/minha-app.jar app.jar
+
+# Documenta a porta (não publica sozinha)
+EXPOSE 8080
+
+# Variável de ambiente
+ENV SPRING_PROFILES_ACTIVE=prod
+
+# Roda como usuário sem privilégios (boa prática de segurança)
+RUN addgroup -S app &amp;&amp; adduser -S app -G app
+USER app
+
+# Comando que inicia a aplicação
+ENTRYPOINT [&quot;java&quot;, &quot;-jar&quot;, &quot;app.jar&quot;]
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Instrução</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>FROM</code></td>
+<td>Imagem base (primeira instrução)</td>
+</tr>
+<tr>
+<td><code>WORKDIR</code></td>
+<td>Diretório de trabalho</td>
+</tr>
+<tr>
+<td><code>COPY</code> / <code>ADD</code></td>
+<td>Copia arquivos (<code>ADD</code> também baixa URLs e extrai <code>.tar</code>; prefira <code>COPY</code>)</td>
+</tr>
+<tr>
+<td><code>RUN</code></td>
+<td>Executa um comando <strong>durante o build</strong> (gera uma camada)</td>
+</tr>
+<tr>
+<td><code>CMD</code></td>
+<td>Comando <strong>padrão</strong> ao iniciar, <strong>pode ser substituído</strong> na linha de comando</td>
+</tr>
+<tr>
+<td><code>ENTRYPOINT</code></td>
+<td>Executável <strong>fixo</strong> do contêiner</td>
+</tr>
+<tr>
+<td><code>ENV</code></td>
+<td>Variável de ambiente</td>
+</tr>
+<tr>
+<td><code>ARG</code></td>
+<td>Variável <strong>só durante o build</strong></td>
+</tr>
+<tr>
+<td><code>EXPOSE</code></td>
+<td><strong>Documenta</strong> a porta</td>
+</tr>
+<tr>
+<td><code>VOLUME</code></td>
+<td>Declara ponto de montagem</td>
+</tr>
+<tr>
+<td><code>USER</code></td>
+<td>Usuário de execução</td>
+</tr>
+<tr>
+<td><code>HEALTHCHECK</code></td>
+<td>Verificação de saúde</td>
+</tr>
+</tbody></table></div>
+<p><strong>CMD x ENTRYPOINT</strong>: <code>ENTRYPOINT</code> define <strong>o que roda</strong>; <code>CMD</code> define os <strong>argumentos padrão</strong> (ou o comando padrão se não houver entrypoint). <code>docker run imagem outro-comando</code> <strong>substitui o CMD</strong>, mas não o ENTRYPOINT.</p>
+<p><strong>Camadas e cache</strong>: cada instrução cria uma camada, <strong>reaproveitada do cache</strong> se nada mudou. Coloque o que <strong>muda menos</strong> (dependências) <strong>antes</strong> e o que muda mais (código) <strong>depois</strong>.</p>
+<h3 id="multi-stage-build">Multi-stage build</h3>
+<p>Usa <strong>vários <code>FROM</code></strong> para construir em uma imagem &quot;pesada&quot; e <strong>copiar só o resultado</strong> para uma imagem final <strong>enxuta</strong>.</p>
+<pre><code class="language-dockerfile"># Estágio 1: compila (imagem grande, com JDK e Maven)
+FROM maven:3.9-eclipse-temurin-21 AS build
+WORKDIR /src
+COPY pom.xml .
+RUN mvn -B dependency:go-offline          # cacheia as dependências
+COPY src ./src
+RUN mvn -B package -DskipTests
+
+# Estágio 2: imagem final (só o JRE e o JAR)
+FROM eclipse-temurin:21-jre-alpine
+COPY --from=build /src/target/minha-app.jar /app/app.jar
+ENTRYPOINT [&quot;java&quot;, &quot;-jar&quot;, &quot;/app/app.jar&quot;]
+</code></pre>
+<p>Resultado: imagem <strong>menor e mais segura</strong> (sem compilador e código-fonte).</p>
+<p>Boas práticas: imagens <strong>pequenas</strong> (alpine, <em>distroless</em>), <strong>tags específicas</strong> (não <code>latest</code>), <strong>não rodar como root</strong>, <strong>não colocar segredos na imagem</strong>, usar <code>.dockerignore</code>, <strong>um processo por contêiner</strong>, <strong>scan</strong> de vulnerabilidades.</p>
+<h2 id="4-5-comandos-essenciais">4.5 Comandos essenciais</h2>
+<pre><code class="language-bash"># Imagens
+docker build -t minha-app:1.0 .          # constrói a imagem a partir do Dockerfile do diretório
+docker images                            # lista imagens
+docker pull nginx:1.27                   # baixa do registry
+docker push usuario/minha-app:1.0        # envia ao registry
+docker rmi minha-app:1.0                 # remove imagem
+
+# Contêineres
+docker run -d --name web -p 8080:80 nginx   # cria e executa em segundo plano, mapeando portas
+docker ps                                # contêineres em execução
+docker ps -a                             # todos (inclusive parados)
+docker logs -f web                       # acompanha os logs
+docker exec -it web sh                   # abre um shell dentro do contêiner
+docker stop web                          # para (SIGTERM e depois SIGKILL)
+docker start web                         # inicia um contêiner existente
+docker rm web                            # remove o contêiner
+docker inspect web                       # detalhes em JSON
+
+# Volumes e redes
+docker volume create dados
+docker run -v dados:/var/lib/postgresql/data postgres:16   # volume nomeado
+docker run -v $(pwd):/app minha-app                        # bind mount (pasta do host)
+docker network create minha-rede
+</code></pre>
+<p>Opções de <code>docker run</code>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Opção</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-d</code></td>
+<td>Segundo plano (<em>detached</em>)</td>
+</tr>
+<tr>
+<td><code>-it</code></td>
+<td>Interativo com terminal</td>
+</tr>
+<tr>
+<td><code>-p host:contêiner</code></td>
+<td><strong>Mapeia porta</strong> (<code>-p 8080:80</code>: a porta 8080 do host leva à 80 do contêiner)</td>
+</tr>
+<tr>
+<td><code>-e VAR=valor</code></td>
+<td>Variável de ambiente</td>
+</tr>
+<tr>
+<td><code>-v</code></td>
+<td>Volume ou bind mount</td>
+</tr>
+<tr>
+<td><code>--name</code></td>
+<td>Nome</td>
+</tr>
+<tr>
+<td><code>--rm</code></td>
+<td>Remove ao terminar</td>
+</tr>
+<tr>
+<td><code>--network</code></td>
+<td>Rede</td>
+</tr>
+<tr>
+<td><code>--restart</code></td>
+<td>Política de reinício</td>
+</tr>
+<tr>
+<td><code>-m</code>, <code>--cpus</code></td>
+<td>Limites de memória e CPU</td>
+</tr>
+</tbody></table></div>
+<p><strong>Volume x bind mount</strong>: volume é <strong>gerenciado pelo Docker</strong> (melhor para dados persistentes). <strong>Bind mount</strong> liga uma <strong>pasta do host</strong> (bom para desenvolvimento).</p>
+<p><strong>Redes</strong>: <code>bridge</code> (padrão, rede privada entre contêineres do host), <code>host</code> (usa a rede do host), <code>none</code>, <code>overlay</code> (entre hosts, Swarm/K8s). Em redes definidas pelo usuário, os contêineres se acham <strong>pelo nome</strong> (DNS interno).</p>
+<h2 id="4-6-docker-compose">4.6 Docker Compose</h2>
+<p>Define e sobe <strong>vários contêineres</strong> de uma vez, em um arquivo <code>docker-compose.yml</code>.</p>
+<pre><code class="language-yaml">services:
+  app:
+    build: .
+    ports:
+      - &quot;8080:8080&quot;
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/loja
+      SPRING_DATASOURCE_USERNAME: loja
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
+    depends_on:
+      - db
+
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: loja
+      POSTGRES_USER: loja
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - dados:/var/lib/postgresql/data
+
+volumes:
+  dados:
+</code></pre>
+<pre><code class="language-bash">docker compose up -d       # sobe tudo
+docker compose logs -f app
+docker compose down        # derruba (use -v para apagar volumes)
+</code></pre>
+<p>Note que a aplicação acessa o banco pelo <strong>nome do serviço</strong> (<code>db</code>), não por <code>localhost</code>.</p>
+<p>Compose serve para <strong>desenvolvimento e ambientes simples</strong>. Para <strong>produção em escala</strong>, usa-se um <strong>orquestrador</strong>.</p>
+<h2 id="4-7-como-isso-cai-em-prova">4.7 Como isso cai em prova</h2>
+<ul>
+<li>Contêiner <strong>compartilha o kernel do host</strong>. VM tem SO próprio e hypervisor.</li>
+<li>Imagem é <strong>somente leitura e em camadas</strong>. Contêiner é a instância.</li>
+<li>Namespaces isolam, <strong>cgroups limitam recursos</strong>.</li>
+<li><code>-p 8080:80</code>. Volume para persistir dados.</li>
+<li>ENTRYPOINT x CMD. Multi-stage build.</li>
+<li>Compose: vários contêineres em um YAML.</li>
+</ul>
+<hr>
+<h1 id="5-orquestracao-com-kubernetes">5. Orquestração com Kubernetes</h1>
+<h2 id="5-1-por-que-orquestrar">5.1 Por que orquestrar</h2>
+<p>Com dezenas ou centenas de contêineres em vários servidores, é preciso:</p>
+<ul>
+<li><strong>Agendar</strong> (decidir em qual máquina rodar cada um).</li>
+<li><strong>Reiniciar</strong> os que falham (<strong>autocorreção</strong>, <em>self-healing</em>).</li>
+<li><strong>Escalar</strong> para cima e para baixo.</li>
+<li><strong>Balancear carga</strong> e <strong>descobrir serviços</strong>.</li>
+<li>Fazer <strong>atualizações sem downtime</strong> (rolling update) e <strong>rollback</strong>.</li>
+<li>Gerenciar <strong>configuração e segredos</strong>.</li>
+</ul>
+<p><strong>Kubernetes (K8s)</strong> é o orquestrador de contêineres padrão de mercado (criado pelo Google, mantido pela CNCF). Alternativas: Docker Swarm, Nomad, OpenShift (K8s da Red Hat), e serviços gerenciados (<strong>EKS, AKS, GKE</strong>).</p>
+<h2 id="5-2-arquitetura">5.2 Arquitetura</h2>
+<pre><code>                 PLANO DE CONTROLE (control plane)
+   +--------------------------------------------------------+
+   |  API Server  |  etcd  |  Scheduler  |  Controller Mgr  |
+   +--------------------------------------------------------+
+                          |
+          +---------------+---------------+
+          |                               |
+   NÓ (worker) 1                     NÓ (worker) 2
+   +----------------------+          +----------------------+
+   | kubelet | kube-proxy |          | kubelet | kube-proxy |
+   | runtime (containerd) |          | runtime (containerd) |
+   |  [Pod] [Pod]         |          |  [Pod] [Pod]         |
+   +----------------------+          +----------------------+
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>API Server</strong></td>
+<td><strong>Porta de entrada</strong> de tudo (kubectl e componentes falam com ele)</td>
+</tr>
+<tr>
+<td><strong>etcd</strong></td>
+<td><strong>Banco chave-valor</strong> que guarda <strong>todo o estado</strong> do cluster</td>
+</tr>
+<tr>
+<td><strong>Scheduler</strong></td>
+<td><strong>Decide em qual nó</strong> cada Pod roda (recursos, afinidade)</td>
+</tr>
+<tr>
+<td><strong>Controller Manager</strong></td>
+<td>Roda os <strong>controladores</strong> que levam o estado <strong>real</strong> ao <strong>desejado</strong></td>
+</tr>
+<tr>
+<td><strong>kubelet</strong></td>
+<td><strong>Agente em cada nó</strong>: garante que os contêineres do Pod estejam rodando</td>
+</tr>
+<tr>
+<td><strong>kube-proxy</strong></td>
+<td>Regras de <strong>rede</strong> para os Services</td>
+</tr>
+<tr>
+<td><strong>Container runtime</strong></td>
+<td>Executa os contêineres (containerd, CRI-O)</td>
+</tr>
+</tbody></table></div>
+<p><strong>Modelo declarativo</strong>: você descreve o <strong>estado desejado</strong> em YAML (&quot;quero 3 réplicas da versão 2&quot;), e o Kubernetes trabalha <strong>continuamente</strong> (laço de reconciliação) para que o estado real chegue a ele.</p>
+<h2 id="5-3-objetos-principais">5.3 Objetos principais</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Objeto</th>
+<th>O que é</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Pod</strong></td>
+<td><strong>Menor unidade</strong> implantável: um ou mais contêineres que <strong>compartilham rede (mesmo IP) e volumes</strong>. Em geral, <strong>um contêiner por Pod</strong>. Pods são <strong>efêmeros</strong></td>
+</tr>
+<tr>
+<td><strong>ReplicaSet</strong></td>
+<td>Garante <strong>N réplicas</strong> de um Pod rodando</td>
+</tr>
+<tr>
+<td><strong>Deployment</strong></td>
+<td>Gerencia ReplicaSets, dá <strong>rolling update e rollback</strong> declarativos. O objeto mais usado para apps <strong>sem estado</strong></td>
+</tr>
+<tr>
+<td><strong>StatefulSet</strong></td>
+<td>Para apps <strong>com estado</strong> (bancos): identidade estável (<code>db-0</code>, <code>db-1</code>), armazenamento próprio, ordem de inicialização</td>
+</tr>
+<tr>
+<td><strong>DaemonSet</strong></td>
+<td><strong>Um Pod por nó</strong> (agentes de log, monitoramento)</td>
+</tr>
+<tr>
+<td><strong>Job / CronJob</strong></td>
+<td>Tarefa <strong>única</strong> / <strong>agendada</strong></td>
+</tr>
+<tr>
+<td><strong>Service</strong></td>
+<td><strong>Endereço estável (IP e DNS)</strong> e balanceamento para um conjunto de Pods (escolhidos por <strong>labels</strong>)</td>
+</tr>
+<tr>
+<td><strong>Ingress</strong></td>
+<td><strong>Roteamento HTTP/HTTPS externo</strong> (host e caminho) para Services, com TLS. Precisa de um <strong>Ingress Controller</strong> (Nginx)</td>
+</tr>
+<tr>
+<td><strong>ConfigMap</strong></td>
+<td><strong>Configuração</strong> não sensível</td>
+</tr>
+<tr>
+<td><strong>Secret</strong></td>
+<td>Dados <strong>sensíveis</strong> (senhas, tokens), codificados em <strong>base64</strong> (<strong>não é criptografia</strong>, proteja com RBAC e criptografia em repouso)</td>
+</tr>
+<tr>
+<td><strong>Namespace</strong></td>
+<td><strong>Divisão lógica</strong> do cluster (ambientes, equipes)</td>
+</tr>
+<tr>
+<td><strong>PersistentVolume (PV) / PersistentVolumeClaim (PVC)</strong></td>
+<td>Armazenamento persistente (oferta) / pedido de armazenamento</td>
+</tr>
+<tr>
+<td><strong>HPA</strong> (<em>Horizontal Pod Autoscaler</em>)</td>
+<td><strong>Escala o número de Pods</strong> conforme métricas (CPU, memória, custom)</td>
+</tr>
+<tr>
+<td><strong>Labels e selectors</strong></td>
+<td>Pares chave-valor para <strong>identificar e agrupar</strong> objetos</td>
+</tr>
+<tr>
+<td><strong>Probes</strong></td>
+<td>Verificações de saúde (abaixo)</td>
+</tr>
+</tbody></table></div>
+<h3 id="tipos-de-service">Tipos de Service</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Acesso</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>ClusterIP</strong> (padrão)</td>
+<td><strong>Só dentro</strong> do cluster</td>
+</tr>
+<tr>
+<td><strong>NodePort</strong></td>
+<td>Expõe uma porta em <strong>cada nó</strong> (30000 a 32767)</td>
+</tr>
+<tr>
+<td><strong>LoadBalancer</strong></td>
+<td>Cria um <strong>balanceador de carga externo</strong> do provedor de nuvem</td>
+</tr>
+<tr>
+<td><strong>ExternalName</strong></td>
+<td>Apelido DNS para algo externo</td>
+</tr>
+</tbody></table></div>
+<h3 id="probes">Probes</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Probe</th>
+<th>Pergunta</th>
+<th>Se falhar</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Liveness</strong></td>
+<td>&quot;Está <strong>vivo</strong>?&quot;</td>
+<td>O Kubernetes <strong>reinicia</strong> o contêiner</td>
+</tr>
+<tr>
+<td><strong>Readiness</strong></td>
+<td>&quot;Está <strong>pronto</strong> para receber tráfego?&quot;</td>
+<td><strong>Tira do balanceamento</strong> (não reinicia)</td>
+</tr>
+<tr>
+<td><strong>Startup</strong></td>
+<td>&quot;Já <strong>terminou de iniciar</strong>?&quot;</td>
+<td>Adia as outras probes (apps lentas)</td>
+</tr>
+</tbody></table></div>
+<h2 id="5-4-exemplo-deployment-service">5.4 Exemplo: Deployment + Service</h2>
+<pre><code class="language-yaml">apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: minha-app
+spec:
+  replicas: 3                       # estado desejado: 3 Pods
+  selector:
+    matchLabels:
+      app: minha-app
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1                   # pode ter 1 Pod a mais durante a troca
+      maxUnavailable: 0             # nenhum Pod indisponível
+  template:
+    metadata:
+      labels:
+        app: minha-app
+    spec:
+      containers:
+        - name: app
+          image: meuregistry/minha-app:1.2.0
+          ports:
+            - containerPort: 8080
+          env:
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: db-secret
+                  key: password
+          resources:
+            requests: { cpu: &quot;250m&quot;, memory: &quot;256Mi&quot; }   # reservado (usado no agendamento)
+            limits:   { cpu: &quot;500m&quot;, memory: &quot;512Mi&quot; }   # teto
+          readinessProbe:
+            httpGet: { path: /actuator/health/readiness, port: 8080 }
+          livenessProbe:
+            httpGet: { path: /actuator/health/liveness, port: 8080 }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: minha-app
+spec:
+  type: ClusterIP
+  selector:
+    app: minha-app                  # liga ao Pod pelo label
+  ports:
+    - port: 80
+      targetPort: 8080
+</code></pre>
+<p><strong>requests x limits</strong>: <code>requests</code> é o que se <strong>reserva</strong> (base do agendamento). <code>limits</code> é o <strong>máximo</strong>. Passar do limite de <strong>memória</strong> mata o contêiner (<strong>OOMKilled</strong>). Passar do de <strong>CPU</strong> só <strong>limita</strong> (<em>throttling</em>).</p>
+<h2 id="5-5-kubectl-essencial">5.5 kubectl essencial</h2>
+<pre><code class="language-bash">kubectl apply -f deployment.yaml          # cria/atualiza conforme o arquivo (declarativo)
+kubectl get pods                          # lista Pods
+kubectl get all -n minha-namespace        # tudo de um namespace
+kubectl describe pod nome-do-pod          # detalhes e eventos (ótimo para depurar)
+kubectl logs nome-do-pod                  # logs
+kubectl exec -it nome-do-pod -- sh        # shell no Pod
+kubectl scale deployment minha-app --replicas=5
+kubectl rollout status deployment minha-app
+kubectl rollout undo deployment minha-app       # ROLLBACK para a versão anterior
+kubectl delete -f deployment.yaml
+</code></pre>
+<p>Estados de erro comuns: <code>ImagePullBackOff</code> (não achou a imagem), <code>CrashLoopBackOff</code> (o contêiner <strong>cai e reinicia sem parar</strong>), <code>Pending</code> (sem nó com recursos), <code>OOMKilled</code>.</p>
+<h2 id="5-6-helm-ingress-e-outros">5.6 Helm, Ingress e outros</h2>
+<ul>
+<li><strong>Helm</strong>: <strong>gerenciador de pacotes</strong> do Kubernetes. Um <strong>chart</strong> empacota os YAMLs com <strong>variáveis (<code>values.yaml</code>)</strong>.</li>
+<li><strong>Kustomize</strong>: personaliza YAMLs por ambiente sem templates.</li>
+<li><strong>Operators</strong>: automatizam a gestão de apps complexas (bancos).</li>
+<li><strong>Service Mesh</strong> (Istio): segurança (mTLS), tráfego e observabilidade entre serviços via <strong>sidecars</strong>.</li>
+<li><strong>RBAC</strong>: controle de acesso por papéis. <strong>NetworkPolicy</strong>: regras de rede entre Pods.</li>
+<li><strong>GitOps</strong> (Argo CD, Flux): o <strong>Git é a fonte da verdade</strong> do estado desejado. Um agente <strong>sincroniza</strong> o cluster com o repositório.</li>
+</ul>
+<h2 id="5-7-como-isso-cai-em-prova">5.7 Como isso cai em prova</h2>
+<ul>
+<li><strong>Pod</strong> é a menor unidade. <strong>Deployment</strong> gerencia réplicas e rolling update. <strong>Service</strong> dá IP estável. <strong>Ingress</strong> roteia HTTP externo.</li>
+<li>Control plane: API Server, etcd, Scheduler, Controller Manager. Nó: kubelet, kube-proxy.</li>
+<li><strong>Liveness reinicia. Readiness tira do tráfego.</strong></li>
+<li><strong>Secret é base64, não criptografia.</strong></li>
+<li>HPA escala Pods. StatefulSet para apps com estado. DaemonSet = um Pod por nó.</li>
+<li>Modelo <strong>declarativo</strong> e laço de reconciliação.</li>
+</ul>
+<hr>
+<h1 id="6-infraestrutura-como-codigo-iac-e-computacao-em-nuvem">6. Infraestrutura como código (IaC) e computação em nuvem</h1>
+<h2 id="6-1-infraestrutura-como-codigo">6.1 Infraestrutura como código</h2>
+<p>Gerenciar e provisionar a infraestrutura (servidores, redes, bancos) por <strong>arquivos de código versionados</strong>, e não por cliques manuais.</p>
+<p>Benefícios: <strong>reprodutibilidade</strong>, <strong>versionamento</strong> (histórico, revisão), <strong>automação</strong>, fim do &quot;servidor floco de neve&quot; (único e impossível de recriar), menos erros humanos, <strong>ambientes idênticos</strong>.</p>
+<h3 id="declarativo-x-imperativo">Declarativo x imperativo</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Declarativo</th>
+<th>Imperativo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Descreve</td>
+<td>O <strong>estado desejado</strong> (&quot;quero 3 servidores&quot;)</td>
+<td>Os <strong>passos</strong> (&quot;crie, depois configure...&quot;)</td>
+</tr>
+<tr>
+<td>Exemplos</td>
+<td><strong>Terraform</strong>, CloudFormation, Kubernetes YAML</td>
+<td>Scripts shell, Ansible (misto)</td>
+</tr>
+<tr>
+<td>Idempotência</td>
+<td>Natural</td>
+<td>Precisa ser cuidada</td>
+</tr>
+</tbody></table></div>
+<h3 id="ferramentas">Ferramentas</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ferramenta</th>
+<th>Papel</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Terraform / OpenTofu</strong></td>
+<td><strong>Provisionar</strong> infraestrutura (multi-nuvem), linguagem HCL, <strong>estado</strong> (state), <code>plan</code> e <code>apply</code></td>
+</tr>
+<tr>
+<td><strong>CloudFormation / ARM / Bicep</strong></td>
+<td>IaC nativa da AWS / Azure</td>
+</tr>
+<tr>
+<td><strong>Pulumi</strong></td>
+<td>IaC em linguagens de programação</td>
+</tr>
+<tr>
+<td><strong>Ansible</strong></td>
+<td><strong>Configurar</strong> servidores e implantar, <strong>sem agente</strong> (usa SSH), playbooks YAML, <strong>idempotente</strong></td>
+</tr>
+<tr>
+<td><strong>Puppet / Chef</strong></td>
+<td>Gerência de configuração (com agente), modelo declarativo / &quot;receitas&quot;</td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-hcl"># Terraform: um servidor na AWS
+resource &quot;aws_instance&quot; &quot;web&quot; {
+  ami           = &quot;ami-0abcdef1234567890&quot;
+  instance_type = &quot;t3.micro&quot;
+  tags = { Name = &quot;web-1&quot; }
+}
+</code></pre>
+<pre><code class="language-bash">terraform init      # baixa os provedores
+terraform plan      # mostra o que VAI mudar (sem aplicar)
+terraform apply     # aplica
+terraform destroy   # destrói
+</code></pre>
+<p><strong>Provisionamento</strong> (criar a infraestrutura: Terraform) x <strong>gerência de configuração</strong> (configurar o que roda dentro: Ansible).</p>
+<p><strong>Infraestrutura imutável</strong>: em vez de <strong>alterar</strong> servidores, <strong>substitui-se</strong> por novos a partir de uma imagem. <strong>Drift</strong>: quando a infraestrutura real <strong>diverge</strong> do código.</p>
+<h2 id="6-2-computacao-em-nuvem-nist">6.2 Computação em nuvem (NIST)</h2>
+<p><strong>Cinco características essenciais</strong>:</p>
+<ol>
+<li><strong>Autoatendimento sob demanda</strong>.</li>
+<li><strong>Amplo acesso à rede</strong>.</li>
+<li><strong>Agrupamento de recursos (resource pooling)</strong>, multi-inquilino.</li>
+<li><strong>Elasticidade rápida</strong>.</li>
+<li><strong>Serviço medido</strong> (paga pelo uso).</li>
+</ol>
+<h3 id="modelos-de-servico">Modelos de serviço</h3>
+<pre><code>              Você gerencia ...
+ On-premises   IaaS         PaaS         SaaS
+ +---------+ +---------+ +---------+ +---------+
+ | Aplic.  | | Aplic.  | | Aplic.  | |  tudo   |
+ | Dados   | | Dados   | | Dados   | | gerido  |
+ | Runtime | | Runtime | |---------| |   pelo  |
+ | SO      | | SO      | | provedor| | provedor|
+ |---------| |---------| |         | |         |
+ | Virtual.| |provedor | |         | |         |
+ | Servidor| |         | |         | |         |
+ | Rede    | |         | |         | |         |
+ +---------+ +---------+ +---------+ +---------+
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>O que o provedor entrega</th>
+<th>Você gerencia</th>
+<th>Exemplos</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>IaaS</strong> (Infraestrutura)</td>
+<td>Servidores, rede, armazenamento virtualizados</td>
+<td><strong>SO</strong>, runtime, aplicação, dados</td>
+<td>AWS EC2, Azure VM, Google Compute Engine</td>
+</tr>
+<tr>
+<td><strong>PaaS</strong> (Plataforma)</td>
+<td>+ SO e <strong>plataforma de execução</strong></td>
+<td><strong>Aplicação e dados</strong></td>
+<td>Heroku, App Engine, Azure App Service, Elastic Beanstalk</td>
+</tr>
+<tr>
+<td><strong>SaaS</strong> (Software)</td>
+<td><strong>Aplicação pronta</strong></td>
+<td><strong>Só o uso</strong> (e configurações)</td>
+<td>Gmail, Microsoft 365, Salesforce, Slack</td>
+</tr>
+<tr>
+<td><strong>FaaS</strong> (Funções)</td>
+<td>Executa <strong>funções</strong></td>
+<td>Só o código da função</td>
+<td>AWS Lambda</td>
+</tr>
+<tr>
+<td><strong>CaaS</strong> (Contêineres)</td>
+<td>Orquestração de contêineres</td>
+<td>Contêineres e apps</td>
+<td>EKS, AKS, GKE</td>
+</tr>
+</tbody></table></div>
+<p>Mais para cima = <strong>menos controle e menos trabalho</strong>. Mais para baixo = <strong>mais controle e mais responsabilidade</strong>.</p>
+<h3 id="modelos-de-implantacao">Modelos de implantação</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Característica</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Pública</strong></td>
+<td>Provedor compartilhado com vários clientes (AWS, Azure, GCP)</td>
+</tr>
+<tr>
+<td><strong>Privada</strong></td>
+<td><strong>Exclusiva</strong> de uma organização (no local ou hospedada)</td>
+</tr>
+<tr>
+<td><strong>Híbrida</strong></td>
+<td><strong>Pública + privada</strong> integradas</td>
+</tr>
+<tr>
+<td><strong>Comunitária</strong></td>
+<td>Compartilhada por organizações com interesses comuns</td>
+</tr>
+<tr>
+<td><strong>Multicloud</strong></td>
+<td><strong>Vários provedores</strong> públicos</td>
+</tr>
+</tbody></table></div>
+<h3 id="modelo-de-responsabilidade-compartilhada">Modelo de responsabilidade compartilhada</h3>
+<p>O provedor cuida <strong>&quot;da&quot; nuvem</strong> (datacenter, hardware, rede, hipervisor). O cliente cuida <strong>&quot;na&quot; nuvem</strong> (dados, identidades, configurações, SO no IaaS, aplicações). <strong>A segurança dos dados e do acesso é sempre do cliente.</strong></p>
+<h3 id="conceitos-de-infraestrutura-em-nuvem">Conceitos de infraestrutura em nuvem</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Região</strong></td>
+<td>Localização geográfica com vários datacenters</td>
+</tr>
+<tr>
+<td><strong>Zona de disponibilidade (AZ)</strong></td>
+<td>Datacenter(s) <strong>isolado(s)</strong> dentro de uma região</td>
+</tr>
+<tr>
+<td><strong>VPC</strong></td>
+<td>Rede virtual privada</td>
+</tr>
+<tr>
+<td><strong>Auto Scaling</strong></td>
+<td>Ajuste automático do número de instâncias</td>
+</tr>
+<tr>
+<td><strong>Object storage</strong></td>
+<td>Armazenamento de <strong>objetos</strong> (S3): escala enorme, acesso por API</td>
+</tr>
+<tr>
+<td><strong>Block storage</strong></td>
+<td><strong>Discos</strong> (EBS)</td>
+</tr>
+<tr>
+<td><strong>File storage</strong></td>
+<td>Sistema de arquivos compartilhado (NFS/EFS)</td>
+</tr>
+<tr>
+<td><strong>CDN</strong></td>
+<td>Rede de entrega de conteúdo, próxima ao usuário</td>
+</tr>
+<tr>
+<td><strong>IAM</strong></td>
+<td>Gestão de identidades e acessos</td>
+</tr>
+<tr>
+<td><strong>Spot / reservado / sob demanda</strong></td>
+<td>Modelos de preço (spot é barato e pode ser interrompido)</td>
+</tr>
+<tr>
+<td><strong>FinOps</strong></td>
+<td>Gestão e otimização de <strong>custos</strong> da nuvem</td>
+</tr>
+<tr>
+<td><strong>Vendor lock-in</strong></td>
+<td>Dependência de um provedor</td>
+</tr>
+</tbody></table></div>
+<h2 id="6-3-como-isso-cai-em-prova">6.3 Como isso cai em prova</h2>
+<ul>
+<li>IaaS (você gerencia SO e acima), PaaS (aplicação e dados), SaaS (só uso).</li>
+<li>Terraform provisiona (declarativo). Ansible configura (sem agente, idempotente).</li>
+<li>Nuvem híbrida = pública + privada.</li>
+<li>Responsabilidade compartilhada.</li>
+<li>Elasticidade, serviço medido, resource pooling.</li>
+</ul>
+<hr>
+<h1 id="7-linux-e-linha-de-comando-o-necessario">7. Linux e linha de comando (o necessário)</h1>
+<h2 id="7-1-comandos-mais-cobrados">7.1 Comandos mais cobrados</h2>
+<pre><code class="language-bash">pwd                 # mostra o diretório atual
+ls -la              # lista (formato longo, inclui ocultos)
+cd /var/log         # entra em um diretório
+mkdir -p a/b/c      # cria diretórios (incluindo os pais)
+cp origem destino   # copia (-r para pastas)
+mv origem destino   # move ou renomeia
+rm -rf pasta        # remove recursivamente, sem perguntar (CUIDADO)
+cat arquivo         # mostra o conteúdo
+less arquivo        # navega pelo conteúdo
+head -n 20 arq      # primeiras 20 linhas
+tail -n 20 arq      # últimas 20 linhas
+tail -f app.log     # acompanha o arquivo crescendo (logs)
+grep -rn &quot;erro&quot; .   # procura texto (recursivo, com número da linha)
+find / -name &quot;*.log&quot;          # procura arquivos
+chmod 755 script.sh # altera permissões
+chown user:grupo arq# altera dono
+ps aux              # processos
+top / htop          # uso de recursos em tempo real
+kill -9 1234        # mata o processo 1234 (SIGKILL)
+df -h               # uso de disco por partição
+du -sh pasta        # tamanho de uma pasta
+ssh usuario@servidor
+scp arq usuario@servidor:/caminho
+curl -X GET https://api.exemplo.com/clientes
+systemctl status nginx   # gerencia serviços (systemd)
+journalctl -u nginx -f   # logs do serviço
+</code></pre>
+<h2 id="7-2-permissoes">7.2 Permissões</h2>
+<p><code>ls -l</code> mostra algo como <code>-rwxr-xr-- 1 ana dev 1024 arquivo</code>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Posição</th>
+<th>Significa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1º caractere</td>
+<td>Tipo: <code>-</code> arquivo, <code>d</code> diretório, <code>l</code> link</td>
+</tr>
+<tr>
+<td>Próximos 3</td>
+<td>Permissões do <strong>dono (user)</strong></td>
+</tr>
+<tr>
+<td>Próximos 3</td>
+<td>Do <strong>grupo</strong></td>
+</tr>
+<tr>
+<td>Últimos 3</td>
+<td>De <strong>outros</strong></td>
+</tr>
+</tbody></table></div>
+<p>Valores: <strong>r = 4</strong>, <strong>w = 2</strong>, <strong>x = 1</strong>. Soma por categoria.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Octal</th>
+<th>Binário</th>
+<th>Significa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>7</td>
+<td>rwx</td>
+<td>Tudo</td>
+</tr>
+<tr>
+<td>6</td>
+<td>rw-</td>
+<td>Ler e escrever</td>
+</tr>
+<tr>
+<td>5</td>
+<td>r-x</td>
+<td>Ler e executar</td>
+</tr>
+<tr>
+<td>4</td>
+<td>r--</td>
+<td>Ler</td>
+</tr>
+<tr>
+<td>0</td>
+<td>---</td>
+<td>Nada</td>
+</tr>
+</tbody></table></div>
+<p><code>chmod 755 script.sh</code> = dono <strong>rwx</strong>, grupo <strong>r-x</strong>, outros <strong>r-x</strong>. <code>chmod 600</code> = só o dono lê e escreve (típico de chave SSH). <code>chmod +x</code> torna executável.</p>
+<h2 id="7-3-redirecionamento-e-pipes">7.3 Redirecionamento e pipes</h2>
+<pre><code class="language-bash">comando &gt; saida.txt       # grava a saída (sobrescreve)
+comando &gt;&gt; saida.txt      # acrescenta
+comando 2&gt; erros.txt      # redireciona a saída de ERRO
+comando &gt; tudo.txt 2&gt;&amp;1   # saída e erro no mesmo arquivo
+comando1 | comando2       # PIPE: a saída do 1 vira a entrada do 2
+
+# Exemplo: as 5 linhas com &quot;ERROR&quot; mais recentes
+grep &quot;ERROR&quot; app.log | tail -n 5
+</code></pre>
+<p>Descritores: <strong>0</strong> = stdin, <strong>1</strong> = stdout, <strong>2</strong> = stderr.</p>
+<h2 id="7-4-shell-script-basico">7.4 Shell script básico</h2>
+<pre><code class="language-bash">#!/bin/bash
+set -e                                  # para no primeiro erro
+
+NOME=${1:-mundo}                        # argumento com valor padrão
+echo &quot;Olá, $NOME&quot;
+
+if [ -f &quot;/etc/hosts&quot; ]; then            # testa se o arquivo existe
+  echo &quot;existe&quot;
+fi
+
+for arq in *.log; do                    # laço
+  gzip &quot;$arq&quot;
+done
+</code></pre>
+<h2 id="7-5-como-isso-cai-em-prova">7.5 Como isso cai em prova</h2>
+<ul>
+<li><code>chmod 755</code>, <code>r=4 w=2 x=1</code>.</li>
+<li><code>&gt;</code> sobrescreve, <code>&gt;&gt;</code> acrescenta, <code>|</code> encadeia, <code>2&gt;</code> erro.</li>
+<li><code>grep</code>, <code>tail -f</code>, <code>ps</code>, <code>kill</code>.</li>
+</ul>
+<hr>
+<h1 id="8-resumao-de-pegadinhas-de-prova">8. Resumão de pegadinhas de prova</h1>
+<ol>
+<li><strong>DevOps</strong> é cultura e práticas, não cargo nem ferramenta. <strong>CALMS</strong>: Culture, Automation, Lean, Measurement, Sharing.</li>
+<li><strong>DORA</strong>: frequência de deploy, lead time, taxa de falha, MTTR.</li>
+<li><strong>SLI</strong> (medida), <strong>SLO</strong> (meta), <strong>SLA</strong> (contrato). <strong>Error budget</strong> = 100% menos SLO.</li>
+<li><strong>CI</strong> integra e testa. <strong>Continuous Delivery</strong>: deploy com <strong>aprovação manual</strong>. <strong>Continuous Deployment</strong>: <strong>automático</strong>.</li>
+<li><strong>Blue-green</strong>: rollback instantâneo, dobra infraestrutura. <strong>Canary</strong>: parcela pequena. <strong>Rolling</strong>: aos poucos. <strong>Recreate</strong>: downtime.</li>
+<li><strong>Feature flag</strong> separa <em>deploy</em> de <em>release</em>.</li>
+<li><strong>Build uma vez</strong>, promova o mesmo artefato.</li>
+<li><strong>Git é distribuído</strong>; SVN é centralizado. Git ≠ GitHub.</li>
+<li><strong>fetch</strong> não integra. <strong>pull</strong> = fetch + merge.</li>
+<li><strong>revert</strong> cria novo commit (seguro). <strong>reset --hard</strong> apaga alterações. Não reescreva histórico publicado.</li>
+<li><strong>Merge</strong> preserva histórico. <strong>Rebase</strong> reescreve e deixa linear.</li>
+<li><strong>Git Flow</strong> tem <code>develop</code>. <strong>Trunk-based</strong>: ramos curtos e feature flags.</li>
+<li><strong>Contêiner</strong> compartilha o kernel do host. <strong>VM</strong> tem SO próprio.</li>
+<li><strong>Imagem</strong> é somente leitura em camadas. <strong>Contêiner</strong> é a instância. <strong>Contêiner é efêmero</strong>: persista em volume.</li>
+<li><strong>Namespaces</strong> isolam. <strong>cgroups</strong> limitam recursos.</li>
+<li><code>-p 8080:80</code> mapeia <strong>host:contêiner</strong>.</li>
+<li><strong>CMD</strong> pode ser substituído. <strong>ENTRYPOINT</strong> é fixo. <strong>Multi-stage</strong> gera imagem enxuta.</li>
+<li><strong>Pod</strong> é a menor unidade do K8s. <strong>Deployment</strong> dá rolling update e rollback. <strong>Service</strong> dá IP estável. <strong>Ingress</strong> roteia HTTP externo.</li>
+<li><strong>Liveness</strong> reinicia. <strong>Readiness</strong> tira do tráfego.</li>
+<li><strong>Secret</strong> é base64, <strong>não</strong> criptografia.</li>
+<li><strong>etcd</strong> guarda o estado do cluster. <strong>Scheduler</strong> decide o nó.</li>
+<li><strong>Terraform</strong> provisiona (declarativo). <strong>Ansible</strong> configura (sem agente, idempotente).</li>
+<li><strong>IaaS</strong> (você gerencia do SO para cima). <strong>PaaS</strong> (aplicação e dados). <strong>SaaS</strong> (só uso).</li>
+<li><strong>Híbrida</strong> = pública + privada. <strong>Responsabilidade compartilhada</strong>: dados e acesso são do cliente.</li>
+<li><strong>chmod 755</strong> = rwx r-x r-x. <strong>r=4, w=2, x=1</strong>.</li>
+</ol>
+</article>
+<div class="pn"><a href="/docs/banco-de-dados-e-sql.html"><span>Anterior</span>1. Fundamentos de banco de dados</a><a href="/docs/direitos-administrativos.html" style="text-align:right"><span>Próximo</span>14a. LODF, Defensoria Pública, LC 840/2011 e Conhecimentos do DF</a></div></div>
+<script>
+(function(){var K='bib-fs',P='bib-pos:devops',fs=parseInt(localStorage.getItem(K)||'18',10),r=document.documentElement;
+function set(n){fs=Math.min(26,Math.max(14,n));r.style.setProperty('--fs',fs+'px');try{localStorage.setItem(K,fs)}catch(e){}}
+set(fs);document.getElementById('am').onclick=function(){set(fs-1)};document.getElementById('ap').onclick=function(){set(fs+1)};
+try{localStorage.setItem('bib-last',JSON.stringify({u:'/docs/devops.html',t:"1. DevOps: cultura e práticas"}));var y=parseInt(localStorage.getItem(P)||'0',10);if(y&&!location.hash)setTimeout(function(){scrollTo(0,y)},50)}catch(e){}
+var tm;addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){try{localStorage.setItem(P,Math.round(scrollY))}catch(e){}},300)});
+document.querySelectorAll('details.toc a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('details.toc').open=false})});
+// busca dentro do documento (o app instalado na tela inicial não tem Ctrl+F)
+var art=document.getElementById('art'),bar=document.getElementById('sbar'),si=document.getElementById('si'),sn=document.getElementById('sn'),hits=[],cur=-1,t2;
+function nz(c){return c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function clear(){art.querySelectorAll('mark.f').forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()});hits=[];cur=-1}
+function show(i){if(!hits.length){sn.textContent='0/0';return}if(cur>=0)hits[cur].classList.remove('cur');cur=(i+hits.length)%hits.length;hits[cur].classList.add('cur');sn.textContent=(cur+1)+'/'+hits.length;var r=hits[cur].getBoundingClientRect();scrollTo(0,scrollY+r.top-window.innerHeight/3)}
+function find(){clear();var q=si.value.trim();if(q.length<2){sn.textContent='0/0';return}var nq=nz(q),w=document.createTreeWalker(art,NodeFilter.SHOW_TEXT),nodes=[],n;while(n=w.nextNode())nodes.push(n);
+nodes.forEach(function(node){var txt=node.nodeValue,map=[],ns='';for(var i=0;i<txt.length;i++){var c=nz(txt[i]);for(var j=0;j<c.length;j++){ns+=c[j];map.push(i)}}
+var pos=[],k=-1;while((k=ns.indexOf(nq,k+1))>=0)pos.push(k);if(!pos.length)return;
+var frag=document.createDocumentFragment(),last=0;pos.forEach(function(s){var a=map[s],b=map[s+nq.length-1]+1;if(a<last)return;frag.appendChild(document.createTextNode(txt.slice(last,a)));var m=document.createElement('mark');m.className='f';m.textContent=txt.slice(a,b);frag.appendChild(m);hits.push(m);last=b});
+frag.appendChild(document.createTextNode(txt.slice(last)));node.parentNode.replaceChild(frag,node)});show(0)}
+function open(){bar.classList.add('on');si.focus();si.select()}
+function close(){bar.classList.remove('on');clear();si.value='';sn.textContent='0/0'}
+document.getElementById('sb').onclick=function(){bar.classList.contains('on')?close():open()};
+document.getElementById('sc').onclick=close;
+document.getElementById('sx').onclick=function(){show(cur+1)};document.getElementById('sp').onclick=function(){show(cur-1)};
+si.addEventListener('input',function(){clearTimeout(t2);t2=setTimeout(find,250)});
+si.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();show(e.shiftKey?cur-1:cur+1)}else if(e.key==='Escape')close()});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('/sw.js').catch(function(){});})();
+</script></body></html>

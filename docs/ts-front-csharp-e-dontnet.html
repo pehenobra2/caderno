@@ -1,0 +1,1108 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0b6b82"><link rel="manifest" href="/manifest.webmanifest"><title>1. JavaScript moderno: o que sustenta o TypeScript e o front-end</title><style>
+:root{--bg:#f6f7f9;--surface:#fff;--ink:#1b2430;--muted:#5b6675;--line:#dfe3e9;--accent:#0b6b82;--soft:#e3f1f5;--code:#eef1f4;--fs:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#12161b;--surface:#1a2027;--ink:#e6eaf0;--muted:#9aa6b4;--line:#2b343e;--accent:#58b6cf;--soft:#173038;--code:#222a33}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;padding:8px 12px}
+.bar a.b,.bar button{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;text-decoration:none;cursor:pointer}
+.bar .sp{flex:1;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+h1.t{font-size:24px;margin:8px 0 4px}p.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+article{font-size:var(--fs);line-height:1.65;overflow-wrap:anywhere}
+article h1{font-size:1.5em;line-height:1.25;margin:1.2em 0 .5em}article h2{font-size:1.28em;margin:1.8em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}
+article h3{font-size:1.1em;margin:1.4em 0 .4em}article h4{font-size:1em;margin:1.2em 0 .3em}
+article p,article li{text-wrap:pretty}article img{max-width:100%}
+article code{font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:.1em .35em;border-radius:4px}
+article pre{background:var(--code);border-radius:8px;padding:12px 14px;overflow-x:auto;line-height:1.5}
+article pre code{background:none;padding:0;font-size:.82em;white-space:pre}
+article blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+.tw{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;font-size:.88em;min-width:100%}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--code)}
+details.toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0 6px}
+details.toc summary{cursor:pointer;font-weight:600;font-size:15px}details.toc ol{margin:8px 0 2px;padding-left:0;list-style:none;font-size:15px}
+details.toc li.l3{padding-left:16px;font-size:14px}details.toc li{padding:3px 0}
+.sbar{position:sticky;top:49px;z-index:4;display:none;gap:6px;align-items:center;background:var(--surface);border-bottom:1px solid var(--line);padding:8px 12px}
+.sbar.on{display:flex}.sbar input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.sbar button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}
+.sbar .n{font-size:13px;color:var(--muted);min-width:42px;text-align:center;white-space:nowrap}
+mark.f{background:#ffe38a;color:#000;border-radius:2px}mark.f.cur{background:#ff9f43;outline:2px solid #ff9f43}
+@media(max-width:480px){.bar .sp{font-size:0}}
+.pn{display:flex;gap:10px;justify-content:space-between;margin-top:34px;font-size:15px}.pn a{flex:1;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;text-decoration:none}
+.pn span{display:block;font-size:12px;color:var(--muted)}
+input[type=search]{width:100%;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.g{margin:22px 0 6px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.li{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:7px 0;text-decoration:none;color:var(--ink)}
+.li small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.li mark,.sn mark{background:#ffe38a;color:#000;border-radius:2px}
+.sn{font-size:14px;color:var(--muted);margin-top:4px}
+.cont{display:block;background:var(--soft);border:1px solid var(--accent);border-radius:10px;padding:11px 14px;margin:12px 0;text-decoration:none;color:var(--ink)}
+</style></head><body>
+<div class="bar"><a class="b" href="/docs/">Biblioteca</a><a class="b" href="/">Caderno</a><span class="sp">1. JavaScript moderno: o que sustenta o TypeScript e o front-end</span><button id="sb" aria-label="Buscar neste documento">Buscar</button><button id="am" aria-label="Diminuir letra">A-</button><button id="ap" aria-label="Aumentar letra">A+</button></div>
+<div class="sbar" id="sbar"><input id="si" type="search" placeholder="Buscar neste documento" autocomplete="off"><span class="n" id="sn">0/0</span><button id="sp" aria-label="Anterior">&#8249;</button><button id="sx" aria-label="Próximo">&#8250;</button><button id="sc" aria-label="Fechar">&#215;</button></div>
+<div class="wrap"><details class="toc"><summary>Sumário (36)</summary><ol><li class="l2"><a href="#1-1-variaveis-e-escopo">1.1 Variáveis e escopo</a></li><li class="l2"><a href="#1-2-tipos-e-comparacoes">1.2 Tipos e comparações</a></li><li class="l2"><a href="#1-3-funcoes-this-closures">1.3 Funções, this, closures</a></li><li class="l2"><a href="#1-4-objetos-arrays-e-sintaxe-moderna">1.4 Objetos, arrays e sintaxe moderna</a></li><li class="l2"><a href="#1-5-assincronismo">1.5 Assincronismo</a></li><li class="l2"><a href="#1-6-como-isso-cai-em-prova">1.6 Como isso cai em prova</a></li><li class="l2"><a href="#2-1-o-que-e">2.1 O que é</a></li><li class="l2"><a href="#2-2-tipos-basicos">2.2 Tipos básicos</a></li><li class="l2"><a href="#2-3-interfaces-types-e-classes">2.3 Interfaces, types e classes</a></li><li class="l2"><a href="#2-4-unioes-intersecoes-narrowing-e-tipos-literais">2.4 Uniões, interseções, narrowing e tipos literais</a></li><li class="l2"><a href="#2-5-generics-e-tipos-utilitarios">2.5 Generics e tipos utilitários</a></li><li class="l2"><a href="#2-6-outros-recursos">2.6 Outros recursos</a></li><li class="l2"><a href="#2-7-como-isso-cai-em-prova">2.7 Como isso cai em prova</a></li><li class="l2"><a href="#3-1-html-semantico">3.1 HTML semântico</a></li><li class="l2"><a href="#3-2-css">3.2 CSS</a></li><li class="l2"><a href="#3-3-dom-e-eventos">3.3 DOM e eventos</a></li><li class="l2"><a href="#3-4-seguranca-e-desempenho-no-front-end">3.4 Segurança e desempenho no front-end</a></li><li class="l2"><a href="#3-5-como-isso-cai-em-prova">3.5 Como isso cai em prova</a></li><li class="l2"><a href="#4-1-spa-e-renderizacao">4.1 SPA e renderização</a></li><li class="l2"><a href="#4-2-comparativo">4.2 Comparativo</a></li><li class="l2"><a href="#4-3-react">4.3 React</a></li><li class="l2"><a href="#4-4-angular">4.4 Angular</a></li><li class="l2"><a href="#4-5-vue-resumo">4.5 Vue (resumo)</a></li><li class="l2"><a href="#4-6-ferramentas-e-testes-de-front-end">4.6 Ferramentas e testes de front-end</a></li><li class="l2"><a href="#4-7-como-isso-cai-em-prova">4.7 Como isso cai em prova</a></li><li class="l2"><a href="#5-1-a-plataforma">5.1 A plataforma</a></li><li class="l2"><a href="#5-2-tipos-valor-x-referencia">5.2 Tipos: valor x referência</a></li><li class="l2"><a href="#5-3-poo-em-c">5.3 POO em C#</a></li><li class="l2"><a href="#5-4-colecoes-linq-e-async">5.4 Coleções, LINQ e async</a></li><li class="l2"><a href="#5-5-asp-net-core">5.5 ASP.NET Core</a></li><li class="l2"><a href="#5-6-entity-framework-core-orm-da-microsoft">5.6 Entity Framework Core (ORM da Microsoft)</a></li><li class="l2"><a href="#5-7-testes-em-net">5.7 Testes em .NET</a></li><li class="l2"><a href="#5-8-como-isso-cai-em-prova">5.8 Como isso cai em prova</a></li><li class="l2"><a href="#javascript-e-typescript">JavaScript e TypeScript</a></li><li class="l2"><a href="#front-end">Front-end</a></li><li class="l2"><a href="#c-e-net">C# e .NET</a></li></ol></details><article id="art"><h1 id="1-javascript-moderno-o-que-sustenta-o-typescript-e-o-front-end">1. JavaScript moderno: o que sustenta o TypeScript e o front-end</h1>
+<h2 id="1-1-variaveis-e-escopo">1.1 Variáveis e escopo</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Declaração</th>
+<th>Escopo</th>
+<th>Reatribuir?</th>
+<th>Hoisting</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>var</code></td>
+<td><strong>Função</strong></td>
+<td>Sim</td>
+<td>Sobe <strong>inicializada com <code>undefined</code></strong></td>
+</tr>
+<tr>
+<td><code>let</code></td>
+<td><strong>Bloco</strong> <code>{ }</code></td>
+<td>Sim</td>
+<td>Sobe, mas fica na <strong>zona morta temporal (TDZ)</strong>: erro se usar antes</td>
+</tr>
+<tr>
+<td><code>const</code></td>
+<td><strong>Bloco</strong></td>
+<td><strong>Não</strong> (a referência)</td>
+<td>TDZ</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><code>const</code> com objeto/array: a <strong>referência</strong> não muda, mas o <strong>conteúdo</strong> pode mudar (<code>const a = []; a.push(1)</code> funciona).</li>
+<li><strong>Hoisting</strong>: declarações &quot;sobem&quot; ao topo do escopo. <strong>Function declarations</strong> sobem <strong>completas</strong>. <strong>Function expressions e arrow functions</strong> (<code>const f = () =&gt; {}</code>) <strong>não</strong> (seguem a regra da variável).</li>
+</ul>
+<h2 id="1-2-tipos-e-comparacoes">1.2 Tipos e comparações</h2>
+<ul>
+<li><strong>Primitivos</strong>: <code>string</code>, <code>number</code>, <code>bigint</code>, <code>boolean</code>, <code>undefined</code>, <code>null</code>, <code>symbol</code>. <strong>Tudo o mais é objeto</strong> (arrays, funções, datas).</li>
+<li><code>typeof null</code> é <strong><code>&quot;object&quot;</code></strong> (bug histórico). <code>typeof []</code> é <code>&quot;object&quot;</code>. Use <code>Array.isArray</code>.</li>
+<li><strong><code>==</code></strong> compara com <strong>coerção de tipo</strong> (<code>&quot;5&quot; == 5</code> é <code>true</code>). <strong><code>===</code></strong> compara <strong>valor e tipo</strong>, <strong>sem coerção</strong> (<code>&quot;5&quot; === 5</code> é <code>false</code>). <strong>Prefira <code>===</code></strong>.</li>
+<li><strong>Falsy</strong>: <code>false</code>, <code>0</code>, <code>&quot;&quot;</code>, <code>null</code>, <code>undefined</code>, <code>NaN</code>. Todo o resto é <strong>truthy</strong> (inclusive <code>&quot;0&quot;</code>, <code>[]</code>, <code>{}</code>).</li>
+<li><code>NaN !== NaN</code> (use <code>Number.isNaN</code>).</li>
+<li><code>null</code> = ausência <strong>intencional</strong>. <code>undefined</code> = <strong>não definido/atribuído</strong>.</li>
+<li><strong>Operadores modernos</strong>: <strong><code>?.</code></strong> (encadeamento opcional: <code>user?.endereco?.rua</code>), <strong><code>??</code></strong> (coalescência nula: usa o padrão <strong>apenas</strong> se for <code>null</code> ou <code>undefined</code>; <code>0 ?? 5</code> é <code>0</code>, enquanto <code>0 || 5</code> é <code>5</code>).</li>
+</ul>
+<h2 id="1-3-funcoes-this-closures">1.3 Funções, <code>this</code>, closures</h2>
+<pre><code class="language-javascript">function soma(a, b) { return a + b; }          // declaração
+const soma2 = function (a, b) { return a + b; };  // expressão
+const soma3 = (a, b) =&gt; a + b;                 // arrow function
+</code></pre>
+<ul>
+<li><strong>Arrow function</strong>: sintaxe curta e <strong>não tem <code>this</code> próprio</strong> (usa o <code>this</code> do <strong>escopo léxico</strong> onde foi criada). Também <strong>não tem <code>arguments</code></strong> e <strong>não pode ser construtor</strong> (<code>new</code>).</li>
+<li><strong><code>this</code></strong> em função comum depende de <strong>como é chamada</strong>: método de objeto (o objeto), função solta (<code>undefined</code> em modo estrito), <code>call/apply/bind</code> (definido), <code>new</code> (novo objeto).</li>
+<li><strong>Closure</strong>: função que <strong>&quot;lembra&quot; as variáveis do escopo onde foi criada</strong>, mesmo depois de ele terminar.</li>
+</ul>
+<pre><code class="language-javascript">function contador() {
+  let n = 0;
+  return () =&gt; ++n;       // a função interna &quot;fecha&quot; sobre n
+}
+const c = contador();
+c(); // 1
+c(); // 2
+</code></pre>
+<ul>
+<li><strong>Funções de alta ordem</strong>: recebem ou retornam funções. <strong>Callback</strong>: função passada para ser chamada depois.</li>
+</ul>
+<h2 id="1-4-objetos-arrays-e-sintaxe-moderna">1.4 Objetos, arrays e sintaxe moderna</h2>
+<pre><code class="language-javascript">const { nome, idade = 18 } = pessoa;          // desestruturação (com valor padrão)
+const [primeiro, ...resto] = lista;           // desestruturação de array + rest
+const copia = { ...pessoa, idade: 30 };       // spread (cópia rasa + sobrescreve)
+const juntos = [...a, ...b];
+const msg = `Olá, ${nome}!`;                  // template string
+</code></pre>
+<ul>
+<li><strong>Cópia rasa (<em>shallow</em>)</strong> x <strong>profunda (<em>deep</em>)</strong>: spread e <code>Object.assign</code> fazem <strong>rasa</strong> (objetos aninhados continuam compartilhados). Profunda: <code>structuredClone(obj)</code>.</li>
+<li><strong>Métodos de array</strong> (não mutam, retornam novo): <strong><code>map</code></strong> (transforma), <strong><code>filter</code></strong> (seleciona), <strong><code>reduce</code></strong> (acumula), <code>find</code>, <code>some</code>, <code>every</code>, <code>flat</code>, <code>includes</code>. <strong><code>forEach</code></strong> não retorna nada.</li>
+<li><strong>Mutam o array</strong>: <code>push</code>, <code>pop</code>, <code>shift</code>, <code>unshift</code>, <code>splice</code>, <code>sort</code>, <code>reverse</code>.</li>
+<li><strong>Módulos ES</strong>: <code>export</code> / <code>import</code> (<code>import { x } from &#39;./a.js&#39;</code>). <strong>CommonJS</strong>: <code>require</code> / <code>module.exports</code> (Node clássico).</li>
+</ul>
+<h2 id="1-5-assincronismo">1.5 Assincronismo</h2>
+<p>JavaScript é <strong>single-thread</strong>, com <strong>Event Loop</strong>.</p>
+<pre><code>  Call Stack  &lt;----  Event Loop  &lt;----  Fila de microtarefas (Promises)   [prioridade]
+                                  &lt;----  Fila de macrotarefas (setTimeout, eventos de UI)
+</code></pre>
+<ul>
+<li>O <strong>event loop</strong> só pega o próximo item quando a <strong>pilha está vazia</strong>. <strong>Microtarefas (Promise.then, queueMicrotask) executam antes das macrotarefas (setTimeout)</strong>.</li>
+</ul>
+<pre><code class="language-javascript">console.log(1);
+setTimeout(() =&gt; console.log(2), 0);
+Promise.resolve().then(() =&gt; console.log(3));
+console.log(4);
+// Saída: 1, 4, 3, 2
+</code></pre>
+<ul>
+<li><strong>Promise</strong>: representa um valor <strong>futuro</strong>. Estados: <strong>pending, fulfilled, rejected</strong>. <code>.then</code>, <code>.catch</code>, <code>.finally</code>.</li>
+<li><strong><code>async/await</code></strong>: açúcar sintático sobre Promises. Função <code>async</code> <strong>sempre retorna Promise</strong>. <code>await</code> <strong>pausa</strong> a função (não a thread).</li>
+</ul>
+<pre><code class="language-javascript">async function carregar() {
+  try {
+    const r = await fetch(&quot;/api/clientes&quot;);
+    if (!r.ok) throw new Error(&quot;HTTP &quot; + r.status);   // fetch NÃO rejeita em 404/500!
+    return await r.json();
+  } catch (e) { console.error(e); }
+}
+const [a, b] = await Promise.all([f1(), f2()]);   // em paralelo
+</code></pre>
+<ul>
+<li><strong><code>Promise.all</code></strong>: espera <strong>todas</strong> (falha se <strong>uma</strong> falhar). <strong><code>allSettled</code></strong>: espera todas, sem falhar. <strong><code>race</code></strong>: a <strong>primeira</strong> que terminar. <strong><code>any</code></strong>: a primeira <strong>bem-sucedida</strong>.</li>
+<li><strong><code>fetch</code> só rejeita em falha de rede</strong>, <strong>não</strong> em respostas HTTP de erro (404/500). Cheque <code>response.ok</code>.</li>
+</ul>
+<h2 id="1-6-como-isso-cai-em-prova">1.6 Como isso cai em prova</h2>
+<ul>
+<li><code>var</code> x <code>let</code> x <code>const</code>. <strong>TDZ</strong>. <strong>Hoisting</strong>.</li>
+<li><code>==</code> x <code>===</code>. <strong>Falsy</strong>. <code>typeof null</code>. <code>??</code> x <code>||</code>.</li>
+<li><strong>Arrow</strong> não tem <code>this</code> próprio. <strong>Closure</strong>.</li>
+<li><strong>Event loop</strong>: microtarefas antes de macrotarefas. <strong>Promise.all</strong>. <code>fetch</code> e <code>response.ok</code>.</li>
+</ul>
+<hr>
+<h1 id="2-typescript">2. TypeScript</h1>
+<h2 id="2-1-o-que-e">2.1 O que é</h2>
+<p><strong>Superconjunto tipado de JavaScript</strong>, desenvolvido pela Microsoft. <strong>Todo JavaScript válido é TypeScript válido</strong>. O código é <strong>compilado (transpilado)</strong> para JavaScript (<code>tsc</code>). <strong>Os tipos existem apenas em tempo de compilação</strong> e <strong>são apagados</strong> no JS final.</p>
+<p>Vantagens: <strong>detecção de erros antes de executar</strong>, <strong>autocompletar</strong>, <strong>refatoração segura</strong>, <strong>documentação viva</strong>, <strong>melhor manutenção em projetos grandes</strong>.</p>
+<p><code>tsconfig.json</code>: configuração do compilador. <strong><code>&quot;strict&quot;: true</code></strong> habilita as verificações estritas (<code>strictNullChecks</code>, <code>noImplicitAny</code>...). <strong>Recomendado</strong>.</p>
+<h2 id="2-2-tipos-basicos">2.2 Tipos básicos</h2>
+<pre><code class="language-typescript">let nome: string = &quot;Ana&quot;;
+let idade: number = 30;
+let ativo: boolean = true;
+let lista: number[] = [1, 2, 3];          // ou Array&lt;number&gt;
+let par: [string, number] = [&quot;x&quot;, 1];     // tupla (tamanho e tipos fixos)
+let qualquer: any = 5;                    // desliga a verificação (EVITE)
+let incerto: unknown = obter();           // seguro: exige verificar antes de usar
+function erro(msg: string): never { throw new Error(msg); }   // nunca retorna
+function log(): void { console.log(&quot;oi&quot;); }                   // sem retorno
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><code>any</code></strong></td>
+<td><strong>Desliga</strong> o sistema de tipos (qualquer operação é permitida). <strong>Evitar</strong></td>
+</tr>
+<tr>
+<td><strong><code>unknown</code></strong></td>
+<td><strong>Qualquer valor</strong>, mas <strong>obriga a checar o tipo</strong> antes de usar (<strong>mais seguro que <code>any</code></strong>)</td>
+</tr>
+<tr>
+<td><strong><code>never</code></strong></td>
+<td>Valor que <strong>nunca ocorre</strong> (função que lança erro ou laço infinito; verificações exaustivas)</td>
+</tr>
+<tr>
+<td><strong><code>void</code></strong></td>
+<td>Função <strong>sem retorno útil</strong></td>
+</tr>
+<tr>
+<td><strong><code>null</code> / <code>undefined</code></strong></td>
+<td>Com <strong><code>strictNullChecks</code></strong>, <strong>não</strong> são atribuíveis a outros tipos sem declarar</td>
+</tr>
+<tr>
+<td><strong><code>enum</code></strong></td>
+<td>Conjunto de constantes nomeadas</td>
+</tr>
+<tr>
+<td><strong>Tupla</strong></td>
+<td>Array de <strong>tamanho e tipos fixos</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>Inferência de tipos</strong>: o compilador <strong>deduz</strong> o tipo (<code>let x = 5</code> é <code>number</code>). Anotações só quando necessário.</p>
+<p><strong>Tipagem estrutural (<em>duck typing</em>)</strong>: dois tipos são compatíveis se <strong>têm a mesma estrutura</strong>, <strong>não</strong> importa o nome. (Em Java/C# a tipagem é <strong>nominal</strong>.)</p>
+<h2 id="2-3-interfaces-types-e-classes">2.3 Interfaces, types e classes</h2>
+<pre><code class="language-typescript">interface Pessoa {
+  readonly id: number;        // somente leitura
+  nome: string;
+  email?: string;             // opcional
+}
+
+type ID = string | number;                    // alias + união
+type Admin = Pessoa &amp; { permissoes: string[] };   // interseção
+
+class Conta {
+  constructor(private saldo: number, public readonly numero: string) {}   // atalho de parâmetro
+  depositar(v: number): void { this.saldo += v; }
+}
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong><code>interface</code></strong></th>
+<th><strong><code>type</code></strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Estender</td>
+<td><code>extends</code> (e <strong>declaration merging</strong>: declarações com o mesmo nome <strong>se fundem</strong>)</td>
+<td><code>&amp;</code> (interseção)</td>
+</tr>
+<tr>
+<td>Uniões, primitivos, tuplas</td>
+<td><strong>Não</strong></td>
+<td><strong>Sim</strong></td>
+</tr>
+<tr>
+<td>Uso comum</td>
+<td>Formato de <strong>objetos/contratos de classe</strong></td>
+<td>Aliases, uniões, tipos utilitários</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Modificadores de acesso</strong>: <code>public</code> (padrão), <code>private</code>, <code>protected</code>, <code>readonly</code>. <strong>São verificações de compilação</strong> (<code>private</code> do TS <strong>não</strong> é privado em execução; <code>#campo</code> do JS é privado de verdade).</li>
+<li><strong>Classes abstratas</strong> e <strong><code>implements</code></strong> de interfaces existem como em Java.</li>
+</ul>
+<h2 id="2-4-unioes-intersecoes-narrowing-e-tipos-literais">2.4 Uniões, interseções, narrowing e tipos literais</h2>
+<pre><code class="language-typescript">type Status = &quot;ativo&quot; | &quot;inativo&quot; | &quot;pendente&quot;;     // tipo literal (união de literais)
+
+function formatar(v: string | number) {
+  if (typeof v === &quot;string&quot;) return v.toUpperCase();   // narrowing (refinamento)
+  return v.toFixed(2);
+}
+</code></pre>
+<ul>
+<li><strong>União (<code>|</code>)</strong>: um <strong>ou</strong> outro. <strong>Interseção (<code>&amp;</code>)</strong>: <strong>todos</strong> ao mesmo tempo.</li>
+<li><strong>Narrowing</strong>: o TS <strong>refina</strong> o tipo dentro de checagens (<code>typeof</code>, <code>instanceof</code>, <code>in</code>, igualdade, <strong>type guards</strong> personalizados <code>x is Tipo</code>).</li>
+<li><strong>União discriminada</strong>: objetos com um campo literal comum (<code>kind</code>) permitem <code>switch</code> <strong>exaustivo</strong>.</li>
+<li><strong>Asserção de tipo</strong>: <code>valor as Tipo</code> (diz ao compilador &quot;confie em mim&quot;; <strong>não faz conversão</strong> em execução). <strong><code>!</code></strong> (não nulo): <code>x!</code>.</li>
+</ul>
+<h2 id="2-5-generics-e-tipos-utilitarios">2.5 Generics e tipos utilitários</h2>
+<pre><code class="language-typescript">function primeiro&lt;T&gt;(lista: T[]): T { return lista[0]; }
+const n = primeiro&lt;number&gt;([1, 2]);        // T = number
+
+interface Repo&lt;T&gt; { buscar(id: number): T; salvar(item: T): void; }
+function maior&lt;T extends { length: number }&gt;(a: T, b: T) { ... }   // restrição
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Utilitário</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Partial&lt;T&gt;</code></td>
+<td><strong>Todas</strong> as propriedades <strong>opcionais</strong></td>
+</tr>
+<tr>
+<td><code>Required&lt;T&gt;</code></td>
+<td>Todas <strong>obrigatórias</strong></td>
+</tr>
+<tr>
+<td><code>Readonly&lt;T&gt;</code></td>
+<td>Todas <strong>somente leitura</strong></td>
+</tr>
+<tr>
+<td><code>Pick&lt;T, K&gt;</code></td>
+<td><strong>Seleciona</strong> algumas propriedades</td>
+</tr>
+<tr>
+<td><code>Omit&lt;T, K&gt;</code></td>
+<td><strong>Remove</strong> algumas propriedades</td>
+</tr>
+<tr>
+<td><code>Record&lt;K, V&gt;</code></td>
+<td>Objeto com chaves <code>K</code> e valores <code>V</code></td>
+</tr>
+<tr>
+<td><code>ReturnType&lt;F&gt;</code></td>
+<td>Tipo de retorno de uma função</td>
+</tr>
+<tr>
+<td><code>NonNullable&lt;T&gt;</code></td>
+<td>Remove <code>null</code> e <code>undefined</code></td>
+</tr>
+<tr>
+<td><code>keyof T</code></td>
+<td>União das <strong>chaves</strong> de T</td>
+</tr>
+<tr>
+<td><code>typeof x</code></td>
+<td>Tipo de um <strong>valor</strong></td>
+</tr>
+</tbody></table></div>
+<p>Exemplo: <code>Omit&lt;Pessoa, &quot;id&quot;&gt;</code> serve para o DTO de criação (sem <code>id</code>).</p>
+<h2 id="2-6-outros-recursos">2.6 Outros recursos</h2>
+<ul>
+<li><strong>Decorators</strong> (<code>@Component</code>, <code>@Injectable</code>): usados no <strong>Angular</strong>.</li>
+<li><strong>Módulos</strong>: <code>import</code>/<code>export</code>. <strong>Arquivos de declaração <code>.d.ts</code></strong> descrevem tipos de bibliotecas JS (<code>@types/...</code>).</li>
+<li><strong>Operadores</strong>: <code>?.</code>, <code>??</code>, <code>!</code>.</li>
+<li><strong>Enums</strong>: <code>enum</code> numéricos e de string; <strong><code>const enum</code></strong>.</li>
+<li><strong><code>as const</code></strong>: torna literais <strong>imutáveis e de tipo literal</strong>.</li>
+</ul>
+<h2 id="2-7-como-isso-cai-em-prova">2.7 Como isso cai em prova</h2>
+<ul>
+<li>TS é <strong>superconjunto do JS</strong>; <strong>tipos são apagados</strong> na compilação.</li>
+<li><strong><code>any</code> x <code>unknown</code> x <code>never</code> x <code>void</code></strong>.</li>
+<li><strong>Tipagem estrutural</strong>. <strong>Interface x type</strong>. <strong>Uniões e interseções</strong>. <strong>Narrowing</strong>.</li>
+<li><strong>Generics</strong> e <strong><code>Partial</code>, <code>Pick</code>, <code>Omit</code>, <code>Readonly</code></strong>.</li>
+</ul>
+<hr>
+<h1 id="3-html-css-e-o-navegador">3. HTML, CSS e o navegador</h1>
+<h2 id="3-1-html-semantico">3.1 HTML semântico</h2>
+<ul>
+<li><strong>Tags semânticas</strong> descrevem o <strong>significado</strong>: <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;footer&gt;</code>, <code>&lt;figure&gt;</code>. <strong>Melhoram acessibilidade e SEO</strong>.</li>
+<li><strong>Bloco</strong> (<code>div</code>, <code>p</code>, <code>h1</code>, <code>ul</code>): ocupa a <strong>linha inteira</strong>. <strong>Inline</strong> (<code>span</code>, <code>a</code>, <code>strong</code>): ocupa <strong>só o conteúdo</strong>.</li>
+<li><strong>Formulários</strong>: <code>&lt;form&gt;</code>, <code>&lt;input type=&quot;text|email|password|number|date|checkbox|radio|file&quot;&gt;</code>, <code>&lt;select&gt;</code>, <code>&lt;textarea&gt;</code>, <code>&lt;label for=&quot;id&quot;&gt;</code>. <strong>Validação nativa</strong>: <code>required</code>, <code>pattern</code>, <code>min</code>, <code>max</code>, <code>minlength</code>.</li>
+<li><strong><code>&lt;script&gt;</code></strong>: <code>defer</code> (baixa em paralelo, executa <strong>após o parse do HTML</strong>, mantém a ordem) x <code>async</code> (executa <strong>assim que baixar</strong>, sem ordem).</li>
+<li><strong>Armazenamento no navegador</strong>:</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Capacidade</strong></th>
+<th><strong>Vida</strong></th>
+<th><strong>Enviado ao servidor?</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Cookie</strong></td>
+<td>~4 KB</td>
+<td>Configurável (expira)</td>
+<td><strong>Sim</strong>, a cada requisição</td>
+</tr>
+<tr>
+<td><strong>localStorage</strong></td>
+<td>~5 MB</td>
+<td><strong>Permanente</strong> (até apagar)</td>
+<td>Não</td>
+</tr>
+<tr>
+<td><strong>sessionStorage</strong></td>
+<td>~5 MB</td>
+<td><strong>Aba aberta</strong></td>
+<td>Não</td>
+</tr>
+<tr>
+<td><strong>IndexedDB</strong></td>
+<td>Grande</td>
+<td>Permanente</td>
+<td>Não (banco de dados no navegador)</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>Cookies seguros: <strong><code>HttpOnly</code></strong> (JavaScript <strong>não lê</strong>; protege contra XSS), <strong><code>Secure</code></strong> (só HTTPS), <strong><code>SameSite</code></strong> (mitiga CSRF).</li>
+<li><strong>localStorage é acessível por JS</strong>: <strong>não guarde tokens sensíveis</strong> nele (risco em XSS).</li>
+</ul>
+<h2 id="3-2-css">3.2 CSS</h2>
+<p><strong>Seletores e especificidade</strong> (da menor para a maior): <strong>tipo</strong> (<code>p</code>) &lt; <strong>classe/atributo/pseudo-classe</strong> (<code>.a</code>, <code>[x]</code>, <code>:hover</code>) &lt; <strong>ID</strong> (<code>#a</code>) &lt; <strong>inline style</strong> &lt; <strong><code>!important</code></strong>.</p>
+<p><strong>Modelo de caixa (<em>box model</em>)</strong>: <code>content</code> + <code>padding</code> + <code>border</code> + <code>margin</code>.</p>
+<ul>
+<li><code>box-sizing: content-box</code> (padrão): <code>width</code> = <strong>só o conteúdo</strong>.</li>
+<li><code>box-sizing: border-box</code>: <code>width</code> <strong>inclui padding e borda</strong> (mais previsível).</li>
+</ul>
+<p><strong>Posicionamento</strong> (<code>position</code>): <code>static</code> (padrão), <code>relative</code> (desloca relativo à posição normal), <code>absolute</code> (relativo ao <strong>ancestral posicionado</strong>), <code>fixed</code> (relativo à <strong>janela</strong>), <code>sticky</code> (alterna entre relative e fixed ao rolar).</p>
+<p><strong>Flexbox</strong> (layout em <strong>uma dimensão</strong>):</p>
+<pre><code class="language-css">.container {
+  display: flex;
+  flex-direction: row;           /* eixo principal */
+  justify-content: space-between;/* alinha no EIXO PRINCIPAL */
+  align-items: center;           /* alinha no EIXO CRUZADO */
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.item { flex: 1; }               /* flex-grow:1 flex-shrink:1 flex-basis:0 */
+</code></pre>
+<p><strong>Grid</strong> (layout em <strong>duas dimensões</strong>):</p>
+<pre><code class="language-css">.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);   /* 3 colunas iguais */
+  gap: 16px;
+}
+</code></pre>
+<p><strong>Responsividade</strong>: <code>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;</code>, <strong>media queries</strong> (<code>@media (max-width: 768px)</code>), unidades <strong>relativas</strong> (<code>%</code>, <code>rem</code>, <code>em</code>, <code>vw</code>, <code>vh</code>). <strong>Mobile first</strong>: estilos base para o celular e <strong><code>min-width</code></strong> para telas maiores.</p>
+<p><strong>Unidades</strong>: <code>px</code> (absoluta), <strong><code>em</code></strong> (relativa à fonte do <strong>elemento pai</strong>), <strong><code>rem</code></strong> (relativa à fonte da <strong>raiz</strong> <code>html</code>), <code>%</code>, <code>vw/vh</code> (% da janela).</p>
+<p><strong>Pré-processadores</strong> (Sass/SCSS): variáveis, aninhamento, mixins. <strong>CSS Variables</strong>: <code>--cor: #333; color: var(--cor)</code>.</p>
+<h2 id="3-3-dom-e-eventos">3.3 DOM e eventos</h2>
+<ul>
+<li><strong>DOM</strong>: <strong>representação em árvore</strong> do documento HTML, manipulável por JS. <code>document.querySelector(&quot;.x&quot;)</code>, <code>getElementById</code>, <code>addEventListener(&quot;click&quot;, fn)</code>, <code>element.textContent</code>, <code>classList.add</code>.</li>
+<li><strong>Propagação de eventos</strong>: <strong>captura</strong> (de cima para baixo) -&gt; <strong>alvo</strong> -&gt; <strong>bubbling/borbulhamento</strong> (de baixo para cima, o <strong>padrão</strong>). <code>event.stopPropagation()</code>, <code>event.preventDefault()</code> (impede a ação padrão, como enviar o formulário).</li>
+<li><strong>Delegação de eventos</strong>: um <strong>único listener no pai</strong> trata eventos dos filhos (aproveita o bubbling).</li>
+<li><strong><code>textContent</code> x <code>innerHTML</code></strong>: <strong><code>innerHTML</code> interpreta HTML</strong> (<strong>risco de XSS</strong> se vier de entrada do usuário). <code>textContent</code> trata como <strong>texto</strong>.</li>
+</ul>
+<h2 id="3-4-seguranca-e-desempenho-no-front-end">3.4 Segurança e desempenho no front-end</h2>
+<ul>
+<li><strong>XSS (Cross-Site Scripting)</strong>: injeção de script malicioso. Defesa: <strong>escapar/sanitizar</strong> saídas, <strong>CSP (Content-Security-Policy)</strong>, cookies <strong>HttpOnly</strong>.</li>
+<li><strong>CSRF</strong>: força o usuário autenticado a executar ação indesejada. Defesa: <strong>token anti-CSRF</strong>, cookies <strong>SameSite</strong>.</li>
+<li><strong>CORS (Cross-Origin Resource Sharing)</strong>: mecanismo que <strong>permite ao servidor autorizar</strong> requisições de <strong>outras origens</strong> (origem = <strong>protocolo + domínio + porta</strong>). A <strong>política de mesma origem (SOP)</strong> do navegador <strong>bloqueia</strong> por padrão. <strong>O bloqueio ocorre no navegador</strong>; a liberação é feita <strong>no servidor</strong> (cabeçalho <code>Access-Control-Allow-Origin</code>). Requisições &quot;complexas&quot; têm <strong>preflight</strong> (<code>OPTIONS</code>).</li>
+<li><strong>Desempenho</strong>: <strong>minificação</strong>, <strong>compressão</strong> (gzip/brotli), <strong>lazy loading</strong>, <strong>code splitting</strong>, <strong>cache</strong> (<code>Cache-Control</code>, <code>ETag</code>), <strong>CDN</strong>, <strong>imagens otimizadas</strong> (WebP/AVIF), <strong>Core Web Vitals</strong> (<strong>LCP</strong> carregamento, <strong>INP</strong> interatividade, <strong>CLS</strong> estabilidade visual).</li>
+<li><strong>PWA</strong> (Progressive Web App): <strong>Service Worker</strong> (cache e offline), <strong>Web App Manifest</strong>, <strong>HTTPS</strong>.</li>
+<li><strong>Acessibilidade (WCAG)</strong>: princípios <strong>POUR</strong>: <strong>P</strong>ercebível, <strong>O</strong>perável, <strong>C</strong>ompreensível (<strong>U</strong>nderstandable) e <strong>R</strong>obusto. <strong>ARIA</strong> (atributos para leitores de tela), <strong>texto alternativo</strong> (<code>alt</code>), <strong>contraste</strong>, <strong>navegação por teclado</strong>, <strong>HTML semântico</strong>. No Brasil: <strong>eMAG</strong> (Modelo de Acessibilidade em Governo Eletrônico).</li>
+</ul>
+<h2 id="3-5-como-isso-cai-em-prova">3.5 Como isso cai em prova</h2>
+<ul>
+<li><strong>Semântica</strong>, <strong><code>defer</code> x <code>async</code></strong>. <strong>Cookie x localStorage x sessionStorage</strong>.</li>
+<li><strong>Especificidade</strong> e <strong>box-sizing</strong>. <strong>Flexbox</strong> (1D) x <strong>Grid</strong> (2D). <strong><code>rem</code> x <code>em</code></strong>.</li>
+<li><strong>Bubbling</strong>, <code>preventDefault</code>. <strong><code>innerHTML</code> e XSS</strong>.</li>
+<li><strong>CORS</strong> (bloqueio no navegador, liberação no servidor). <strong>WCAG/POUR</strong>, <strong>eMAG</strong>.</li>
+</ul>
+<hr>
+<h1 id="4-frameworks-de-front-end-react-angular-e-vue">4. Frameworks de front-end: React, Angular e Vue</h1>
+<h2 id="4-1-spa-e-renderizacao">4.1 SPA e renderização</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>O que é</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>SPA (Single Page Application)</strong></td>
+<td><strong>Uma página</strong> que <strong>atualiza o conteúdo via JS</strong> sem recarregar. <strong>Roteamento no cliente</strong>. Desvantagem: <strong>SEO</strong> e carregamento inicial</td>
+</tr>
+<tr>
+<td><strong>MPA</strong></td>
+<td>Várias páginas HTML do servidor</td>
+</tr>
+<tr>
+<td><strong>CSR</strong> (renderização no cliente)</td>
+<td>O navegador monta a página com JS</td>
+</tr>
+<tr>
+<td><strong>SSR</strong> (renderização no servidor)</td>
+<td>O servidor envia o <strong>HTML pronto</strong>. Melhor <strong>SEO</strong> e primeiro carregamento (Next.js, Nuxt, Angular Universal)</td>
+</tr>
+<tr>
+<td><strong>SSG</strong> (geração estática)</td>
+<td>HTML gerado <strong>no build</strong></td>
+</tr>
+<tr>
+<td><strong>Hidratação</strong></td>
+<td>O JS &quot;ativa&quot; o HTML vindo do servidor</td>
+</tr>
+</tbody></table></div>
+<h2 id="4-2-comparativo">4.2 Comparativo</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>React</strong></th>
+<th><strong>Angular</strong></th>
+<th><strong>Vue</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Natureza</td>
+<td><strong>Biblioteca</strong> de UI</td>
+<td><strong>Framework completo</strong></td>
+<td>Framework <strong>progressivo</strong></td>
+</tr>
+<tr>
+<td>Mantido por</td>
+<td>Meta</td>
+<td>Google</td>
+<td>Comunidade (Evan You)</td>
+</tr>
+<tr>
+<td>Linguagem</td>
+<td>JS/TS (<strong>JSX/TSX</strong>)</td>
+<td><strong>TypeScript</strong> (obrigatório)</td>
+<td>JS/TS (<strong>SFC</strong> <code>.vue</code>)</td>
+</tr>
+<tr>
+<td>Dados</td>
+<td><strong>Fluxo unidirecional</strong></td>
+<td><strong>Binding bidirecional</strong> disponível (<code>[(ngModel)]</code>)</td>
+<td>Reatividade, <code>v-model</code></td>
+</tr>
+<tr>
+<td>Estrutura</td>
+<td>Livre (você escolhe roteador, estado)</td>
+<td><strong>Opinativo</strong>: módulos, <strong>injeção de dependência</strong>, roteador, HttpClient, formulários</td>
+<td>Intermediário</td>
+</tr>
+<tr>
+<td>DOM</td>
+<td><strong>Virtual DOM</strong></td>
+<td><strong>DOM incremental / Signals</strong></td>
+<td><strong>Virtual DOM</strong> + reatividade</td>
+</tr>
+</tbody></table></div>
+<h2 id="4-3-react">4.3 React</h2>
+<ul>
+<li><strong>Componentes</strong>: <strong>funções</strong> que retornam <strong>JSX</strong> (sintaxe parecida com HTML dentro do JS).</li>
+</ul>
+<pre><code class="language-jsx">function Contador({ inicial = 0 }) {          // props (entrada, SOMENTE LEITURA)
+  const [n, setN] = useState(inicial);         // estado
+  useEffect(() =&gt; {                            // efeito colateral
+    document.title = `Contagem ${n}`;
+  }, [n]);                                     // array de dependências
+  return &lt;button onClick={() =&gt; setN(n + 1)}&gt;Cliques: {n}&lt;/button&gt;;
+}
+</code></pre>
+<ul>
+<li><strong>Props</strong>: dados que o <strong>pai passa ao filho</strong> (<strong>imutáveis</strong> no filho). <strong>Estado (<code>useState</code>)</strong>: dados <strong>internos</strong> que, ao mudar, <strong>provocam nova renderização</strong>.</li>
+<li><strong>Fluxo de dados unidirecional</strong> (pai -&gt; filho). O filho &quot;avisa&quot; o pai por <strong>callbacks</strong>.</li>
+<li><strong>Virtual DOM</strong>: cópia leve do DOM em memória. O React <strong>compara (diff/reconciliação)</strong> a nova árvore com a anterior e <strong>atualiza só o que mudou</strong> no DOM real.</li>
+<li><strong>Hooks</strong>:</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Hook</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>useState</code></td>
+<td>Estado local</td>
+</tr>
+<tr>
+<td><code>useEffect</code></td>
+<td><strong>Efeitos colaterais</strong> (buscar dados, assinaturas). <strong><code>[]</code></strong> = só na montagem. <strong><code>[x]</code></strong> = quando <code>x</code> muda. <strong>Sem array</strong> = a cada render. A função de <strong>retorno</strong> é a <strong>limpeza</strong></td>
+</tr>
+<tr>
+<td><code>useContext</code></td>
+<td>Consome <strong>contexto</strong> (evita <em>prop drilling</em>)</td>
+</tr>
+<tr>
+<td><code>useRef</code></td>
+<td><strong>Referência mutável</strong> que <strong>não</strong> re-renderiza (acesso ao DOM)</td>
+</tr>
+<tr>
+<td><code>useMemo</code></td>
+<td><strong>Memoriza um valor</strong> calculado</td>
+</tr>
+<tr>
+<td><code>useCallback</code></td>
+<td><strong>Memoriza uma função</strong></td>
+</tr>
+<tr>
+<td><code>useReducer</code></td>
+<td>Estado complexo (padrão reducer)</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Regras dos Hooks</strong>: chamar <strong>no topo</strong> do componente (<strong>nunca em condições, laços ou funções aninhadas</strong>) e <strong>apenas em componentes ou hooks personalizados</strong>.</li>
+<li><strong>Key</strong>: em listas, uma <code>key</code> <strong>estável e única</strong> ajuda o React a identificar itens (<strong>não use o índice</strong> se a lista muda de ordem).</li>
+<li><strong>Estado imutável</strong>: <strong>nunca altere o estado diretamente</strong> (<code>n++</code>); use o <strong>setter</strong> com novo valor/objeto.</li>
+<li><strong><code>setState</code> é assíncrono/em lote</strong>: para depender do valor anterior, use a <strong>forma funcional</strong> <code>setN(prev =&gt; prev + 1)</code>.</li>
+<li><strong>Componentes controlados</strong>: o valor do input é controlado pelo estado.</li>
+<li><strong>Gerenciamento de estado</strong>: <strong>Context API</strong>, <strong>Redux</strong> (store único, <strong>ações -&gt; reducers -&gt; estado</strong>), <strong>Zustand</strong>, <strong>React Query/TanStack Query</strong> (estado do <strong>servidor</strong>).</li>
+<li><strong>Roteamento</strong>: React Router. <strong>Frameworks</strong>: <strong>Next.js</strong> (SSR/SSG), Remix, Vite (build).</li>
+</ul>
+<h2 id="4-4-angular">4.4 Angular</h2>
+<ul>
+<li><strong>Módulos/Componentes standalone</strong>, <strong>Componentes</strong> (<code>@Component</code>: template + classe + estilo), <strong>Serviços</strong> (<code>@Injectable</code>, <strong>injeção de dependência</strong>), <strong>Diretivas</strong> (<code>*ngIf</code>, <code>*ngFor</code>, <code>@if</code>/<code>@for</code> nas versões novas), <strong>Pipes</strong> (<code>| date</code>), <strong>Roteador</strong>, <strong>HttpClient</strong>, <strong>Formulários</strong> (<strong>Template-driven</strong> x <strong>Reativos</strong>), <strong>RxJS</strong> (<strong>Observables</strong>), <strong>Guards</strong> e <strong>Interceptors</strong>.</li>
+<li><strong>Data binding</strong>: interpolação <code>{{ }}</code>, <strong>propriedade</strong> <code>[prop]</code>, <strong>evento</strong> <code>(click)</code>, <strong>bidirecional</strong> <code>[(ngModel)]</code>.</li>
+<li><strong>Ciclo de vida</strong>: <code>ngOnInit</code>, <code>ngOnChanges</code>, <code>ngOnDestroy</code>...</li>
+<li><strong>Observable</strong> (RxJS): fluxo de dados <strong>assíncrono</strong> que <strong>pode emitir vários valores</strong>; <strong>só executa quando há <code>subscribe</code></strong> (<strong>lazy</strong>) e <strong>deve ser &quot;cancelado&quot;</strong> (<code>unsubscribe</code>) para evitar vazamento (ou usar o pipe <code>async</code>). <strong>Promise</strong>: <strong>um único valor</strong>, <strong>eager</strong> (executa de imediato).</li>
+<li><strong>Change detection</strong>: Zone.js; estratégia <strong>OnPush</strong> para desempenho; <strong>Signals</strong> (versões recentes).</li>
+</ul>
+<h2 id="4-5-vue-resumo">4.5 Vue (resumo)</h2>
+<ul>
+<li><strong>Single File Components</strong> (<code>.vue</code>: <code>&lt;template&gt;</code>, <code>&lt;script&gt;</code>, <code>&lt;style&gt;</code>). <strong>Reatividade</strong>: <code>ref</code>, <code>reactive</code>, <code>computed</code>, <code>watch</code>. <strong>Diretivas</strong>: <code>v-if</code>, <code>v-for</code>, <code>v-bind</code> (<code>:</code>), <code>v-on</code> (<code>@</code>), <code>v-model</code>. <strong>Composition API</strong> x Options API. <strong>Pinia</strong> (estado), <strong>Vue Router</strong>.</li>
+</ul>
+<h2 id="4-6-ferramentas-e-testes-de-front-end">4.6 Ferramentas e testes de front-end</h2>
+<ul>
+<li><strong>Gerenciadores</strong>: <strong>npm, yarn, pnpm</strong>. <strong><code>package.json</code></strong> (dependências, scripts), <strong><code>package-lock.json</code></strong> (versões exatas), <strong>semver</strong> (<code>^1.2.3</code> aceita <strong>minor e patch</strong>; <code>~1.2.3</code> aceita só <strong>patch</strong>).</li>
+<li><strong>Bundlers</strong>: <strong>Webpack, Vite, esbuild, Rollup</strong>. <strong>Transpilação</strong>: <strong>Babel</strong>, <code>tsc</code>. <strong>Linters/formatadores</strong>: <strong>ESLint</strong>, <strong>Prettier</strong>. <strong>Node.js</strong>: execução de JS no servidor (V8).</li>
+<li><strong>Testes</strong>: <strong>Jest/Vitest</strong> (unitários), <strong>React Testing Library</strong> (testa <strong>comportamento</strong>), <strong>Cypress/Playwright</strong> (<strong>E2E</strong>), <strong>Storybook</strong> (documentar e testar componentes isolados).</li>
+<li><strong>Pirâmide de testes</strong>: muitos <strong>unitários</strong>, alguns de <strong>integração</strong>, poucos <strong>E2E</strong>.</li>
+<li><strong>Design System</strong> e <strong>atomic design</strong> (átomos, moléculas, organismos, templates, páginas). <strong>Micro front-ends</strong>.</li>
+</ul>
+<h2 id="4-7-como-isso-cai-em-prova">4.7 Como isso cai em prova</h2>
+<ul>
+<li><strong>React = biblioteca</strong>, <strong>Angular = framework</strong>. <strong>Virtual DOM</strong>. <strong>Props (leitura) x estado</strong>. <strong>Fluxo unidirecional</strong>.</li>
+<li><strong><code>useEffect</code> e o array de dependências</strong>. <strong>Regras dos Hooks</strong>. <strong>Estado nunca mutado diretamente</strong>.</li>
+<li><strong>SSR x CSR x SSG</strong>. <strong>Observable x Promise</strong>.</li>
+<li><strong>semver</strong>: <code>^</code> x <code>~</code>.</li>
+</ul>
+<hr>
+<h1 id="5-c-e-net">5. C# e .NET</h1>
+<h2 id="5-1-a-plataforma">5.1 A plataforma</h2>
+<ul>
+<li><strong>.NET</strong> é a plataforma <strong>multiplataforma e open source</strong> (Windows, Linux, macOS). <strong>.NET Framework</strong> (antigo, <strong>só Windows</strong>) foi sucedido pelo <strong>.NET (Core)</strong> unificado (.NET 5, 6, 7, 8...). <strong>LTS</strong>: versões de <strong>suporte de longo prazo</strong> (as pares: 6, 8, 10).</li>
+<li><strong>C#</strong>: linguagem <strong>orientada a objetos</strong>, <strong>fortemente tipada</strong>, <strong>gerenciada</strong>. Compila para <strong>IL (Intermediate Language)</strong>; a <strong>CLR (Common Language Runtime)</strong> executa com <strong>JIT</strong> (<strong>RyuJIT</strong>) e <strong>Garbage Collector</strong>.</li>
+</ul>
+<pre><code> C# (.cs) --compilador (Roslyn)--&gt; IL (.dll/.exe) --CLR (JIT)--&gt; código de máquina
+</code></pre>
+<ul>
+<li><strong>CLR</strong> = equivalente à <strong>JVM</strong>. <strong>Assembly</strong> (<code>.dll</code>/<code>.exe</code>) = unidade de implantação. <strong>BCL</strong> (Base Class Library). <strong>NuGet</strong>: gerenciador de pacotes. <strong>.csproj</strong>: arquivo de projeto. <strong>dotnet CLI</strong>: <code>dotnet new</code>, <code>build</code>, <code>run</code>, <code>test</code>, <code>publish</code>.</li>
+<li><strong>Comparação com Java</strong>: C# tem <strong>propriedades</strong>, <strong>LINQ</strong>, <strong><code>async/await</code></strong> nativo, <strong>delegates/events</strong>, <strong>tipos de valor definidos pelo usuário (<code>struct</code>)</strong>, <strong>parâmetros <code>ref/out</code></strong>. Genéricos em C# <strong>são preservados em execução</strong> (<strong>reificados</strong>), ao contrário do <strong>type erasure</strong> do Java.</li>
+</ul>
+<h2 id="5-2-tipos-valor-x-referencia">5.2 Tipos: valor x referência</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Tipos de valor</strong></th>
+<th><strong>Tipos de referência</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Exemplos</td>
+<td><code>int</code>, <code>double</code>, <code>bool</code>, <code>char</code>, <strong><code>struct</code></strong>, <strong><code>enum</code></strong></td>
+<td><strong><code>class</code></strong>, <code>string</code>, <code>object</code>, <strong>arrays</strong>, <code>interface</code>, <strong>delegates</strong></td>
+</tr>
+<tr>
+<td>Armazenamento</td>
+<td>Normalmente na <strong>stack</strong> (ou inline no objeto)</td>
+<td>O objeto no <strong>heap</strong>, referência na stack</td>
+</tr>
+<tr>
+<td>Atribuição</td>
+<td><strong>Copia o valor</strong></td>
+<td><strong>Copia a referência</strong></td>
+</tr>
+<tr>
+<td><code>null</code></td>
+<td>Não aceita (use <code>int?</code>)</td>
+<td>Aceita</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong><code>string</code> é imutável</strong> (como em Java). Use <code>StringBuilder</code> para muitas concatenações.</li>
+<li><strong>Boxing</strong>: converte <strong>valor -&gt; <code>object</code></strong> (aloca no heap, custo). <strong>Unboxing</strong>: o inverso.</li>
+<li><strong>Tipos anuláveis</strong>: <code>int? x = null;</code> (<code>Nullable&lt;int&gt;</code>). <strong>Operadores</strong>: <code>?.</code> (null-conditional), <code>??</code> (null-coalescing), <code>??=</code>.</li>
+<li><strong>Nullable reference types</strong> (C# 8+): o compilador avisa sobre possíveis <code>null</code>.</li>
+<li><strong><code>var</code></strong>: inferência (tipagem <strong>continua estática</strong>). <strong><code>dynamic</code></strong>: resolução em execução. <strong><code>object</code></strong>: tipo base de todos.</li>
+<li><strong><code>record</code></strong> (C# 9): tipo (normalmente imutável) com <strong>igualdade por valor</strong>, <code>with</code> para cópias. <strong><code>init</code></strong>: propriedade só definida na inicialização.</li>
+</ul>
+<h2 id="5-3-poo-em-c">5.3 POO em C#</h2>
+<pre><code class="language-csharp">public class Conta
+{
+    private decimal _saldo;                         // campo
+    public string Numero { get; }                   // propriedade somente leitura
+    public decimal Saldo { get =&gt; _saldo; private set =&gt; _saldo = value; }   // set privado
+
+    public Conta(string numero) { Numero = numero; }
+
+    public virtual void Depositar(decimal valor)    // virtual: PODE ser sobrescrito
+    {
+        if (valor &lt;= 0) throw new ArgumentException(&quot;valor inválido&quot;);
+        _saldo += valor;
+    }
+}
+
+public class ContaPoupanca : Conta
+{
+    public ContaPoupanca(string n) : base(n) { }
+    public override void Depositar(decimal valor)   // override: sobrescreve
+    {
+        base.Depositar(valor);
+    }
+}
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>C#</th>
+<th>Observação (diferença do Java)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Herança</td>
+<td><code>class B : A</code></td>
+<td>Herança <strong>simples</strong> de classe; <strong>várias interfaces</strong></td>
+</tr>
+<tr>
+<td>Sobrescrita</td>
+<td>método <strong><code>virtual</code></strong> + <strong><code>override</code></strong></td>
+<td>Em Java <strong>todo método é virtual</strong> por padrão; em C# <strong>não</strong> (precisa de <code>virtual</code>)</td>
+</tr>
+<tr>
+<td><strong><code>new</code></strong></td>
+<td><strong>Esconde</strong> o método da base (<em>hiding</em>)</td>
+<td>Não é polimorfismo</td>
+</tr>
+<tr>
+<td><strong><code>abstract</code></strong></td>
+<td>Classe/método abstrato</td>
+<td>Igual ao Java</td>
+</tr>
+<tr>
+<td><strong><code>sealed</code></strong></td>
+<td><strong>Impede herança/sobrescrita</strong></td>
+<td>Equivale ao <code>final</code> do Java</td>
+</tr>
+<tr>
+<td><strong><code>static</code></strong></td>
+<td>Pertence ao tipo. Existem <strong>classes estáticas</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Propriedades</strong></td>
+<td><code>{ get; set; }</code>, <strong>auto-implementadas</strong></td>
+<td>Substituem getters/setters</td>
+</tr>
+<tr>
+<td><strong>Interfaces</strong></td>
+<td><code>interface IRepositorio</code> (convenção: prefixo <strong><code>I</code></strong>)</td>
+<td>Podem ter <strong>implementação padrão</strong> (C# 8)</td>
+</tr>
+<tr>
+<td><strong>Modificadores</strong></td>
+<td><code>public</code>, <code>private</code>, <code>protected</code>, <strong><code>internal</code></strong> (mesmo <strong>assembly</strong>), <strong><code>protected internal</code></strong>, <strong><code>private protected</code></strong></td>
+<td><strong><code>internal</code></strong> é característico do C#</td>
+</tr>
+<tr>
+<td><strong>Padrão de acesso</strong></td>
+<td>Membros de classe: <strong><code>private</code></strong>. Tipos de topo: <strong><code>internal</code></strong></td>
+<td>Em Java o padrão é package-private</td>
+</tr>
+<tr>
+<td><strong>Parâmetros</strong></td>
+<td><code>ref</code> (passa por referência, precisa estar inicializado), <code>out</code> (<strong>deve ser atribuído</strong> no método), <code>in</code> (somente leitura por ref), <code>params</code> (quantidade variável)</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Estruturas</strong></td>
+<td><strong><code>struct</code></strong> = <strong>tipo de valor</strong></td>
+<td>Java não tem</td>
+</tr>
+<tr>
+<td><strong>Enums</strong></td>
+<td><code>enum</code>, com <code>[Flags]</code> para combinações</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Delegates e eventos</strong>: <strong>delegate</strong> = tipo que representa <strong>referência a método</strong> (como ponteiro tipado). <strong><code>Func&lt;&gt;</code></strong> (retorna valor), <strong><code>Action&lt;&gt;</code></strong> (sem retorno), <strong><code>Predicate&lt;&gt;</code></strong>. <strong><code>event</code></strong>: padrão <strong>publicador/assinante</strong> (Observer).</li>
+<li><strong>Expressões lambda</strong>: <code>x =&gt; x * 2</code>.</li>
+<li><strong>Exceções</strong>: <code>try/catch/finally</code>, <code>throw</code>, <code>using</code>. <strong>Todas as exceções são &quot;não verificadas&quot;</strong> (<strong>C# não tem checked exceptions</strong> como Java).</li>
+<li><strong><code>using</code></strong>: libera recursos que implementam <strong><code>IDisposable</code></strong> (<code>using var f = File.Open(...)</code>). Equivale ao <em>try-with-resources</em>.</li>
+<li><strong>Extension methods</strong>: adicionam métodos a tipos existentes (<code>static</code> com <strong><code>this</code></strong> no primeiro parâmetro).</li>
+<li><strong>Generics</strong> com <strong>constraints</strong> (<code>where T : class, new()</code>).</li>
+<li><strong>Pattern matching</strong> e <strong>switch expressions</strong> (C# 8+): <code>var r = x switch { 1 =&gt; &quot;um&quot;, _ =&gt; &quot;outro&quot; };</code>.</li>
+</ul>
+<h2 id="5-4-colecoes-linq-e-async">5.4 Coleções, LINQ e async</h2>
+<p><strong>Coleções</strong> (<code>System.Collections.Generic</code>): <code>List&lt;T&gt;</code>, <code>Dictionary&lt;K,V&gt;</code>, <code>HashSet&lt;T&gt;</code>, <code>Queue&lt;T&gt;</code>, <code>Stack&lt;T&gt;</code>, <code>SortedDictionary</code>. <strong>Interfaces</strong>: <code>IEnumerable&lt;T&gt;</code> (apenas <strong>iteração</strong>), <code>ICollection&lt;T&gt;</code>, <code>IList&lt;T&gt;</code>. <strong>Concorrentes</strong>: <code>ConcurrentDictionary</code>.</p>
+<p><strong>LINQ (Language Integrated Query)</strong>: consultas <strong>integradas à linguagem</strong>, para coleções, banco (EF), XML.</p>
+<pre><code class="language-csharp">var maiores = pessoas
+    .Where(p =&gt; p.Idade &gt;= 18)          // filtro (≈ WHERE)
+    .OrderBy(p =&gt; p.Nome)               // ordena
+    .Select(p =&gt; new { p.Nome, p.Idade }) // projeção (≈ SELECT)
+    .ToList();                           // MATERIALIZA (executa agora)
+
+var porCidade = pessoas.GroupBy(p =&gt; p.Cidade);   // ≈ GROUP BY
+var media = pessoas.Average(p =&gt; p.Idade);
+bool algum = pessoas.Any(p =&gt; p.Idade &gt; 60);
+</code></pre>
+<ul>
+<li><strong>Execução adiada (<em>deferred execution</em>)</strong>: a consulta LINQ <strong>só executa</strong> quando é <strong>enumerada</strong> (<code>foreach</code>, <code>ToList()</code>, <code>Count()</code>, <code>First()</code>). Pode ser <strong>reexecutada</strong> a cada enumeração.</li>
+<li><strong><code>IEnumerable&lt;T&gt;</code></strong> (LINQ to Objects, <strong>em memória</strong>) x <strong><code>IQueryable&lt;T&gt;</code></strong> (LINQ to Entities: a consulta é <strong>traduzida para SQL</strong> e executada <strong>no banco</strong>). <strong>Chamar <code>ToList()</code> cedo demais</strong> traz <strong>tudo para a memória</strong> antes de filtrar (<strong>erro de desempenho comum</strong>).</li>
+</ul>
+<p><strong>Async/await</strong> (nasceu no C#):</p>
+<pre><code class="language-csharp">public async Task&lt;Cliente&gt; BuscarAsync(int id)
+{
+    var c = await _repo.ObterAsync(id);   // não bloqueia a thread
+    return c;
+}
+</code></pre>
+<ul>
+<li><strong><code>Task</code></strong> (sem retorno) e <strong><code>Task&lt;T&gt;</code></strong> (com retorno). <strong><code>async void</code></strong> só para <strong>manipuladores de evento</strong> (exceções não podem ser capturadas). <strong>Não use <code>.Result</code>/<code>.Wait()</code></strong> (risco de <strong>deadlock</strong>). <code>await Task.WhenAll(...)</code>. <strong><code>CancellationToken</code></strong> para cancelar.</li>
+<li><strong>Threads</strong>: <code>Thread</code>, <code>ThreadPool</code>, <code>Task</code>/<strong>TPL</strong>, <code>Parallel.For</code>, <strong><code>lock</code></strong> (exclusão mútua), <code>Interlocked</code>, <code>SemaphoreSlim</code>, <code>ConcurrentDictionary</code>.</li>
+</ul>
+<h2 id="5-5-asp-net-core">5.5 ASP.NET Core</h2>
+<p>Framework web <strong>multiplataforma</strong> do .NET (<strong>Kestrel</strong> é o servidor embutido).</p>
+<pre><code class="language-csharp">// Program.cs (minimal API / host)
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddScoped&lt;IClienteService, ClienteService&gt;();   // registra serviço (DI)
+builder.Services.AddControllers();
+builder.Services.AddDbContext&lt;AppDbContext&gt;(o =&gt; o.UseSqlServer(conn));
+
+var app = builder.Build();
+app.UseAuthentication();
+app.UseAuthorization();
+app.MapControllers();
+app.Run();
+</code></pre>
+<pre><code class="language-csharp">[ApiController]
+[Route(&quot;api/[controller]&quot;)]
+public class ClientesController : ControllerBase
+{
+    private readonly IClienteService _service;
+    public ClientesController(IClienteService service) =&gt; _service = service;   // injeção por construtor
+
+    [HttpGet(&quot;{id}&quot;)]
+    public async Task&lt;ActionResult&lt;ClienteDto&gt;&gt; Get(int id)
+    {
+        var c = await _service.BuscarAsync(id);
+        return c is null ? NotFound() : Ok(c);          // 404 ou 200
+    }
+
+    [HttpPost]
+    public async Task&lt;ActionResult&lt;ClienteDto&gt;&gt; Post(ClienteDto dto) { ... return CreatedAtAction(...); }   // 201
+}
+</code></pre>
+<ul>
+<li><strong>Injeção de dependência nativa</strong> com <strong>três tempos de vida</strong>:</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tempo de vida</th>
+<th>Instância</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Singleton</strong></td>
+<td><strong>Uma</strong> para toda a aplicação</td>
+</tr>
+<tr>
+<td><strong>Scoped</strong></td>
+<td><strong>Uma por requisição</strong> HTTP</td>
+</tr>
+<tr>
+<td><strong>Transient</strong></td>
+<td><strong>Uma nova a cada</strong> solicitação</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Pipeline de middleware</strong>: cada requisição passa por uma <strong>cadeia de middlewares</strong> (autenticação, autorização, CORS, roteamento, tratamento de erros). <strong>A ordem importa</strong>.</li>
+<li><strong>Configuração</strong>: <code>appsettings.json</code>, variáveis de ambiente, <strong>User Secrets</strong>, <strong>Options pattern</strong>.</li>
+<li><strong>Model binding e validação</strong>: <code>[Required]</code>, <code>[StringLength]</code>, <code>[Range]</code>, <code>[EmailAddress]</code>. <code>[ApiController]</code> valida <strong>automaticamente</strong> e retorna <strong>400</strong>.</li>
+<li><strong>Filtros</strong>, <strong>Middleware de exceção</strong>, <strong>ProblemDetails</strong> (RFC 7807).</li>
+<li><strong>Autenticação</strong>: <strong>JWT Bearer</strong>, <strong>Identity</strong>, <strong>OAuth/OIDC</strong>. <strong>Autorização</strong>: <code>[Authorize]</code>, <strong>roles</strong>, <strong>policies</strong>.</li>
+<li><strong>Outros</strong>: <strong>Minimal APIs</strong>, <strong>Razor Pages</strong>, <strong>MVC</strong>, <strong>Blazor</strong> (UI web com <strong>C#</strong> em vez de JS, Server ou <strong>WebAssembly</strong>), <strong>SignalR</strong> (tempo real/WebSockets), <strong>gRPC</strong>, <strong>Worker Services</strong> (serviços em segundo plano), <strong>Swagger/OpenAPI</strong>, <strong>Health Checks</strong>.</li>
+<li><strong>Logging</strong> (<code>ILogger&lt;T&gt;</code>), <strong>Serilog</strong>.</li>
+<li><strong>MAUI</strong>: apps multiplataforma (mobile e desktop). <strong>WPF/WinForms</strong>: desktop Windows.</li>
+</ul>
+<h2 id="5-6-entity-framework-core-orm-da-microsoft">5.6 Entity Framework Core (ORM da Microsoft)</h2>
+<pre><code class="language-csharp">public class AppDbContext : DbContext
+{
+    public DbSet&lt;Cliente&gt; Clientes { get; set; }       // tabela
+    public AppDbContext(DbContextOptions&lt;AppDbContext&gt; o) : base(o) { }
+
+    protected override void OnModelCreating(ModelBuilder mb)       // Fluent API
+    {
+        mb.Entity&lt;Cliente&gt;().HasKey(c =&gt; c.Id);
+        mb.Entity&lt;Cliente&gt;().Property(c =&gt; c.Nome).IsRequired().HasMaxLength(100);
+        mb.Entity&lt;Cliente&gt;().HasMany(c =&gt; c.Pedidos).WithOne(p =&gt; p.Cliente);
+    }
+}
+
+var ativos = await ctx.Clientes
+    .AsNoTracking()                          // leitura sem rastreamento (mais rápido)
+    .Where(c =&gt; c.Ativo)
+    .Include(c =&gt; c.Pedidos)                 // eager loading
+    .ToListAsync();
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>EF Core</th>
+<th>Equivalente JPA</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Contexto</td>
+<td><strong><code>DbContext</code></strong></td>
+<td><code>EntityManager</code></td>
+</tr>
+<tr>
+<td>Coleção</td>
+<td><strong><code>DbSet&lt;T&gt;</code></strong></td>
+<td>Repositório/tabela</td>
+</tr>
+<tr>
+<td>Rastreamento de mudanças</td>
+<td><strong>Change Tracker</strong></td>
+<td><em>Dirty checking</em></td>
+</tr>
+<tr>
+<td>Persistir</td>
+<td><strong><code>SaveChanges()</code> / <code>SaveChangesAsync()</code></strong> (<strong>uma transação</strong>)</td>
+<td><code>flush</code>/commit</td>
+</tr>
+<tr>
+<td>Carga</td>
+<td><strong><code>Include</code></strong> (eager), <strong>lazy</strong> (proxies), <strong>explícito</strong> (<code>Load</code>)</td>
+<td><code>JOIN FETCH</code>, LAZY</td>
+</tr>
+<tr>
+<td>Migrações</td>
+<td><strong><code>dotnet ef migrations add</code></strong>, <strong><code>database update</code></strong></td>
+<td>Flyway/Liquibase</td>
+</tr>
+<tr>
+<td>Mapeamento</td>
+<td><strong>Data Annotations</strong> (<code>[Key]</code>, <code>[Required]</code>) e <strong>Fluent API</strong></td>
+<td>Anotações JPA</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>Abordagens: <strong>Code First</strong> (classes -&gt; banco, com <strong>migrations</strong>) x <strong>Database First</strong> (banco -&gt; classes, <code>scaffold</code>).</li>
+<li><strong>Problema N+1</strong> existe também. Solução: <strong><code>Include</code></strong>, projeções (<code>Select</code>).</li>
+<li><strong><code>AsNoTracking</code></strong> melhora o desempenho em consultas somente leitura.</li>
+<li><strong>Concorrência otimista</strong>: <strong><code>[Timestamp]</code> / <code>RowVersion</code></strong> / <code>IsConcurrencyToken</code>.</li>
+<li><strong>Dapper</strong>: <strong>micro-ORM</strong> (mais leve, SQL manual).</li>
+<li><strong>Provedores</strong>: SQL Server, PostgreSQL, SQLite, MySQL, In-Memory.</li>
+</ul>
+<h2 id="5-7-testes-em-net">5.7 Testes em .NET</h2>
+<p><strong>xUnit</strong> (mais usado), <strong>NUnit</strong>, <strong>MSTest</strong>. <strong>Moq / NSubstitute</strong> (mocks). <code>[Fact]</code> (teste simples) e <code>[Theory]</code> + <code>[InlineData]</code> (parametrizado) no xUnit. <strong><code>WebApplicationFactory</code></strong> (testes de integração da API). <strong>FluentAssertions</strong>.</p>
+<h2 id="5-8-como-isso-cai-em-prova">5.8 Como isso cai em prova</h2>
+<ul>
+<li><strong>CLR/IL/JIT</strong>. <strong>.NET Core multiplataforma</strong> x <strong>.NET Framework (Windows)</strong>.</li>
+<li><strong>Tipo de valor x referência</strong>. <strong>Boxing</strong>. <strong><code>struct</code></strong> é valor.</li>
+<li><strong><code>virtual</code> + <code>override</code></strong>. <strong><code>sealed</code></strong>. <strong><code>internal</code></strong>. <strong>Propriedades</strong>.</li>
+<li><strong>LINQ: execução adiada</strong>. <strong><code>IEnumerable</code> x <code>IQueryable</code></strong>. <strong><code>async/await</code></strong>, <code>Task</code>.</li>
+<li><strong>DI: Singleton, Scoped, Transient</strong>. <strong>Middleware</strong> e ordem. <strong><code>[ApiController]</code></strong>.</li>
+<li><strong>EF Core</strong>: <code>DbContext</code>, <code>DbSet</code>, <code>SaveChanges</code>, <strong>migrations</strong>, <strong>Code First</strong>, <code>AsNoTracking</code>.</li>
+<li><strong>C# não tem checked exceptions</strong>.</li>
+</ul>
+<hr>
+<h1 id="6-comparativo-rapido-java-x-c">6. Comparativo rápido: Java x C#</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tema</th>
+<th><strong>Java</strong></th>
+<th><strong>C#</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Execução</td>
+<td><strong>JVM</strong> (bytecode)</td>
+<td><strong>CLR</strong> (IL)</td>
+</tr>
+<tr>
+<td>Genéricos</td>
+<td><strong>Type erasure</strong></td>
+<td><strong>Reificados</strong></td>
+</tr>
+<tr>
+<td>Propriedades</td>
+<td>Getters/setters</td>
+<td><strong><code>{ get; set; }</code></strong></td>
+</tr>
+<tr>
+<td>Sobrescrita</td>
+<td>Todo método é virtual</td>
+<td>Precisa de <strong><code>virtual</code>/<code>override</code></strong></td>
+</tr>
+<tr>
+<td>Impedir herança</td>
+<td><strong><code>final</code></strong></td>
+<td><strong><code>sealed</code></strong></td>
+</tr>
+<tr>
+<td>Exceções verificadas</td>
+<td><strong>Sim</strong> (checked)</td>
+<td><strong>Não</strong></td>
+</tr>
+<tr>
+<td>Tipos de valor próprios</td>
+<td><strong>Não</strong> (só os 8 primitivos)</td>
+<td><strong><code>struct</code></strong></td>
+</tr>
+<tr>
+<td>Consulta em coleção</td>
+<td><strong>Streams</strong></td>
+<td><strong>LINQ</strong></td>
+</tr>
+<tr>
+<td>Async</td>
+<td><code>CompletableFuture</code>, threads virtuais</td>
+<td><strong><code>async/await</code></strong> nativo</td>
+</tr>
+<tr>
+<td>Liberar recursos</td>
+<td><strong>try-with-resources</strong> (<code>AutoCloseable</code>)</td>
+<td><strong><code>using</code></strong> (<code>IDisposable</code>)</td>
+</tr>
+<tr>
+<td>Pacotes</td>
+<td><strong>Maven/Gradle</strong></td>
+<td><strong>NuGet</strong></td>
+</tr>
+<tr>
+<td>ORM</td>
+<td><strong>JPA/Hibernate</strong></td>
+<td><strong>Entity Framework Core</strong></td>
+</tr>
+<tr>
+<td>Framework web</td>
+<td><strong>Spring Boot</strong></td>
+<td><strong>ASP.NET Core</strong></td>
+</tr>
+<tr>
+<td>Interface</td>
+<td><code>implements</code></td>
+<td><code>: IInterface</code> (prefixo <strong>I</strong>)</td>
+</tr>
+<tr>
+<td>Visibilidade extra</td>
+<td>package-private</td>
+<td><strong><code>internal</code></strong> (assembly)</td>
+</tr>
+<tr>
+<td>Injeção de dependência</td>
+<td>Spring (singleton padrão)</td>
+<td>Nativa (<strong>Singleton/Scoped/Transient</strong>)</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h1 id="7-resumao-de-pegadinhas-de-prova">7. Resumão de pegadinhas de prova</h1>
+<h2 id="javascript-e-typescript">JavaScript e TypeScript</h2>
+<ol>
+<li><strong><code>let/const</code></strong> têm escopo de <strong>bloco</strong> e <strong>TDZ</strong>. <strong><code>var</code></strong> é de <strong>função</strong>. <strong><code>const</code></strong> não torna o objeto imutável.</li>
+<li><strong><code>==</code></strong> coage tipos; <strong><code>===</code></strong> não. <strong><code>typeof null</code></strong> é <code>&quot;object&quot;</code>. <strong><code>??</code></strong> só trata <code>null</code>/<code>undefined</code>; <strong><code>||</code></strong> trata todos os falsy.</li>
+<li><strong>Arrow function</strong> não tem <code>this</code> próprio nem <code>arguments</code>.</li>
+<li><strong>Promises (microtarefas)</strong> rodam antes de <strong><code>setTimeout</code> (macrotarefa)</strong>. <strong><code>fetch</code> não rejeita em 404/500</strong>.</li>
+<li><strong>TypeScript é superconjunto do JS</strong>; <strong>tipos são apagados</strong> na compilação.</li>
+<li><strong><code>any</code></strong> desliga a checagem; <strong><code>unknown</code></strong> obriga a checar; <strong><code>never</code></strong> nunca ocorre; <strong><code>void</code></strong> sem retorno.</li>
+<li><strong>Tipagem estrutural</strong> no TS (nominal em Java/C#).</li>
+<li><strong><code>Partial</code></strong> (tudo opcional), <strong><code>Pick</code></strong> (escolhe), <strong><code>Omit</code></strong> (remove), <strong><code>Readonly</code></strong>.</li>
+<li><strong>Asserção <code>as</code></strong> não converte em execução.</li>
+</ol>
+<h2 id="front-end">Front-end</h2>
+<ol start="10">
+<li><strong><code>defer</code></strong> respeita a ordem e espera o HTML; <strong><code>async</code></strong> executa ao baixar.</li>
+<li><strong>Cookie</strong> vai ao servidor; <strong>localStorage/sessionStorage</strong> não. <strong><code>HttpOnly</code></strong> impede leitura por JS.</li>
+<li><strong>Flexbox = 1D</strong>, <strong>Grid = 2D</strong>. <strong><code>rem</code></strong> (raiz) x <strong><code>em</code></strong> (pai). <strong><code>border-box</code></strong> inclui padding e borda.</li>
+<li><strong>Bubbling</strong> é o padrão. <strong><code>preventDefault</code></strong> impede a ação padrão. <strong><code>innerHTML</code> + entrada do usuário = XSS</strong>.</li>
+<li><strong>CORS</strong> é imposto pelo <strong>navegador</strong>; é liberado <strong>no servidor</strong>.</li>
+<li><strong>React é biblioteca</strong> (Virtual DOM, props somente leitura, estado, fluxo unidirecional). <strong>Angular é framework</strong> completo (TypeScript, DI, RxJS).</li>
+<li><strong>Hooks</strong> só no topo, nunca em condição ou laço. <strong><code>useEffect([])</code></strong> = montagem. <strong>Nunca mute o estado</strong>.</li>
+<li><strong>SSR/SSG</strong> melhoram <strong>SEO</strong> e carga inicial; <strong>SPA/CSR</strong> depende de JS.</li>
+<li><strong>Observable</strong> é lazy e múltiplos valores; <strong>Promise</strong> é eager e um valor.</li>
+<li><strong>semver</strong>: <code>^</code> aceita minor+patch; <code>~</code> só patch.</li>
+<li><strong>WCAG</strong>: Perceptível, Operável, Compreensível, Robusto. <strong>eMAG</strong> no governo brasileiro.</li>
+</ol>
+<h2 id="c-e-net">C# e .NET</h2>
+<ol start="21">
+<li><strong>CLR executa IL com JIT</strong>. <strong>.NET Core/.NET</strong> é multiplataforma. <strong>.NET Framework</strong> só Windows.</li>
+<li><strong><code>struct</code></strong> é tipo de <strong>valor</strong>; <strong><code>class</code></strong> é de <strong>referência</strong>. <strong>Boxing</strong> é valor -&gt; object.</li>
+<li>Em C# o método só é polimórfico com <strong><code>virtual</code> + <code>override</code></strong>. <strong><code>sealed</code></strong> impede herança. <strong><code>new</code></strong> esconde.</li>
+<li><strong><code>internal</code></strong> = visível no <strong>assembly</strong>.</li>
+<li><strong>C# não tem checked exceptions.</strong> <strong><code>using</code></strong> + <strong><code>IDisposable</code></strong>.</li>
+<li><strong>LINQ tem execução adiada</strong>; <strong><code>ToList()</code></strong> materializa. <strong><code>IQueryable</code></strong> traduz para SQL.</li>
+<li><strong><code>async void</code></strong> só em eventos. <strong><code>.Result</code>/<code>.Wait()</code></strong> podem causar <strong>deadlock</strong>.</li>
+<li><strong>DI</strong>: <strong>Singleton</strong> (1 por app), <strong>Scoped</strong> (1 por requisição), <strong>Transient</strong> (1 por uso).</li>
+<li><strong>Middleware</strong>: a <strong>ordem</strong> define o comportamento.</li>
+<li><strong>EF Core</strong>: <strong><code>SaveChanges</code> é uma transação</strong>. <strong><code>AsNoTracking</code></strong> acelera leituras. <strong>Migrations</strong> versionam o esquema.</li>
+</ol>
+</article>
+<div class="pn"><a href="/docs/seguranca-da-informacao.html"><span>Anterior</span>1. Fundamentos da segurança da informação</a><i></i></div></div>
+<script>
+(function(){var K='bib-fs',P='bib-pos:ts-front-csharp-e-dontnet',fs=parseInt(localStorage.getItem(K)||'18',10),r=document.documentElement;
+function set(n){fs=Math.min(26,Math.max(14,n));r.style.setProperty('--fs',fs+'px');try{localStorage.setItem(K,fs)}catch(e){}}
+set(fs);document.getElementById('am').onclick=function(){set(fs-1)};document.getElementById('ap').onclick=function(){set(fs+1)};
+try{localStorage.setItem('bib-last',JSON.stringify({u:'/docs/ts-front-csharp-e-dontnet.html',t:"1. JavaScript moderno: o que sustenta o TypeScript e o front-end"}));var y=parseInt(localStorage.getItem(P)||'0',10);if(y&&!location.hash)setTimeout(function(){scrollTo(0,y)},50)}catch(e){}
+var tm;addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){try{localStorage.setItem(P,Math.round(scrollY))}catch(e){}},300)});
+document.querySelectorAll('details.toc a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('details.toc').open=false})});
+// busca dentro do documento (o app instalado na tela inicial não tem Ctrl+F)
+var art=document.getElementById('art'),bar=document.getElementById('sbar'),si=document.getElementById('si'),sn=document.getElementById('sn'),hits=[],cur=-1,t2;
+function nz(c){return c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function clear(){art.querySelectorAll('mark.f').forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()});hits=[];cur=-1}
+function show(i){if(!hits.length){sn.textContent='0/0';return}if(cur>=0)hits[cur].classList.remove('cur');cur=(i+hits.length)%hits.length;hits[cur].classList.add('cur');sn.textContent=(cur+1)+'/'+hits.length;var r=hits[cur].getBoundingClientRect();scrollTo(0,scrollY+r.top-window.innerHeight/3)}
+function find(){clear();var q=si.value.trim();if(q.length<2){sn.textContent='0/0';return}var nq=nz(q),w=document.createTreeWalker(art,NodeFilter.SHOW_TEXT),nodes=[],n;while(n=w.nextNode())nodes.push(n);
+nodes.forEach(function(node){var txt=node.nodeValue,map=[],ns='';for(var i=0;i<txt.length;i++){var c=nz(txt[i]);for(var j=0;j<c.length;j++){ns+=c[j];map.push(i)}}
+var pos=[],k=-1;while((k=ns.indexOf(nq,k+1))>=0)pos.push(k);if(!pos.length)return;
+var frag=document.createDocumentFragment(),last=0;pos.forEach(function(s){var a=map[s],b=map[s+nq.length-1]+1;if(a<last)return;frag.appendChild(document.createTextNode(txt.slice(last,a)));var m=document.createElement('mark');m.className='f';m.textContent=txt.slice(a,b);frag.appendChild(m);hits.push(m);last=b});
+frag.appendChild(document.createTextNode(txt.slice(last)));node.parentNode.replaceChild(frag,node)});show(0)}
+function open(){bar.classList.add('on');si.focus();si.select()}
+function close(){bar.classList.remove('on');clear();si.value='';sn.textContent='0/0'}
+document.getElementById('sb').onclick=function(){bar.classList.contains('on')?close():open()};
+document.getElementById('sc').onclick=close;
+document.getElementById('sx').onclick=function(){show(cur+1)};document.getElementById('sp').onclick=function(){show(cur-1)};
+si.addEventListener('input',function(){clearTimeout(t2);t2=setTimeout(find,250)});
+si.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();show(e.shiftKey?cur-1:cur+1)}else if(e.key==='Escape')close()});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('/sw.js').catch(function(){});})();
+</script></body></html>

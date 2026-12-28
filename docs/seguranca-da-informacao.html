@@ -1,0 +1,2413 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0b6b82"><link rel="manifest" href="/manifest.webmanifest"><title>1. Fundamentos da segurança da informação</title><style>
+:root{--bg:#f6f7f9;--surface:#fff;--ink:#1b2430;--muted:#5b6675;--line:#dfe3e9;--accent:#0b6b82;--soft:#e3f1f5;--code:#eef1f4;--fs:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#12161b;--surface:#1a2027;--ink:#e6eaf0;--muted:#9aa6b4;--line:#2b343e;--accent:#58b6cf;--soft:#173038;--code:#222a33}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;padding:8px 12px}
+.bar a.b,.bar button{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;text-decoration:none;cursor:pointer}
+.bar .sp{flex:1;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+h1.t{font-size:24px;margin:8px 0 4px}p.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+article{font-size:var(--fs);line-height:1.65;overflow-wrap:anywhere}
+article h1{font-size:1.5em;line-height:1.25;margin:1.2em 0 .5em}article h2{font-size:1.28em;margin:1.8em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}
+article h3{font-size:1.1em;margin:1.4em 0 .4em}article h4{font-size:1em;margin:1.2em 0 .3em}
+article p,article li{text-wrap:pretty}article img{max-width:100%}
+article code{font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:.1em .35em;border-radius:4px}
+article pre{background:var(--code);border-radius:8px;padding:12px 14px;overflow-x:auto;line-height:1.5}
+article pre code{background:none;padding:0;font-size:.82em;white-space:pre}
+article blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+.tw{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;font-size:.88em;min-width:100%}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--code)}
+details.toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0 6px}
+details.toc summary{cursor:pointer;font-weight:600;font-size:15px}details.toc ol{margin:8px 0 2px;padding-left:0;list-style:none;font-size:15px}
+details.toc li.l3{padding-left:16px;font-size:14px}details.toc li{padding:3px 0}
+.sbar{position:sticky;top:49px;z-index:4;display:none;gap:6px;align-items:center;background:var(--surface);border-bottom:1px solid var(--line);padding:8px 12px}
+.sbar.on{display:flex}.sbar input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.sbar button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}
+.sbar .n{font-size:13px;color:var(--muted);min-width:42px;text-align:center;white-space:nowrap}
+mark.f{background:#ffe38a;color:#000;border-radius:2px}mark.f.cur{background:#ff9f43;outline:2px solid #ff9f43}
+@media(max-width:480px){.bar .sp{font-size:0}}
+.pn{display:flex;gap:10px;justify-content:space-between;margin-top:34px;font-size:15px}.pn a{flex:1;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;text-decoration:none}
+.pn span{display:block;font-size:12px;color:var(--muted)}
+input[type=search]{width:100%;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.g{margin:22px 0 6px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.li{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:7px 0;text-decoration:none;color:var(--ink)}
+.li small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.li mark,.sn mark{background:#ffe38a;color:#000;border-radius:2px}
+.sn{font-size:14px;color:var(--muted);margin-top:4px}
+.cont{display:block;background:var(--soft);border:1px solid var(--accent);border-radius:10px;padding:11px 14px;margin:12px 0;text-decoration:none;color:var(--ink)}
+</style></head><body>
+<div class="bar"><a class="b" href="/docs/">Biblioteca</a><a class="b" href="/">Caderno</a><span class="sp">1. Fundamentos da segurança da informação</span><button id="sb" aria-label="Buscar neste documento">Buscar</button><button id="am" aria-label="Diminuir letra">A-</button><button id="ap" aria-label="Aumentar letra">A+</button></div>
+<div class="sbar" id="sbar"><input id="si" type="search" placeholder="Buscar neste documento" autocomplete="off"><span class="n" id="sn">0/0</span><button id="sp" aria-label="Anterior">&#8249;</button><button id="sx" aria-label="Próximo">&#8250;</button><button id="sc" aria-label="Fechar">&#215;</button></div>
+<div class="wrap"><details class="toc"><summary>Sumário (81)</summary><ol><li class="l2"><a href="#1-1-o-que-e">1.1 O que é</a></li><li class="l2"><a href="#1-2-triade-cid-cia">1.2 Tríade CID (CIA)</a></li><li class="l3"><a href="#propriedades-adicionais">Propriedades adicionais</a></li><li class="l2"><a href="#1-3-conceitos-de-risco">1.3 Conceitos de risco</a></li><li class="l3"><a href="#tratamento-do-risco-4-opcoes">Tratamento do risco (4 opções)</a></li><li class="l2"><a href="#1-4-principios-de-projeto-seguro">1.4 Princípios de projeto seguro</a></li><li class="l2"><a href="#1-5-como-isso-cai-em-prova">1.5 Como isso cai em prova</a></li><li class="l2"><a href="#2-1-malware-codigo-malicioso">2.1 Malware (código malicioso)</a></li><li class="l3"><a href="#ransomware-tipos">Ransomware: tipos</a></li><li class="l2"><a href="#2-2-engenharia-social">2.2 Engenharia social</a></li><li class="l2"><a href="#2-3-ataques-a-redes-e-disponibilidade">2.3 Ataques a redes e disponibilidade</a></li><li class="l2"><a href="#2-4-ataques-a-aplicacoes-web">2.4 Ataques a aplicações web</a></li><li class="l3"><a href="#injecao-de-sql-sql-injection">Injeção de SQL (SQL Injection)</a></li><li class="l3"><a href="#xss-cross-site-scripting">XSS (Cross-Site Scripting)</a></li><li class="l3"><a href="#csrf-cross-site-request-forgery">CSRF (Cross-Site Request Forgery)</a></li><li class="l3"><a href="#outros-ataques-web">Outros ataques web</a></li><li class="l2"><a href="#2-5-owasp-top-10-2021-aplicacoes-web">2.5 OWASP Top 10 (2021, aplicações web)</a></li><li class="l2"><a href="#2-6-como-isso-cai-em-prova">2.6 Como isso cai em prova</a></li><li class="l2"><a href="#3-1-terminologia">3.1 Terminologia</a></li><li class="l2"><a href="#3-2-criptografia-simetrica-chave-secreta">3.2 Criptografia simétrica (chave secreta)</a></li><li class="l3"><a href="#modos-de-operacao-cifras-de-bloco">Modos de operação (cifras de bloco)</a></li><li class="l2"><a href="#3-3-criptografia-assimetrica-chave-publica">3.3 Criptografia assimétrica (chave pública)</a></li><li class="l3"><a href="#criptografia-hibrida-o-que-se-usa-de-verdade">Criptografia híbrida (o que se usa de verdade)</a></li><li class="l2"><a href="#3-4-funcoes-de-hash">3.4 Funções de hash</a></li><li class="l3"><a href="#usos-do-hash">Usos do hash</a></li><li class="l3"><a href="#senhas-sal-salt-e-pimenta-pepper">Senhas: sal (salt) e pimenta (pepper)</a></li><li class="l3"><a href="#hmac-e-mac">HMAC e MAC</a></li><li class="l3"><a href="#hash-x-criptografia">Hash x criptografia</a></li><li class="l2"><a href="#3-5-assinatura-digital">3.5 Assinatura digital</a></li><li class="l2"><a href="#3-6-certificado-digital-e-pki">3.6 Certificado digital e PKI</a></li><li class="l3"><a href="#infraestrutura-de-chaves-publicas-pki-icp">Infraestrutura de Chaves Públicas (PKI / ICP)</a></li><li class="l3"><a href="#como-o-navegador-confia-no-https">Como o navegador confia no HTTPS</a></li><li class="l2"><a href="#3-7-tls-ssl-e-https">3.7 TLS/SSL e HTTPS</a></li><li class="l3"><a href="#handshake-tls-simplificado">Handshake TLS (simplificado)</a></li><li class="l3"><a href="#outros-protocolos-seguros">Outros protocolos seguros</a></li><li class="l2"><a href="#3-8-esteganografia">3.8 Esteganografia</a></li><li class="l2"><a href="#3-9-criptografia-quantica-visao-rapida">3.9 Criptografia quântica (visão rápida)</a></li><li class="l2"><a href="#3-10-como-isso-cai-em-prova">3.10 Como isso cai em prova</a></li><li class="l2"><a href="#4-1-aaa-e-os-conceitos">4.1 AAA e os conceitos</a></li><li class="l2"><a href="#4-2-fatores-de-autenticacao">4.2 Fatores de autenticação</a></li><li class="l3"><a href="#boas-praticas-de-senha">Boas práticas de senha</a></li><li class="l2"><a href="#4-3-modelos-de-controle-de-acesso">4.3 Modelos de controle de acesso</a></li><li class="l2"><a href="#4-4-gestao-de-identidade-e-acesso-iam">4.4 Gestão de identidade e acesso (IAM)</a></li><li class="l2"><a href="#4-5-protocolos-de-autenticacao-e-autorizacao">4.5 Protocolos de autenticação e autorização</a></li><li class="l3"><a href="#kerberos">Kerberos</a></li><li class="l3"><a href="#ldap-e-active-directory">LDAP e Active Directory</a></li><li class="l3"><a href="#saml-2-0">SAML 2.0</a></li><li class="l3"><a href="#oauth-2-0-autorizacao">OAuth 2.0 (autorização)</a></li><li class="l3"><a href="#openid-connect-oidc">OpenID Connect (OIDC)</a></li><li class="l3"><a href="#jwt-json-web-token">JWT (JSON Web Token)</a></li><li class="l3"><a href="#comparativo">Comparativo</a></li><li class="l2"><a href="#4-6-como-isso-cai-em-prova">4.6 Como isso cai em prova</a></li><li class="l2"><a href="#5-1-firewall">5.1 Firewall</a></li><li class="l2"><a href="#5-2-dmz-e-segmentacao">5.2 DMZ e segmentação</a></li><li class="l2"><a href="#5-3-ids-e-ips">5.3 IDS e IPS</a></li><li class="l2"><a href="#5-4-vpn">5.4 VPN</a></li><li class="l2"><a href="#5-5-proxy-e-outras-tecnologias">5.5 Proxy e outras tecnologias</a></li><li class="l2"><a href="#5-6-seguranca-em-wi-fi">5.6 Segurança em Wi-Fi</a></li><li class="l2"><a href="#5-7-zero-trust">5.7 Zero Trust</a></li><li class="l2"><a href="#5-8-como-isso-cai-em-prova">5.8 Como isso cai em prova</a></li><li class="l2"><a href="#6-1-ciclo-de-desenvolvimento-seguro-ssdlc">6.1 Ciclo de desenvolvimento seguro (SSDLC)</a></li><li class="l3"><a href="#stride-modelagem-de-ameacas">STRIDE (modelagem de ameaças)</a></li><li class="l2"><a href="#6-2-praticas-de-codificacao-segura">6.2 Práticas de codificação segura</a></li><li class="l2"><a href="#6-3-testes-de-seguranca">6.3 Testes de segurança</a></li><li class="l2"><a href="#6-4-gestao-de-vulnerabilidades-e-patches">6.4 Gestão de vulnerabilidades e patches</a></li><li class="l2"><a href="#6-5-gestao-de-logs-e-auditoria">6.5 Gestão de logs e auditoria</a></li><li class="l2"><a href="#6-6-computacao-forense">6.6 Computação forense</a></li><li class="l2"><a href="#6-7-como-isso-cai-em-prova">6.7 Como isso cai em prova</a></li><li class="l2"><a href="#7-1-familia-iso-iec-27000">7.1 Família ISO/IEC 27000</a></li><li class="l3"><a href="#sgsi-e-o-ciclo-pdca">SGSI e o ciclo PDCA</a></li><li class="l3"><a href="#politica-de-seguranca-da-informacao-psi">Política de segurança da informação (PSI)</a></li><li class="l3"><a href="#classificacao-da-informacao">Classificação da informação</a></li><li class="l2"><a href="#7-2-gestao-de-continuidade-de-negocios-gcn">7.2 Gestão de continuidade de negócios (GCN)</a></li><li class="l3"><a href="#sites-de-contingencia">Sites de contingência</a></li><li class="l3"><a href="#backup">Backup</a></li><li class="l3"><a href="#raid-disponibilidade-de-disco-nao-substitui-backup">RAID (disponibilidade de disco, não substitui backup)</a></li><li class="l2"><a href="#7-3-gestao-de-incidentes-de-seguranca">7.3 Gestão de incidentes de segurança</a></li><li class="l2"><a href="#7-4-nist-cybersecurity-framework-csf">7.4 NIST Cybersecurity Framework (CSF)</a></li><li class="l2"><a href="#7-5-seguranca-fisica-e-do-ambiente">7.5 Segurança física e do ambiente</a></li><li class="l2"><a href="#7-6-seguranca-no-contexto-governamental-brasileiro">7.6 Segurança no contexto governamental brasileiro</a></li><li class="l2"><a href="#7-7-como-isso-cai-em-prova">7.7 Como isso cai em prova</a></li></ol></details><article id="art"><h1 id="1-fundamentos-da-seguranca-da-informacao">1. Fundamentos da segurança da informação</h1>
+<h2 id="1-1-o-que-e">1.1 O que é</h2>
+<p><strong>Segurança da informação</strong> é a proteção da informação (em qualquer forma: digital, papel, falada) contra <strong>acesso indevido, alteração, perda ou indisponibilidade</strong>, garantindo a continuidade do negócio e reduzindo riscos.</p>
+<p>Diferença de termos parecidos:</p>
+<ul>
+<li><strong>Segurança da informação</strong>: protege a <strong>informação</strong> em qualquer meio.</li>
+<li><strong>Segurança cibernética (cibersegurança)</strong>: protege o <strong>ambiente digital</strong> (sistemas, redes, dados digitais).</li>
+<li><strong>Segurança de TI / de redes</strong>: protege a infraestrutura tecnológica.</li>
+</ul>
+<h2 id="1-2-triade-cid-cia">1.2 Tríade CID (CIA)</h2>
+<p>Os três pilares fundamentais:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Pilar</th>
+<th>Significa</th>
+<th>Quebra de exemplo</th>
+<th>Como protege</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Confidencialidade</strong></td>
+<td>Só quem <strong>tem autorização</strong> acessa</td>
+<td>Vazamento de dados de clientes</td>
+<td>Criptografia, controle de acesso, classificação</td>
+</tr>
+<tr>
+<td><strong>Integridade</strong></td>
+<td>A informação <strong>não é alterada indevidamente</strong> (fica exata e completa)</td>
+<td>Alguém altera um valor no banco</td>
+<td><strong>Hash</strong>, assinatura digital, controle de versão, logs</td>
+</tr>
+<tr>
+<td><strong>Disponibilidade</strong></td>
+<td>A informação está <strong>acessível quando necessária</strong></td>
+<td>Ataque DDoS derruba o site</td>
+<td>Redundância, backup, balanceamento, plano de continuidade</td>
+</tr>
+</tbody></table></div>
+<h3 id="propriedades-adicionais">Propriedades adicionais</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Propriedade</th>
+<th>Significa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Autenticidade</strong></td>
+<td>Garante que <strong>a origem é quem diz ser</strong> e que a informação é genuína</td>
+</tr>
+<tr>
+<td><strong>Não repúdio (irretratabilidade)</strong></td>
+<td>O autor <strong>não pode negar</strong> ter feito a ação. Obtido com <strong>assinatura digital</strong> e <strong>logs</strong> protegidos</td>
+</tr>
+<tr>
+<td><strong>Legalidade</strong></td>
+<td>Conformidade com leis</td>
+</tr>
+<tr>
+<td><strong>Privacidade</strong></td>
+<td>Proteção dos dados pessoais</td>
+</tr>
+</tbody></table></div>
+<p>Pegadinha clássica: <strong>hash garante integridade, não confidencialidade</strong>. <strong>Criptografia garante confidencialidade</strong>. <strong>Assinatura digital</strong> garante <strong>integridade, autenticidade e não repúdio</strong>.</p>
+<h2 id="1-3-conceitos-de-risco">1.3 Conceitos de risco</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>Definição</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Ativo</strong></td>
+<td>Qualquer coisa que tem <strong>valor</strong> para a organização</td>
+<td>Servidor, banco de dados, pessoas, reputação</td>
+</tr>
+<tr>
+<td><strong>Ameaça</strong></td>
+<td><strong>Causa potencial</strong> de um incidente indesejado</td>
+<td>Hacker, incêndio, funcionário mal-intencionado</td>
+</tr>
+<tr>
+<td><strong>Vulnerabilidade</strong></td>
+<td><strong>Fraqueza</strong> que pode ser explorada por uma ameaça</td>
+<td>Sistema sem atualização, senha fraca</td>
+</tr>
+<tr>
+<td><strong>Ataque</strong></td>
+<td>Tentativa de <strong>explorar</strong> uma vulnerabilidade</td>
+<td>Injeção de SQL</td>
+</tr>
+<tr>
+<td><strong>Evento</strong></td>
+<td>Ocorrência identificada</td>
+<td>Tentativa de login</td>
+</tr>
+<tr>
+<td><strong>Incidente</strong></td>
+<td>Evento que <strong>compromete</strong> a segurança</td>
+<td>Vazamento de dados</td>
+</tr>
+<tr>
+<td><strong>Impacto</strong></td>
+<td><strong>Consequência</strong> de um incidente</td>
+<td>Perda de R$ 1 milhão</td>
+</tr>
+<tr>
+<td><strong>Probabilidade</strong></td>
+<td>Chance de ocorrer</td>
+<td>20% ao ano</td>
+</tr>
+<tr>
+<td><strong>Risco</strong></td>
+<td><strong>Combinação</strong> de probabilidade e impacto</td>
+<td><code>Risco = Ameaça x Vulnerabilidade x Impacto</code> (ou probabilidade x impacto)</td>
+</tr>
+<tr>
+<td><strong>Controle (contramedida)</strong></td>
+<td>Medida que <strong>trata</strong> o risco</td>
+<td>Firewall, backup, treinamento</td>
+</tr>
+<tr>
+<td><strong>Risco residual</strong></td>
+<td>O que <strong>sobra</strong> depois dos controles</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p>Uma ameaça <strong>só gera risco se houver vulnerabilidade</strong>. Sem vulnerabilidade, a ameaça não encontra caminho.</p>
+<h3 id="tratamento-do-risco-4-opcoes">Tratamento do risco (4 opções)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Opção</th>
+<th>O que faz</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Mitigar (reduzir)</strong></td>
+<td>Aplica controles para diminuir probabilidade ou impacto</td>
+<td>Instalar antivírus e firewall</td>
+</tr>
+<tr>
+<td><strong>Evitar</strong></td>
+<td><strong>Elimina a atividade</strong> que gera o risco</td>
+<td>Deixar de armazenar o CVV do cartão</td>
+</tr>
+<tr>
+<td><strong>Transferir (compartilhar)</strong></td>
+<td>Passa para terceiros</td>
+<td>Contratar <strong>seguro</strong>, terceirizar</td>
+</tr>
+<tr>
+<td><strong>Aceitar (reter)</strong></td>
+<td><strong>Decide conviver</strong> com o risco (consciente, com aprovação)</td>
+<td>Risco baixo e custo alto de tratar</td>
+</tr>
+</tbody></table></div>
+<p><strong>Análise qualitativa</strong> (alto, médio, baixo, matriz de risco) x <strong>quantitativa</strong> (valores):</p>
+<pre><code>ALE (perda anual esperada) = SLE (perda por ocorrência) x ARO (taxa anual de ocorrência)
+SLE = valor do ativo x fator de exposição
+</code></pre>
+<p>Exemplo: servidor de R$ 100.000, fator de exposição 40%, ocorre 1 vez a cada 4 anos (ARO = 0,25).</p>
+<pre><code>SLE = 100.000 x 0,40 = R$ 40.000
+ALE = 40.000 x 0,25 = R$ 10.000 por ano
+</code></pre>
+<p>Se um controle custa <strong>menos</strong> de R$ 10.000 por ano e elimina o risco, vale a pena.</p>
+<h2 id="1-4-principios-de-projeto-seguro">1.4 Princípios de projeto seguro</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Princípio</th>
+<th>Significa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Menor privilégio</strong></td>
+<td>Dar <strong>só o acesso necessário</strong> para a tarefa</td>
+</tr>
+<tr>
+<td><strong>Defesa em profundidade</strong></td>
+<td><strong>Várias camadas</strong> de controles (se uma falha, outra segura)</td>
+</tr>
+<tr>
+<td><strong>Segregação de funções</strong></td>
+<td>Nenhuma pessoa controla <strong>todas as etapas</strong> de um processo crítico (quem aprova não paga)</td>
+</tr>
+<tr>
+<td><strong>Need to know</strong> (necessidade de saber)</td>
+<td>Acessa só o que precisa para trabalhar</td>
+</tr>
+<tr>
+<td><strong>Falha segura (fail-safe/secure)</strong></td>
+<td>Em falha, o sistema vai para um estado <strong>seguro</strong></td>
+</tr>
+<tr>
+<td><strong>Padrão seguro (secure by default)</strong></td>
+<td>A configuração inicial já é a mais segura</td>
+</tr>
+<tr>
+<td><strong>Mediação completa</strong></td>
+<td><strong>Toda</strong> requisição de acesso é verificada</td>
+</tr>
+<tr>
+<td><strong>Mínimo mecanismo / simplicidade</strong></td>
+<td>Menos complexidade, menos falhas</td>
+</tr>
+<tr>
+<td><strong>Segurança por obscuridade não basta</strong></td>
+<td>Esconder o funcionamento <strong>não é</strong> proteção (<strong>Princípio de Kerckhoffs</strong>: a segurança deve depender <strong>só da chave</strong>, não do segredo do algoritmo)</td>
+</tr>
+<tr>
+<td><strong>Zero Trust</strong></td>
+<td><strong>&quot;Nunca confie, sempre verifique&quot;</strong></td>
+</tr>
+</tbody></table></div>
+<h2 id="1-5-como-isso-cai-em-prova">1.5 Como isso cai em prova</h2>
+<ul>
+<li>CID: confidencialidade, integridade, disponibilidade. Autenticidade e não repúdio.</li>
+<li>Ameaça x vulnerabilidade x risco.</li>
+<li>Tratamento: mitigar, evitar, transferir, aceitar.</li>
+<li>Menor privilégio, defesa em profundidade, segregação de funções.</li>
+</ul>
+<hr>
+<h1 id="2-ameacas-e-ataques">2. Ameaças e ataques</h1>
+<h2 id="2-1-malware-codigo-malicioso">2.1 Malware (código malicioso)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>O que é</th>
+<th>Característica-chave</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Vírus</strong></td>
+<td>Anexa-se a um <strong>programa/arquivo hospedeiro</strong></td>
+<td><strong>Precisa de ação do usuário</strong> (executar o arquivo) para se propagar</td>
+</tr>
+<tr>
+<td><strong>Worm (verme)</strong></td>
+<td>Programa <strong>independente</strong> que <strong>se replica sozinho</strong> pela rede</td>
+<td><strong>Não precisa de hospedeiro nem de ação do usuário</strong>; consome banda e recursos</td>
+</tr>
+<tr>
+<td><strong>Cavalo de Troia (Trojan)</strong></td>
+<td>Parece <strong>legítimo</strong>, mas executa ação maliciosa</td>
+<td><strong>Não se replica</strong> sozinho</td>
+</tr>
+<tr>
+<td><strong>Backdoor</strong></td>
+<td><strong>Porta dos fundos</strong> para acesso remoto futuro</td>
+<td>Pode ser instalado por outro malware</td>
+</tr>
+<tr>
+<td><strong>Rootkit</strong></td>
+<td>Esconde a <strong>presença</strong> do invasor (processos, arquivos) e mantém privilégios altos</td>
+<td>Difícil de detectar</td>
+</tr>
+<tr>
+<td><strong>Spyware</strong></td>
+<td><strong>Espiona</strong> a atividade do usuário</td>
+<td>Keylogger, screenlogger</td>
+</tr>
+<tr>
+<td><strong>Keylogger</strong></td>
+<td>Registra as <strong>teclas</strong> digitadas</td>
+<td>Rouba senhas</td>
+</tr>
+<tr>
+<td><strong>Adware</strong></td>
+<td>Exibe <strong>propaganda</strong> indesejada</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Ransomware</strong></td>
+<td><strong>Cifra os dados</strong> e exige <strong>resgate</strong></td>
+<td>Backup offline é a melhor defesa</td>
+</tr>
+<tr>
+<td><strong>Botnet / bot</strong></td>
+<td>Máquinas infectadas controladas remotamente (<strong>zumbis</strong>), por um servidor <strong>C&amp;C</strong></td>
+<td>Usadas em DDoS e spam</td>
+</tr>
+<tr>
+<td><strong>RAT</strong></td>
+<td>Trojan de <strong>acesso remoto</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Cryptojacking</strong></td>
+<td>Usa seus recursos para <strong>minerar criptomoeda</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Fileless</strong></td>
+<td>Roda <strong>só na memória</strong></td>
+<td>Evita antivírus</td>
+</tr>
+<tr>
+<td><strong>Bomba lógica</strong></td>
+<td>Dispara com uma <strong>condição</strong> (data, evento)</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Scareware</strong></td>
+<td>Falso alerta para você comprar algo</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p>Pegadinha: <strong>vírus</strong> precisa de hospedeiro e ação do usuário. <strong>Worm</strong> se propaga sozinho. <strong>Trojan</strong> não se replica.</p>
+<h3 id="ransomware-tipos">Ransomware: tipos</h3>
+<ul>
+<li><strong>Crypto</strong>: cifra arquivos.</li>
+<li><strong>Locker</strong>: bloqueia o acesso ao sistema.</li>
+<li><strong>Dupla extorsão</strong>: além de cifrar, <strong>vaza</strong> os dados e ameaça publicar.</li>
+<li>Defesa: <strong>backup 3-2-1 com cópia offline/imutável</strong>, segmentação, patches, MFA, treinamento. <strong>Pagar o resgate não garante</strong> a recuperação.</li>
+</ul>
+<h2 id="2-2-engenharia-social">2.2 Engenharia social</h2>
+<p>Explora o <strong>fator humano</strong>, enganando pessoas para obter acesso ou informação. <strong>A pessoa costuma ser o elo mais fraco.</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Técnica</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Phishing</strong></td>
+<td>E-mail/mensagem <strong>falsa</strong> que imita uma instituição para roubar dados, em <strong>massa</strong></td>
+</tr>
+<tr>
+<td><strong>Spear phishing</strong></td>
+<td>Phishing <strong>direcionado</strong> a uma pessoa/organização específica, personalizado</td>
+</tr>
+<tr>
+<td><strong>Whaling</strong></td>
+<td>Spear phishing contra <strong>executivos</strong> (&quot;baleias&quot;)</td>
+</tr>
+<tr>
+<td><strong>Vishing</strong></td>
+<td>Phishing por <strong>voz</strong> (ligação)</td>
+</tr>
+<tr>
+<td><strong>Smishing</strong></td>
+<td>Phishing por <strong>SMS</strong></td>
+</tr>
+<tr>
+<td><strong>Pharming</strong></td>
+<td>Redireciona o usuário a um site falso <strong>mesmo digitando o endereço certo</strong>, por <strong>envenenamento de DNS</strong> (DNS poisoning) ou alteração do hosts</td>
+</tr>
+<tr>
+<td><strong>Pretexting</strong></td>
+<td>Inventa um <strong>pretexto</strong> (história) para obter informação</td>
+</tr>
+<tr>
+<td><strong>Baiting</strong></td>
+<td><strong>Isca</strong> (pendrive &quot;esquecido&quot; com malware)</td>
+</tr>
+<tr>
+<td><strong>Tailgating / Piggybacking</strong></td>
+<td><strong>Entrar junto</strong> com alguém autorizado em área restrita</td>
+</tr>
+<tr>
+<td><strong>Shoulder surfing</strong></td>
+<td>Olhar por cima do ombro</td>
+</tr>
+<tr>
+<td><strong>Dumpster diving</strong></td>
+<td>Vasculhar o <strong>lixo</strong></td>
+</tr>
+<tr>
+<td><strong>Quid pro quo</strong></td>
+<td>Oferece um <strong>benefício</strong> em troca de informação</td>
+</tr>
+<tr>
+<td><strong>Business Email Compromise (BEC)</strong></td>
+<td>Fraude por e-mail se passando por chefe/fornecedor para desviar pagamentos</td>
+</tr>
+<tr>
+<td><strong>Deepfake</strong></td>
+<td>Áudio/vídeo falsos gerados por IA</td>
+</tr>
+</tbody></table></div>
+<h2 id="2-3-ataques-a-redes-e-disponibilidade">2.3 Ataques a redes e disponibilidade</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ataque</th>
+<th>Como funciona</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>DoS</strong> (Denial of Service)</td>
+<td><strong>Uma origem</strong> sobrecarrega o alvo para torná-lo indisponível</td>
+</tr>
+<tr>
+<td><strong>DDoS</strong> (Distributed DoS)</td>
+<td><strong>Muitas origens</strong> (botnet) atacam juntas</td>
+</tr>
+<tr>
+<td><strong>SYN Flood</strong></td>
+<td>Envia muitos <strong>SYN</strong> (início do handshake TCP) sem completar, <strong>esgotando</strong> as conexões do servidor</td>
+</tr>
+<tr>
+<td><strong>Amplificação / reflexão</strong> (DNS, NTP)</td>
+<td>Envia pequenas requisições com <strong>IP de origem falsificado (spoofing)</strong>, o servidor responde com algo <strong>muito maior</strong> para a vítima</td>
+</tr>
+<tr>
+<td><strong>Ping of Death / Smurf</strong></td>
+<td>Pacotes ICMP anormais / broadcast</td>
+</tr>
+<tr>
+<td><strong>Slowloris</strong></td>
+<td>Mantém conexões HTTP abertas lentamente</td>
+</tr>
+<tr>
+<td><strong>Man-in-the-Middle (MITM)</strong></td>
+<td>O atacante se <strong>coloca no meio</strong> da comunicação, lendo/alterando</td>
+</tr>
+<tr>
+<td><strong>ARP spoofing / poisoning</strong></td>
+<td>Falsifica respostas ARP para <strong>interceptar</strong> tráfego na rede local</td>
+</tr>
+<tr>
+<td><strong>DNS spoofing / cache poisoning</strong></td>
+<td>Falsifica respostas DNS</td>
+</tr>
+<tr>
+<td><strong>IP spoofing</strong></td>
+<td>Falsifica o <strong>endereço IP de origem</strong></td>
+</tr>
+<tr>
+<td><strong>Sniffing</strong></td>
+<td><strong>Captura</strong> pacotes na rede (Wireshark)</td>
+</tr>
+<tr>
+<td><strong>Port scanning</strong></td>
+<td>Mapeia <strong>portas abertas</strong> (Nmap)</td>
+</tr>
+<tr>
+<td><strong>Replay</strong></td>
+<td><strong>Reenvia</strong> uma mensagem legítima capturada</td>
+</tr>
+<tr>
+<td><strong>Brute force</strong></td>
+<td>Testa <strong>todas as combinações</strong> de senha</td>
+</tr>
+<tr>
+<td><strong>Dictionary attack</strong></td>
+<td>Testa <strong>palavras de uma lista</strong></td>
+</tr>
+<tr>
+<td><strong>Credential stuffing</strong></td>
+<td>Usa <strong>credenciais vazadas</strong> de outro site</td>
+</tr>
+<tr>
+<td><strong>Password spraying</strong></td>
+<td><strong>Poucas senhas comuns</strong> contra <strong>muitas contas</strong> (evita bloqueio)</td>
+</tr>
+<tr>
+<td><strong>Rainbow table</strong></td>
+<td>Tabelas <strong>pré-calculadas</strong> de hashes (defesa: <strong>salt</strong>)</td>
+</tr>
+<tr>
+<td><strong>Evil twin / rogue AP</strong></td>
+<td>Ponto de acesso Wi-Fi <strong>falso</strong></td>
+</tr>
+<tr>
+<td><strong>SSL stripping</strong></td>
+<td>Rebaixa HTTPS para HTTP</td>
+</tr>
+<tr>
+<td><strong>APT</strong> (Advanced Persistent Threat)</td>
+<td>Ataque <strong>sofisticado, prolongado e furtivo</strong>, em geral patrocinado por Estados ou grupos organizados</td>
+</tr>
+<tr>
+<td><strong>Zero-day</strong></td>
+<td>Exploração de falha <strong>desconhecida do fabricante</strong> (sem correção)</td>
+</tr>
+<tr>
+<td><strong>Supply chain</strong></td>
+<td>Ataque via <strong>fornecedor/dependência</strong> (SolarWinds, Log4Shell)</td>
+</tr>
+</tbody></table></div>
+<h2 id="2-4-ataques-a-aplicacoes-web">2.4 Ataques a aplicações web</h2>
+<h3 id="injecao-de-sql-sql-injection">Injeção de SQL (SQL Injection)</h3>
+<p>A entrada do usuário é <strong>concatenada</strong> em uma consulta, permitindo ao atacante <strong>alterar o SQL</strong>.</p>
+<pre><code class="language-java">// VULNERÁVEL: concatenação
+String sql = &quot;SELECT * FROM usuario WHERE login = &#39;&quot; + login + &quot;&#39; AND senha = &#39;&quot; + senha + &quot;&#39;&quot;;
+</code></pre>
+<p>Se o atacante digita no campo de login: <code>&#39; OR &#39;1&#39;=&#39;1&#39; --</code></p>
+<pre><code class="language-sql">SELECT * FROM usuario WHERE login = &#39;&#39; OR &#39;1&#39;=&#39;1&#39; --&#39; AND senha = &#39;...&#39;
+-- &#39;1&#39;=&#39;1&#39; é sempre verdadeiro; o -- comenta o resto: entra sem senha
+</code></pre>
+<p><strong>Defesa</strong>: <strong>consultas parametrizadas (PreparedStatement)</strong>, ORM com parâmetros, validação de entrada, <strong>menor privilégio</strong> na conta do banco, WAF.</p>
+<pre><code class="language-java">// SEGURO: parâmetros separados do código SQL
+PreparedStatement ps = conn.prepareStatement(
+    &quot;SELECT * FROM usuario WHERE login = ? AND senha = ?&quot;);
+ps.setString(1, login);
+ps.setString(2, senhaHash);
+</code></pre>
+<p>O valor do parâmetro <strong>nunca é interpretado como SQL</strong>.</p>
+<h3 id="xss-cross-site-scripting">XSS (Cross-Site Scripting)</h3>
+<p>O atacante <strong>injeta JavaScript</strong> que roda no <strong>navegador da vítima</strong>, no contexto do site confiável (rouba cookies/sessão, redireciona, altera a página).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Como</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Refletido</strong></td>
+<td>O script vem <strong>na requisição</strong> (link malicioso) e é &quot;refletido&quot; na resposta</td>
+</tr>
+<tr>
+<td><strong>Armazenado (persistente)</strong></td>
+<td>O script é <strong>gravado</strong> no servidor (comentário, perfil) e atinge <strong>todos</strong> que visualizam</td>
+</tr>
+<tr>
+<td><strong>Baseado em DOM</strong></td>
+<td>A falha está no <strong>JavaScript do cliente</strong> que manipula o DOM</td>
+</tr>
+</tbody></table></div>
+<p><strong>Defesa</strong>: <strong>escapar/codificar a saída</strong> conforme o contexto (HTML, atributo, JS), validar entrada, <strong>Content Security Policy (CSP)</strong>, cookies <strong>HttpOnly</strong> (JavaScript não lê), frameworks que escapam por padrão.</p>
+<h3 id="csrf-cross-site-request-forgery">CSRF (Cross-Site Request Forgery)</h3>
+<p>Faz o <strong>navegador da vítima, já autenticada</strong>, <strong>enviar uma requisição indesejada</strong> ao site (o navegador envia os cookies sozinho).</p>
+<p>Exemplo: a vítima está logada no banco e abre outra página com <code>&lt;img src=&quot;https://banco.com/transferir?para=atacante&amp;valor=1000&quot;&gt;</code>.</p>
+<p><strong>Defesa</strong>: <strong>token anti-CSRF</strong> (imprevisível, por sessão), cookie <strong>SameSite</strong>, conferir <code>Origin</code>/<code>Referer</code>, reautenticação em ações críticas.</p>
+<p><strong>XSS x CSRF</strong>: XSS explora a <strong>confiança do usuário no site</strong>. CSRF explora a <strong>confiança do site no navegador do usuário</strong>.</p>
+<h3 id="outros-ataques-web">Outros ataques web</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ataque</th>
+<th>Descrição</th>
+<th>Defesa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Path traversal</strong> (<code>../../etc/passwd</code>)</td>
+<td>Acessa arquivos fora do diretório permitido</td>
+<td>Validar caminhos, lista de permissão</td>
+</tr>
+<tr>
+<td><strong>Command injection</strong></td>
+<td>Executa <strong>comandos do SO</strong> via entrada</td>
+<td>Evitar chamar o shell, validar</td>
+</tr>
+<tr>
+<td><strong>SSRF</strong></td>
+<td>Faz o <strong>servidor</strong> requisitar URLs internas</td>
+<td>Lista de destinos permitidos, bloquear IPs internos</td>
+</tr>
+<tr>
+<td><strong>XXE</strong></td>
+<td>Entidades externas em XML</td>
+<td>Desativar entidades externas</td>
+</tr>
+<tr>
+<td><strong>Insecure deserialization</strong></td>
+<td>Desserializa dados não confiáveis</td>
+<td>Evitar, validar</td>
+</tr>
+<tr>
+<td><strong>Session hijacking / fixation</strong></td>
+<td>Roubo ou fixação do identificador de sessão</td>
+<td>Regenerar o ID no login, cookie seguro</td>
+</tr>
+<tr>
+<td><strong>Clickjacking</strong></td>
+<td>Engana o usuário para clicar em algo oculto (iframe invisível)</td>
+<td><code>X-Frame-Options</code>, CSP <code>frame-ancestors</code></td>
+</tr>
+<tr>
+<td><strong>IDOR / BOLA</strong></td>
+<td>Acessar objeto de outro usuário <strong>trocando o ID</strong> na URL</td>
+<td><strong>Verificar a autorização</strong> em cada objeto</td>
+</tr>
+<tr>
+<td><strong>Open redirect</strong></td>
+<td>Redireciona para URL do atacante</td>
+<td>Validar destino</td>
+</tr>
+<tr>
+<td><strong>Directory listing</strong>, <strong>CORS mal configurado</strong></td>
+<td>Má configuração</td>
+<td>Revisar</td>
+</tr>
+</tbody></table></div>
+<h2 id="2-5-owasp-top-10-2021-aplicacoes-web">2.5 OWASP Top 10 (2021, aplicações web)</h2>
+<p>O <strong>OWASP</strong> (Open Web Application Security Project) é uma comunidade aberta que publica guias de segurança. Os 10 maiores riscos (versão 2021):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Categoria</th>
+<th>Em uma frase</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>A01</strong></td>
+<td><strong>Broken Access Control</strong> (Controle de acesso quebrado)</td>
+<td>Usuário faz o que <strong>não deveria</strong> (IDOR, escalação de privilégio)</td>
+</tr>
+<tr>
+<td><strong>A02</strong></td>
+<td><strong>Cryptographic Failures</strong> (Falhas criptográficas)</td>
+<td>Dados sensíveis expostos por criptografia fraca ou ausente</td>
+</tr>
+<tr>
+<td><strong>A03</strong></td>
+<td><strong>Injection</strong> (Injeção)</td>
+<td>SQL, comando, <strong>XSS</strong> (incluído aqui em 2021)</td>
+</tr>
+<tr>
+<td><strong>A04</strong></td>
+<td><strong>Insecure Design</strong> (Design inseguro)</td>
+<td>Falha de <strong>projeto</strong>, falta de modelagem de ameaças</td>
+</tr>
+<tr>
+<td><strong>A05</strong></td>
+<td><strong>Security Misconfiguration</strong></td>
+<td>Configuração padrão, serviços desnecessários, mensagens de erro detalhadas</td>
+</tr>
+<tr>
+<td><strong>A06</strong></td>
+<td><strong>Vulnerable and Outdated Components</strong></td>
+<td>Bibliotecas <strong>desatualizadas/vulneráveis</strong></td>
+</tr>
+<tr>
+<td><strong>A07</strong></td>
+<td><strong>Identification and Authentication Failures</strong></td>
+<td>Senhas fracas, sessão mal gerida</td>
+</tr>
+<tr>
+<td><strong>A08</strong></td>
+<td><strong>Software and Data Integrity Failures</strong></td>
+<td>Atualizações sem verificação, CI/CD inseguro, desserialização</td>
+</tr>
+<tr>
+<td><strong>A09</strong></td>
+<td><strong>Security Logging and Monitoring Failures</strong></td>
+<td>Sem logs/alertas, ataque passa despercebido</td>
+</tr>
+<tr>
+<td><strong>A10</strong></td>
+<td><strong>Server-Side Request Forgery (SSRF)</strong></td>
+<td>O servidor é induzido a requisitar recursos internos</td>
+</tr>
+</tbody></table></div>
+<p>Há uma versão mais nova (2025) e o <strong>OWASP Top 10 de APIs</strong> (BOLA, autenticação quebrada, exposição excessiva de dados...). Para a prova, o mais cobrado é o de 2021 acima, mas <strong>confira se a banca cita outra versão</strong>.</p>
+<h2 id="2-6-como-isso-cai-em-prova">2.6 Como isso cai em prova</h2>
+<ul>
+<li>Vírus (precisa de hospedeiro) x worm (se replica sozinho) x trojan (não se replica).</li>
+<li>Phishing x spear phishing x pharming (DNS) x whaling.</li>
+<li>DoS (uma origem) x DDoS (várias).</li>
+<li>SQLi: use <code>PreparedStatement</code>. XSS: escape de saída. CSRF: token anti-CSRF.</li>
+<li>OWASP Top 10 2021: A01 Broken Access Control.</li>
+</ul>
+<hr>
+<h1 id="3-criptografia">3. Criptografia</h1>
+<h2 id="3-1-terminologia">3.1 Terminologia</h2>
+<ul>
+<li><strong>Texto claro (plaintext)</strong>: informação legível.</li>
+<li><strong>Texto cifrado (ciphertext)</strong>: informação ilegível.</li>
+<li><strong>Cifrar (encriptar)</strong>: claro para cifrado, usando um <strong>algoritmo</strong> e uma <strong>chave</strong>.</li>
+<li><strong>Decifrar</strong>: cifrado para claro, com a chave correta.</li>
+<li><strong>Criptoanálise</strong>: tentar quebrar a cifra sem a chave.</li>
+<li><strong>Princípio de Kerckhoffs</strong>: a segurança deve residir <strong>na chave</strong>, não no sigilo do algoritmo. <strong>Algoritmos públicos e bem estudados</strong> são mais seguros.</li>
+</ul>
+<h2 id="3-2-criptografia-simetrica-chave-secreta">3.2 Criptografia simétrica (chave secreta)</h2>
+<p><strong>A mesma chave</strong> cifra e decifra.</p>
+<pre><code>Texto claro --[ chave K ]--&gt; Cifrado --[ MESMA chave K ]--&gt; Texto claro
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Vantagens</th>
+<th>Desvantagens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Rápida</strong>, adequada a <strong>grandes volumes</strong></td>
+<td><strong>Distribuição da chave</strong>: como entregar a chave com segurança?</td>
+</tr>
+<tr>
+<td></td>
+<td>Número de chaves cresce: <code>n(n-1)/2</code> para n pessoas (10 pessoas, 45 chaves)</td>
+</tr>
+<tr>
+<td></td>
+<td>Não oferece não repúdio</td>
+</tr>
+</tbody></table></div>
+<p>Algoritmos:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Algoritmo</th>
+<th>Tamanho do bloco</th>
+<th>Chave</th>
+<th>Situação</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>DES</strong></td>
+<td>64 bits</td>
+<td>56 bits</td>
+<td><strong>Inseguro</strong> (quebrado por força bruta)</td>
+</tr>
+<tr>
+<td><strong>3DES</strong> (Triple DES)</td>
+<td>64 bits</td>
+<td>112/168 bits</td>
+<td>Obsoleto</td>
+</tr>
+<tr>
+<td><strong>AES</strong></td>
+<td><strong>128 bits</strong></td>
+<td><strong>128, 192 ou 256</strong></td>
+<td><strong>Padrão atual</strong> (substituiu o DES). Cifra de bloco</td>
+</tr>
+<tr>
+<td><strong>Blowfish / Twofish</strong></td>
+<td>64 / 128 bits</td>
+<td>até 448 / 256</td>
+<td>Alternativas</td>
+</tr>
+<tr>
+<td><strong>RC4</strong></td>
+<td>(cifra de fluxo)</td>
+<td>variável</td>
+<td><strong>Inseguro</strong>, abandonado</td>
+</tr>
+<tr>
+<td><strong>ChaCha20</strong></td>
+<td>(cifra de fluxo)</td>
+<td>256</td>
+<td>Moderno, rápido em dispositivos sem aceleração de AES</td>
+</tr>
+</tbody></table></div>
+<p><strong>Cifra de bloco</strong> (processa <strong>blocos fixos</strong>: AES, DES) x <strong>cifra de fluxo</strong> (processa <strong>bit/byte a bit/byte</strong>: RC4, ChaCha20).</p>
+<h3 id="modos-de-operacao-cifras-de-bloco">Modos de operação (cifras de bloco)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Modo</th>
+<th>Característica</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>ECB</strong></td>
+<td>Cada bloco é cifrado <strong>independentemente</strong>. <strong>Blocos iguais geram cifrados iguais</strong>, deixando padrões (o famoso &quot;pinguim&quot; visível). <strong>Inseguro, evite</strong></td>
+</tr>
+<tr>
+<td><strong>CBC</strong></td>
+<td>Cada bloco é <strong>combinado (XOR)</strong> com o cifrado <strong>anterior</strong>; usa <strong>IV</strong> (vetor de inicialização)</td>
+</tr>
+<tr>
+<td><strong>CTR</strong></td>
+<td>Transforma a cifra de bloco em de fluxo, usando um <strong>contador</strong></td>
+</tr>
+<tr>
+<td><strong>GCM</strong></td>
+<td>Estilo CTR <strong>com autenticação</strong> (cifra e garante <strong>integridade</strong>). <strong>Recomendado</strong> (AEAD)</td>
+</tr>
+</tbody></table></div>
+<p><strong>IV</strong> (vetor de inicialização): valor <strong>aleatório/único</strong> por mensagem, não precisa ser secreto, mas <strong>nunca deve se repetir</strong> com a mesma chave.</p>
+<p>Tamanho da chave: AES-128 já é considerado seguro. Chave maior = mais combinações (2^128 x 2^256).</p>
+<h2 id="3-3-criptografia-assimetrica-chave-publica">3.3 Criptografia assimétrica (chave pública)</h2>
+<p>Usa <strong>um par de chaves matematicamente relacionadas</strong>: <strong>pública</strong> (pode ser distribuída a todos) e <strong>privada</strong> (<strong>só o dono</strong> conhece).</p>
+<p>Regra de ouro: <strong>o que uma chave cifra, só a outra decifra.</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Objetivo</th>
+<th>Quem cifra</th>
+<th>Com qual chave</th>
+<th>Quem decifra</th>
+<th>Garante</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Confidencialidade</strong></td>
+<td>O <strong>remetente</strong></td>
+<td><strong>Chave PÚBLICA do destinatário</strong></td>
+<td>O destinatário, com a <strong>sua privada</strong></td>
+<td>Só o destinatário lê</td>
+</tr>
+<tr>
+<td><strong>Autenticidade / assinatura</strong></td>
+<td>O <strong>remetente</strong></td>
+<td><strong>Sua própria chave PRIVADA</strong></td>
+<td>Qualquer um, com a <strong>pública do remetente</strong></td>
+<td>Veio do remetente (não repúdio)</td>
+</tr>
+</tbody></table></div>
+<p>Exemplo: Ana quer mandar algo <strong>sigiloso</strong> ao Bruno: cifra com a <strong>pública do Bruno</strong>. Só o Bruno (com sua privada) lê. Ana quer <strong>provar</strong> que foi ela: <strong>assina</strong> com a <strong>privada da Ana</strong>; todos verificam com a pública dela.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Vantagens</th>
+<th>Desvantagens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Resolve a <strong>distribuição de chaves</strong> (a pública é livre)</td>
+<td><strong>Lenta</strong> (cerca de 1.000 vezes mais lenta que simétrica)</td>
+</tr>
+<tr>
+<td>Permite <strong>assinatura digital</strong> e <strong>não repúdio</strong></td>
+<td>Chaves <strong>maiores</strong></td>
+</tr>
+</tbody></table></div>
+<p>Algoritmos:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Algoritmo</th>
+<th>Base matemática</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>RSA</strong></td>
+<td><strong>Fatoração</strong> de números grandes</td>
+<td>Cifrar, assinar (chaves de 2048 bits ou mais)</td>
+</tr>
+<tr>
+<td><strong>ECC / ECDSA / ECDH</strong></td>
+<td><strong>Curvas elípticas</strong></td>
+<td>Mesma segurança com <strong>chaves menores</strong> (256 bits de ECC ≈ 3072 de RSA)</td>
+</tr>
+<tr>
+<td><strong>Diffie-Hellman (DH/ECDH)</strong></td>
+<td><strong>Logaritmo discreto</strong></td>
+<td><strong>Acordo de chave</strong> (duas partes constroem um segredo comum <strong>sem enviá-lo</strong>)</td>
+</tr>
+<tr>
+<td><strong>DSA</strong></td>
+<td>Logaritmo discreto</td>
+<td>Só <strong>assinatura</strong></td>
+</tr>
+<tr>
+<td><strong>ElGamal</strong></td>
+<td>Logaritmo discreto</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<h3 id="criptografia-hibrida-o-que-se-usa-de-verdade">Criptografia híbrida (o que se usa de verdade)</h3>
+<p>Combina o melhor dos dois mundos: usa <strong>assimétrica</strong> para trocar com segurança uma <strong>chave de sessão simétrica</strong>, e depois usa a <strong>simétrica</strong> (rápida) para os dados. É assim que o <strong>TLS</strong> funciona.</p>
+<pre><code>1) Gera uma chave de sessão simétrica (aleatória)
+2) Cifra a MENSAGEM com a chave de sessão (AES, rápido)
+3) Cifra a CHAVE DE SESSÃO com a chave PÚBLICA do destinatário (RSA)
+4) Envia: mensagem cifrada + chave de sessão cifrada
+5) O destinatário decifra a chave de sessão com sua PRIVADA, e depois a mensagem
+</code></pre>
+<h2 id="3-4-funcoes-de-hash">3.4 Funções de hash</h2>
+<p>Transformam <strong>qualquer entrada</strong> em uma <strong>saída de tamanho fixo</strong> (resumo, <em>digest</em>).</p>
+<p>Propriedades:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Propriedade</th>
+<th>Significa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Determinística</strong></td>
+<td>A mesma entrada <strong>sempre</strong> gera o mesmo hash</td>
+</tr>
+<tr>
+<td><strong>Unidirecional (resistência à pré-imagem)</strong></td>
+<td>Dado o hash, é <strong>inviável</strong> descobrir a entrada</td>
+</tr>
+<tr>
+<td><strong>Efeito avalanche</strong></td>
+<td><strong>Mudar 1 bit</strong> na entrada muda <strong>drasticamente</strong> o hash</td>
+</tr>
+<tr>
+<td><strong>Resistência a colisões</strong></td>
+<td>É <strong>inviável</strong> achar <strong>duas entradas diferentes</strong> com o mesmo hash</td>
+</tr>
+<tr>
+<td><strong>Tamanho fixo</strong></td>
+<td>Entrada de 1 byte ou 1 GB gera hash do mesmo tamanho</td>
+</tr>
+<tr>
+<td><strong>Rápida</strong> de calcular</td>
+<td>(exceto as de senha, que são <strong>propositalmente lentas</strong>)</td>
+</tr>
+</tbody></table></div>
+<p>Exemplo (SHA-256 gera 256 bits = 64 caracteres hex):</p>
+<pre><code>&quot;oi&quot;  -&gt; 3d7f...(64 hex)
+&quot;Oi&quot;  -&gt; a1c9...(totalmente diferente)
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Algoritmo</th>
+<th>Saída</th>
+<th>Situação</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>MD5</strong></td>
+<td>128 bits</td>
+<td><strong>Quebrado</strong> (colisões). Não use para segurança</td>
+</tr>
+<tr>
+<td><strong>SHA-1</strong></td>
+<td>160 bits</td>
+<td><strong>Quebrado</strong> (colisões). Descontinuado</td>
+</tr>
+<tr>
+<td><strong>SHA-2</strong> (SHA-256, SHA-512)</td>
+<td>256 / 512 bits</td>
+<td><strong>Seguro, padrão</strong></td>
+</tr>
+<tr>
+<td><strong>SHA-3</strong> (Keccak)</td>
+<td>variável</td>
+<td>Seguro, alternativa</td>
+</tr>
+<tr>
+<td><strong>bcrypt / scrypt / Argon2 / PBKDF2</strong></td>
+<td></td>
+<td>Para <strong>senhas</strong> (lentos de propósito e com sal)</td>
+</tr>
+</tbody></table></div>
+<h3 id="usos-do-hash">Usos do hash</h3>
+<ol>
+<li><strong>Integridade</strong> de arquivos (baixou e conferiu o SHA-256).</li>
+<li><strong>Armazenar senhas</strong> (guarda o hash, não a senha).</li>
+<li><strong>Assinatura digital</strong> (assina-se o hash do documento).</li>
+<li><strong>Blockchain</strong>, <strong>deduplicação</strong>, identificadores.</li>
+</ol>
+<h3 id="senhas-sal-salt-e-pimenta-pepper">Senhas: sal (salt) e pimenta (pepper)</h3>
+<ul>
+<li><strong>Salt</strong>: valor <strong>aleatório e único por usuário</strong>, <strong>concatenado</strong> à senha <strong>antes</strong> do hash. Defende contra <strong>rainbow tables</strong> e faz <strong>senhas iguais gerarem hashes diferentes</strong>. O salt <strong>não é secreto</strong> (fica junto do hash).</li>
+<li><strong>Pepper</strong>: segredo <strong>global</strong>, guardado <strong>fora do banco</strong>.</li>
+<li>Use <strong>algoritmos lentos e adaptativos</strong> (<strong>bcrypt, Argon2, PBKDF2, scrypt</strong>), não SHA-256 puro, para dificultar a força bruta.</li>
+</ul>
+<pre><code class="language-java">// Spring Security: bcrypt já embute salt e fator de custo
+PasswordEncoder enc = new BCryptPasswordEncoder();
+String hash = enc.encode(&quot;minhaSenha&quot;);        // cada chamada gera um hash diferente
+boolean ok = enc.matches(&quot;minhaSenha&quot;, hash);  // true
+</code></pre>
+<h3 id="hmac-e-mac">HMAC e MAC</h3>
+<p><strong>HMAC</strong> = hash + <strong>chave secreta</strong>. Garante <strong>integridade e autenticidade</strong> (só quem tem a chave gera o valor correto). Diferente do hash puro, que qualquer um pode recalcular.</p>
+<h3 id="hash-x-criptografia">Hash x criptografia</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Hash</th>
+<th>Criptografia</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Reversível?</td>
+<td><strong>Não</strong></td>
+<td><strong>Sim</strong> (com a chave)</td>
+</tr>
+<tr>
+<td>Chave?</td>
+<td>Não (HMAC sim)</td>
+<td>Sim</td>
+</tr>
+<tr>
+<td>Saída</td>
+<td>Tamanho <strong>fixo</strong></td>
+<td>Proporcional à entrada</td>
+</tr>
+<tr>
+<td>Garante</td>
+<td><strong>Integridade</strong></td>
+<td><strong>Confidencialidade</strong></td>
+</tr>
+</tbody></table></div>
+<h2 id="3-5-assinatura-digital">3.5 Assinatura digital</h2>
+<p>Garante <strong>autenticidade, integridade e não repúdio</strong>.</p>
+<pre><code>ASSINAR (remetente):
+  1) Calcula o HASH do documento
+  2) Cifra o hash com a sua CHAVE PRIVADA  -&gt;  isso é a ASSINATURA
+  3) Envia: documento + assinatura (+ certificado)
+
+VERIFICAR (destinatário):
+  1) Calcula o HASH do documento recebido
+  2) Decifra a assinatura com a CHAVE PÚBLICA do remetente  -&gt;  obtém o hash original
+  3) Compara os dois hashes: se iguais, o documento é ÍNTEGRO e veio do dono da chave
+</code></pre>
+<p>Por que assinar o hash e não o documento inteiro? Porque a assimétrica é <strong>lenta</strong>, e o hash é <strong>pequeno</strong>.</p>
+<p><strong>Assinatura digital</strong> (matemática, criptografia) ≠ <strong>assinatura digitalizada</strong> (imagem da assinatura) ≠ <strong>assinatura eletrônica</strong> (conceito legal mais amplo: Lei 14.063/2020 define assinatura eletrônica <strong>simples, avançada e qualificada</strong>).</p>
+<h2 id="3-6-certificado-digital-e-pki">3.6 Certificado digital e PKI</h2>
+<p><strong>Problema</strong>: como saber que a chave pública <strong>realmente pertence</strong> a quem diz? Um atacante pode distribuir uma chave pública falsa.</p>
+<p><strong>Certificado digital</strong> (padrão <strong>X.509</strong>) é um documento eletrônico que <strong>liga uma identidade a uma chave pública</strong>, <strong>assinado por uma Autoridade Certificadora (AC)</strong> confiável.</p>
+<p>Conteúdo: <strong>titular</strong>, <strong>chave pública</strong> do titular, <strong>emissor (AC)</strong>, <strong>período de validade</strong>, <strong>número de série</strong>, algoritmos, <strong>assinatura digital da AC</strong>.</p>
+<h3 id="infraestrutura-de-chaves-publicas-pki-icp">Infraestrutura de Chaves Públicas (PKI / ICP)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>AC</strong> (Autoridade Certificadora)</td>
+<td><strong>Emite, assina, revoga</strong> certificados</td>
+</tr>
+<tr>
+<td><strong>AR</strong> (Autoridade de Registro)</td>
+<td><strong>Valida a identidade</strong> do solicitante e encaminha à AC</td>
+</tr>
+<tr>
+<td><strong>AC Raiz</strong></td>
+<td>O topo da <strong>cadeia de confiança</strong></td>
+</tr>
+<tr>
+<td><strong>LCR / CRL</strong></td>
+<td><strong>Lista de Certificados Revogados</strong></td>
+</tr>
+<tr>
+<td><strong>OCSP</strong></td>
+<td>Consulta <strong>online</strong> do status de um certificado</td>
+</tr>
+<tr>
+<td><strong>Cadeia de certificação</strong></td>
+<td>Certificado final -&gt; AC intermediária -&gt; <strong>AC raiz</strong> (<strong>autoassinada</strong>)</td>
+</tr>
+</tbody></table></div>
+<p><strong>ICP-Brasil</strong>: Infraestrutura de Chaves Públicas Brasileira, instituída pela <strong>MP 2.200-2/2001</strong>. A <strong>AC Raiz</strong> é o <strong>ITI</strong> (Instituto Nacional de Tecnologia da Informação). O <strong>Comitê Gestor</strong> define as políticas. Certificados <strong>A1, A3, A4</strong> (assinatura) e <strong>S1, S3, S4</strong> (sigilo). <strong>A1</strong>: arquivo no computador, validade <strong>1 ano</strong>. <strong>A3</strong>: em <strong>cartão ou token</strong> (hardware), mais seguro, validade de <strong>1 a 5 anos</strong>. (Confira os prazos na norma vigente.)</p>
+<h3 id="como-o-navegador-confia-no-https">Como o navegador confia no HTTPS</h3>
+<p>O navegador traz <strong>ACs raízes confiáveis</strong> pré-instaladas. Ele valida a <strong>cadeia</strong>, a <strong>validade</strong>, se o <strong>nome do domínio</strong> bate com o do certificado, e se <strong>não foi revogado</strong>.</p>
+<h2 id="3-7-tls-ssl-e-https">3.7 TLS/SSL e HTTPS</h2>
+<p><strong>TLS</strong> (Transport Layer Security, sucessor do SSL) protege a comunicação entre cliente e servidor, garantindo:</p>
+<ul>
+<li><strong>Confidencialidade</strong> (criptografia simétrica dos dados).</li>
+<li><strong>Integridade</strong> (MAC/AEAD).</li>
+<li><strong>Autenticação do servidor</strong> (certificado), e opcionalmente do cliente (mTLS).</li>
+</ul>
+<p><strong>HTTPS</strong> = HTTP sobre TLS (porta <strong>443</strong>).</p>
+<h3 id="handshake-tls-simplificado">Handshake TLS (simplificado)</h3>
+<pre><code>Cliente                                         Servidor
+  |---- ClientHello (versões, cifras) -----------&gt;|
+  |&lt;--- ServerHello + CERTIFICADO ----------------|
+  | valida o certificado (cadeia, validade, nome) |
+  |---- troca de chaves (ECDHE) -----------------&gt;|
+  |  (ambos calculam a MESMA CHAVE DE SESSÃO)     |
+  |&lt;===== dados cifrados com a chave simétrica ===&gt;|
+</code></pre>
+<p>A criptografia <strong>assimétrica</strong> (ou o acordo DH) é usada <strong>só no início</strong>; os dados trafegam com <strong>criptografia simétrica</strong> (rápida).</p>
+<p><strong>Perfect Forward Secrecy (PFS)</strong>: com <strong>ECDHE</strong> (chaves efêmeras), mesmo que a chave <strong>privada do servidor</strong> vaze no futuro, <strong>sessões passadas continuam seguras</strong>.</p>
+<p><strong>TLS 1.3</strong>: handshake mais rápido, remove algoritmos fracos. <strong>SSL 2/3, TLS 1.0 e 1.1</strong> são <strong>obsoletos e inseguros</strong>.</p>
+<p><strong>mTLS</strong> (TLS mútuo): o <strong>cliente também apresenta certificado</strong>. Comum entre microsserviços.</p>
+<h3 id="outros-protocolos-seguros">Outros protocolos seguros</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Protocolo</th>
+<th>Para quê</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>SSH</strong></td>
+<td>Acesso remoto <strong>seguro</strong> (porta 22), substitui Telnet; autenticação por senha ou <strong>chaves</strong></td>
+</tr>
+<tr>
+<td><strong>SFTP</strong></td>
+<td>Transferência de arquivos <strong>sobre SSH</strong> (porta 22). <strong>FTPS</strong> = FTP sobre TLS. FTP puro <strong>não é seguro</strong></td>
+</tr>
+<tr>
+<td><strong>IPsec</strong></td>
+<td>Segurança na <strong>camada de rede</strong> (VPN): <strong>AH</strong> (integridade e autenticação) e <strong>ESP</strong> (<strong>confidencialidade</strong> + integridade)</td>
+</tr>
+<tr>
+<td><strong>WPA2 / WPA3</strong></td>
+<td>Segurança de <strong>Wi-Fi</strong> (WEP e WPA são inseguros)</td>
+</tr>
+<tr>
+<td><strong>S/MIME, PGP</strong></td>
+<td>Segurança de <strong>e-mail</strong></td>
+</tr>
+<tr>
+<td><strong>DNSSEC</strong></td>
+<td><strong>Autenticidade</strong> das respostas DNS (assina os registros)</td>
+</tr>
+<tr>
+<td><strong>HTTPS, SMTPS, IMAPS, POP3S</strong></td>
+<td>Versões seguras</td>
+</tr>
+</tbody></table></div>
+<h2 id="3-8-esteganografia">3.8 Esteganografia</h2>
+<p><strong>Esconder</strong> a existência da mensagem dentro de outra (imagem, áudio). A <strong>criptografia</strong> esconde o <strong>conteúdo</strong>; a <strong>esteganografia</strong> esconde a <strong>existência</strong>.</p>
+<h2 id="3-9-criptografia-quantica-visao-rapida">3.9 Criptografia quântica (visão rápida)</h2>
+<p>Computadores quânticos ameaçam <strong>RSA e ECC</strong> (algoritmo de <strong>Shor</strong>) e <strong>enfraquecem</strong> a simétrica (algoritmo de <strong>Grover</strong>, que reduz pela metade a segurança em bits, logo AES-256 continua adequado). A resposta é a <strong>criptografia pós-quântica</strong> (NIST padronizou algoritmos como <strong>ML-KEM / Kyber</strong> e <strong>ML-DSA / Dilithium</strong>).</p>
+<h2 id="3-10-como-isso-cai-em-prova">3.10 Como isso cai em prova</h2>
+<ul>
+<li>Simétrica: mesma chave, rápida, AES. Assimétrica: par de chaves, lenta, RSA.</li>
+<li><strong>Confidencialidade</strong>: cifra com a <strong>pública do destinatário</strong>. <strong>Assinatura</strong>: cifra o hash com a <strong>privada do remetente</strong>.</li>
+<li>Hash: unidirecional, tamanho fixo, integridade. MD5 e SHA-1 estão quebrados.</li>
+<li>Salt contra rainbow table. Use bcrypt/Argon2 para senhas.</li>
+<li>Certificado X.509 liga identidade e chave pública, assinado pela AC. ICP-Brasil, AC Raiz = ITI.</li>
+<li>TLS: assimétrica no handshake, simétrica nos dados.</li>
+<li>ECB é inseguro. GCM autentica.</li>
+</ul>
+<hr>
+<h1 id="4-identidade-autenticacao-e-controle-de-acesso">4. Identidade, autenticação e controle de acesso</h1>
+<h2 id="4-1-aaa-e-os-conceitos">4.1 AAA e os conceitos</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Pergunta</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Identificação</strong></td>
+<td><strong>Quem diz ser?</strong></td>
+<td>Informar o usuário</td>
+</tr>
+<tr>
+<td><strong>Autenticação</strong></td>
+<td><strong>Prove que é quem diz ser</strong></td>
+<td>Senha, biometria</td>
+</tr>
+<tr>
+<td><strong>Autorização</strong></td>
+<td><strong>O que pode fazer?</strong></td>
+<td>Perfil de acesso</td>
+</tr>
+<tr>
+<td><strong>Auditoria / Accounting</strong></td>
+<td><strong>O que fez?</strong> (registro)</td>
+<td>Logs</td>
+</tr>
+</tbody></table></div>
+<p>Sequência: <strong>identificação, autenticação, autorização, auditoria</strong>. <strong>AAA</strong> = Authentication, Authorization, Accounting (protocolos <strong>RADIUS</strong> e <strong>TACACS+</strong>, e <strong>Diameter</strong>).</p>
+<h2 id="4-2-fatores-de-autenticacao">4.2 Fatores de autenticação</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Fator</th>
+<th>O que é</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Conhecimento</strong> (algo que você <strong>sabe</strong>)</td>
+<td>Segredo</td>
+<td>Senha, PIN, resposta secreta</td>
+</tr>
+<tr>
+<td><strong>Posse</strong> (algo que você <strong>tem</strong>)</td>
+<td>Objeto</td>
+<td>Token, cartão, celular (app autenticador), chave U2F/FIDO2</td>
+</tr>
+<tr>
+<td><strong>Inerência</strong> (algo que você <strong>é</strong>)</td>
+<td>Característica biométrica</td>
+<td>Digital, face, íris</td>
+</tr>
+<tr>
+<td><strong>Localização / comportamento</strong> (onde/como você está)</td>
+<td>Contexto</td>
+<td>GPS, ritmo de digitação</td>
+</tr>
+</tbody></table></div>
+<p><strong>MFA (autenticação multifator)</strong>: usa <strong>dois ou mais fatores de categorias DIFERENTES</strong>. <strong>Senha + PIN</strong> são os <strong>dois &quot;conhecimento&quot;</strong>, logo <strong>não</strong> é MFA (é fator único em duas etapas). <strong>Senha + código do celular</strong> é MFA.</p>
+<p><strong>OTP</strong> (<em>One-Time Password</em>): senha de <strong>uso único</strong>. <strong>HOTP</strong> (baseada em <strong>contador</strong>), <strong>TOTP</strong> (baseada em <strong>tempo</strong>, 30 s, usada por Google Authenticator). <strong>SMS</strong> é o MFA <strong>mais fraco</strong> (SIM swap, interceptação). Mais seguros: <strong>FIDO2 / WebAuthn / passkeys</strong>, chaves físicas.</p>
+<p><strong>Biometria</strong>: medidas de erro.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Sigla</th>
+<th>Nome</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>FAR</strong> (<em>False Acceptance Rate</em>)</td>
+<td>Taxa de <strong>falsa aceitação</strong></td>
+<td>Aceita <strong>quem não deveria</strong> (<strong>mais grave para segurança</strong>)</td>
+</tr>
+<tr>
+<td><strong>FRR</strong> (<em>False Rejection Rate</em>)</td>
+<td>Taxa de <strong>falsa rejeição</strong></td>
+<td>Rejeita <strong>quem deveria</strong> (incômodo)</td>
+</tr>
+<tr>
+<td><strong>EER / CER</strong></td>
+<td>Taxa de <strong>erro igual</strong></td>
+<td>Ponto onde <strong>FAR = FRR</strong> (quanto menor, melhor o sistema)</td>
+</tr>
+</tbody></table></div>
+<p>Aumentar a sensibilidade <strong>reduz FAR e aumenta FRR</strong>, e vice-versa.</p>
+<h3 id="boas-praticas-de-senha">Boas práticas de senha</h3>
+<ul>
+<li><strong>Comprimento</strong> importa mais que complexidade (frases-senha).</li>
+<li><strong>Não reutilizar</strong> senhas. Usar <strong>gerenciador de senhas</strong>.</li>
+<li><strong>Bloqueio</strong> após tentativas, <strong>atraso progressivo</strong>, <strong>CAPTCHA</strong>.</li>
+<li><strong>Não impor troca periódica</strong> sem motivo (NIST atual recomenda trocar <strong>só se houver suspeita de comprometimento</strong>), <strong>verificar contra listas de senhas vazadas</strong>.</li>
+<li>Armazenar <strong>só o hash com salt</strong> (bcrypt/Argon2).</li>
+</ul>
+<h2 id="4-3-modelos-de-controle-de-acesso">4.3 Modelos de controle de acesso</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Quem decide</th>
+<th>Como</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>DAC</strong> (Discricionário)</td>
+<td>O <strong>dono</strong> do recurso decide quem acessa</td>
+<td>Listas de controle de acesso (<strong>ACL</strong>)</td>
+<td>Permissões de arquivo Linux (<code>chmod</code>), Windows</td>
+</tr>
+<tr>
+<td><strong>MAC</strong> (Mandatório)</td>
+<td>O <strong>sistema/política central</strong> decide, com <strong>rótulos</strong> (classificação x habilitação)</td>
+<td><strong>Rótulos</strong> (Confidencial, Secreto), <strong>não pode ser alterado pelo dono</strong></td>
+<td>Ambientes militares, <strong>SELinux</strong></td>
+</tr>
+<tr>
+<td><strong>RBAC</strong> (Baseado em <strong>papéis</strong>)</td>
+<td>Permissões atribuídas a <strong>papéis</strong>, usuários recebem papéis</td>
+<td><code>Gerente</code>, <code>Analista</code></td>
+<td>A maioria dos sistemas corporativos</td>
+</tr>
+<tr>
+<td><strong>ABAC</strong> (Baseado em <strong>atributos</strong>)</td>
+<td><strong>Regras</strong> sobre atributos do usuário, recurso e contexto</td>
+<td>&quot;Médico <strong>do mesmo hospital</strong>, <strong>em horário comercial</strong>, pode ver prontuário&quot;</td>
+<td>Políticas granulares, nuvem</td>
+</tr>
+</tbody></table></div>
+<p>Modelos formais de segurança:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Protege</th>
+<th>Regra</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Bell-LaPadula</strong></td>
+<td><strong>Confidencialidade</strong></td>
+<td><strong>&quot;Sem leitura para cima, sem escrita para baixo&quot;</strong> (no read up, no write down)</td>
+</tr>
+<tr>
+<td><strong>Biba</strong></td>
+<td><strong>Integridade</strong></td>
+<td><strong>&quot;Sem leitura para baixo, sem escrita para cima&quot;</strong> (no read down, no write up)</td>
+</tr>
+<tr>
+<td><strong>Clark-Wilson</strong></td>
+<td>Integridade comercial</td>
+<td>Transações bem formadas, segregação de funções</td>
+</tr>
+<tr>
+<td><strong>Brewer-Nash (Muralha da China)</strong></td>
+<td>Conflito de interesses</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p>Memória: <strong>Bell-LaPadula = sigilo</strong> (militar). <strong>Biba = integridade</strong> (o inverso).</p>
+<p><strong>ACL</strong> (lista de controle de acesso): por <strong>recurso</strong>, quem pode o quê. <strong>Capability</strong>: por <strong>sujeito</strong>, o que pode acessar.</p>
+<h2 id="4-4-gestao-de-identidade-e-acesso-iam">4.4 Gestão de identidade e acesso (IAM)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>SSO</strong> (Single Sign-On)</td>
+<td><strong>Autentica uma vez</strong> e acessa vários sistemas</td>
+</tr>
+<tr>
+<td><strong>Federação</strong></td>
+<td>Confiança <strong>entre organizações</strong> para compartilhar identidade</td>
+</tr>
+<tr>
+<td><strong>IdP</strong> (Identity Provider)</td>
+<td>Quem <strong>autentica</strong> e emite a identidade (Keycloak, Azure AD/Entra, Gov.br)</td>
+</tr>
+<tr>
+<td><strong>SP</strong> (Service Provider)</td>
+<td>A aplicação que <strong>consome</strong> a identidade</td>
+</tr>
+<tr>
+<td><strong>PAM</strong> (Privileged Access Management)</td>
+<td>Gestão de contas <strong>privilegiadas</strong> (admin), com cofre e gravação de sessão</td>
+</tr>
+<tr>
+<td><strong>Provisionamento / desprovisionamento</strong></td>
+<td>Criar/remover acessos conforme entrada/saída do funcionário</td>
+</tr>
+<tr>
+<td><strong>Revisão periódica de acessos</strong> (recertificação)</td>
+<td>Conferir se os acessos continuam necessários</td>
+</tr>
+</tbody></table></div>
+<h2 id="4-5-protocolos-de-autenticacao-e-autorizacao">4.5 Protocolos de autenticação e autorização</h2>
+<h3 id="kerberos">Kerberos</h3>
+<p>Autenticação em <strong>rede</strong> (Active Directory) baseada em <strong>tickets</strong>, com um <strong>KDC</strong> (Centro de Distribuição de Chaves: <strong>AS</strong> + <strong>TGS</strong>). A senha <strong>não trafega</strong> pela rede. Usa <strong>criptografia simétrica</strong> e <strong>marcas de tempo</strong> (relógios devem estar sincronizados). Fluxo: autentica no AS e recebe o <strong>TGT</strong>, usa o TGT para pedir <strong>tickets de serviço</strong> ao TGS.</p>
+<h3 id="ldap-e-active-directory">LDAP e Active Directory</h3>
+<ul>
+<li><strong>LDAP</strong>: protocolo de <strong>diretório</strong> para consultar/gerenciar identidades (porta 389; <strong>LDAPS</strong> 636).</li>
+<li><strong>Active Directory (AD)</strong>: serviço de diretório da Microsoft (usa LDAP e Kerberos).</li>
+</ul>
+<h3 id="saml-2-0">SAML 2.0</h3>
+<p>Padrão <strong>XML</strong> para <strong>SSO e federação</strong> (empresarial). O <strong>IdP</strong> envia uma <strong>asserção SAML</strong> assinada ao <strong>SP</strong>.</p>
+<h3 id="oauth-2-0-autorizacao">OAuth 2.0 (autorização)</h3>
+<p><strong>Framework de AUTORIZAÇÃO delegada</strong>: permite que um app acesse <strong>recursos do usuário em outro serviço</strong>, <strong>sem ver a senha dele</strong>, por meio de um <strong>token de acesso</strong>.</p>
+<p>Papéis:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Papel</th>
+<th>Quem é</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Resource Owner</strong></td>
+<td>O <strong>dono</strong> dos dados (o usuário)</td>
+</tr>
+<tr>
+<td><strong>Client</strong></td>
+<td>O <strong>aplicativo</strong> que quer acesso</td>
+</tr>
+<tr>
+<td><strong>Authorization Server</strong></td>
+<td>Quem <strong>autentica o usuário</strong> e <strong>emite os tokens</strong></td>
+</tr>
+<tr>
+<td><strong>Resource Server</strong></td>
+<td>A <strong>API</strong> que guarda os dados e valida o token</td>
+</tr>
+</tbody></table></div>
+<p>Fluxo <strong>Authorization Code</strong> (o mais usado e seguro), com <strong>PKCE</strong> para apps públicos (SPA/mobile):</p>
+<pre><code>1) Usuário clica &quot;Entrar com Google&quot; no app (cliente)
+2) Cliente redireciona ao Authorization Server (Google) pedindo escopos
+3) Usuário se autentica lá e CONSENTE
+4) Authorization Server devolve um CÓDIGO ao cliente (via redirecionamento)
+5) Cliente troca o CÓDIGO (+ segredo/PKCE) por um ACCESS TOKEN (canal seguro, servidor a servidor)
+6) Cliente chama a API com &quot;Authorization: Bearer &lt;access token&gt;&quot;
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Access token</strong></td>
+<td>Credencial de <strong>curta duração</strong> usada nas chamadas à API</td>
+</tr>
+<tr>
+<td><strong>Refresh token</strong></td>
+<td>Credencial de <strong>longa duração</strong> para <strong>obter novos access tokens</strong> (guardar com muito cuidado)</td>
+</tr>
+<tr>
+<td><strong>Scope (escopo)</strong></td>
+<td><strong>Limita o que</strong> o token permite (<code>ler_email</code>, <code>ver_agenda</code>)</td>
+</tr>
+<tr>
+<td><strong>Bearer token</strong></td>
+<td>Quem <strong>porta</strong> o token o utiliza (por isso, <strong>só por HTTPS</strong>)</td>
+</tr>
+</tbody></table></div>
+<p>Outros fluxos (<em>grants</em>): <strong>Client Credentials</strong> (máquina a máquina, sem usuário), <strong>Device Code</strong> (TVs), <strong>Implicit</strong> (<strong>obsoleto</strong>), <strong>Password</strong> (<strong>obsoleto</strong>).</p>
+<h3 id="openid-connect-oidc">OpenID Connect (OIDC)</h3>
+<p>Camada de <strong>AUTENTICAÇÃO sobre o OAuth 2.0</strong>. Além do access token, devolve um <strong>ID Token (JWT)</strong> com <strong>informações sobre quem é o usuário</strong>.</p>
+<blockquote>
+<p><strong>OAuth 2.0 = autorização</strong> (&quot;posso acessar isto?&quot;). <strong>OIDC = autenticação</strong> (&quot;quem é você?&quot;).</p>
+</blockquote>
+<h3 id="jwt-json-web-token">JWT (JSON Web Token)</h3>
+<p>Token <strong>compacto e autocontido</strong>, em três partes separadas por pontos: <code>xxxxx.yyyyy.zzzzz</code>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Conteúdo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Header</strong></td>
+<td>Algoritmo (<code>HS256</code>, <code>RS256</code>) e tipo</td>
+</tr>
+<tr>
+<td><strong>Payload</strong></td>
+<td><strong>Claims</strong>: <code>sub</code> (sujeito), <code>iss</code> (emissor), <code>exp</code> (expiração), <code>aud</code> (audiência), papéis...</td>
+</tr>
+<tr>
+<td><strong>Signature</strong></td>
+<td><strong>Assinatura</strong> de header + payload</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>Codificado em <strong>Base64URL</strong>, <strong>não é criptografado</strong>: <strong>qualquer um lê o payload</strong>. <strong>Não coloque dados sensíveis</strong> nele. A assinatura garante <strong>integridade e autenticidade</strong>, não sigilo.</li>
+<li><strong>HS256</strong>: assinatura <strong>simétrica</strong> (HMAC, mesmo segredo para assinar e verificar). <strong>RS256</strong>: <strong>assimétrica</strong> (assina com a privada, verifica com a pública).</li>
+<li><strong>Stateless</strong>: o servidor valida a assinatura <strong>sem consultar banco</strong>. Desvantagem: <strong>difícil revogar</strong> antes de expirar (use expiração curta, lista de revogação, refresh tokens).</li>
+<li>Cuidados: validar <code>exp</code>, <code>iss</code>, <code>aud</code>; rejeitar <code>alg: none</code>; guardar com segurança (cookie HttpOnly em vez de localStorage evita roubo por XSS).</li>
+</ul>
+<h3 id="comparativo">Comparativo</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>OAuth 2.0</th>
+<th>OIDC</th>
+<th>SAML</th>
+<th>Kerberos</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Foco</td>
+<td><strong>Autorização</strong></td>
+<td><strong>Autenticação</strong></td>
+<td>Autenticação/SSO</td>
+<td>Autenticação em rede</td>
+</tr>
+<tr>
+<td>Formato</td>
+<td>Tokens (opacos ou JWT)</td>
+<td>JWT (ID Token)</td>
+<td><strong>XML</strong></td>
+<td><strong>Tickets</strong></td>
+</tr>
+<tr>
+<td>Uso</td>
+<td>APIs, &quot;login com...&quot;</td>
+<td>Login moderno</td>
+<td>SSO corporativo</td>
+<td>Active Directory</td>
+</tr>
+</tbody></table></div>
+<h2 id="4-6-como-isso-cai-em-prova">4.6 Como isso cai em prova</h2>
+<ul>
+<li>Identificação, autenticação, autorização, auditoria.</li>
+<li>MFA = fatores de <strong>categorias diferentes</strong>. Senha + PIN <strong>não</strong> é MFA.</li>
+<li>FAR (aceita quem não deveria), FRR (rejeita quem deveria).</li>
+<li>DAC (dono), MAC (sistema, rótulos), RBAC (papéis), ABAC (atributos). Bell-LaPadula (sigilo), Biba (integridade).</li>
+<li>OAuth 2.0 = autorização. OIDC = autenticação. JWT: Base64, <strong>não</strong> é criptografado.</li>
+<li>Kerberos usa tickets.</li>
+</ul>
+<hr>
+<h1 id="5-seguranca-de-redes-e-perimetro">5. Segurança de redes e perímetro</h1>
+<h2 id="5-1-firewall">5.1 Firewall</h2>
+<p>Controla o <strong>tráfego</strong> entre redes segundo <strong>regras</strong>, bloqueando o não autorizado.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Como funciona</th>
+<th>Camada OSI</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Filtro de pacotes (stateless)</strong></td>
+<td>Olha cada pacote isoladamente: <strong>IP e porta de origem/destino, protocolo</strong></td>
+<td>3 e 4</td>
+</tr>
+<tr>
+<td><strong>Stateful (com estado)</strong></td>
+<td><strong>Lembra das conexões</strong> (tabela de estados) e permite o retorno das conexões iniciadas de dentro</td>
+<td>3 e 4</td>
+</tr>
+<tr>
+<td><strong>Proxy / gateway de aplicação</strong></td>
+<td>Intermedia e <strong>entende o protocolo</strong> (HTTP, FTP), faz <strong>inspeção profunda</strong></td>
+<td>7</td>
+</tr>
+<tr>
+<td><strong>NGFW</strong> (Next-Generation Firewall)</td>
+<td>Stateful + <strong>inspeção de aplicação</strong>, <strong>IPS</strong>, controle por usuário/aplicativo, inspeção TLS</td>
+<td>3 a 7</td>
+</tr>
+<tr>
+<td><strong>WAF</strong> (Web Application Firewall)</td>
+<td>Protege <strong>aplicações web</strong> (SQLi, XSS)</td>
+<td>7</td>
+</tr>
+<tr>
+<td><strong>Firewall pessoal / host-based</strong></td>
+<td>No próprio computador</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p>Política padrão: <strong>&quot;negar tudo e permitir só o necessário&quot; (default deny / lista de permissão)</strong>, muito mais segura que &quot;permitir tudo e bloquear o que é ruim&quot;.</p>
+<p>Exemplo de regras (iptables, simplificado):</p>
+<pre><code class="language-bash">iptables -P INPUT DROP                                   # política padrão: descarta
+iptables -A INPUT -p tcp --dport 22  -j ACCEPT           # libera SSH
+iptables -A INPUT -p tcp --dport 443 -j ACCEPT           # libera HTTPS
+iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT   # respostas de conexões legítimas
+</code></pre>
+<p>As regras são avaliadas <strong>de cima para baixo</strong>; vale a <strong>primeira que casa</strong>. Por isso, a ordem importa.</p>
+<h2 id="5-2-dmz-e-segmentacao">5.2 DMZ e segmentação</h2>
+<p><strong>DMZ</strong> (zona desmilitarizada): rede <strong>intermediária</strong> que abriga servidores <strong>expostos à internet</strong> (web, e-mail, DNS), <strong>isolados da rede interna</strong>. Se um servidor da DMZ for comprometido, o invasor <strong>não chega direto</strong> à rede interna.</p>
+<pre><code>   Internet --[ Firewall externo ]-- DMZ (servidor web) --[ Firewall interno ]-- Rede interna
+</code></pre>
+<ul>
+<li><strong>Segmentação</strong>: dividir a rede em partes menores (VLANs, sub-redes) para <strong>limitar o movimento lateral</strong>.</li>
+<li><strong>Microssegmentação</strong>: segmentação <strong>granular</strong> (por carga de trabalho).</li>
+<li><strong>NAT</strong>: traduz endereços privados para públicos (<strong>não é um controle de segurança</strong>, embora esconda a rede interna).</li>
+</ul>
+<h2 id="5-3-ids-e-ips">5.3 IDS e IPS</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>IDS</strong></th>
+<th><strong>IPS</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Nome</td>
+<td>Sistema de <strong>Detecção</strong> de Intrusão</td>
+<td>Sistema de <strong>Prevenção</strong> de Intrusão</td>
+</tr>
+<tr>
+<td>Ação</td>
+<td><strong>Detecta e alerta</strong> (passivo)</td>
+<td><strong>Detecta e bloqueia</strong> (ativo, em linha)</td>
+</tr>
+<tr>
+<td>Posição</td>
+<td>Recebe cópia do tráfego (<strong>espelhamento</strong>)</td>
+<td><strong>Em linha</strong> (<em>inline</em>)</td>
+</tr>
+</tbody></table></div>
+<p>Por <strong>local</strong>: <strong>NIDS/NIPS</strong> (na <strong>rede</strong>), <strong>HIDS/HIPS</strong> (no <strong>host</strong>).</p>
+<p>Por <strong>método de detecção</strong>:</p>
+<ul>
+<li><strong>Baseado em assinatura</strong>: compara com <strong>padrões conhecidos</strong>. Preciso para o conhecido, <strong>não detecta o novo</strong>.</li>
+<li><strong>Baseado em anomalia / comportamento</strong>: aprende o &quot;normal&quot; e alerta nos desvios. <strong>Detecta o novo</strong>, mas gera <strong>falsos positivos</strong>.</li>
+</ul>
+<p><strong>Falso positivo</strong>: alerta de algo que <strong>não</strong> é ataque. <strong>Falso negativo</strong>: <strong>ataque que passou despercebido</strong> (mais perigoso).</p>
+<p><strong>Honeypot</strong>: sistema <strong>isca</strong>, feito para ser atacado, que <strong>estuda os atacantes</strong>. <strong>Honeynet</strong>: rede de honeypots.</p>
+<h2 id="5-4-vpn">5.4 VPN</h2>
+<p>Cria um <strong>túnel criptografado</strong> sobre uma rede pública (internet), com <strong>confidencialidade, integridade e autenticação</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Site-to-site</strong></td>
+<td>Liga <strong>duas redes</strong> (matriz e filial)</td>
+</tr>
+<tr>
+<td><strong>Acesso remoto (client-to-site)</strong></td>
+<td><strong>Usuário</strong> individual acessa a rede da empresa</td>
+</tr>
+</tbody></table></div>
+<p>Protocolos: <strong>IPsec</strong> (camada 3), <strong>OpenVPN</strong> / <strong>WireGuard</strong> (SSL/TLS), <strong>SSL VPN</strong>, L2TP/IPsec. <strong>PPTP</strong> é <strong>inseguro</strong>.</p>
+<p><strong>IPsec</strong> modos: <strong>transporte</strong> (cifra só o <strong>dado</strong>, mantém o cabeçalho original, entre hosts) e <strong>túnel</strong> (cifra <strong>todo o pacote</strong> e coloca um <strong>novo cabeçalho</strong>, entre gateways).</p>
+<h2 id="5-5-proxy-e-outras-tecnologias">5.5 Proxy e outras tecnologias</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tecnologia</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Proxy direto (forward)</strong></td>
+<td>Intermedeia o acesso dos <strong>clientes internos</strong> à internet (filtro, cache, log)</td>
+</tr>
+<tr>
+<td><strong>Proxy reverso</strong></td>
+<td>Fica na frente de <strong>servidores</strong>, recebe as requisições externas (balanceia, protege, TLS)</td>
+</tr>
+<tr>
+<td><strong>Bastion host</strong></td>
+<td>Servidor <strong>reforçado</strong>, exposto, ponto de entrada controlado</td>
+</tr>
+<tr>
+<td><strong>Jump server</strong></td>
+<td>Máquina intermediária para acessar redes restritas</td>
+</tr>
+<tr>
+<td><strong>NAC</strong> (Network Access Control)</td>
+<td>Só deixa <strong>dispositivos em conformidade</strong> entrarem na rede (802.1X)</td>
+</tr>
+<tr>
+<td><strong>802.1X</strong></td>
+<td>Autenticação por <strong>porta</strong> (cabeada e Wi-Fi), usa <strong>RADIUS</strong> e <strong>EAP</strong></td>
+</tr>
+<tr>
+<td><strong>DLP</strong> (Data Loss Prevention)</td>
+<td>Impede <strong>vazamento</strong> de dados sensíveis</td>
+</tr>
+<tr>
+<td><strong>EDR / XDR</strong></td>
+<td>Detecção e resposta em <strong>endpoints</strong> / ampliada</td>
+</tr>
+<tr>
+<td><strong>Antivírus</strong></td>
+<td>Detecta malware por <strong>assinatura</strong>, <strong>heurística</strong> e <strong>comportamento</strong></td>
+</tr>
+<tr>
+<td><strong>Sandbox</strong></td>
+<td>Ambiente <strong>isolado</strong> para executar código suspeito</td>
+</tr>
+<tr>
+<td><strong>CASB</strong></td>
+<td>Controla o uso de <strong>serviços em nuvem</strong></td>
+</tr>
+<tr>
+<td><strong>SASE / ZTNA</strong></td>
+<td>Rede + segurança entregues como serviço / acesso <strong>zero trust</strong></td>
+</tr>
+<tr>
+<td><strong>SOC / CSIRT / ETIR</strong></td>
+<td>Centro de operações de segurança / equipe de resposta a incidentes</td>
+</tr>
+<tr>
+<td><strong>SIEM</strong></td>
+<td><strong>Coleta, correlaciona e analisa logs</strong> de várias fontes, gerando alertas</td>
+</tr>
+<tr>
+<td><strong>SOAR</strong></td>
+<td><strong>Automatiza</strong> a resposta a incidentes</td>
+</tr>
+<tr>
+<td><strong>Threat intelligence</strong></td>
+<td>Informações sobre ameaças</td>
+</tr>
+</tbody></table></div>
+<p>No governo federal, as equipes de resposta a incidentes se chamam <strong>ETIR</strong> (Equipe de Tratamento e Resposta a Incidentes Cibernéticos), e o <strong>CTIR Gov</strong> coordena no nível federal. (Confira a norma vigente.)</p>
+<h2 id="5-6-seguranca-em-wi-fi">5.6 Segurança em Wi-Fi</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Padrão</th>
+<th>Situação</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>WEP</strong></td>
+<td><strong>Quebrado</strong>, não use</td>
+</tr>
+<tr>
+<td><strong>WPA</strong></td>
+<td>Fraco (TKIP)</td>
+</tr>
+<tr>
+<td><strong>WPA2</strong></td>
+<td>Bom (<strong>AES-CCMP</strong>), vulnerável a KRACK sem patch</td>
+</tr>
+<tr>
+<td><strong>WPA3</strong></td>
+<td><strong>Atual</strong>, usa <strong>SAE</strong> (resiste a ataque de dicionário offline), melhor proteção</td>
+</tr>
+</tbody></table></div>
+<p>WPA2/WPA3 <strong>Personal</strong> (senha compartilhada, PSK) x <strong>Enterprise</strong> (<strong>802.1X</strong> com RADIUS, credenciais individuais). <strong>Ocultar o SSID não é segurança</strong>. Filtro de <strong>MAC</strong> é fraco (MAC é falsificável).</p>
+<h2 id="5-7-zero-trust">5.7 Zero Trust</h2>
+<p>Modelo que <strong>abandona a ideia de &quot;rede interna confiável&quot;</strong>.</p>
+<p>Princípios:</p>
+<ol>
+<li><strong>Nunca confie, sempre verifique</strong> (cada acesso é autenticado e autorizado, <strong>mesmo de dentro</strong>).</li>
+<li><strong>Menor privilégio</strong>.</li>
+<li><strong>Assuma a violação</strong> (considere que o ataque já aconteceu).</li>
+<li>Verifique <strong>identidade, dispositivo, contexto</strong> continuamente.</li>
+<li><strong>Microssegmentação</strong>.</li>
+</ol>
+<p>NIST SP 800-207 descreve a arquitetura (Policy Engine, Policy Administrator, Policy Enforcement Point).</p>
+<h2 id="5-8-como-isso-cai-em-prova">5.8 Como isso cai em prova</h2>
+<ul>
+<li>Firewall stateless (olha pacotes isolados) x stateful (acompanha conexões). WAF protege aplicação web.</li>
+<li>DMZ isola servidores expostos. IDS detecta, IPS bloqueia.</li>
+<li>IDS por assinatura não vê ataque novo.</li>
+<li>VPN: túnel cifrado, IPsec. IPsec modo túnel x transporte.</li>
+<li>WPA3 é o atual. WEP é quebrado.</li>
+<li>Zero Trust = nunca confie, sempre verifique.</li>
+</ul>
+<hr>
+<h1 id="6-seguranca-no-desenvolvimento-e-operacao">6. Segurança no desenvolvimento e operação</h1>
+<h2 id="6-1-ciclo-de-desenvolvimento-seguro-ssdlc">6.1 Ciclo de desenvolvimento seguro (SSDLC)</h2>
+<p>Inclui a segurança em <strong>cada fase</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Atividade de segurança</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Requisitos</strong></td>
+<td>Requisitos de segurança, classificação dos dados</td>
+</tr>
+<tr>
+<td><strong>Projeto</strong></td>
+<td><strong>Modelagem de ameaças</strong> (STRIDE), princípios de projeto seguro</td>
+</tr>
+<tr>
+<td><strong>Codificação</strong></td>
+<td>Padrões de codificação segura, <strong>revisão de código</strong>, <strong>SAST</strong></td>
+</tr>
+<tr>
+<td><strong>Testes</strong></td>
+<td><strong>DAST</strong>, testes de penetração, fuzzing</td>
+</tr>
+<tr>
+<td><strong>Implantação</strong></td>
+<td>Configuração segura, <strong>gestão de segredos</strong></td>
+</tr>
+<tr>
+<td><strong>Operação</strong></td>
+<td><strong>Monitoramento</strong>, gestão de vulnerabilidades, resposta a incidentes</td>
+</tr>
+</tbody></table></div>
+<p>Modelos: <strong>Microsoft SDL</strong>, <strong>OWASP SAMM</strong>, <strong>BSIMM</strong>, <strong>OWASP ASVS</strong> (padrão de verificação de segurança de aplicações).</p>
+<h3 id="stride-modelagem-de-ameacas">STRIDE (modelagem de ameaças)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Letra</th>
+<th>Ameaça</th>
+<th>Propriedade violada</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>S</strong></td>
+<td><strong>Spoofing</strong> (falsificação de identidade)</td>
+<td>Autenticidade</td>
+</tr>
+<tr>
+<td><strong>T</strong></td>
+<td><strong>Tampering</strong> (adulteração)</td>
+<td>Integridade</td>
+</tr>
+<tr>
+<td><strong>R</strong></td>
+<td><strong>Repudiation</strong> (repúdio)</td>
+<td>Não repúdio</td>
+</tr>
+<tr>
+<td><strong>I</strong></td>
+<td><strong>Information disclosure</strong> (vazamento)</td>
+<td>Confidencialidade</td>
+</tr>
+<tr>
+<td><strong>D</strong></td>
+<td><strong>Denial of service</strong></td>
+<td>Disponibilidade</td>
+</tr>
+<tr>
+<td><strong>E</strong></td>
+<td><strong>Elevation of privilege</strong></td>
+<td>Autorização</td>
+</tr>
+</tbody></table></div>
+<h2 id="6-2-praticas-de-codificacao-segura">6.2 Práticas de codificação segura</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Prática</th>
+<th>Detalhe</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Validar toda entrada</strong></td>
+<td>Preferir <strong>lista de permissão (allowlist)</strong> a lista de bloqueio</td>
+</tr>
+<tr>
+<td><strong>Codificar a saída</strong></td>
+<td>Evita XSS</td>
+</tr>
+<tr>
+<td><strong>Consultas parametrizadas</strong></td>
+<td>Evita SQLi</td>
+</tr>
+<tr>
+<td><strong>Não confiar no cliente</strong></td>
+<td>Validações <strong>no servidor</strong> (as do cliente são só conforto)</td>
+</tr>
+<tr>
+<td><strong>Tratar erros sem vazar detalhes</strong></td>
+<td>Mensagem genérica ao usuário, detalhes no log</td>
+</tr>
+<tr>
+<td><strong>Gerenciar segredos</strong></td>
+<td><strong>Nunca</strong> no código ou repositório; usar <strong>cofre</strong> (Vault, KMS) e variáveis de ambiente</td>
+</tr>
+<tr>
+<td><strong>Menor privilégio</strong></td>
+<td>Contas de serviço com o mínimo</td>
+</tr>
+<tr>
+<td><strong>Atualizar dependências</strong></td>
+<td>SCA, Dependabot</td>
+</tr>
+<tr>
+<td><strong>Log seguro</strong></td>
+<td>Não registrar senhas/dados sensíveis; proteger os logs</td>
+</tr>
+<tr>
+<td><strong>Autorização em todo ponto</strong></td>
+<td>No servidor, em cada operação</td>
+</tr>
+<tr>
+<td><strong>Cabeçalhos de segurança</strong></td>
+<td><code>Content-Security-Policy</code>, <code>Strict-Transport-Security</code> (HSTS), <code>X-Content-Type-Options</code>, <code>X-Frame-Options</code></td>
+</tr>
+<tr>
+<td><strong>Cookies</strong></td>
+<td><code>Secure</code>, <code>HttpOnly</code>, <code>SameSite</code></td>
+</tr>
+</tbody></table></div>
+<h2 id="6-3-testes-de-seguranca">6.3 Testes de segurança</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Teste</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>SAST</strong></td>
+<td>Análise <strong>estática</strong> do código (caixa-branca)</td>
+</tr>
+<tr>
+<td><strong>DAST</strong></td>
+<td>Teste da aplicação <strong>em execução</strong> (caixa-preta)</td>
+</tr>
+<tr>
+<td><strong>IAST</strong></td>
+<td>Híbrido, com agente instrumentado</td>
+</tr>
+<tr>
+<td><strong>SCA</strong></td>
+<td>Análise de <strong>componentes de terceiros</strong></td>
+</tr>
+<tr>
+<td><strong>Pentest (teste de intrusão)</strong></td>
+<td>Simula um <strong>ataque real</strong>, de forma <strong>autorizada</strong>, para achar e explorar falhas</td>
+</tr>
+<tr>
+<td><strong>Varredura de vulnerabilidades</strong> (Nessus, OpenVAS)</td>
+<td><strong>Automatizada</strong>, lista falhas <strong>conhecidas</strong> (sem explorar)</td>
+</tr>
+<tr>
+<td><strong>Fuzzing</strong></td>
+<td>Envia <strong>entradas aleatórias/malformadas</strong> para provocar falhas</td>
+</tr>
+<tr>
+<td><strong>Red team x Blue team x Purple team</strong></td>
+<td>Atacantes / defensores / colaboração entre ambos</td>
+</tr>
+<tr>
+<td><strong>Bug bounty</strong></td>
+<td>Recompensa a quem reporta falhas</td>
+</tr>
+</tbody></table></div>
+<p><strong>Pentest x varredura</strong>: a varredura <strong>identifica</strong>; o pentest <strong>explora</strong> e comprova o impacto.</p>
+<p>Tipos de pentest: <strong>caixa-preta</strong> (sem conhecimento prévio), <strong>caixa-branca</strong> (com conhecimento total), <strong>caixa-cinza</strong> (parcial).</p>
+<p>Fases típicas: <strong>reconhecimento, varredura, obtenção de acesso, manutenção do acesso, limpeza de rastros</strong> (e relatório no pentest legítimo).</p>
+<h2 id="6-4-gestao-de-vulnerabilidades-e-patches">6.4 Gestão de vulnerabilidades e patches</h2>
+<ul>
+<li><strong>CVE</strong>: identificador público de vulnerabilidades (<code>CVE-2021-44228</code>, Log4Shell).</li>
+<li><strong>CVSS</strong>: <strong>pontuação de severidade</strong> de 0 a 10 (Baixa, Média, Alta, <strong>Crítica</strong> 9,0 a 10,0).</li>
+<li><strong>CWE</strong>: catálogo de <strong>tipos de fraquezas</strong> de software.</li>
+<li>Ciclo: <strong>identificar, avaliar/priorizar, corrigir (patch), verificar</strong>.</li>
+<li><strong>Hardening</strong>: <strong>endurecer</strong> a configuração (remover serviços, contas padrão, fechar portas).</li>
+</ul>
+<h2 id="6-5-gestao-de-logs-e-auditoria">6.5 Gestão de logs e auditoria</h2>
+<p>Logs devem registrar <strong>quem, o quê, quando, de onde</strong>. Devem ser <strong>protegidos contra alteração</strong>, <strong>centralizados</strong> (SIEM), <strong>sincronizados no tempo (NTP)</strong> e <strong>retidos</strong> conforme a norma. Logs são a base do <strong>não repúdio</strong> e da <strong>forense</strong>.</p>
+<h2 id="6-6-computacao-forense">6.6 Computação forense</h2>
+<p>Coleta e análise de evidências digitais <strong>preservando sua validade</strong>.</p>
+<ul>
+<li><strong>Cadeia de custódia</strong>: registro de <strong>quem teve acesso à evidência, quando e o que fez</strong>, para provar que <strong>não foi adulterada</strong>.</li>
+<li>Trabalha-se sobre uma <strong>cópia (imagem forense, bit a bit)</strong>, <strong>com bloqueador de escrita</strong>, e confere-se o <strong>hash</strong> da cópia com o original.</li>
+<li><strong>Ordem de volatilidade</strong> (coletar do mais volátil ao menos): <strong>registradores/cache, memória RAM, tráfego de rede, processos, disco, logs remotos, mídia de backup</strong>.</li>
+</ul>
+<h2 id="6-7-como-isso-cai-em-prova">6.7 Como isso cai em prova</h2>
+<ul>
+<li>SAST (código parado) x DAST (em execução). SCA (dependências).</li>
+<li>STRIDE: Spoofing, Tampering, Repudiation, Information disclosure, DoS, Elevation of privilege.</li>
+<li>Pentest explora. Varredura identifica.</li>
+<li>CVE identifica, CVSS pontua.</li>
+<li>Segredo nunca no código. Validação sempre no servidor.</li>
+<li>Cadeia de custódia. Ordem de volatilidade.</li>
+</ul>
+<hr>
+<h1 id="7-gestao-de-seguranca-continuidade-e-normas">7. Gestão de segurança, continuidade e normas</h1>
+<h2 id="7-1-familia-iso-iec-27000">7.1 Família ISO/IEC 27000</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Norma</th>
+<th>Assunto</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>ISO/IEC 27001</strong></td>
+<td><strong>Requisitos</strong> do <strong>SGSI</strong> (Sistema de Gestão de Segurança da Informação). É a norma <strong>certificável</strong></td>
+</tr>
+<tr>
+<td><strong>ISO/IEC 27002</strong></td>
+<td><strong>Código de prática</strong>: <strong>controles</strong> de segurança (guia, <strong>não certificável</strong>)</td>
+</tr>
+<tr>
+<td><strong>ISO/IEC 27003</strong></td>
+<td>Orientações para <strong>implantar</strong> o SGSI</td>
+</tr>
+<tr>
+<td><strong>ISO/IEC 27004</strong></td>
+<td><strong>Medição</strong> e métricas</td>
+</tr>
+<tr>
+<td><strong>ISO/IEC 27005</strong></td>
+<td><strong>Gestão de riscos</strong> de segurança da informação</td>
+</tr>
+<tr>
+<td><strong>ISO/IEC 27701</strong></td>
+<td>Extensão para <strong>privacidade</strong> (gestão de informações pessoais)</td>
+</tr>
+<tr>
+<td><strong>ISO/IEC 27017 / 27018</strong></td>
+<td>Segurança em <strong>nuvem</strong> / proteção de dados pessoais em nuvem</td>
+</tr>
+<tr>
+<td><strong>ISO/IEC 27035</strong></td>
+<td>Gestão de <strong>incidentes</strong></td>
+</tr>
+<tr>
+<td><strong>ISO/IEC 27799</strong></td>
+<td>Saúde</td>
+</tr>
+<tr>
+<td><strong>ISO/IEC 22301</strong></td>
+<td><strong>Continuidade de negócios</strong> (SGCN)</td>
+</tr>
+<tr>
+<td><strong>ISO 31000</strong></td>
+<td><strong>Gestão de riscos</strong> (geral)</td>
+</tr>
+<tr>
+<td><strong>ISO/IEC 20000</strong></td>
+<td>Gerenciamento de <strong>serviços</strong> de TI</td>
+</tr>
+<tr>
+<td><strong>ISO/IEC 38500</strong></td>
+<td><strong>Governança de TI</strong></td>
+</tr>
+</tbody></table></div>
+<p>Pegadinha: <strong>27001 = requisitos (certifica)</strong>. <strong>27002 = controles (orientação)</strong>. <strong>27005 = riscos</strong>.</p>
+<p><strong>ISO 27001:2022</strong>: a 27002:2022 reorganizou os controles em <strong>4 temas</strong> (<strong>Organizacionais, Pessoas, Físicos, Tecnológicos</strong>), com <strong>93 controles</strong> (antes eram 114 em 14 domínios). A 27001:2022 tem o <strong>Anexo A</strong> alinhado a esses 93 controles. (Confira a versão cobrada.)</p>
+<h3 id="sgsi-e-o-ciclo-pdca">SGSI e o ciclo PDCA</h3>
+<p>O SGSI segue o <strong>PDCA</strong> (<strong>Plan-Do-Check-Act</strong>, melhoria contínua):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Atividades</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Plan</strong> (Planejar)</td>
+<td>Definir <strong>escopo, política, análise de riscos</strong>, objetivos</td>
+</tr>
+<tr>
+<td><strong>Do</strong> (Fazer)</td>
+<td><strong>Implantar</strong> os controles</td>
+</tr>
+<tr>
+<td><strong>Check</strong> (Verificar)</td>
+<td><strong>Monitorar, medir, auditar</strong></td>
+</tr>
+<tr>
+<td><strong>Act</strong> (Agir)</td>
+<td><strong>Corrigir e melhorar</strong></td>
+</tr>
+</tbody></table></div>
+<h3 id="politica-de-seguranca-da-informacao-psi">Política de segurança da informação (PSI)</h3>
+<p>Documento que formaliza <strong>diretrizes e responsabilidades</strong>, aprovado pela <strong>alta direção</strong>. Hierarquia dos documentos: <strong>Política</strong> (o <strong>quê</strong> e <strong>por quê</strong>, alto nível) -&gt; <strong>Normas</strong> (regras obrigatórias) -&gt; <strong>Procedimentos</strong> (<strong>como fazer</strong>, passo a passo) -&gt; <strong>Instruções de trabalho / Diretrizes</strong> (recomendações).</p>
+<h3 id="classificacao-da-informacao">Classificação da informação</h3>
+<p>Define <strong>níveis</strong> conforme o valor e a sensibilidade (por exemplo, <strong>Pública, Interna, Confidencial, Restrita</strong>). Cada nível exige controles proporcionais. Ciclo de vida da informação: <strong>criação, manuseio, armazenamento, transporte, descarte</strong>.</p>
+<p>No governo, a <strong>LAI</strong> (Lei 12.527/2011) classifica a informação <strong>sigilosa</strong> em <strong>reservada (5 anos)</strong>, <strong>secreta (15 anos)</strong> e <strong>ultrassecreta (25 anos, prorrogável uma vez)</strong>, detalhada no documento de LGPD e LAI.</p>
+<h2 id="7-2-gestao-de-continuidade-de-negocios-gcn">7.2 Gestão de continuidade de negócios (GCN)</h2>
+<p>Garante que a organização <strong>continue operando</strong> (ou <strong>volte rápido</strong>) diante de um incidente grave.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>BIA</strong> (Business Impact Analysis, <strong>análise de impacto no negócio</strong>)</td>
+<td>Identifica os <strong>processos críticos</strong> e o <strong>impacto da interrupção</strong> ao longo do tempo</td>
+</tr>
+<tr>
+<td><strong>RTO</strong></td>
+<td><strong>Tempo máximo</strong> aceitável de indisponibilidade</td>
+</tr>
+<tr>
+<td><strong>RPO</strong></td>
+<td><strong>Perda máxima de dados</strong> aceitável (em tempo)</td>
+</tr>
+<tr>
+<td><strong>MTPD / MAO</strong></td>
+<td><strong>Tempo máximo tolerável</strong> de interrupção (o RTO precisa ser <strong>menor</strong>)</td>
+</tr>
+<tr>
+<td><strong>PCN</strong> (Plano de Continuidade de Negócios)</td>
+<td>Estratégia geral para manter as operações</td>
+</tr>
+<tr>
+<td><strong>PRD / DRP</strong> (Plano de Recuperação de Desastres)</td>
+<td><strong>Restaurar a TI</strong> após um desastre</td>
+</tr>
+<tr>
+<td><strong>PGC / Plano de Gestão de Crises</strong></td>
+<td>Quem decide e como comunica</td>
+</tr>
+<tr>
+<td><strong>PCO</strong> (Plano de Continuidade Operacional)</td>
+<td>Como operar <strong>durante</strong> a falha de um recurso específico</td>
+</tr>
+<tr>
+<td><strong>Plano de resposta a incidentes</strong></td>
+<td>O que fazer <strong>imediatamente</strong></td>
+</tr>
+</tbody></table></div>
+<h3 id="sites-de-contingencia">Sites de contingência</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Característica</th>
+<th>Tempo de recuperação</th>
+<th>Custo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Hot site</strong></td>
+<td><strong>Pronto e espelhado</strong>, com dados atualizados</td>
+<td>Minutos/horas</td>
+<td><strong>Mais alto</strong></td>
+</tr>
+<tr>
+<td><strong>Warm site</strong></td>
+<td>Equipado em parte, <strong>precisa restaurar dados</strong></td>
+<td>Horas/dias</td>
+<td>Médio</td>
+</tr>
+<tr>
+<td><strong>Cold site</strong></td>
+<td><strong>Só o espaço e a infraestrutura básica</strong></td>
+<td>Dias/semanas</td>
+<td><strong>Mais baixo</strong></td>
+</tr>
+<tr>
+<td><strong>Mirror site</strong></td>
+<td><strong>Cópia exata em tempo real</strong></td>
+<td>Imediato</td>
+<td>Altíssimo</td>
+</tr>
+</tbody></table></div>
+<h3 id="backup">Backup</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>O que copia</th>
+<th>Restauração</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Completo (full)</strong></td>
+<td><strong>Tudo</strong></td>
+<td>Só o último full (<strong>mais simples</strong>)</td>
+</tr>
+<tr>
+<td><strong>Incremental</strong></td>
+<td>Apenas o que <strong>mudou desde o último backup</strong> (de qualquer tipo)</td>
+<td>Full + <strong>todos</strong> os incrementais (<strong>mais lenta</strong>)</td>
+</tr>
+<tr>
+<td><strong>Diferencial</strong></td>
+<td>O que mudou <strong>desde o último backup completo</strong></td>
+<td>Full + <strong>o último diferencial</strong></td>
+</tr>
+</tbody></table></div>
+<p>Exemplo: full no domingo, backups diários.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Dia</th>
+<th>Incremental copia</th>
+<th>Diferencial copia</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Segunda</td>
+<td>Mudanças de segunda</td>
+<td>Mudanças de segunda</td>
+</tr>
+<tr>
+<td>Terça</td>
+<td>Mudanças <strong>só de terça</strong></td>
+<td>Mudanças de <strong>segunda e terça</strong></td>
+</tr>
+<tr>
+<td>Quarta</td>
+<td>Mudanças <strong>só de quarta</strong></td>
+<td>Mudanças de <strong>segunda, terça e quarta</strong></td>
+</tr>
+</tbody></table></div>
+<p>Restaurar na quarta: <strong>incremental</strong> = full + seg + ter + qua (4 conjuntos). <strong>Diferencial</strong> = full + qua (2 conjuntos).</p>
+<ul>
+<li>Incremental: <strong>backup mais rápido e menor</strong>, <strong>restauração mais lenta</strong>.</li>
+<li>Diferencial: backup <strong>cresce a cada dia</strong>, <strong>restauração mais rápida</strong>.</li>
+<li>Regra <strong>3-2-1</strong>: <strong>3</strong> cópias, em <strong>2</strong> tipos de mídia, <strong>1</strong> fora do local (e, hoje, <strong>1 imutável/offline</strong>: 3-2-1-1-0).</li>
+<li><strong>Teste a restauração</strong> regularmente: um backup que nunca foi restaurado é uma esperança, não um backup.</li>
+<li>O <strong>atributo &quot;arquivo&quot;</strong> (<em>archive bit</em>) marca o que mudou: o <strong>completo e o incremental limpam</strong> o bit; o <strong>diferencial não limpa</strong>.</li>
+</ul>
+<h3 id="raid-disponibilidade-de-disco-nao-substitui-backup">RAID (disponibilidade de disco, <strong>não substitui backup</strong>)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Nível</th>
+<th>Característica</th>
+<th>Tolerância</th>
+<th>Capacidade útil</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>RAID 0</strong></td>
+<td><strong>Striping</strong> (divide os dados nos discos)</td>
+<td><strong>Nenhuma</strong> (aumenta desempenho)</td>
+<td>100%</td>
+</tr>
+<tr>
+<td><strong>RAID 1</strong></td>
+<td><strong>Espelhamento</strong></td>
+<td>Perde <strong>1 disco</strong></td>
+<td>50%</td>
+</tr>
+<tr>
+<td><strong>RAID 5</strong></td>
+<td>Striping com <strong>paridade distribuída</strong> (mínimo <strong>3</strong> discos)</td>
+<td><strong>1 disco</strong></td>
+<td>(n-1)/n</td>
+</tr>
+<tr>
+<td><strong>RAID 6</strong></td>
+<td><strong>Dupla paridade</strong> (mínimo 4)</td>
+<td><strong>2 discos</strong></td>
+<td>(n-2)/n</td>
+</tr>
+<tr>
+<td><strong>RAID 10 (1+0)</strong></td>
+<td><strong>Espelhamento de striping</strong> (mínimo 4)</td>
+<td>1 por par</td>
+<td>50%</td>
+</tr>
+</tbody></table></div>
+<p><strong>RAID não é backup</strong>: protege contra <strong>falha de disco</strong>, não contra <strong>exclusão acidental, corrupção ou ransomware</strong>.</p>
+<h2 id="7-3-gestao-de-incidentes-de-seguranca">7.3 Gestão de incidentes de segurança</h2>
+<p>Ciclo (NIST SP 800-61):</p>
+<ol>
+<li><strong>Preparação</strong> (equipe, ferramentas, planos).</li>
+<li><strong>Detecção e análise</strong>.</li>
+<li><strong>Contenção, erradicação e recuperação</strong>.</li>
+<li><strong>Atividades pós-incidente</strong> (lições aprendidas).</li>
+</ol>
+<p><strong>Contenção</strong> (isolar o problema), <strong>erradicação</strong> (remover a causa), <strong>recuperação</strong> (restaurar o serviço). <strong>Lições aprendidas</strong> alimentam a melhoria.</p>
+<p>Quando há incidente com <strong>dados pessoais</strong>, a <strong>LGPD</strong> exige comunicação à <strong>ANPD</strong> e aos titulares (detalhes no documento de LGPD).</p>
+<h2 id="7-4-nist-cybersecurity-framework-csf">7.4 NIST Cybersecurity Framework (CSF)</h2>
+<p>Framework de <strong>gestão de riscos cibernéticos</strong>. A versão 1.1 tem <strong>5 funções</strong>; a <strong>versão 2.0 (2024)</strong> acrescentou uma sexta:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Função</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Govern (Governar)</strong> (novo no 2.0)</td>
+<td>Estratégia, papéis e políticas de cibersegurança</td>
+</tr>
+<tr>
+<td><strong>Identify (Identificar)</strong></td>
+<td>Entender ativos, riscos e contexto</td>
+</tr>
+<tr>
+<td><strong>Protect (Proteger)</strong></td>
+<td>Implementar salvaguardas</td>
+</tr>
+<tr>
+<td><strong>Detect (Detectar)</strong></td>
+<td>Descobrir eventos de segurança</td>
+</tr>
+<tr>
+<td><strong>Respond (Responder)</strong></td>
+<td>Agir sobre incidentes</td>
+</tr>
+<tr>
+<td><strong>Recover (Recuperar)</strong></td>
+<td>Restaurar as capacidades</td>
+</tr>
+</tbody></table></div>
+<p>Outros: <strong>CIS Controls</strong> (lista priorizada de controles), <strong>COBIT</strong> (governança), <strong>MITRE ATT&amp;CK</strong> (base de conhecimento de <strong>táticas e técnicas</strong> dos atacantes), <strong>Cyber Kill Chain</strong> (Lockheed Martin: reconhecimento, armamento, entrega, exploração, instalação, comando e controle, ações no objetivo).</p>
+<h2 id="7-5-seguranca-fisica-e-do-ambiente">7.5 Segurança física e do ambiente</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Controle</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Perímetro</strong></td>
+<td>Muros, cercas, portarias</td>
+</tr>
+<tr>
+<td><strong>Controle de acesso físico</strong></td>
+<td>Crachá, biometria, <strong>catraca</strong>, <strong>antepara/mantrap</strong> (porta dupla que evita tailgating)</td>
+</tr>
+<tr>
+<td><strong>Vigilância</strong></td>
+<td><strong>CFTV</strong>, alarmes, vigilantes</td>
+</tr>
+<tr>
+<td><strong>Ambiente</strong></td>
+<td><strong>No-break (UPS)</strong>, <strong>gerador</strong>, climatização, <strong>detecção e combate a incêndio</strong> (gás inerte em datacenter, <strong>não água</strong>), piso elevado</td>
+</tr>
+<tr>
+<td><strong>Descarte seguro</strong></td>
+<td>Trituração, <strong>desmagnetização (degauss)</strong>, destruição física, sobrescrita</td>
+</tr>
+<tr>
+<td><strong>Mesa limpa e tela limpa</strong></td>
+<td>Não deixar informação exposta</td>
+</tr>
+<tr>
+<td><strong>Datacenter Tier (Uptime Institute)</strong></td>
+<td>I (básico), II, III (manutenção concorrente, 99,982%), IV (tolerante a falhas, 99,995%)</td>
+</tr>
+</tbody></table></div>
+<h2 id="7-6-seguranca-no-contexto-governamental-brasileiro">7.6 Segurança no contexto governamental brasileiro</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Instrumento</th>
+<th>Assunto (confira o texto vigente)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Decreto 9.637/2018</strong></td>
+<td><strong>Política Nacional de Segurança da Informação (PNSI)</strong></td>
+</tr>
+<tr>
+<td><strong>GSI/PR</strong> (Gabinete de Segurança Institucional)</td>
+<td>Coordena a segurança da informação na administração federal</td>
+</tr>
+<tr>
+<td><strong>Estratégia Nacional de Cibersegurança (E-Ciber)</strong></td>
+<td>Diretrizes nacionais</td>
+</tr>
+<tr>
+<td><strong>Lei 12.737/2012</strong> (Lei Carolina Dieckmann)</td>
+<td>Tipifica <strong>invasão de dispositivo informático</strong></td>
+</tr>
+<tr>
+<td><strong>Lei 12.965/2014</strong> (<strong>Marco Civil da Internet</strong>)</td>
+<td>Direitos e deveres na internet</td>
+</tr>
+<tr>
+<td><strong>Lei 13.709/2018 (LGPD)</strong></td>
+<td>Proteção de dados pessoais</td>
+</tr>
+<tr>
+<td><strong>MP 2.200-2/2001</strong></td>
+<td>Institui a <strong>ICP-Brasil</strong></td>
+</tr>
+<tr>
+<td><strong>Lei 14.063/2020</strong></td>
+<td><strong>Assinaturas eletrônicas</strong> em interações com o poder público</td>
+</tr>
+<tr>
+<td><strong>Lei 14.155/2021</strong></td>
+<td>Aumenta penas de <strong>fraude eletrônica</strong> e invasão</td>
+</tr>
+</tbody></table></div>
+<h2 id="7-7-como-isso-cai-em-prova">7.7 Como isso cai em prova</h2>
+<ul>
+<li>27001 (requisitos, certifica), 27002 (controles), 27005 (riscos), 22301 (continuidade).</li>
+<li>PDCA no SGSI.</li>
+<li>RTO (tempo), RPO (dados). BIA.</li>
+<li>Hot, warm, cold site. Backup incremental x diferencial.</li>
+<li>RAID não é backup. RAID 5 tolera 1 disco, RAID 6 tolera 2.</li>
+<li>NIST CSF: Identificar, Proteger, Detectar, Responder, Recuperar (+ Governar na 2.0).</li>
+<li>Política (o quê) &gt; normas &gt; procedimentos (como).</li>
+</ul>
+<hr>
+<h1 id="8-resumao-de-pegadinhas-de-prova">8. Resumão de pegadinhas de prova</h1>
+<ol>
+<li><strong>CID</strong>: Confidencialidade, Integridade, Disponibilidade. <strong>Hash = integridade</strong>. <strong>Cifrar = confidencialidade</strong>. <strong>Assinatura digital = integridade + autenticidade + não repúdio</strong>.</li>
+<li><strong>Risco</strong> = ameaça x vulnerabilidade x impacto. Tratamento: <strong>mitigar, evitar, transferir, aceitar</strong>.</li>
+<li><strong>Vírus</strong> precisa de hospedeiro e ação. <strong>Worm</strong> se replica sozinho. <strong>Trojan</strong> não se replica. <strong>Ransomware</strong>: defesa é <strong>backup offline</strong>.</li>
+<li><strong>Phishing</strong> (massa) x <strong>spear</strong> (alvo) x <strong>whaling</strong> (executivo) x <strong>pharming</strong> (DNS) x <strong>vishing</strong> (voz) x <strong>smishing</strong> (SMS).</li>
+<li><strong>DoS</strong> (uma origem) x <strong>DDoS</strong> (muitas). <strong>SYN flood</strong> esgota conexões.</li>
+<li><strong>SQLi</strong>: PreparedStatement. <strong>XSS</strong>: escapar saída. <strong>CSRF</strong>: token anti-CSRF e SameSite.</li>
+<li><strong>OWASP Top 10 2021</strong>: A01 Broken Access Control, A03 Injection (inclui XSS).</li>
+<li><strong>Simétrica</strong>: mesma chave, rápida, <strong>AES</strong>. <strong>Assimétrica</strong>: par de chaves, lenta, <strong>RSA/ECC</strong>. <strong>TLS</strong> = assimétrica no handshake + simétrica nos dados.</li>
+<li><strong>Confidencialidade</strong>: cifra com a <strong>pública do destinatário</strong>. <strong>Assinatura</strong>: cifra o hash com a <strong>privada do remetente</strong>.</li>
+<li><strong>MD5 e SHA-1 quebrados</strong>. <strong>SHA-256</strong> seguro. Senha: <strong>bcrypt/Argon2 com salt</strong>. <strong>Salt</strong> contra rainbow table.</li>
+<li><strong>ECB</strong> inseguro. <strong>GCM</strong> cifra e autentica. <strong>DES</strong> obsoleto, <strong>AES</strong> padrão.</li>
+<li><strong>Certificado X.509</strong> liga identidade a chave pública, assinado pela <strong>AC</strong>. <strong>ICP-Brasil</strong>, AC Raiz = <strong>ITI</strong>, MP 2.200-2.</li>
+<li><strong>MFA</strong> = fatores de <strong>categorias diferentes</strong>. Senha + PIN <strong>não</strong> é MFA.</li>
+<li><strong>FAR</strong> aceita quem não deveria. <strong>FRR</strong> rejeita quem deveria.</li>
+<li><strong>DAC</strong> (dono), <strong>MAC</strong> (sistema, rótulos), <strong>RBAC</strong> (papéis), <strong>ABAC</strong> (atributos). <strong>Bell-LaPadula</strong> = sigilo, <strong>Biba</strong> = integridade.</li>
+<li><strong>OAuth 2.0</strong> = autorização. <strong>OIDC</strong> = autenticação. <strong>JWT</strong> é Base64, <strong>não</strong> cifrado. <strong>SAML</strong> = XML. <strong>Kerberos</strong> = tickets.</li>
+<li><strong>Firewall stateful</strong> acompanha conexões. <strong>WAF</strong> protege aplicação web. <strong>IDS</strong> detecta, <strong>IPS</strong> bloqueia. <strong>DMZ</strong> isola servidores expostos.</li>
+<li><strong>IPsec</strong>: AH (integridade), ESP (confidencialidade). <strong>WPA3</strong> atual, <strong>WEP</strong> quebrado.</li>
+<li><strong>Zero Trust</strong>: nunca confie, sempre verifique.</li>
+<li><strong>SAST</strong> (código) x <strong>DAST</strong> (execução) x <strong>SCA</strong> (dependências). <strong>Pentest</strong> explora, <strong>varredura</strong> identifica.</li>
+<li><strong>STRIDE</strong>: Spoofing, Tampering, Repudiation, Information disclosure, DoS, Elevation of privilege.</li>
+<li><strong>ISO 27001</strong> certifica, <strong>27002</strong> controles, <strong>27005</strong> riscos, <strong>22301</strong> continuidade.</li>
+<li><strong>RTO</strong> = tempo. <strong>RPO</strong> = dados. <strong>Hot site</strong> é o mais rápido e caro.</li>
+<li><strong>Backup</strong>: incremental (rápido de fazer, lento de restaurar), diferencial (cresce, restaura mais rápido). <strong>3-2-1</strong>.</li>
+<li><strong>RAID não é backup</strong>. <strong>RAID 5</strong> tolera 1 disco, <strong>RAID 6</strong> tolera 2, <strong>RAID 1</strong> espelha.</li>
+<li><strong>Cadeia de custódia</strong> e <strong>ordem de volatilidade</strong> em forense.</li>
+</ol>
+</article>
+<div class="pn"><a href="/docs/redes-e-so.html"><span>Anterior</span>1. Redes de computadores: fundamentos</a><a href="/docs/ts-front-csharp-e-dontnet.html" style="text-align:right"><span>Próximo</span>1. JavaScript moderno: o que sustenta o TypeScript e o front-end</a></div></div>
+<script>
+(function(){var K='bib-fs',P='bib-pos:seguranca-da-informacao',fs=parseInt(localStorage.getItem(K)||'18',10),r=document.documentElement;
+function set(n){fs=Math.min(26,Math.max(14,n));r.style.setProperty('--fs',fs+'px');try{localStorage.setItem(K,fs)}catch(e){}}
+set(fs);document.getElementById('am').onclick=function(){set(fs-1)};document.getElementById('ap').onclick=function(){set(fs+1)};
+try{localStorage.setItem('bib-last',JSON.stringify({u:'/docs/seguranca-da-informacao.html',t:"1. Fundamentos da segurança da informação"}));var y=parseInt(localStorage.getItem(P)||'0',10);if(y&&!location.hash)setTimeout(function(){scrollTo(0,y)},50)}catch(e){}
+var tm;addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){try{localStorage.setItem(P,Math.round(scrollY))}catch(e){}},300)});
+document.querySelectorAll('details.toc a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('details.toc').open=false})});
+// busca dentro do documento (o app instalado na tela inicial não tem Ctrl+F)
+var art=document.getElementById('art'),bar=document.getElementById('sbar'),si=document.getElementById('si'),sn=document.getElementById('sn'),hits=[],cur=-1,t2;
+function nz(c){return c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function clear(){art.querySelectorAll('mark.f').forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()});hits=[];cur=-1}
+function show(i){if(!hits.length){sn.textContent='0/0';return}if(cur>=0)hits[cur].classList.remove('cur');cur=(i+hits.length)%hits.length;hits[cur].classList.add('cur');sn.textContent=(cur+1)+'/'+hits.length;var r=hits[cur].getBoundingClientRect();scrollTo(0,scrollY+r.top-window.innerHeight/3)}
+function find(){clear();var q=si.value.trim();if(q.length<2){sn.textContent='0/0';return}var nq=nz(q),w=document.createTreeWalker(art,NodeFilter.SHOW_TEXT),nodes=[],n;while(n=w.nextNode())nodes.push(n);
+nodes.forEach(function(node){var txt=node.nodeValue,map=[],ns='';for(var i=0;i<txt.length;i++){var c=nz(txt[i]);for(var j=0;j<c.length;j++){ns+=c[j];map.push(i)}}
+var pos=[],k=-1;while((k=ns.indexOf(nq,k+1))>=0)pos.push(k);if(!pos.length)return;
+var frag=document.createDocumentFragment(),last=0;pos.forEach(function(s){var a=map[s],b=map[s+nq.length-1]+1;if(a<last)return;frag.appendChild(document.createTextNode(txt.slice(last,a)));var m=document.createElement('mark');m.className='f';m.textContent=txt.slice(a,b);frag.appendChild(m);hits.push(m);last=b});
+frag.appendChild(document.createTextNode(txt.slice(last)));node.parentNode.replaceChild(frag,node)});show(0)}
+function open(){bar.classList.add('on');si.focus();si.select()}
+function close(){bar.classList.remove('on');clear();si.value='';sn.textContent='0/0'}
+document.getElementById('sb').onclick=function(){bar.classList.contains('on')?close():open()};
+document.getElementById('sc').onclick=close;
+document.getElementById('sx').onclick=function(){show(cur+1)};document.getElementById('sp').onclick=function(){show(cur-1)};
+si.addEventListener('input',function(){clearTimeout(t2);t2=setTimeout(find,250)});
+si.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();show(e.shiftKey?cur-1:cur+1)}else if(e.key==='Escape')close()});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('/sw.js').catch(function(){});})();
+</script></body></html>

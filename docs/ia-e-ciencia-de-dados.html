@@ -1,0 +1,1389 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0b6b82"><link rel="manifest" href="/manifest.webmanifest"><title>1. Visão geral: IA, aprendizado de máquina e ciência de dados</title><style>
+:root{--bg:#f6f7f9;--surface:#fff;--ink:#1b2430;--muted:#5b6675;--line:#dfe3e9;--accent:#0b6b82;--soft:#e3f1f5;--code:#eef1f4;--fs:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#12161b;--surface:#1a2027;--ink:#e6eaf0;--muted:#9aa6b4;--line:#2b343e;--accent:#58b6cf;--soft:#173038;--code:#222a33}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;padding:8px 12px}
+.bar a.b,.bar button{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;text-decoration:none;cursor:pointer}
+.bar .sp{flex:1;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+h1.t{font-size:24px;margin:8px 0 4px}p.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+article{font-size:var(--fs);line-height:1.65;overflow-wrap:anywhere}
+article h1{font-size:1.5em;line-height:1.25;margin:1.2em 0 .5em}article h2{font-size:1.28em;margin:1.8em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}
+article h3{font-size:1.1em;margin:1.4em 0 .4em}article h4{font-size:1em;margin:1.2em 0 .3em}
+article p,article li{text-wrap:pretty}article img{max-width:100%}
+article code{font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:.1em .35em;border-radius:4px}
+article pre{background:var(--code);border-radius:8px;padding:12px 14px;overflow-x:auto;line-height:1.5}
+article pre code{background:none;padding:0;font-size:.82em;white-space:pre}
+article blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+.tw{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;font-size:.88em;min-width:100%}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--code)}
+details.toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0 6px}
+details.toc summary{cursor:pointer;font-weight:600;font-size:15px}details.toc ol{margin:8px 0 2px;padding-left:0;list-style:none;font-size:15px}
+details.toc li.l3{padding-left:16px;font-size:14px}details.toc li{padding:3px 0}
+.sbar{position:sticky;top:49px;z-index:4;display:none;gap:6px;align-items:center;background:var(--surface);border-bottom:1px solid var(--line);padding:8px 12px}
+.sbar.on{display:flex}.sbar input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.sbar button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}
+.sbar .n{font-size:13px;color:var(--muted);min-width:42px;text-align:center;white-space:nowrap}
+mark.f{background:#ffe38a;color:#000;border-radius:2px}mark.f.cur{background:#ff9f43;outline:2px solid #ff9f43}
+@media(max-width:480px){.bar .sp{font-size:0}}
+.pn{display:flex;gap:10px;justify-content:space-between;margin-top:34px;font-size:15px}.pn a{flex:1;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;text-decoration:none}
+.pn span{display:block;font-size:12px;color:var(--muted)}
+input[type=search]{width:100%;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.g{margin:22px 0 6px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.li{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:7px 0;text-decoration:none;color:var(--ink)}
+.li small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.li mark,.sn mark{background:#ffe38a;color:#000;border-radius:2px}
+.sn{font-size:14px;color:var(--muted);margin-top:4px}
+.cont{display:block;background:var(--soft);border:1px solid var(--accent);border-radius:10px;padding:11px 14px;margin:12px 0;text-decoration:none;color:var(--ink)}
+</style></head><body>
+<div class="bar"><a class="b" href="/docs/">Biblioteca</a><a class="b" href="/">Caderno</a><span class="sp">1. Visão geral: IA, aprendizado de máquina e ciência de dados</span><button id="sb" aria-label="Buscar neste documento">Buscar</button><button id="am" aria-label="Diminuir letra">A-</button><button id="ap" aria-label="Aumentar letra">A+</button></div>
+<div class="sbar" id="sbar"><input id="si" type="search" placeholder="Buscar neste documento" autocomplete="off"><span class="n" id="sn">0/0</span><button id="sp" aria-label="Anterior">&#8249;</button><button id="sx" aria-label="Próximo">&#8250;</button><button id="sc" aria-label="Fechar">&#215;</button></div>
+<div class="wrap"><details class="toc"><summary>Sumário (62)</summary><ol><li class="l2"><a href="#1-1-como-as-areas-se-encaixam">1.1 Como as áreas se encaixam</a></li><li class="l2"><a href="#1-2-tipos-de-analise-maturidade-analitica">1.2 Tipos de análise (maturidade analítica)</a></li><li class="l2"><a href="#1-3-como-isso-cai-em-prova">1.3 Como isso cai em prova</a></li><li class="l2"><a href="#2-1-visao-geral">2.1 Visão geral</a></li><li class="l2"><a href="#2-2-aprendizado-supervisionado">2.2 Aprendizado supervisionado</a></li><li class="l2"><a href="#2-3-aprendizado-nao-supervisionado">2.3 Aprendizado não supervisionado</a></li><li class="l2"><a href="#2-4-aprendizado-por-reforco">2.4 Aprendizado por reforço</a></li><li class="l2"><a href="#2-5-como-isso-cai-em-prova">2.5 Como isso cai em prova</a></li><li class="l2"><a href="#3-1-regressao-linear">3.1 Regressão linear</a></li><li class="l2"><a href="#3-2-arvore-de-decisao">3.2 Árvore de decisão</a></li><li class="l2"><a href="#3-3-metodos-de-ensemble-combinacao-de-modelos">3.3 Métodos de ensemble (combinação de modelos)</a></li><li class="l2"><a href="#3-4-k-nn-k-vizinhos-mais-proximos">3.4 k-NN (k vizinhos mais próximos)</a></li><li class="l2"><a href="#3-5-svm-maquina-de-vetores-de-suporte">3.5 SVM (Máquina de Vetores de Suporte)</a></li><li class="l2"><a href="#3-6-naive-bayes">3.6 Naive Bayes</a></li><li class="l2"><a href="#3-7-k-means-clustering">3.7 K-means (clustering)</a></li><li class="l2"><a href="#3-8-pca-analise-de-componentes-principais">3.8 PCA (Análise de Componentes Principais)</a></li><li class="l2"><a href="#3-9-como-isso-cai-em-prova">3.9 Como isso cai em prova</a></li><li class="l2"><a href="#4-1-treino-validacao-e-teste">4.1 Treino, validação e teste</a></li><li class="l2"><a href="#4-2-validacao-cruzada-cross-validation">4.2 Validação cruzada (cross-validation)</a></li><li class="l2"><a href="#4-3-overfitting-e-underfitting">4.3 Overfitting e underfitting</a></li><li class="l2"><a href="#4-4-matriz-de-confusao-classificacao-binaria">4.4 Matriz de confusão (classificação binária)</a></li><li class="l2"><a href="#4-5-metricas-de-classificacao">4.5 Métricas de classificação</a></li><li class="l3"><a href="#exemplo-numerico">Exemplo numérico</a></li><li class="l3"><a href="#quando-usar-cada-uma">Quando usar cada uma</a></li><li class="l2"><a href="#4-6-curva-roc-e-auc">4.6 Curva ROC e AUC</a></li><li class="l2"><a href="#4-7-metricas-de-regressao">4.7 Métricas de regressão</a></li><li class="l2"><a href="#4-8-metricas-de-agrupamento-clustering">4.8 Métricas de agrupamento (clustering)</a></li><li class="l2"><a href="#4-9-como-isso-cai-em-prova">4.9 Como isso cai em prova</a></li><li class="l2"><a href="#5-1-qualidade-dos-dados">5.1 Qualidade dos dados</a></li><li class="l2"><a href="#5-2-transformacoes">5.2 Transformações</a></li><li class="l2"><a href="#5-3-selecao-e-engenharia-de-atributos">5.3 Seleção e engenharia de atributos</a></li><li class="l2"><a href="#5-4-amostragem">5.4 Amostragem</a></li><li class="l2"><a href="#5-5-como-isso-cai-em-prova">5.5 Como isso cai em prova</a></li><li class="l2"><a href="#6-1-o-neuronio-artificial">6.1 O neurônio artificial</a></li><li class="l2"><a href="#6-2-funcoes-de-ativacao">6.2 Funções de ativação</a></li><li class="l2"><a href="#6-3-arquitetura-e-treino">6.3 Arquitetura e treino</a></li><li class="l2"><a href="#6-4-principais-arquiteturas">6.4 Principais arquiteturas</a></li><li class="l2"><a href="#6-5-como-isso-cai-em-prova">6.5 Como isso cai em prova</a></li><li class="l2"><a href="#7-1-pln-etapas-classicas">7.1 PLN: etapas clássicas</a></li><li class="l2"><a href="#7-2-representacao-de-texto">7.2 Representação de texto</a></li><li class="l2"><a href="#7-3-transformers-e-llms">7.3 Transformers e LLMs</a></li><li class="l2"><a href="#7-4-rag-retrieval-augmented-generation">7.4 RAG (Retrieval-Augmented Generation)</a></li><li class="l2"><a href="#7-5-como-isso-cai-em-prova">7.5 Como isso cai em prova</a></li><li class="l2"><a href="#9-1-riscos-e-principios">9.1 Riscos e princípios</a></li><li class="l2"><a href="#9-2-tipos-de-vies-nos-dados">9.2 Tipos de viés nos dados</a></li><li class="l2"><a href="#9-3-como-isso-cai-em-prova">9.3 Como isso cai em prova</a></li><li class="l2"><a href="#10-1-crisp-dm">10.1 CRISP-DM</a></li><li class="l2"><a href="#10-2-estatistica-descritiva">10.2 Estatística descritiva</a></li><li class="l2"><a href="#10-3-correlacao">10.3 Correlação</a></li><li class="l2"><a href="#10-4-probabilidade-e-distribuicoes">10.4 Probabilidade e distribuições</a></li><li class="l2"><a href="#10-5-inferencia-e-testes-de-hipoteses">10.5 Inferência e testes de hipóteses</a></li><li class="l2"><a href="#10-6-visualizacao-de-dados">10.6 Visualização de dados</a></li><li class="l2"><a href="#10-7-como-isso-cai-em-prova">10.7 Como isso cai em prova</a></li><li class="l2"><a href="#11-1-bibliotecas-python-para-dados">11.1 Bibliotecas Python para dados</a></li><li class="l2"><a href="#11-2-pandas-na-pratica">11.2 pandas na prática</a></li><li class="l2"><a href="#11-3-exemplo-de-ml-com-scikit-learn">11.3 Exemplo de ML com scikit-learn</a></li><li class="l2"><a href="#12-1-os-quot-vs-quot-do-big-data">12.1 Os &quot;Vs&quot; do Big Data</a></li><li class="l2"><a href="#12-2-etl-e-elt">12.2 ETL e ELT</a></li><li class="l2"><a href="#12-3-armazenamento-analitico">12.3 Armazenamento analítico</a></li><li class="l2"><a href="#12-4-ferramentas-de-big-data">12.4 Ferramentas de Big Data</a></li><li class="l2"><a href="#12-5-mlops">12.5 MLOps</a></li><li class="l2"><a href="#12-6-como-isso-cai-em-prova">12.6 Como isso cai em prova</a></li></ol></details><article id="art"><h1 id="1-visao-geral-ia-aprendizado-de-maquina-e-ciencia-de-dados">1. Visão geral: IA, aprendizado de máquina e ciência de dados</h1>
+<h2 id="1-1-como-as-areas-se-encaixam">1.1 Como as áreas se encaixam</h2>
+<pre><code> +--------------------------------------------------+
+ |  Inteligência Artificial (IA)                    |
+ |   +------------------------------------------+   |
+ |   |  Aprendizado de Máquina (Machine Learning)|  |
+ |   |   +----------------------------------+   |   |
+ |   |   |  Aprendizado Profundo (Deep L.)  |   |   |
+ |   |   +----------------------------------+   |   |
+ |   +------------------------------------------+   |
+ +--------------------------------------------------+
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>Definição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>IA</strong></td>
+<td>Área que estuda sistemas capazes de realizar tarefas que normalmente exigem inteligência humana (raciocinar, perceber, aprender, decidir)</td>
+</tr>
+<tr>
+<td><strong>Machine Learning (ML)</strong></td>
+<td>Subárea da IA em que o sistema <strong>aprende padrões a partir de dados</strong>, sem ser programado com regras explícitas</td>
+</tr>
+<tr>
+<td><strong>Deep Learning (DL)</strong></td>
+<td>Subárea do ML que usa <strong>redes neurais com muitas camadas</strong></td>
+</tr>
+<tr>
+<td><strong>Ciência de dados</strong></td>
+<td>Área <strong>multidisciplinar</strong> (estatística, computação, conhecimento do negócio) que <strong>extrai conhecimento e valor dos dados</strong></td>
+</tr>
+<tr>
+<td><strong>Mineração de dados (Data Mining)</strong></td>
+<td>Etapa/técnica de <strong>descoberta de padrões</strong> em grandes volumes de dados (parte do processo KDD)</td>
+</tr>
+<tr>
+<td><strong>Big Data</strong></td>
+<td>Volumes, velocidade e variedade de dados que <strong>excedem a capacidade dos métodos tradicionais</strong></td>
+</tr>
+<tr>
+<td><strong>Business Intelligence (BI)</strong></td>
+<td>Análise de dados para <strong>apoiar decisões</strong>, geralmente <strong>descritiva</strong> (dashboards, relatórios)</td>
+</tr>
+</tbody></table></div>
+<p><strong>Programação tradicional x Machine Learning</strong>:</p>
+<pre><code>Tradicional:   Dados + Regras  -&gt;  Resposta
+ML:            Dados + Respostas (rótulos)  -&gt;  Regras (o modelo)
+</code></pre>
+<p>Exemplo: filtro de spam.</p>
+<ul>
+<li><strong>Tradicional</strong>: o programador escreve &quot;se contém &#39;ganhe dinheiro fácil&#39;, é spam&quot;.</li>
+<li><strong>ML</strong>: você dá <strong>milhares de e-mails já marcados</strong> como spam ou não spam, e o algoritmo <strong>descobre sozinho</strong> os padrões.</li>
+</ul>
+<h2 id="1-2-tipos-de-analise-maturidade-analitica">1.2 Tipos de análise (maturidade analítica)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Pergunta</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Descritiva</strong></td>
+<td><strong>O que aconteceu?</strong></td>
+<td>Vendas do mês por região</td>
+</tr>
+<tr>
+<td><strong>Diagnóstica</strong></td>
+<td><strong>Por que aconteceu?</strong></td>
+<td>Por que as vendas caíram no Sul?</td>
+</tr>
+<tr>
+<td><strong>Preditiva</strong></td>
+<td><strong>O que vai acontecer?</strong></td>
+<td>Previsão de vendas do próximo trimestre</td>
+</tr>
+<tr>
+<td><strong>Prescritiva</strong></td>
+<td><strong>O que devo fazer?</strong></td>
+<td>Qual preço e estoque maximizam o lucro?</td>
+</tr>
+</tbody></table></div>
+<h2 id="1-3-como-isso-cai-em-prova">1.3 Como isso cai em prova</h2>
+<ul>
+<li>Relação IA &gt; ML &gt; DL.</li>
+<li>Diferença entre tradicional x ML.</li>
+<li>Os quatro tipos de análise (descritiva, diagnóstica, preditiva, prescritiva).</li>
+</ul>
+<hr>
+<h1 id="2-tipos-de-aprendizado-de-maquina">2. Tipos de aprendizado de máquina</h1>
+<h2 id="2-1-visao-geral">2.1 Visão geral</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Os dados têm <strong>rótulo</strong>?</th>
+<th>Objetivo</th>
+<th>Exemplos de tarefa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Supervisionado</strong></td>
+<td><strong>Sim</strong></td>
+<td>Aprender a mapear <strong>entrada -&gt; saída conhecida</strong></td>
+<td>Classificação, regressão</td>
+</tr>
+<tr>
+<td><strong>Não supervisionado</strong></td>
+<td><strong>Não</strong></td>
+<td>Descobrir <strong>estrutura/padrões</strong> nos dados</td>
+<td>Agrupamento (clustering), redução de dimensionalidade, regras de associação, detecção de anomalias</td>
+</tr>
+<tr>
+<td><strong>Semissupervisionado</strong></td>
+<td><strong>Parte</strong></td>
+<td>Usar poucos dados rotulados + muitos não rotulados</td>
+<td>Rotular fotos com poucos exemplos</td>
+</tr>
+<tr>
+<td><strong>Por reforço</strong></td>
+<td>Não há rótulo; há <strong>recompensa</strong></td>
+<td>Agente aprende por <strong>tentativa e erro</strong> para maximizar recompensa</td>
+<td>Jogos, robótica, carro autônomo</td>
+</tr>
+<tr>
+<td><strong>Autossupervisionado</strong></td>
+<td>O próprio dado gera o rótulo</td>
+<td>Base dos <strong>LLMs</strong> (prever a próxima palavra)</td>
+<td>Pré-treino de modelos de linguagem</td>
+</tr>
+</tbody></table></div>
+<h2 id="2-2-aprendizado-supervisionado">2.2 Aprendizado supervisionado</h2>
+<p>Você tem <strong>exemplos com a resposta certa</strong> (rótulo ou <em>label</em>).</p>
+<p>Duas grandes famílias:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tarefa</th>
+<th>A saída é...</th>
+<th>Exemplos</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Classificação</strong></td>
+<td>Uma <strong>categoria</strong> (classe)</td>
+<td>E-mail é spam ou não? Tumor benigno ou maligno? Cliente vai cancelar?</td>
+</tr>
+<tr>
+<td><strong>Regressão</strong></td>
+<td>Um <strong>valor numérico contínuo</strong></td>
+<td>Preço de um imóvel, temperatura, demanda</td>
+</tr>
+</tbody></table></div>
+<p>Exemplo prático (dados de imóveis):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>área (m²)</th>
+<th>quartos</th>
+<th>bairro</th>
+<th><strong>preço (R$)</strong> &lt;- rótulo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>60</td>
+<td>2</td>
+<td>Asa Sul</td>
+<td>450.000</td>
+</tr>
+<tr>
+<td>90</td>
+<td>3</td>
+<td>Águas Claras</td>
+<td>620.000</td>
+</tr>
+<tr>
+<td>45</td>
+<td>1</td>
+<td>Taguatinga</td>
+<td>280.000</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Atributos (features)</strong>: área, quartos, bairro (as <strong>colunas de entrada</strong>).</li>
+<li><strong>Rótulo (target/label)</strong>: preço (o que queremos prever).</li>
+<li><strong>Regressão</strong> (preço é número). Se fosse &quot;caro ou barato&quot;, seria <strong>classificação</strong>.</li>
+</ul>
+<h2 id="2-3-aprendizado-nao-supervisionado">2.3 Aprendizado não supervisionado</h2>
+<p>Sem rótulos. O algoritmo <strong>procura estrutura sozinho</strong>.</p>
+<ul>
+<li><strong>Clustering (agrupamento)</strong>: agrupa itens <strong>semelhantes</strong> (segmentar clientes em perfis). Algoritmos: <strong>K-means</strong>, <strong>hierárquico</strong>, <strong>DBSCAN</strong>.</li>
+<li><strong>Redução de dimensionalidade</strong>: reduz o número de variáveis mantendo a informação. <strong>PCA</strong> (Análise de Componentes Principais), <strong>t-SNE</strong>, <strong>UMAP</strong>.</li>
+<li><strong>Regras de associação</strong>: &quot;quem compra A tende a comprar B&quot; (<strong>cesta de compras</strong>). Algoritmos: <strong>Apriori</strong>, <strong>FP-Growth</strong>. Métricas: <strong>suporte</strong>, <strong>confiança</strong>, <strong>lift</strong>.</li>
+<li><strong>Detecção de anomalias</strong>: achar o que foge do padrão (fraudes).</li>
+</ul>
+<h2 id="2-4-aprendizado-por-reforco">2.4 Aprendizado por reforço</h2>
+<p>Elementos:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Agente</strong></td>
+<td>Quem aprende e decide</td>
+</tr>
+<tr>
+<td><strong>Ambiente</strong></td>
+<td>Onde o agente atua</td>
+</tr>
+<tr>
+<td><strong>Estado</strong></td>
+<td>Situação atual</td>
+</tr>
+<tr>
+<td><strong>Ação</strong></td>
+<td>O que o agente pode fazer</td>
+</tr>
+<tr>
+<td><strong>Recompensa</strong></td>
+<td>Sinal de &quot;bom&quot; ou &quot;ruim&quot; após a ação</td>
+</tr>
+<tr>
+<td><strong>Política</strong></td>
+<td>Estratégia (qual ação tomar em cada estado)</td>
+</tr>
+</tbody></table></div>
+<p>Exemplo: um robô aprende a andar. Cada passo correto dá recompensa, cada queda penaliza.</p>
+<p>Algoritmos: <strong>Q-Learning</strong>, <strong>SARSA</strong>, <strong>DQN</strong>, <strong>Policy Gradient</strong>.</p>
+<p><strong>Dilema exploração x aproveitamento (<em>exploration x exploitation</em>)</strong>: o agente deve <strong>explorar</strong> ações novas e <strong>aproveitar</strong> o que já sabe que funciona.</p>
+<h2 id="2-5-como-isso-cai-em-prova">2.5 Como isso cai em prova</h2>
+<ul>
+<li>Supervisionado (com rótulo) x não supervisionado (sem rótulo) x reforço (recompensa).</li>
+<li><strong>Classificação</strong> (categoria) x <strong>regressão</strong> (número).</li>
+<li><strong>K-means</strong> é <strong>não supervisionado</strong> (agrupamento). <strong>PCA</strong> reduz dimensionalidade.</li>
+<li><strong>Regras de associação</strong>: suporte, confiança, lift.</li>
+</ul>
+<hr>
+<h1 id="3-algoritmos-classicos-de-ml">3. Algoritmos clássicos de ML</h1>
+<h2 id="3-1-regressao-linear">3.1 Regressão linear</h2>
+<p>Ajusta uma <strong>reta</strong> (ou hiperplano) aos dados: <strong>y = b0 + b1·x1 + b2·x2 + ...</strong></p>
+<ul>
+<li>Objetivo: <strong>minimizar o erro</strong> (normalmente a <strong>soma dos quadrados dos resíduos</strong>, <em>mínimos quadrados</em>).</li>
+<li>Interpretação: cada coeficiente mostra o <strong>efeito</strong> da variável no resultado, mantidas as outras constantes.</li>
+<li><strong>Pressupostos</strong>: relação linear, <strong>independência</strong> dos erros, <strong>homocedasticidade</strong> (variância constante dos erros), <strong>normalidade dos resíduos</strong>, <strong>ausência de multicolinearidade</strong>.</li>
+<li><strong>Regressão logística</strong>, apesar do nome, é de <strong>classificação</strong> (probabilidade de pertencer a uma classe, usando a função <strong>sigmoide</strong>).</li>
+</ul>
+<h2 id="3-2-arvore-de-decisao">3.2 Árvore de decisão</h2>
+<p>Faz <strong>perguntas sucessivas</strong> sobre os atributos e divide os dados.</p>
+<pre><code>            Renda &gt; 5000?
+            /            \
+          sim             não
+     Tem dívida?       Reprovar
+     /        \
+   sim        não
+ Reprovar   Aprovar
+</code></pre>
+<ul>
+<li><strong>Vantagens</strong>: <strong>fácil de interpretar</strong> (explicável), lida com dados numéricos e categóricos, pouco pré-processamento.</li>
+<li><strong>Desvantagens</strong>: <strong>tende a overfitting</strong> se for muito profunda, instável (pequenas mudanças nos dados mudam a árvore).</li>
+<li><strong>Critérios de divisão</strong>: <strong>entropia/ganho de informação</strong>, <strong>índice de Gini</strong> (classificação), <strong>redução de variância</strong> (regressão).</li>
+<li><strong>Poda (<em>pruning</em>)</strong>: corta ramos para <strong>reduzir overfitting</strong>.</li>
+</ul>
+<h2 id="3-3-metodos-de-ensemble-combinacao-de-modelos">3.3 Métodos de ensemble (combinação de modelos)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Ideia</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Bagging</strong></td>
+<td>Treina <strong>vários modelos em paralelo</strong>, cada um com uma <strong>amostra aleatória (bootstrap)</strong>, e <strong>combina</strong> (votação ou média). <strong>Reduz variância</strong></td>
+<td><strong>Random Forest</strong> (várias árvores)</td>
+</tr>
+<tr>
+<td><strong>Boosting</strong></td>
+<td>Treina modelos <strong>em sequência</strong>, cada um <strong>corrige os erros do anterior</strong>. <strong>Reduz viés</strong></td>
+<td><strong>AdaBoost</strong>, <strong>Gradient Boosting</strong>, <strong>XGBoost</strong>, <strong>LightGBM</strong>, <strong>CatBoost</strong></td>
+</tr>
+<tr>
+<td><strong>Stacking</strong></td>
+<td>Um <strong>meta-modelo</strong> aprende a combinar as previsões de vários modelos</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p><strong>Random Forest</strong>: floresta de árvores, cada uma com <strong>amostra dos dados e subconjunto de atributos</strong>. Resultado por <strong>votação</strong> (classificação) ou <strong>média</strong> (regressão).</p>
+<h2 id="3-4-k-nn-k-vizinhos-mais-proximos">3.4 k-NN (k vizinhos mais próximos)</h2>
+<p>Classifica um ponto pela <strong>maioria dos k vizinhos mais próximos</strong>.</p>
+<ul>
+<li><strong>Algoritmo preguiçoso (<em>lazy</em>)</strong>: <strong>não treina</strong>, apenas guarda os dados e calcula no momento da previsão.</li>
+<li>Depende da <strong>distância</strong> (euclidiana, Manhattan). <strong>Normalizar</strong> os atributos é importante.</li>
+<li><strong>Custoso</strong> na previsão com muitos dados. Sofre com a <strong>maldição da dimensionalidade</strong>.</li>
+</ul>
+<h2 id="3-5-svm-maquina-de-vetores-de-suporte">3.5 SVM (Máquina de Vetores de Suporte)</h2>
+<p>Encontra o <strong>hiperplano que separa as classes com a maior margem</strong>. Os pontos mais próximos da fronteira são os <strong>vetores de suporte</strong>. Usa <strong>kernels</strong> (linear, polinomial, RBF) para separar dados <strong>não linearmente separáveis</strong>.</p>
+<h2 id="3-6-naive-bayes">3.6 Naive Bayes</h2>
+<p>Baseado no <strong>Teorema de Bayes</strong>, <strong>assumindo independência</strong> entre os atributos (por isso &quot;ingênuo&quot;). <strong>Rápido</strong>, bom para <strong>texto</strong> (classificação de spam).</p>
+<p><strong>Teorema de Bayes</strong>: P(A|B) = P(B|A) · P(A) / P(B)</p>
+<h2 id="3-7-k-means-clustering">3.7 K-means (clustering)</h2>
+<ol>
+<li>Escolhe <strong>k</strong> centros (centroides) iniciais.</li>
+<li>Atribui cada ponto ao <strong>centroide mais próximo</strong>.</li>
+<li><strong>Recalcula</strong> cada centroide como a <strong>média</strong> dos pontos do grupo.</li>
+<li>Repete até <strong>estabilizar</strong>.</li>
+</ol>
+<ul>
+<li><strong>Você precisa definir k</strong> antes. Métodos: <strong>cotovelo (<em>elbow</em>)</strong>, <strong>silhueta</strong>.</li>
+<li>Sensível a <strong>outliers</strong> e à <strong>inicialização</strong>. Assume grupos <strong>esféricos</strong>.</li>
+<li><strong>DBSCAN</strong>: agrupa por <strong>densidade</strong>, acha formas arbitrárias e <strong>identifica ruído</strong>, sem precisar definir k.</li>
+</ul>
+<h2 id="3-8-pca-analise-de-componentes-principais">3.8 PCA (Análise de Componentes Principais)</h2>
+<p>Transforma variáveis correlacionadas em <strong>novas variáveis não correlacionadas (componentes principais)</strong>, ordenadas pela <strong>variância explicada</strong>. Serve para <strong>reduzir dimensionalidade</strong>, visualizar e remover redundância. <strong>Não supervisionado</strong>.</p>
+<h2 id="3-9-como-isso-cai-em-prova">3.9 Como isso cai em prova</h2>
+<ul>
+<li>Árvore de decisão: interpretável, tende a overfitting. Ganho de informação, Gini, poda.</li>
+<li><strong>Bagging</strong> (paralelo, reduz variância, Random Forest) x <strong>Boosting</strong> (sequencial, reduz viés).</li>
+<li>k-NN é <strong>lazy</strong>. K-means precisa de k. DBSCAN acha ruído.</li>
+<li><strong>Regressão logística é classificação</strong>.</li>
+<li>Naive Bayes assume <strong>independência</strong>.</li>
+</ul>
+<hr>
+<h1 id="4-avaliacao-de-modelos">4. Avaliação de modelos</h1>
+<h2 id="4-1-treino-validacao-e-teste">4.1 Treino, validação e teste</h2>
+<pre><code> Dados totais
+ +------------------------+-------------------+------------+
+ |     Treino (~60-80%)   | Validação (~10-20%)| Teste (~10-20%) |
+ +------------------------+-------------------+------------+
+   o modelo aprende         ajusta hiperparâmetros   avaliação final, 1 vez
+</code></pre>
+<ul>
+<li><strong>Treino</strong>: ajusta os <strong>parâmetros</strong> do modelo.</li>
+<li><strong>Validação</strong>: ajusta <strong>hiperparâmetros</strong> e escolhe o modelo.</li>
+<li><strong>Teste</strong>: avalia o desempenho <strong>final</strong>, em dados <strong>nunca vistos</strong>.</li>
+<li><strong>Parâmetros</strong> (aprendidos nos dados, ex.: pesos) x <strong>hiperparâmetros</strong> (definidos antes do treino, ex.: profundidade da árvore, k do k-NN, taxa de aprendizado).</li>
+<li><strong>Vazamento de dados (<em>data leakage</em>)</strong>: informação do teste &quot;vaza&quot; para o treino (ex.: normalizar com todos os dados antes de dividir). Resultado <strong>otimista e falso</strong>.</li>
+</ul>
+<h2 id="4-2-validacao-cruzada-cross-validation">4.2 Validação cruzada (<em>cross-validation</em>)</h2>
+<p><strong>k-fold</strong>: divide os dados em <strong>k partes (folds)</strong>. Treina em k-1 e testa na restante, <strong>repetindo k vezes</strong>, e <strong>tira a média</strong>. Dá uma estimativa <strong>mais estável</strong>. <strong>Estratificada</strong> mantém a <strong>proporção das classes</strong>. <strong>Leave-One-Out</strong>: k = número de amostras.</p>
+<h2 id="4-3-overfitting-e-underfitting">4.3 Overfitting e underfitting</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Overfitting (sobreajuste)</strong></th>
+<th><strong>Underfitting (subajuste)</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>O que é</td>
+<td>Modelo <strong>decorou</strong> o treino (inclusive o ruído)</td>
+<td>Modelo <strong>simples demais</strong>, não captura o padrão</td>
+</tr>
+<tr>
+<td>Treino</td>
+<td><strong>Ótimo</strong> desempenho</td>
+<td><strong>Ruim</strong></td>
+</tr>
+<tr>
+<td>Teste</td>
+<td><strong>Ruim</strong></td>
+<td><strong>Ruim</strong></td>
+</tr>
+<tr>
+<td>Viés</td>
+<td>Baixo</td>
+<td><strong>Alto</strong></td>
+</tr>
+<tr>
+<td>Variância</td>
+<td><strong>Alta</strong></td>
+<td>Baixa</td>
+</tr>
+</tbody></table></div>
+<p><strong>Tradeoff viés x variância</strong>: modelos simples têm <strong>viés alto, variância baixa</strong>. Modelos complexos têm <strong>viés baixo, variância alta</strong>. Busca-se o <strong>equilíbrio</strong>.</p>
+<p><strong>Como combater overfitting</strong>: <strong>mais dados</strong>, <strong>regularização</strong> (L1/Lasso, L2/Ridge), <strong>dropout</strong> (redes neurais), <strong>parada antecipada (<em>early stopping</em>)</strong>, <strong>poda</strong> (árvores), <strong>validação cruzada</strong>, <strong>simplificar o modelo</strong>, <strong>data augmentation</strong>, <strong>ensemble</strong>.</p>
+<p><strong>Regularização</strong>: penaliza coeficientes grandes. <strong>L1 (Lasso)</strong> pode <strong>zerar</strong> coeficientes (seleção de variáveis). <strong>L2 (Ridge)</strong> <strong>encolhe</strong> coeficientes sem zerar.</p>
+<h2 id="4-4-matriz-de-confusao-classificacao-binaria">4.4 Matriz de confusão (classificação binária)</h2>
+<p>Exemplo: teste de doença (positivo = doente).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Previsto Positivo</strong></th>
+<th><strong>Previsto Negativo</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Real Positivo</strong></td>
+<td><strong>VP</strong> (verdadeiro positivo)</td>
+<td><strong>FN</strong> (falso negativo)</td>
+</tr>
+<tr>
+<td><strong>Real Negativo</strong></td>
+<td><strong>FP</strong> (falso positivo)</td>
+<td><strong>VN</strong> (verdadeiro negativo)</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>VP</strong>: previu doente e era doente.</li>
+<li><strong>FP</strong>: previu doente mas era saudável (<strong>erro tipo I</strong>).</li>
+<li><strong>FN</strong>: previu saudável mas era doente (<strong>erro tipo II</strong>).</li>
+<li><strong>VN</strong>: previu saudável e era saudável.</li>
+</ul>
+<h2 id="4-5-metricas-de-classificacao">4.5 Métricas de classificação</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Métrica</th>
+<th>Fórmula</th>
+<th>Pergunta que responde</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Acurácia</strong></td>
+<td>(VP + VN) / total</td>
+<td><strong>Quantos acertei no geral?</strong></td>
+</tr>
+<tr>
+<td><strong>Precisão</strong></td>
+<td>VP / (VP + FP)</td>
+<td><strong>Dos que previ positivos, quantos eram realmente?</strong></td>
+</tr>
+<tr>
+<td><strong>Recall (sensibilidade, revocação, TPR)</strong></td>
+<td>VP / (VP + FN)</td>
+<td><strong>Dos positivos reais, quantos encontrei?</strong></td>
+</tr>
+<tr>
+<td><strong>Especificidade (TNR)</strong></td>
+<td>VN / (VN + FP)</td>
+<td><strong>Dos negativos reais, quantos acertei?</strong></td>
+</tr>
+<tr>
+<td><strong>F1-score</strong></td>
+<td>2 · (precisão · recall) / (precisão + recall)</td>
+<td><strong>Média harmônica</strong> entre precisão e recall</td>
+</tr>
+<tr>
+<td><strong>FPR</strong></td>
+<td>FP / (FP + VN)</td>
+<td>Taxa de falsos positivos</td>
+</tr>
+</tbody></table></div>
+<h3 id="exemplo-numerico">Exemplo numérico</h3>
+<p>Em 100 pacientes, o modelo resultou em: <strong>VP = 40, FN = 10, FP = 5, VN = 45</strong>.</p>
+<ul>
+<li>Acurácia = (40 + 45) / 100 = <strong>0,85 (85%)</strong></li>
+<li>Precisão = 40 / (40 + 5) = 40 / 45 = <strong>0,889 (88,9%)</strong></li>
+<li>Recall = 40 / (40 + 10) = 40 / 50 = <strong>0,80 (80%)</strong></li>
+<li>Especificidade = 45 / (45 + 5) = <strong>0,90 (90%)</strong></li>
+<li>F1 = 2 · 0,889 · 0,80 / (0,889 + 0,80) = 1,422 / 1,689 ≈ <strong>0,842</strong></li>
+</ul>
+<h3 id="quando-usar-cada-uma">Quando usar cada uma</h3>
+<ul>
+<li><strong>Dados desbalanceados</strong> (ex.: 1% de fraude): <strong>acurácia engana</strong>. Um modelo que diz &quot;nunca é fraude&quot; tem <strong>99% de acurácia</strong> e é <strong>inútil</strong>. Use <strong>precisão, recall, F1, AUC-PR</strong>.</li>
+<li><strong>Doença grave / segurança</strong>: <strong>recall alto</strong> (não perder nenhum positivo; <strong>FN é caro</strong>).</li>
+<li><strong>Filtro de spam</strong>: <strong>precisão alta</strong> (não jogar e-mail legítimo no spam; <strong>FP é caro</strong>).</li>
+<li><strong>Equilíbrio</strong>: <strong>F1</strong>.</li>
+</ul>
+<h2 id="4-6-curva-roc-e-auc">4.6 Curva ROC e AUC</h2>
+<ul>
+<li><strong>Curva ROC</strong>: gráfico de <strong>TPR (recall)</strong> x <strong>FPR</strong> para <strong>vários limiares</strong> de decisão.</li>
+<li><strong>AUC</strong> (área sob a curva ROC): <strong>1,0 = perfeito</strong>, <strong>0,5 = aleatório</strong> (chute). Mede a <strong>capacidade de separar as classes</strong>, independente do limiar.</li>
+<li>Para dados <strong>muito desbalanceados</strong>, a <strong>curva Precisão x Recall</strong> costuma ser mais informativa.</li>
+</ul>
+<h2 id="4-7-metricas-de-regressao">4.7 Métricas de regressão</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Métrica</th>
+<th>O que é</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>MAE</strong> (erro absoluto médio)</td>
+<td>Média de | erro | . <strong>Robusta a outliers</strong>, mesma unidade da variável</td>
+</tr>
+<tr>
+<td><strong>MSE</strong> (erro quadrático médio)</td>
+<td>Média de erro². <strong>Penaliza erros grandes</strong></td>
+</tr>
+<tr>
+<td><strong>RMSE</strong></td>
+<td>Raiz do MSE, <strong>na mesma unidade</strong> da variável</td>
+</tr>
+<tr>
+<td><strong>R²</strong> (coeficiente de determinação)</td>
+<td><strong>Proporção da variância explicada</strong> pelo modelo (0 a 1; maior é melhor)</td>
+</tr>
+<tr>
+<td><strong>MAPE</strong></td>
+<td>Erro percentual absoluto médio</td>
+</tr>
+</tbody></table></div>
+<p>Exemplo: valores reais [10, 20, 30], previstos [12, 18, 33]. Erros: 2, -2, 3.</p>
+<ul>
+<li>MAE = (2 + 2 + 3) / 3 = <strong>2,33</strong></li>
+<li>MSE = (4 + 4 + 9) / 3 = <strong>5,67</strong></li>
+<li>RMSE = √5,67 ≈ <strong>2,38</strong></li>
+</ul>
+<h2 id="4-8-metricas-de-agrupamento-clustering">4.8 Métricas de agrupamento (clustering)</h2>
+<ul>
+<li><strong>Silhueta</strong>: quão bem cada ponto se encaixa no seu grupo (de <strong>-1 a 1</strong>; perto de 1 é bom).</li>
+<li><strong>Inércia / WCSS</strong> (soma dos quadrados dentro dos grupos), usada no <strong>método do cotovelo</strong>.</li>
+</ul>
+<h2 id="4-9-como-isso-cai-em-prova">4.9 Como isso cai em prova</h2>
+<ul>
+<li>Calcular <strong>acurácia, precisão, recall, F1</strong> a partir da matriz de confusão.</li>
+<li>Acurácia <strong>enganosa</strong> em dados desbalanceados.</li>
+<li><strong>Recall</strong> (evitar FN) x <strong>precisão</strong> (evitar FP).</li>
+<li><strong>Overfitting</strong>: bom no treino, ruim no teste. Soluções: regularização, mais dados, dropout.</li>
+<li><strong>AUC 0,5 = aleatório</strong>. Validação cruzada. Data leakage.</li>
+</ul>
+<hr>
+<h1 id="5-preparacao-de-dados-pre-processamento">5. Preparação de dados (pré-processamento)</h1>
+<p>Costuma ocupar <strong>a maior parte do tempo</strong> de um projeto de dados.</p>
+<h2 id="5-1-qualidade-dos-dados">5.1 Qualidade dos dados</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Problema</th>
+<th>Tratamento</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Valores ausentes (missing)</strong></td>
+<td><strong>Remover</strong> linhas/colunas, <strong>imputar</strong> (média, mediana, moda, k-NN, modelo)</td>
+</tr>
+<tr>
+<td><strong>Outliers</strong> (valores extremos)</td>
+<td>Investigar. <strong>Remover</strong>, <strong>limitar (winsorização)</strong> ou <strong>transformar</strong> (log). Nem todo outlier é erro</td>
+</tr>
+<tr>
+<td><strong>Duplicados</strong></td>
+<td>Remover</td>
+</tr>
+<tr>
+<td><strong>Inconsistências</strong> (&quot;DF&quot;, &quot;Distrito Federal&quot;)</td>
+<td>Padronizar</td>
+</tr>
+<tr>
+<td><strong>Ruído</strong></td>
+<td>Suavizar, filtrar</td>
+</tr>
+<tr>
+<td><strong>Dados desbalanceados</strong></td>
+<td><strong>Oversampling</strong> (<strong>SMOTE</strong>), <strong>undersampling</strong>, <strong>pesos de classe</strong></td>
+</tr>
+</tbody></table></div>
+<p>Tipos de ausência: <strong>MCAR</strong> (completamente aleatória), <strong>MAR</strong> (aleatória dependente de outras variáveis), <strong>MNAR</strong> (não aleatória; a falta tem relação com o próprio valor).</p>
+<h2 id="5-2-transformacoes">5.2 Transformações</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Técnica</th>
+<th>O que faz</th>
+<th>Fórmula / exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Normalização (Min-Max)</strong></td>
+<td>Leva os valores para <strong>[0, 1]</strong></td>
+<td>x&#39; = (x - min) / (max - min)</td>
+</tr>
+<tr>
+<td><strong>Padronização (Z-score)</strong></td>
+<td><strong>Média 0, desvio padrão 1</strong></td>
+<td>z = (x - média) / desvio</td>
+</tr>
+<tr>
+<td><strong>Transformação logarítmica</strong></td>
+<td>Reduz <strong>assimetria</strong></td>
+<td>log(x)</td>
+</tr>
+<tr>
+<td><strong>Discretização (binning)</strong></td>
+<td>Transforma contínuo em faixas</td>
+<td>idade -&gt; faixas</td>
+</tr>
+<tr>
+<td><strong>One-Hot Encoding</strong></td>
+<td>Cada categoria vira uma <strong>coluna 0/1</strong></td>
+<td>cor: vermelho, azul -&gt; [1,0], [0,1]</td>
+</tr>
+<tr>
+<td><strong>Label Encoding / Ordinal Encoding</strong></td>
+<td>Categoria vira <strong>número</strong></td>
+<td>P, M, G -&gt; 0, 1, 2 (use quando há <strong>ordem</strong>)</td>
+</tr>
+</tbody></table></div>
+<p>Exemplo Min-Max: idades [20, 30, 50]. min = 20, max = 50. Para 30: (30 - 20) / (50 - 20) = <strong>0,333</strong>. Exemplo Z-score: média 33,3, desvio ~12,5. Para 50: (50 - 33,3) / 12,5 ≈ <strong>1,33</strong>.</p>
+<p><strong>Quando escalar é importante</strong>: algoritmos baseados em <strong>distância</strong> (k-NN, K-means, SVM) e <strong>gradiente</strong> (redes neurais, regressão com gradiente). <strong>Árvores e florestas não precisam</strong>.</p>
+<h2 id="5-3-selecao-e-engenharia-de-atributos">5.3 Seleção e engenharia de atributos</h2>
+<ul>
+<li><strong>Engenharia de atributos (<em>feature engineering</em>)</strong>: <strong>criar variáveis novas</strong> úteis (ex.: &quot;dia da semana&quot; a partir da data, &quot;razão dívida/renda&quot;).</li>
+<li><strong>Seleção de atributos</strong>: escolher as variáveis relevantes. Métodos: <strong>filtro</strong> (correlação, qui-quadrado), <em><strong>wrapper</strong></em> (RFE, busca em subconjuntos), <em><strong>embedded</strong></em> (Lasso, importância em árvores).</li>
+<li><strong>Maldição da dimensionalidade</strong>: com <strong>muitas variáveis</strong>, os dados ficam <strong>esparsos</strong> e os modelos pioram. Soluções: <strong>seleção</strong>, <strong>PCA</strong>.</li>
+<li><strong>Multicolinearidade</strong>: variáveis independentes <strong>muito correlacionadas</strong> entre si.</li>
+</ul>
+<h2 id="5-4-amostragem">5.4 Amostragem</h2>
+<ul>
+<li><strong>Aleatória simples</strong>, <strong>estratificada</strong> (mantém proporção dos grupos), <strong>sistemática</strong>, <strong>por conglomerados</strong>, <strong>bootstrap</strong> (com reposição).</li>
+<li><strong>Viés de seleção</strong>: a amostra não representa a população.</li>
+</ul>
+<h2 id="5-5-como-isso-cai-em-prova">5.5 Como isso cai em prova</h2>
+<ul>
+<li>Min-Max (0 a 1) x Z-score (média 0, desvio 1).</li>
+<li>One-hot para categorias <strong>sem ordem</strong>.</li>
+<li>Tratamento de ausentes e outliers. <strong>Data leakage</strong>. SMOTE para desbalanceamento.</li>
+<li>Escalar importa para <strong>distância</strong>, não para <strong>árvores</strong>.</li>
+</ul>
+<hr>
+<h1 id="6-redes-neurais-e-deep-learning">6. Redes neurais e deep learning</h1>
+<h2 id="6-1-o-neuronio-artificial">6.1 O neurônio artificial</h2>
+<pre><code> x1 --w1--\
+ x2 --w2----&gt;  [ soma(wi*xi) + b ]  -&gt;  [ função de ativação ]  -&gt;  saída
+ x3 --w3--/
+</code></pre>
+<ul>
+<li><strong>Entradas (x)</strong>, <strong>pesos (w)</strong>, <strong>viés (bias, b)</strong>, <strong>função de ativação</strong>.</li>
+<li><strong>Pesos</strong>: a &quot;importância&quot; de cada entrada. São <strong>aprendidos</strong> no treino.</li>
+</ul>
+<h2 id="6-2-funcoes-de-ativacao">6.2 Funções de ativação</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Função</th>
+<th>Faixa</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Sigmoide</strong></td>
+<td>0 a 1</td>
+<td>Saída de <strong>classificação binária</strong> (probabilidade). Sofre com <strong>gradiente que desaparece</strong></td>
+</tr>
+<tr>
+<td><strong>Tanh</strong></td>
+<td>-1 a 1</td>
+<td>Camadas ocultas (menos comum hoje)</td>
+</tr>
+<tr>
+<td><strong>ReLU</strong></td>
+<td>0 a +∞ (f(x) = max(0, x))</td>
+<td><strong>Padrão</strong> em camadas ocultas (simples, rápida, reduz o gradiente que desaparece)</td>
+</tr>
+<tr>
+<td><strong>Softmax</strong></td>
+<td>0 a 1, soma 1</td>
+<td>Saída de <strong>classificação multiclasse</strong> (distribuição de probabilidade)</td>
+</tr>
+</tbody></table></div>
+<p><strong>Sem função de ativação não linear</strong>, a rede seria <strong>apenas uma regressão linear</strong> (por mais camadas que tivesse).</p>
+<h2 id="6-3-arquitetura-e-treino">6.3 Arquitetura e treino</h2>
+<ul>
+<li><strong>Camadas</strong>: <strong>entrada</strong>, <strong>ocultas (hidden)</strong>, <strong>saída</strong>. <strong>Deep learning</strong> = <strong>muitas</strong> camadas ocultas.</li>
+<li><strong>Treinamento</strong>:<ol>
+<li><strong>Forward pass</strong>: calcula a saída.</li>
+<li>Calcula o <strong>erro</strong> com a <strong>função de perda (loss)</strong>.</li>
+<li><strong>Backpropagation</strong>: propaga o erro <strong>de trás para frente</strong> e calcula os <strong>gradientes</strong>.</li>
+<li><strong>Otimizador</strong> atualiza os pesos (<strong>gradiente descendente</strong>).</li>
+</ol>
+</li>
+<li><strong>Função de perda</strong>: <strong>MSE</strong> (regressão), <strong>entropia cruzada (cross-entropy)</strong> (classificação).</li>
+<li><strong>Gradiente descendente</strong>: ajusta os pesos <strong>na direção que reduz o erro</strong>. <strong>Taxa de aprendizado (learning rate)</strong>: tamanho do passo (muito alta, não converge; muito baixa, lento).</li>
+<li><strong>Variantes</strong>: <strong>batch</strong> (todos os dados), <strong>estocástico (SGD)</strong> (1 amostra), <strong>mini-batch</strong> (lotes). <strong>Otimizadores</strong>: <strong>SGD, Momentum, RMSprop, Adam</strong> (muito usado).</li>
+<li><strong>Época (epoch)</strong>: uma passada completa pelos dados de treino. <strong>Batch size</strong>: tamanho do lote.</li>
+<li><strong>Problemas</strong>: <strong>gradiente que desaparece (vanishing)</strong> e <strong>explode (exploding)</strong>.</li>
+</ul>
+<h2 id="6-4-principais-arquiteturas">6.4 Principais arquiteturas</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Arquitetura</th>
+<th>Para quê</th>
+<th>Ideia</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>MLP</strong> (Perceptron multicamadas)</td>
+<td>Dados tabulares</td>
+<td>Camadas totalmente conectadas</td>
+</tr>
+<tr>
+<td><strong>CNN</strong> (Rede neural convolucional)</td>
+<td><strong>Imagens e visão computacional</strong></td>
+<td><strong>Filtros convolucionais</strong> detectam padrões (bordas, formas), <strong>pooling</strong> reduz o tamanho</td>
+</tr>
+<tr>
+<td><strong>RNN</strong> (Rede neural recorrente)</td>
+<td><strong>Sequências</strong> (texto, séries temporais)</td>
+<td>Tem <strong>memória</strong> (estado oculto) do passo anterior. Sofre com gradiente que desaparece</td>
+</tr>
+<tr>
+<td><strong>LSTM / GRU</strong></td>
+<td>Sequências longas</td>
+<td>RNN com <strong>portas</strong> (gates) que controlam o que lembrar e esquecer</td>
+</tr>
+<tr>
+<td><strong>Autoencoder</strong></td>
+<td>Compressão, remoção de ruído, anomalias</td>
+<td><strong>Codifica</strong> em representação menor e <strong>decodifica</strong></td>
+</tr>
+<tr>
+<td><strong>GAN</strong> (Rede adversária generativa)</td>
+<td><strong>Gerar</strong> imagens e dados sintéticos</td>
+<td><strong>Gerador</strong> x <strong>Discriminador</strong> competem</td>
+</tr>
+<tr>
+<td><strong>Transformer</strong></td>
+<td><strong>Texto</strong> e hoje também imagens e áudio</td>
+<td>Mecanismo de <strong>atenção (attention)</strong>, <strong>paraleliza</strong>. Base dos <strong>LLMs</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>CNN</strong>: camadas <strong>convolucionais</strong> (extraem atributos), <strong>pooling</strong> (reduz dimensão), <strong>totalmente conectadas</strong> (classificam).</p>
+<p><strong>Transfer learning</strong>: <strong>reaproveitar</strong> um modelo <strong>pré-treinado</strong> em uma tarefa grande e <strong>ajustá-lo (fine-tuning)</strong> para a sua tarefa, com <strong>menos dados</strong>.</p>
+<p><strong>Dropout</strong>: durante o treino, <strong>desliga neurônios aleatoriamente</strong> para <strong>reduzir overfitting</strong>.<br><strong>Batch Normalization</strong>: normaliza as ativações para <strong>estabilizar e acelerar</strong> o treino.</p>
+<h2 id="6-5-como-isso-cai-em-prova">6.5 Como isso cai em prova</h2>
+<ul>
+<li><strong>CNN = imagens</strong>, <strong>RNN/LSTM = sequências</strong>, <strong>Transformer = atenção/LLMs</strong>, <strong>GAN = geração</strong>, <strong>Autoencoder = compressão</strong>.</li>
+<li><strong>Backpropagation</strong> + <strong>gradiente descendente</strong>.</li>
+<li><strong>ReLU</strong> nas ocultas, <strong>sigmoide</strong> (binária), <strong>softmax</strong> (multiclasse).</li>
+<li><strong>Dropout</strong> combate overfitting. <strong>Transfer learning</strong>.</li>
+</ul>
+<hr>
+<h1 id="7-processamento-de-linguagem-natural-pln-e-llms">7. Processamento de Linguagem Natural (PLN) e LLMs</h1>
+<h2 id="7-1-pln-etapas-classicas">7.1 PLN: etapas clássicas</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Etapa</th>
+<th>O que faz</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Tokenização</strong></td>
+<td>Divide o texto em <strong>unidades (tokens)</strong></td>
+<td>&quot;O gato dorme&quot; -&gt; [&quot;O&quot;, &quot;gato&quot;, &quot;dorme&quot;]</td>
+</tr>
+<tr>
+<td><strong>Normalização</strong></td>
+<td>Minúsculas, remoção de acentos e pontuação</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Remoção de stopwords</strong></td>
+<td>Tira palavras muito comuns (de, a, o)</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Stemming</strong></td>
+<td><strong>Corta</strong> o sufixo, <strong>de forma bruta</strong></td>
+<td>&quot;correndo&quot;, &quot;corrida&quot; -&gt; &quot;corr&quot;</td>
+</tr>
+<tr>
+<td><strong>Lematização</strong></td>
+<td>Reduz à <strong>forma canônica (lema)</strong>, usando <strong>dicionário e gramática</strong></td>
+<td>&quot;correndo&quot; -&gt; &quot;correr&quot;</td>
+</tr>
+<tr>
+<td><strong>POS tagging</strong></td>
+<td>Classifica as <strong>classes gramaticais</strong></td>
+<td>substantivo, verbo</td>
+</tr>
+<tr>
+<td><strong>NER</strong> (Reconhecimento de entidades nomeadas)</td>
+<td>Identifica <strong>pessoas, locais, organizações</strong></td>
+<td>&quot;Maria foi a Brasília&quot; -&gt; Maria (PESSOA), Brasília (LOCAL)</td>
+</tr>
+<tr>
+<td><strong>Análise de sentimento</strong></td>
+<td>Positivo, negativo, neutro</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p><strong>Stemming x lematização</strong>: stemming é <strong>mais rápido e grosseiro</strong> (pode gerar não palavras). Lematização é <strong>mais preciso</strong> (retorna palavras válidas).</p>
+<h2 id="7-2-representacao-de-texto">7.2 Representação de texto</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Técnica</th>
+<th>Ideia</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Bag of Words (BoW)</strong></td>
+<td>Conta a frequência de cada palavra, <strong>ignora a ordem</strong></td>
+</tr>
+<tr>
+<td><strong>TF-IDF</strong></td>
+<td><strong>TF</strong> (frequência do termo no documento) x <strong>IDF</strong> (inverso da frequência nos documentos). <strong>Valoriza palavras raras e relevantes</strong>, reduz o peso das comuns</td>
+</tr>
+<tr>
+<td><strong>N-gramas</strong></td>
+<td>Sequências de n palavras (bigrama, trigrama), capturam <strong>um pouco de ordem</strong></td>
+</tr>
+<tr>
+<td><strong>Word embeddings</strong> (Word2Vec, GloVe, FastText)</td>
+<td>Cada palavra vira um <strong>vetor denso</strong> em que <strong>palavras de sentido parecido ficam próximas</strong></td>
+</tr>
+<tr>
+<td><strong>Embeddings contextuais</strong> (BERT etc.)</td>
+<td>O vetor <strong>depende do contexto</strong> (&quot;banco&quot; de dinheiro x &quot;banco&quot; de sentar)</td>
+</tr>
+</tbody></table></div>
+<p><strong>Embeddings</strong>: representações vetoriais. Exemplo clássico: <strong>rei - homem + mulher ≈ rainha</strong>. A <strong>similaridade</strong> entre vetores é medida pelo <strong>cosseno</strong>.</p>
+<p><strong>TF-IDF</strong>: TF-IDF(t, d) = TF(t, d) · log(N / df(t)), em que N é o total de documentos e df(t) é o número de documentos que contêm o termo.</p>
+<h2 id="7-3-transformers-e-llms">7.3 Transformers e LLMs</h2>
+<ul>
+<li><strong>Transformer</strong> (2017, &quot;Attention is All You Need&quot;): usa <strong>atenção (self-attention)</strong>, em que <strong>cada palavra &quot;olha&quot; para todas as outras</strong> da frase para entender o contexto. <strong>Processa em paralelo</strong> (não sequencial como a RNN).</li>
+<li><strong>LLM (Large Language Model)</strong>: modelo de linguagem <strong>muito grande</strong>, treinado com <strong>enormes volumes de texto</strong> para <strong>prever o próximo token</strong>. Exemplos: GPT, Claude, Gemini, Llama.</li>
+<li><strong>Token</strong>: pedaço de texto (palavra ou parte dela). O <strong>limite de contexto (context window)</strong> é o tanto de tokens que o modelo &quot;enxerga&quot; de uma vez.</li>
+<li><strong>Etapas de construção</strong>: <strong>pré-treino</strong> (autossupervisionado, grande quantidade de texto), <strong>ajuste fino (fine-tuning / instruction tuning)</strong>, <strong>alinhamento (RLHF, aprendizado por reforço com feedback humano)</strong>.</li>
+<li><strong>Modelo generativo</strong>: <strong>cria</strong> conteúdo novo (texto, imagem, código). <strong>Modelo discriminativo</strong>: <strong>classifica</strong>.</li>
+<li><strong>Alucinação</strong>: o modelo <strong>gera informação falsa com aparência de verdade</strong>.</li>
+<li><strong>Temperatura</strong>: controla a <strong>aleatoriedade</strong> (baixa = mais determinístico; alta = mais criativo).</li>
+<li><strong>Prompt engineering</strong>: formular <strong>instruções</strong> para obter melhores respostas. <strong>Zero-shot</strong> (sem exemplos), <strong>few-shot</strong> (alguns exemplos), <strong>chain-of-thought</strong> (raciocínio passo a passo).</li>
+</ul>
+<h2 id="7-4-rag-retrieval-augmented-generation">7.4 RAG (Retrieval-Augmented Generation)</h2>
+<p><strong>Geração aumentada por recuperação</strong>: antes de responder, o sistema <strong>busca documentos relevantes</strong> em uma base e os <strong>inclui no prompt</strong>.</p>
+<pre><code> Pergunta -&gt; [Embedding] -&gt; [Busca na base vetorial] -&gt; trechos relevantes
+                                                           |
+ Pergunta + trechos ---------------------------------&gt; [LLM] -&gt; Resposta fundamentada
+</code></pre>
+<ul>
+<li>Usa <strong>banco de dados vetorial</strong> (embeddings + busca por <strong>similaridade</strong>).</li>
+<li><strong>Vantagens</strong>: <strong>reduz alucinações</strong>, usa <strong>dados atualizados e privados</strong> sem retreinar, permite <strong>citar fontes</strong>.</li>
+<li><strong>RAG x fine-tuning</strong>: RAG <strong>fornece conhecimento</strong> em tempo de consulta; fine-tuning <strong>altera o comportamento/estilo</strong> do modelo.</li>
+</ul>
+<h2 id="7-5-como-isso-cai-em-prova">7.5 Como isso cai em prova</h2>
+<ul>
+<li>Stemming x lematização. Tokenização, stopwords, NER.</li>
+<li><strong>TF-IDF</strong> valoriza termos raros e relevantes. <strong>BoW</strong> ignora ordem.</li>
+<li><strong>Embeddings</strong>: vetores onde o significado se aproxima.</li>
+<li><strong>Transformer = atenção</strong>. <strong>LLM prevê o próximo token</strong>. <strong>Alucinação</strong>. <strong>RAG reduz alucinação</strong>.</li>
+</ul>
+<hr>
+<h1 id="8-visao-computacional-e-outras-aplicacoes">8. Visão computacional e outras aplicações</h1>
+<ul>
+<li><strong>Visão computacional</strong>: extrair informação de <strong>imagens e vídeos</strong>. Tarefas: <strong>classificação</strong>, <strong>detecção de objetos</strong> (onde estão; YOLO), <strong>segmentação</strong> (pixel a pixel), <strong>reconhecimento facial</strong>, <strong>OCR</strong> (extrair texto).</li>
+<li><strong>Sistemas de recomendação</strong>: <strong>filtragem colaborativa</strong> (usuários parecidos gostam de itens parecidos), <strong>baseada em conteúdo</strong> (itens parecidos com o que você gostou), <strong>híbrida</strong>. <strong>Problema da partida fria (<em>cold start</em>)</strong>.</li>
+<li><strong>Séries temporais</strong>: dados ordenados no tempo. Componentes: <strong>tendência</strong>, <strong>sazonalidade</strong>, <strong>ruído</strong>. Modelos: <strong>ARIMA</strong>, <strong>suavização exponencial</strong>, <strong>Prophet</strong>, <strong>LSTM</strong>.</li>
+<li><strong>Detecção de anomalias e fraude</strong>.</li>
+<li><strong>Agentes de IA</strong>: sistemas que usam um <strong>LLM para planejar e agir</strong> (chamar ferramentas, pesquisar, executar código) para cumprir objetivos.</li>
+</ul>
+<hr>
+<h1 id="9-etica-vies-e-ia-responsavel">9. Ética, viés e IA responsável</h1>
+<h2 id="9-1-riscos-e-principios">9.1 Riscos e princípios</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tema</th>
+<th>Ideia</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Viés algorítmico</strong></td>
+<td>O modelo reproduz ou <strong>amplifica discriminações</strong> presentes nos <strong>dados</strong> ou no projeto (ex.: seleção de currículos que penaliza mulheres porque o histórico era enviesado)</td>
+</tr>
+<tr>
+<td><strong>Explicabilidade (XAI)</strong></td>
+<td>Capacidade de <strong>explicar por que</strong> o modelo decidiu. Técnicas: <strong>LIME</strong>, <strong>SHAP</strong>, importância de atributos</td>
+</tr>
+<tr>
+<td><strong>Transparência e responsabilização</strong></td>
+<td>Saber <strong>quem responde</strong> pelas decisões</td>
+</tr>
+<tr>
+<td><strong>Privacidade</strong></td>
+<td><strong>LGPD</strong>. Minimização, anonimização, privacidade diferencial</td>
+</tr>
+<tr>
+<td><strong>Robustez e segurança</strong></td>
+<td><strong>Ataques adversariais</strong> (pequenas alterações enganam o modelo), <strong>envenenamento de dados (data poisoning)</strong></td>
+</tr>
+<tr>
+<td><strong>Direito à revisão</strong></td>
+<td>LGPD, art. 20: o titular pode <strong>solicitar revisão de decisões automatizadas</strong></td>
+</tr>
+<tr>
+<td><strong>Caixa-preta (<em>black box</em>)</strong></td>
+<td>Modelos complexos (redes profundas) são <strong>pouco interpretáveis</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>Princípios da OCDE para IA</strong>: crescimento inclusivo e bem-estar, <strong>valores centrados no humano e equidade</strong>, <strong>transparência e explicabilidade</strong>, <strong>robustez e segurança</strong>, <strong>responsabilização</strong>.</p>
+<p><strong>Estratégia Brasileira de IA (EBIA)</strong> e o <strong>Marco Legal da IA</strong> (Projeto de Lei 2.338/2023, em tramitação, <strong>confira</strong>), com abordagem <strong>baseada em risco</strong>.</p>
+<h2 id="9-2-tipos-de-vies-nos-dados">9.2 Tipos de viés nos dados</h2>
+<ul>
+<li><strong>Viés de amostragem/seleção</strong>: amostra não representativa.</li>
+<li><strong>Viés histórico</strong>: refletindo desigualdades do passado.</li>
+<li><strong>Viés de confirmação</strong>, <strong>viés de medição</strong>.</li>
+</ul>
+<h2 id="9-3-como-isso-cai-em-prova">9.3 Como isso cai em prova</h2>
+<ul>
+<li><strong>Viés vem dos dados</strong> e das escolhas do projeto. <strong>Explicabilidade</strong> (LIME, SHAP). <strong>LGPD art. 20</strong> (revisão de decisões automatizadas). <strong>Alucinação</strong>.</li>
+</ul>
+<hr>
+<h1 id="10-ciencia-de-dados-processo-e-estatistica-basica">10. Ciência de dados: processo e estatística básica</h1>
+<h2 id="10-1-crisp-dm">10.1 CRISP-DM</h2>
+<p>Metodologia <strong>padrão de mercado</strong> para mineração de dados, <strong>cíclica</strong>, com <strong>6 fases</strong>:</p>
+<pre><code> 1. Entendimento do negócio
+ 2. Entendimento dos dados
+ 3. Preparação dos dados
+ 4. Modelagem
+ 5. Avaliação
+ 6. Implantação (Deployment)
+          (e volta ao início)
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>O que se faz</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Entendimento do negócio</strong></td>
+<td>Objetivos, requisitos e <strong>critérios de sucesso</strong> do ponto de vista do negócio</td>
+</tr>
+<tr>
+<td><strong>Entendimento dos dados</strong></td>
+<td><strong>Coleta inicial</strong>, descrição, <strong>exploração</strong>, <strong>verificação da qualidade</strong></td>
+</tr>
+<tr>
+<td><strong>Preparação dos dados</strong></td>
+<td>Seleção, <strong>limpeza</strong>, construção, integração e formatação (<strong>~70-80% do tempo</strong>)</td>
+</tr>
+<tr>
+<td><strong>Modelagem</strong></td>
+<td>Escolha de técnicas, <strong>parâmetros</strong>, <strong>construção dos modelos</strong></td>
+</tr>
+<tr>
+<td><strong>Avaliação</strong></td>
+<td>Avalia se o modelo <strong>atende aos objetivos de negócio</strong> (não só a métrica técnica)</td>
+</tr>
+<tr>
+<td><strong>Implantação</strong></td>
+<td>Coloca em <strong>produção</strong>, <strong>monitora</strong> e documenta</td>
+</tr>
+</tbody></table></div>
+<p>Outras: <strong>KDD</strong> (Seleção -&gt; Pré-processamento -&gt; Transformação -&gt; <strong>Mineração</strong> -&gt; Interpretação/Avaliação), <strong>SEMMA</strong> (SAS: Sample, Explore, Modify, Model, Assess).</p>
+<h2 id="10-2-estatistica-descritiva">10.2 Estatística descritiva</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Medida</th>
+<th>Definição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Média</strong></td>
+<td>Soma dos valores / quantidade. <strong>Sensível a outliers</strong></td>
+</tr>
+<tr>
+<td><strong>Mediana</strong></td>
+<td>Valor <strong>central</strong> dos dados ordenados. <strong>Robusta a outliers</strong></td>
+</tr>
+<tr>
+<td><strong>Moda</strong></td>
+<td>Valor <strong>mais frequente</strong></td>
+</tr>
+<tr>
+<td><strong>Variância</strong></td>
+<td>Média dos <strong>quadrados dos desvios</strong> em relação à média</td>
+</tr>
+<tr>
+<td><strong>Desvio padrão</strong></td>
+<td><strong>Raiz da variância</strong> (mesma unidade dos dados)</td>
+</tr>
+<tr>
+<td><strong>Amplitude</strong></td>
+<td>Máximo - mínimo</td>
+</tr>
+<tr>
+<td><strong>Quartis</strong></td>
+<td>Dividem os dados ordenados em 4 partes (Q1 = 25%, Q2 = mediana, Q3 = 75%)</td>
+</tr>
+<tr>
+<td><strong>IQR (amplitude interquartil)</strong></td>
+<td>Q3 - Q1. <strong>Outlier</strong> (regra de Tukey): abaixo de <strong>Q1 - 1,5·IQR</strong> ou acima de <strong>Q3 + 1,5·IQR</strong></td>
+</tr>
+<tr>
+<td><strong>Coeficiente de variação</strong></td>
+<td>Desvio padrão / média (dispersão relativa)</td>
+</tr>
+</tbody></table></div>
+<p>Exemplo: dados <strong>[2, 4, 4, 4, 5, 5, 7, 9]</strong>.</p>
+<ul>
+<li>Média = 40 / 8 = <strong>5</strong>.</li>
+<li>Mediana = (4 + 5) / 2 = <strong>4,5</strong>.</li>
+<li>Moda = <strong>4</strong>.</li>
+<li>Variância (populacional) = [(2-5)² + 3·(4-5)² + 2·(5-5)² + (7-5)² + (9-5)²] / 8 = (9 + 3 + 0 + 4 + 16) / 8 = 32/8 = <strong>4</strong>.</li>
+<li>Desvio padrão = <strong>2</strong>.</li>
+</ul>
+<p><strong>Assimetria</strong>: <strong>média &gt; mediana</strong> indica cauda à direita (assimetria positiva). <strong>Média &lt; mediana</strong>, cauda à esquerda. <strong>Curtose</strong>: &quot;peso das caudas&quot;.</p>
+<p><strong>Variância amostral</strong> divide por <strong>n - 1</strong> (correção de Bessel).</p>
+<h2 id="10-3-correlacao">10.3 Correlação</h2>
+<ul>
+<li><strong>Coeficiente de Pearson (r)</strong>: relação <strong>linear</strong>, de <strong>-1 a +1</strong> (+1 correlação positiva perfeita, -1 negativa perfeita, 0 sem relação linear).</li>
+<li><strong>Spearman</strong>: baseado em <strong>postos</strong>, relações <strong>monotônicas</strong>, não exige normalidade.</li>
+<li><strong>Correlação não implica causalidade</strong>: duas variáveis podem se mover juntas por uma <strong>terceira variável (confundidor)</strong> ou coincidência. Exemplo: vendas de sorvete e afogamentos sobem juntas (o calor é o fator comum).</li>
+</ul>
+<h2 id="10-4-probabilidade-e-distribuicoes">10.4 Probabilidade e distribuições</h2>
+<ul>
+<li><strong>Distribuição normal</strong>: formato de sino, <strong>simétrica</strong>, média = mediana = moda. <strong>Regra empírica (68-95-99,7)</strong>: ~<strong>68%</strong> dos valores a <strong>1 desvio</strong>, ~<strong>95%</strong> a <strong>2</strong>, ~<strong>99,7%</strong> a <strong>3</strong> da média.</li>
+<li><strong>Binomial</strong> (sucessos em n tentativas), <strong>Poisson</strong> (contagem de eventos num intervalo), <strong>uniforme</strong>, <strong>exponencial</strong>.</li>
+<li><strong>Probabilidade condicional</strong>: P(A|B) = P(A ∩ B) / P(B). <strong>Eventos independentes</strong>: P(A ∩ B) = P(A)·P(B).</li>
+<li><strong>Teorema de Bayes</strong>: P(A|B) = P(B|A)·P(A) / P(B).</li>
+<li><strong>Lei dos grandes números</strong> e <strong>Teorema Central do Limite</strong> (a <strong>média amostral</strong> tende a uma <strong>normal</strong>, para amostras grandes, independentemente da distribuição original).</li>
+</ul>
+<h2 id="10-5-inferencia-e-testes-de-hipoteses">10.5 Inferência e testes de hipóteses</h2>
+<ul>
+<li><strong>H0 (hipótese nula)</strong>: &quot;não há efeito/diferença&quot;. <strong>H1 (alternativa)</strong>: &quot;há efeito&quot;.</li>
+<li><strong>Valor-p (p-value)</strong>: probabilidade de observar um resultado <strong>tão extremo quanto o obtido, supondo que H0 é verdadeira</strong>. Se <strong>p &lt; α</strong> (nível de significância, em geral <strong>0,05</strong>), <strong>rejeita-se H0</strong>.</li>
+<li><strong>Erro tipo I</strong>: <strong>rejeitar H0 verdadeira</strong> (falso positivo), probabilidade <strong>α</strong>. <strong>Erro tipo II</strong>: <strong>não rejeitar H0 falsa</strong> (falso negativo), probabilidade <strong>β</strong>. <strong>Poder do teste</strong> = 1 - β.</li>
+<li><strong>Intervalo de confiança</strong>: faixa de valores plausíveis para o parâmetro (ex.: <strong>IC de 95%</strong>).</li>
+<li><strong>Testes comuns</strong>: <strong>teste t</strong> (comparar <strong>médias</strong>), <strong>ANOVA</strong> (médias de <strong>3 ou mais grupos</strong>), <strong>qui-quadrado</strong> (associação entre <strong>variáveis categóricas</strong>), <strong>teste z</strong>.</li>
+<li><strong>Pegadinha</strong>: o valor-p <strong>não</strong> é a probabilidade de H0 ser verdadeira.</li>
+</ul>
+<h2 id="10-6-visualizacao-de-dados">10.6 Visualização de dados</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Gráfico</th>
+<th>Melhor para</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Barras</strong></td>
+<td>Comparar <strong>categorias</strong></td>
+</tr>
+<tr>
+<td><strong>Linhas</strong></td>
+<td><strong>Tendência ao longo do tempo</strong></td>
+</tr>
+<tr>
+<td><strong>Histograma</strong></td>
+<td><strong>Distribuição</strong> de uma variável numérica</td>
+</tr>
+<tr>
+<td><strong>Boxplot</strong></td>
+<td><strong>Mediana, quartis e outliers</strong></td>
+</tr>
+<tr>
+<td><strong>Dispersão (scatter)</strong></td>
+<td><strong>Relação entre duas variáveis</strong> numéricas</td>
+</tr>
+<tr>
+<td><strong>Pizza</strong></td>
+<td><strong>Proporções</strong> (poucas categorias)</td>
+</tr>
+<tr>
+<td><strong>Mapa de calor (heatmap)</strong></td>
+<td><strong>Matriz de correlação</strong>, intensidade</td>
+</tr>
+<tr>
+<td><strong>Treemap</strong></td>
+<td>Hierarquias e proporções</td>
+</tr>
+</tbody></table></div>
+<p><strong>Ferramentas de BI</strong>: Power BI, Tableau, Qlik, Looker, Metabase, Superset.</p>
+<h2 id="10-7-como-isso-cai-em-prova">10.7 Como isso cai em prova</h2>
+<ul>
+<li>Fases do <strong>CRISP-DM</strong> e o que cada uma faz. Preparação consome mais tempo.</li>
+<li>Média x mediana (outliers). Desvio padrão = raiz da variância. Regra 68-95-99,7.</li>
+<li><strong>Valor-p &lt; α rejeita H0</strong>. Erro tipo I x II. <strong>Correlação não é causalidade</strong>.</li>
+<li>Escolha do gráfico (histograma, boxplot, dispersão, linha).</li>
+</ul>
+<hr>
+<h1 id="11-python-pandas-e-ferramentas">11. Python, pandas e ferramentas</h1>
+<h2 id="11-1-bibliotecas-python-para-dados">11.1 Bibliotecas Python para dados</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Biblioteca</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>NumPy</strong></td>
+<td><strong>Arrays numéricos</strong> e operações vetorizadas</td>
+</tr>
+<tr>
+<td><strong>pandas</strong></td>
+<td><strong>Manipulação de dados tabulares</strong> (DataFrame)</td>
+</tr>
+<tr>
+<td><strong>Matplotlib / Seaborn / Plotly</strong></td>
+<td><strong>Visualização</strong></td>
+</tr>
+<tr>
+<td><strong>scikit-learn</strong></td>
+<td><strong>ML clássico</strong> (classificação, regressão, clustering, pré-processamento, métricas)</td>
+</tr>
+<tr>
+<td><strong>TensorFlow / Keras / PyTorch</strong></td>
+<td><strong>Deep learning</strong></td>
+</tr>
+<tr>
+<td><strong>SciPy / statsmodels</strong></td>
+<td>Estatística e ciência</td>
+</tr>
+<tr>
+<td><strong>NLTK / spaCy / Hugging Face Transformers</strong></td>
+<td><strong>PLN</strong></td>
+</tr>
+<tr>
+<td><strong>Jupyter Notebook</strong></td>
+<td>Ambiente interativo (código, texto e gráficos)</td>
+</tr>
+</tbody></table></div>
+<h2 id="11-2-pandas-na-pratica">11.2 pandas na prática</h2>
+<pre><code class="language-python">import pandas as pd
+
+df = pd.read_csv(&quot;vendas.csv&quot;)        # lê o arquivo
+df.head()                              # primeiras linhas
+df.info()                              # tipos e nulos
+df.describe()                          # estatísticas descritivas
+
+df[&quot;receita&quot;] = df[&quot;preco&quot;] * df[&quot;qtd&quot;]        # nova coluna
+df = df.dropna(subset=[&quot;preco&quot;])               # remove linhas sem preço
+df[&quot;qtd&quot;] = df[&quot;qtd&quot;].fillna(0)                # imputa zero
+
+grande = df[df[&quot;receita&quot;] &gt; 1000]              # filtro
+por_regiao = df.groupby(&quot;regiao&quot;)[&quot;receita&quot;].sum()   # agrupa e soma
+ordenado = por_regiao.sort_values(ascending=False)
+
+pedidos = df.merge(clientes, on=&quot;id_cliente&quot;, how=&quot;left&quot;)   # JOIN
+</code></pre>
+<ul>
+<li><strong>DataFrame</strong>: tabela (linhas e colunas). <strong>Series</strong>: uma coluna.</li>
+<li><code>groupby</code> equivale ao <strong>GROUP BY</strong> do SQL. <code>merge</code> equivale ao <strong>JOIN</strong>.</li>
+<li><code>loc</code> seleciona por <strong>rótulo</strong>, <code>iloc</code> por <strong>posição</strong>.</li>
+</ul>
+<h2 id="11-3-exemplo-de-ml-com-scikit-learn">11.3 Exemplo de ML com scikit-learn</h2>
+<pre><code class="language-python">from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score, classification_report
+
+X = df[[&quot;idade&quot;, &quot;renda&quot;, &quot;dividas&quot;]]    # atributos
+y = df[&quot;inadimplente&quot;]                   # rótulo
+
+X_treino, X_teste, y_treino, y_teste = train_test_split(
+    X, y, test_size=0.2, random_state=42, stratify=y)
+
+modelo = RandomForestClassifier(n_estimators=100)
+modelo.fit(X_treino, y_treino)           # treina
+y_prev = modelo.predict(X_teste)         # prevê
+
+print(accuracy_score(y_teste, y_prev))
+print(classification_report(y_teste, y_prev))
+</code></pre>
+<p>Padrão do scikit-learn: <strong><code>fit</code></strong> (treinar), <strong><code>predict</code></strong> (prever), <strong><code>transform</code></strong> (transformar). <strong><code>Pipeline</code></strong> encadeia pré-processamento e modelo (e <strong>evita vazamento de dados</strong>).</p>
+<hr>
+<h1 id="12-big-data-engenharia-de-dados-e-mlops">12. Big Data, engenharia de dados e MLOps</h1>
+<h2 id="12-1-os-quot-vs-quot-do-big-data">12.1 Os &quot;Vs&quot; do Big Data</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>V</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Volume</strong></td>
+<td>Grande <strong>quantidade</strong></td>
+</tr>
+<tr>
+<td><strong>Velocidade (Velocity)</strong></td>
+<td><strong>Rapidez</strong> de geração e processamento (tempo real)</td>
+</tr>
+<tr>
+<td><strong>Variedade</strong></td>
+<td><strong>Formatos diversos</strong> (estruturados, semiestruturados, não estruturados)</td>
+</tr>
+<tr>
+<td><strong>Veracidade</strong></td>
+<td><strong>Qualidade e confiabilidade</strong></td>
+</tr>
+<tr>
+<td><strong>Valor</strong></td>
+<td><strong>Utilidade</strong> dos dados para o negócio</td>
+</tr>
+</tbody></table></div>
+<p>Tipos de dados: <strong>estruturados</strong> (tabelas SQL), <strong>semiestruturados</strong> (JSON, XML, CSV), <strong>não estruturados</strong> (texto livre, imagens, vídeo, áudio).</p>
+<h2 id="12-2-etl-e-elt">12.2 ETL e ELT</h2>
+<ul>
+<li><strong>ETL</strong> (Extract, Transform, Load): <strong>extrai</strong> das fontes, <strong>transforma</strong> (limpa, integra) e <strong>carrega</strong> no destino. A transformação ocorre <strong>antes</strong> da carga.</li>
+<li><strong>ELT</strong>: <strong>carrega primeiro</strong> (dados brutos) e <strong>transforma no destino</strong> (comum em <strong>data lakes</strong> e <strong>cloud</strong>).</li>
+<li><strong>Pipeline de dados</strong>, <strong>orquestração</strong> (<strong>Airflow</strong>), <strong>processamento em lote (batch)</strong> x <strong>em fluxo (streaming)</strong>.</li>
+</ul>
+<h2 id="12-3-armazenamento-analitico">12.3 Armazenamento analítico</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Ideia</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Banco OLTP</strong></td>
+<td><strong>Transações</strong> do dia a dia (muitas escritas, normalizado)</td>
+</tr>
+<tr>
+<td><strong>Data Warehouse (DW)</strong></td>
+<td><strong>Repositório integrado, histórico, orientado a assunto e não volátil</strong>, <strong>estruturado</strong> (esquema na escrita, <em>schema-on-write</em>), para <strong>análise (OLAP)</strong></td>
+</tr>
+<tr>
+<td><strong>Data Mart</strong></td>
+<td><strong>Subconjunto</strong> do DW para uma <strong>área</strong> (vendas)</td>
+</tr>
+<tr>
+<td><strong>Data Lake</strong></td>
+<td>Armazena <strong>dados brutos, de qualquer formato</strong>, com esquema aplicado na <strong>leitura (<em>schema-on-read</em>)</strong></td>
+</tr>
+<tr>
+<td><strong>Data Lakehouse</strong></td>
+<td><strong>Combina</strong> lake e warehouse (Delta Lake, Iceberg)</td>
+</tr>
+<tr>
+<td><strong>Data Mesh</strong></td>
+<td>Arquitetura <strong>descentralizada</strong>, <strong>dados como produto</strong>, por domínio</td>
+</tr>
+<tr>
+<td><strong>Data Catalog / Governança</strong></td>
+<td>Metadados, <strong>linhagem (lineage)</strong>, qualidade, responsáveis</td>
+</tr>
+</tbody></table></div>
+<p><strong>Modelagem dimensional</strong> (DW): <strong>tabela fato</strong> (medidas, ex.: valor da venda) cercada por <strong>tabelas dimensão</strong> (tempo, produto, cliente). <strong>Esquema estrela (star)</strong> (dimensões desnormalizadas) x <strong>floco de neve (snowflake)</strong> (dimensões normalizadas). <strong>OLAP</strong>: operações <strong>roll-up, drill-down, slice, dice, pivot</strong>.</p>
+<h2 id="12-4-ferramentas-de-big-data">12.4 Ferramentas de Big Data</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ferramenta</th>
+<th>Papel</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Hadoop</strong></td>
+<td><strong>HDFS</strong> (armazenamento distribuído) + <strong>MapReduce</strong> (processamento em lote) + <strong>YARN</strong></td>
+</tr>
+<tr>
+<td><strong>Spark</strong></td>
+<td>Processamento distribuído <strong>em memória</strong> (rápido), lote e streaming, ML (MLlib)</td>
+</tr>
+<tr>
+<td><strong>Kafka</strong></td>
+<td><strong>Streaming</strong> de eventos</td>
+</tr>
+<tr>
+<td><strong>Hive</strong></td>
+<td>Consultas <strong>SQL</strong> sobre Hadoop</td>
+</tr>
+<tr>
+<td><strong>NoSQL</strong> (MongoDB, Cassandra, Redis, Neo4j)</td>
+<td>Escala e flexibilidade</td>
+</tr>
+<tr>
+<td><strong>Flink</strong></td>
+<td>Streaming de baixa latência</td>
+</tr>
+</tbody></table></div>
+<p><strong>MapReduce</strong>: <strong>Map</strong> (transforma e emite pares chave-valor) e <strong>Reduce</strong> (agrega por chave). Exemplo: contar palavras (Map emite (palavra, 1); Reduce soma por palavra).</p>
+<h2 id="12-5-mlops">12.5 MLOps</h2>
+<p><strong>MLOps</strong> aplica práticas de <strong>DevOps</strong> ao ciclo de vida de <strong>modelos de ML</strong>: <strong>versionamento</strong> de <strong>código, dados e modelos</strong>, <strong>pipelines automatizados</strong> de treino e implantação (CI/CD), <strong>monitoramento</strong> em produção, <strong>retreino</strong>.</p>
+<ul>
+<li><strong>Drift de dados (<em>data drift</em>)</strong>: a <strong>distribuição dos dados de entrada muda</strong> com o tempo.</li>
+<li><strong>Drift de conceito (<em>concept drift</em>)</strong>: a <strong>relação entre entrada e saída muda</strong>.</li>
+<li>Ambos <strong>degradam</strong> o modelo, exigindo <strong>monitoramento e retreino</strong>.</li>
+<li>Ferramentas: <strong>MLflow</strong>, <strong>Kubeflow</strong>, <strong>DVC</strong>, <strong>feature store</strong>.</li>
+<li><strong>Implantação</strong>: <strong>API</strong> (online), <strong>batch</strong>, <strong>edge</strong>. <strong>A/B test</strong>, <strong>shadow</strong>, <strong>canary</strong>.</li>
+</ul>
+<h2 id="12-6-como-isso-cai-em-prova">12.6 Como isso cai em prova</h2>
+<ul>
+<li>5 Vs. Estruturado x semiestruturado x não estruturado.</li>
+<li><strong>ETL x ELT</strong>. <strong>DW</strong> (estruturado, schema-on-write) x <strong>Data Lake</strong> (bruto, schema-on-read).</li>
+<li><strong>Hadoop</strong> (HDFS + MapReduce), <strong>Spark</strong> (em memória), <strong>Kafka</strong> (streaming).</li>
+<li><strong>MLOps</strong>: monitorar e retreinar. <strong>Drift</strong>.</li>
+</ul>
+<hr>
+<h1 id="13-resumao-de-pegadinhas-de-prova">13. Resumão de pegadinhas de prova</h1>
+<ol>
+<li><strong>IA ⊃ ML ⊃ Deep Learning.</strong></li>
+<li><strong>Supervisionado</strong> tem rótulo (classificação e regressão). <strong>Não supervisionado</strong> não tem (clustering, PCA, associação). <strong>Reforço</strong> usa recompensa.</li>
+<li><strong>Classificação</strong> = categoria. <strong>Regressão</strong> = número. <strong>Regressão logística é classificação.</strong></li>
+<li><strong>K-means</strong>: define k, sensível a outliers. <strong>DBSCAN</strong> acha ruído e não exige k.</li>
+<li><strong>Bagging</strong> = paralelo, reduz <strong>variância</strong> (Random Forest). <strong>Boosting</strong> = sequencial, reduz <strong>viés</strong> (XGBoost).</li>
+<li><strong>k-NN</strong> é preguiçoso (sem treino). <strong>Naive Bayes</strong> assume independência. <strong>SVM</strong> maximiza a margem.</li>
+<li><strong>Overfitting</strong>: ótimo no treino, ruim no teste. Cura: regularização, mais dados, dropout, early stopping, validação cruzada.</li>
+<li><strong>Underfitting</strong>: ruim em ambos. <strong>Viés alto</strong>.</li>
+<li><strong>Acurácia engana</strong> com classes desbalanceadas. <strong>Recall</strong> evita FN (doença). <strong>Precisão</strong> evita FP (spam). <strong>F1</strong> é média <strong>harmônica</strong>.</li>
+<li><strong>AUC 0,5</strong> = chute. <strong>AUC 1</strong> = perfeito.</li>
+<li><strong>Data leakage</strong>: informação do teste vaza para o treino.</li>
+<li><strong>Min-Max</strong> (0 a 1) x <strong>Z-score</strong> (média 0, desvio 1). <strong>Árvores não precisam</strong> de escala. <strong>Distância</strong> precisa.</li>
+<li><strong>One-hot</strong> para categorias sem ordem.</li>
+<li><strong>CNN</strong> = imagem. <strong>RNN/LSTM</strong> = sequência. <strong>Transformer</strong> = atenção. <strong>GAN</strong> = geração.</li>
+<li><strong>ReLU</strong> nas ocultas. <strong>Softmax</strong> multiclasse. <strong>Sigmoide</strong> binária.</li>
+<li><strong>Backpropagation</strong> + <strong>gradiente descendente</strong>. <strong>Learning rate</strong> alto demais não converge.</li>
+<li><strong>Stemming</strong> (corta) x <strong>lematização</strong> (lema real). <strong>TF-IDF</strong> valoriza o termo raro e relevante.</li>
+<li><strong>LLM</strong> prevê o próximo token. <strong>Alucinação</strong> existe. <strong>RAG</strong> reduz alucinação com dados recuperados.</li>
+<li><strong>Viés</strong> vem dos dados e do projeto. <strong>LGPD art. 20</strong>: revisão de decisão automatizada.</li>
+<li><strong>CRISP-DM</strong>: 6 fases (negócio, dados, preparação, modelagem, avaliação, implantação). <strong>Preparação</strong> é a que mais consome tempo.</li>
+<li><strong>Média</strong> sensível a outliers. <strong>Mediana</strong> robusta. <strong>Desvio padrão</strong> = √variância.</li>
+<li><strong>Valor-p &lt; α</strong> rejeita H0. <strong>Erro tipo I</strong> = rejeitar H0 verdadeira.</li>
+<li><strong>Correlação não é causalidade.</strong></li>
+<li><strong>ETL</strong> transforma antes de carregar. <strong>ELT</strong> depois. <strong>DW</strong> estruturado. <strong>Data Lake</strong> bruto.</li>
+<li><strong>Hadoop</strong> (HDFS + MapReduce). <strong>Spark</strong> em memória. <strong>Kafka</strong> streaming.</li>
+<li><strong>MLOps</strong>: monitorar <strong>drift</strong> e retreinar.</li>
+</ol>
+</article>
+<div class="pn"><a href="/docs/governanca-e-gestao-de-ti.html"><span>Anterior</span>1. Governança x gestão e conceitos de base</a><a href="/docs/java.html" style="text-align:right"><span>Próximo</span>1. Java: fundamentos que caem em prova</a></div></div>
+<script>
+(function(){var K='bib-fs',P='bib-pos:ia-e-ciencia-de-dados',fs=parseInt(localStorage.getItem(K)||'18',10),r=document.documentElement;
+function set(n){fs=Math.min(26,Math.max(14,n));r.style.setProperty('--fs',fs+'px');try{localStorage.setItem(K,fs)}catch(e){}}
+set(fs);document.getElementById('am').onclick=function(){set(fs-1)};document.getElementById('ap').onclick=function(){set(fs+1)};
+try{localStorage.setItem('bib-last',JSON.stringify({u:'/docs/ia-e-ciencia-de-dados.html',t:"1. Visão geral: IA, aprendizado de máquina e ciência de dados"}));var y=parseInt(localStorage.getItem(P)||'0',10);if(y&&!location.hash)setTimeout(function(){scrollTo(0,y)},50)}catch(e){}
+var tm;addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){try{localStorage.setItem(P,Math.round(scrollY))}catch(e){}},300)});
+document.querySelectorAll('details.toc a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('details.toc').open=false})});
+// busca dentro do documento (o app instalado na tela inicial não tem Ctrl+F)
+var art=document.getElementById('art'),bar=document.getElementById('sbar'),si=document.getElementById('si'),sn=document.getElementById('sn'),hits=[],cur=-1,t2;
+function nz(c){return c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function clear(){art.querySelectorAll('mark.f').forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()});hits=[];cur=-1}
+function show(i){if(!hits.length){sn.textContent='0/0';return}if(cur>=0)hits[cur].classList.remove('cur');cur=(i+hits.length)%hits.length;hits[cur].classList.add('cur');sn.textContent=(cur+1)+'/'+hits.length;var r=hits[cur].getBoundingClientRect();scrollTo(0,scrollY+r.top-window.innerHeight/3)}
+function find(){clear();var q=si.value.trim();if(q.length<2){sn.textContent='0/0';return}var nq=nz(q),w=document.createTreeWalker(art,NodeFilter.SHOW_TEXT),nodes=[],n;while(n=w.nextNode())nodes.push(n);
+nodes.forEach(function(node){var txt=node.nodeValue,map=[],ns='';for(var i=0;i<txt.length;i++){var c=nz(txt[i]);for(var j=0;j<c.length;j++){ns+=c[j];map.push(i)}}
+var pos=[],k=-1;while((k=ns.indexOf(nq,k+1))>=0)pos.push(k);if(!pos.length)return;
+var frag=document.createDocumentFragment(),last=0;pos.forEach(function(s){var a=map[s],b=map[s+nq.length-1]+1;if(a<last)return;frag.appendChild(document.createTextNode(txt.slice(last,a)));var m=document.createElement('mark');m.className='f';m.textContent=txt.slice(a,b);frag.appendChild(m);hits.push(m);last=b});
+frag.appendChild(document.createTextNode(txt.slice(last)));node.parentNode.replaceChild(frag,node)});show(0)}
+function open(){bar.classList.add('on');si.focus();si.select()}
+function close(){bar.classList.remove('on');clear();si.value='';sn.textContent='0/0'}
+document.getElementById('sb').onclick=function(){bar.classList.contains('on')?close():open()};
+document.getElementById('sc').onclick=close;
+document.getElementById('sx').onclick=function(){show(cur+1)};document.getElementById('sp').onclick=function(){show(cur-1)};
+si.addEventListener('input',function(){clearTimeout(t2);t2=setTimeout(find,250)});
+si.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();show(e.shiftKey?cur-1:cur+1)}else if(e.key==='Escape')close()});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('/sw.js').catch(function(){});})();
+</script></body></html>

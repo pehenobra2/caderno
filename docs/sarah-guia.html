@@ -1,0 +1,490 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0b6b82"><link rel="manifest" href="/manifest.webmanifest"><title>Guia do concurso: Rede SARAH (Edital 13/2026)</title><style>
+:root{--bg:#f6f7f9;--surface:#fff;--ink:#1b2430;--muted:#5b6675;--line:#dfe3e9;--accent:#0b6b82;--soft:#e3f1f5;--code:#eef1f4;--fs:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#12161b;--surface:#1a2027;--ink:#e6eaf0;--muted:#9aa6b4;--line:#2b343e;--accent:#58b6cf;--soft:#173038;--code:#222a33}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;padding:8px 12px}
+.bar a.b,.bar button{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;text-decoration:none;cursor:pointer}
+.bar .sp{flex:1;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+h1.t{font-size:24px;margin:8px 0 4px}p.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+article{font-size:var(--fs);line-height:1.65;overflow-wrap:anywhere}
+article h1{font-size:1.5em;line-height:1.25;margin:1.2em 0 .5em}article h2{font-size:1.28em;margin:1.8em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}
+article h3{font-size:1.1em;margin:1.4em 0 .4em}article h4{font-size:1em;margin:1.2em 0 .3em}
+article p,article li{text-wrap:pretty}article img{max-width:100%}
+article code{font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:.1em .35em;border-radius:4px}
+article pre{background:var(--code);border-radius:8px;padding:12px 14px;overflow-x:auto;line-height:1.5}
+article pre code{background:none;padding:0;font-size:.82em;white-space:pre}
+article blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+.tw{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;font-size:.88em;min-width:100%}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--code)}
+details.toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0 6px}
+details.toc summary{cursor:pointer;font-weight:600;font-size:15px}details.toc ol{margin:8px 0 2px;padding-left:0;list-style:none;font-size:15px}
+details.toc li.l3{padding-left:16px;font-size:14px}details.toc li{padding:3px 0}
+.sbar{position:sticky;top:49px;z-index:4;display:none;gap:6px;align-items:center;background:var(--surface);border-bottom:1px solid var(--line);padding:8px 12px}
+.sbar.on{display:flex}.sbar input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.sbar button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}
+.sbar .n{font-size:13px;color:var(--muted);min-width:42px;text-align:center;white-space:nowrap}
+mark.f{background:#ffe38a;color:#000;border-radius:2px}mark.f.cur{background:#ff9f43;outline:2px solid #ff9f43}
+@media(max-width:480px){.bar .sp{font-size:0}}
+.pn{display:flex;gap:10px;justify-content:space-between;margin-top:34px;font-size:15px}.pn a{flex:1;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;text-decoration:none}
+.pn span{display:block;font-size:12px;color:var(--muted)}
+input[type=search]{width:100%;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.g{margin:22px 0 6px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.li{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:7px 0;text-decoration:none;color:var(--ink)}
+.li small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.li mark,.sn mark{background:#ffe38a;color:#000;border-radius:2px}
+.sn{font-size:14px;color:var(--muted);margin-top:4px}
+.cont{display:block;background:var(--soft);border:1px solid var(--accent);border-radius:10px;padding:11px 14px;margin:12px 0;text-decoration:none;color:var(--ink)}
+</style></head><body>
+<div class="bar"><a class="b" href="/docs/">Biblioteca</a><a class="b" href="/">Caderno</a><span class="sp">Guia do concurso: Rede SARAH (Edital 13/2026)</span><button id="sb" aria-label="Buscar neste documento">Buscar</button><button id="am" aria-label="Diminuir letra">A-</button><button id="ap" aria-label="Aumentar letra">A+</button></div>
+<div class="sbar" id="sbar"><input id="si" type="search" placeholder="Buscar neste documento" autocomplete="off"><span class="n" id="sn">0/0</span><button id="sp" aria-label="Anterior">&#8249;</button><button id="sx" aria-label="Próximo">&#8250;</button><button id="sc" aria-label="Fechar">&#215;</button></div>
+<div class="wrap"><details class="toc"><summary>Sumário (8)</summary><ol><li class="l2"><a href="#1-1-duas-coisas-que-voce-precisa-saber-antes-de-se-empolgar">1.1 Duas coisas que você precisa saber antes de se empolgar</a></li><li class="l2"><a href="#2-1-prova-objetiva">2.1 Prova objetiva</a></li><li class="l2"><a href="#2-2-prova-discursiva-importante-e-tecnica">2.2 Prova discursiva (importante: é técnica)</a></li><li class="l2"><a href="#2-3-treinamento-se-for-aprovado-ate-o-limite-de-vagas">2.3 Treinamento (se for aprovado até o limite de vagas)</a></li><li class="l2"><a href="#4-1-o-que-nao-serve-para-o-sarah">4.1 O que não serve para o SARAH</a></li><li class="l2"><a href="#4-2-pontos-do-edital-que-podem-nao-estar-completos-nos-seus-arquivos-confira">4.2 Pontos do edital que podem não estar completos nos seus arquivos (confira)</a></li><li class="l2"><a href="#5-1-a-discursiva-tecnica-nas-semanas-1-a-5">5.1 A discursiva técnica nas semanas 1 a 5</a></li><li class="l2"><a href="#6-1-checklist-do-dia-da-prova">6.1 Checklist do dia da prova</a></li></ol></details><article id="art"><h1 id="guia-do-concurso-rede-sarah-edital-13-2026">Guia do concurso: Rede SARAH (Edital 13/2026)</h1>
+<blockquote>
+<p>Documento criado em 16/12/2026 a partir do edital que você me enviou. Tudo o que está em tabela de dados (datas, números, valores) vem do texto do edital. Onde aparecer <strong>(confira)</strong>, é uma interpretação minha ou algo que o edital não diz de forma direta. Pasta sugerida: <code>Concurso/Sarah/Guia SARAH.md</code>.</p>
+</blockquote>
+<hr>
+<h1 id="1-resumo-em-uma-tabela">1. Resumo em uma tabela</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>O que diz o edital</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Quem faz</strong></td>
+<td>Associação das Pioneiras Sociais (APS), a entidade da Rede SARAH</td>
+</tr>
+<tr>
+<td><strong>Cargo</strong></td>
+<td>Analista de Tecnologia da Informação, <strong>área Desenvolvimento</strong></td>
+</tr>
+<tr>
+<td><strong>Processo que você escolheu</strong></td>
+<td><strong>13.1/2026</strong>, Brasília, <strong>4 vagas</strong> (sem reserva para PcD)</td>
+</tr>
+<tr>
+<td><strong>Contratação</strong></td>
+<td><strong>CLT</strong>, 40 horas semanais <strong>presenciais</strong></td>
+</tr>
+<tr>
+<td><strong>Salário inicial</strong></td>
+<td>R$ 14.972,56</td>
+</tr>
+<tr>
+<td><strong>Requisito</strong></td>
+<td>Graduação completa em Ciência da Computação, Engenharia de Software, Engenharia da Computação ou correlata, com diploma reconhecido pelo MEC</td>
+</tr>
+<tr>
+<td><strong>Taxa</strong></td>
+<td>R$ 120,00, sem isenção, <strong>só boleto</strong></td>
+</tr>
+<tr>
+<td><strong>Prova</strong></td>
+<td><strong>31/01/2027</strong>, manhã, <strong>4 horas</strong>, objetiva e discursiva no mesmo dia</td>
+</tr>
+<tr>
+<td><strong>Validade</strong></td>
+<td>2 anos, prorrogável uma vez por igual período</td>
+</tr>
+</tbody></table></div>
+<h2 id="1-1-duas-coisas-que-voce-precisa-saber-antes-de-se-empolgar">1.1 Duas coisas que você precisa saber antes de se empolgar</h2>
+<ol>
+<li><strong>Não é concurso público.</strong> O próprio edital diz que o processo &quot;não se confunde com concurso público&quot; e não dá estabilidade. É CLT em entidade privada sem fins lucrativos.</li>
+<li><strong>Dedicação exclusiva.</strong> O item 2.3.2 do edital diz que os colaboradores da APS estão sujeitos a dedicação exclusiva e que não podem receber vantagem ou remuneração de outra fonte de natureza retributiva (exceto aposentadoria, pensão ou renda patrimonial). <strong>(confira)</strong> Na prática, isso provavelmente significa deixar outro emprego formal. Vale perguntar ao RH do SARAH antes de uma eventual convocação, se isso mudar sua decisão.</li>
+</ol>
+<hr>
+<h1 id="2-as-etapas-e-como-cada-uma-pesa">2. As etapas e como cada uma pesa</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Etapa</th>
+<th>Valor</th>
+<th>Caráter</th>
+<th>Detalhe</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1. Prova objetiva</strong></td>
+<td>100 pontos</td>
+<td>Eliminatória e classificatória</td>
+<td>60 questões, 4 alternativas</td>
+</tr>
+<tr>
+<td><strong>2. Prova discursiva</strong></td>
+<td>50 pontos</td>
+<td>Eliminatória e classificatória</td>
+<td>1 questão técnica, até 30 linhas</td>
+</tr>
+<tr>
+<td><strong>3. Treinamento</strong></td>
+<td>Eliminatório</td>
+<td>Só para os classificados até o limite de vagas</td>
+<td>Até 6 meses, com bolsa</td>
+</tr>
+</tbody></table></div>
+<h2 id="2-1-prova-objetiva">2.1 Prova objetiva</h2>
+<ul>
+<li><strong>60 questões</strong> de múltipla escolha sobre <strong>conhecimentos específicos da área</strong>, 4 alternativas, 1 correta.</li>
+<li><strong>Só tem conteúdo de TI.</strong> Não há Português, Direito, Matemática nem Informática básica. Isso muda o seu estudo: <strong>100% do foco é a parte técnica</strong>.</li>
+<li>A nota é convertida para uma escala de 100.</li>
+<li><strong>Ponto de corte estatístico</strong>, baseado na <strong>média e no desvio padrão</strong> de todos os candidatos do seu processo. Ou seja, o corte <strong>depende de como a turma for</strong>. Não existe &quot;nota mínima fixa&quot; para mirar. Quanto mais questões você acertar, melhor.</li>
+<li>O edital que li <strong>não menciona desconto por erro</strong>. <strong>(confira)</strong> Se isso estiver certo, <strong>não deixe questão em branco</strong>: chute sempre.</li>
+<li>Duração de <strong>4 horas</strong> para objetiva e discursiva juntas (mesma sessão da manhã). Você precisa ficar <strong>pelo menos 1 hora</strong> e só pode sair levando o caderno nos <strong>últimos 30 minutos</strong>.</li>
+</ul>
+<h2 id="2-2-prova-discursiva-importante-e-tecnica">2.2 Prova discursiva (importante: é técnica)</h2>
+<ul>
+<li><strong>1 questão</strong> sobre <strong>conhecimentos específicos da área ligados ao exercício profissional</strong>, resposta de <strong>até 30 linhas</strong>, <strong>manuscrita</strong>.</li>
+<li><strong>Vale 50 pontos</strong>, avaliada por:<ul>
+<li><strong>Conhecimento técnico aplicado, adequado e contextualizado ao tema</strong>;</li>
+<li><strong>Domínio da norma padrão da língua escrita</strong>.</li>
+</ul>
+</li>
+<li><strong>Só corrigem a discursiva de quem foi habilitado na objetiva.</strong> Se não passar na objetiva, a discursiva nem é lida.</li>
+<li>Habilitação na discursiva também por <strong>ponto de corte estatístico</strong>.</li>
+<li><strong>Nota zero em qualquer prova elimina</strong> (item 10.1, alínea c).</li>
+</ul>
+<blockquote>
+<p><strong>Atenção:</strong> no documento 16 (redação) eu comentei que o tipo de texto devia ser conferido no edital. Para o SARAH: <strong>é texto técnico, não é dissertação de atualidades</strong>. Use o <strong>modelo B</strong> do documento 16 (questão técnica de TI) e a estrutura de 5 passos.</p>
+</blockquote>
+<h2 id="2-3-treinamento-se-for-aprovado-ate-o-limite-de-vagas">2.3 Treinamento (se for aprovado até o limite de vagas)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ponto</th>
+<th>Edital</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Duração</td>
+<td>Até 6 meses</td>
+</tr>
+<tr>
+<td>Bolsa</td>
+<td>R$ 7.843,38 por mês</td>
+</tr>
+<tr>
+<td>Avaliações</td>
+<td>Nota mínima de <strong>70</strong> em cada avaliação, e <strong>média mínima de 70</strong></td>
+</tr>
+<tr>
+<td>Faltas</td>
+<td>5 faltas injustificadas, seguidas ou não, eliminam</td>
+</tr>
+<tr>
+<td>Aprovação final</td>
+<td>Só é aprovado quem <strong>conclui o treinamento com rendimento satisfatório</strong></td>
+</tr>
+<tr>
+<td>Lotação</td>
+<td>Depois de contratado, <strong>mínimo de 5 anos</strong> na unidade (sem pedidos de transferência nesse período, salvo necessidade da APS)</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h1 id="3-cronograma-completo">3. Cronograma completo</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Evento</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>13/11/2026</td>
+<td>Publicação do edital</td>
+</tr>
+<tr>
+<td>23/11 a 17/12/2026</td>
+<td>Inscrições</td>
+</tr>
+<tr>
+<td><strong>18/12/2026</strong></td>
+<td><strong>Último dia para pagar o boleto</strong> (o edital fala em &quot;primeiro dia útil subsequente ao último dia de inscrição&quot;, que é sexta-feira) <strong>(confira se já pagou)</strong></td>
+</tr>
+<tr>
+<td>17/01/2027</td>
+<td>Divulgação de local e horário da prova</td>
+</tr>
+<tr>
+<td><strong>31/01/2027</strong></td>
+<td><strong>Prova objetiva e discursiva</strong></td>
+</tr>
+<tr>
+<td>02/02/2027</td>
+<td>Gabarito preliminar da objetiva e padrão de resposta preliminar da discursiva</td>
+</tr>
+<tr>
+<td>03 e 04/02/2027</td>
+<td><strong>Recursos</strong> contra o gabarito preliminar</td>
+</tr>
+<tr>
+<td>05/03/2027</td>
+<td>Gabarito definitivo e resultado da objetiva</td>
+</tr>
+<tr>
+<td>12/03/2027</td>
+<td>Resultado preliminar da discursiva</td>
+</tr>
+<tr>
+<td>19/03/2027</td>
+<td>Pedido de vista da folha de resposta e do espelho de correção</td>
+</tr>
+<tr>
+<td>30 e 31/03/2027</td>
+<td>Recursos contra o resultado da discursiva</td>
+</tr>
+<tr>
+<td>30/04/2027</td>
+<td>Resultado definitivo da discursiva</td>
+</tr>
+<tr>
+<td>07/05/2027</td>
+<td>Resultado da habilitação e classificação</td>
+</tr>
+</tbody></table></div>
+<p><strong>Dica:</strong> no dia <strong>02/02</strong> você baixa o gabarito e <strong>anota as questões que errou</strong> no caderno de erros. Se achar uma questão duvidosa, o recurso deve ter <strong>argumento técnico baseado em fonte técnica/científica</strong>, indicar o número da questão e <strong>não pode ter nenhuma identificação sua</strong> (itens 9.3 e 9.6).</p>
+<hr>
+<h1 id="4-o-que-cai-o-conteudo-do-edital-e-onde-estudar-no-seu-obsidian">4. O que cai: o conteúdo do edital e onde estudar no seu Obsidian</h1>
+<p>O edital <strong>não divide as 60 questões por matéria</strong>. Então o peso de cada tema é <strong>uma estimativa minha pelo tamanho do conteúdo programático</strong>. Trate como sugestão, não como fato.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Bloco do edital</th>
+<th>Peso estimado</th>
+<th>Arquivo seu</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Engenharia de dados e Banco de dados</strong> (modelagem, normalização, SQL, DDL/DML, NoSQL, vetoriais, ETL/ELT, big data, PL/SQL Oracle)</td>
+<td>Alto</td>
+<td><code>Banco de dados e SQL.md</code></td>
+</tr>
+<tr>
+<td><strong>Engenharia de software</strong> (requisitos, ágil, Scrum, Kanban, MVP, testes, SonarQube, CI/CD, Docker, Kubernetes, observabilidade)</td>
+<td>Alto</td>
+<td><code>Engenharia de Software.md</code> e <code>DevOps.md</code></td>
+</tr>
+<tr>
+<td><strong>Arquitetura de software</strong> (MVC, N camadas, microsserviços, eventos, APIs, SOLID, padrões de projeto, cache, mensageria, SOAP/REST/gRPC, SSO)</td>
+<td>Alto</td>
+<td><code>Arquitetura e integração.md</code></td>
+</tr>
+<tr>
+<td><strong>Desenvolvimento</strong> (C#, VB.NET, WinForms, WPF, ASP.NET, Razor, Entity Framework, HTML/CSS/JS, Vue, jQuery, Node, Bootstrap, Quasar, OData, OAuth, JWT, Git, TFS, Azure DevOps)</td>
+<td>Alto</td>
+<td><code>TS front, csharp e dontnet.md</code>, <code>Estrutura de dados e algoritmo.md</code>, <code>Segurança da informação.md</code></td>
+</tr>
+<tr>
+<td><strong>Inteligência artificial</strong> (ML, IA generativa, redes neurais, NLP, MLOps, ética, viés, engenharia de prompt, MCP, A2A, agentes)</td>
+<td>Médio</td>
+<td><code>IA e ciência de dados.md</code></td>
+</tr>
+<tr>
+<td><strong>Análise de dados</strong> (Python, modelagem dimensional, planos de execução, índices, transações)</td>
+<td>Médio</td>
+<td><code>Banco de dados e SQL.md</code> e <code>IA e ciência de dados.md</code></td>
+</tr>
+<tr>
+<td><strong>Gestão e governança de TI</strong> (projetos ágeis, BPMN, LGPD)</td>
+<td>Baixo a médio</td>
+<td><code>Governança e gestão de TI.md</code> e <code>LGPD.md</code></td>
+</tr>
+</tbody></table></div>
+<h2 id="4-1-o-que-nao-serve-para-o-sarah">4.1 O que <strong>não</strong> serve para o SARAH</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Arquivo</th>
+<th>Por quê</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Java.md</code></td>
+<td>O edital de Desenvolvimento do SARAH é <strong>.NET</strong> (C#, Visual Basic, WPF, ASP.NET, Entity Framework). <strong>Java não aparece.</strong> Fica para o DPDF</td>
+</tr>
+<tr>
+<td><code>Português.md</code></td>
+<td>Não há prova de Português, mas a <strong>discursiva avalia norma padrão</strong>. Use só o essencial (vírgula, crase, concordância)</td>
+</tr>
+<tr>
+<td><code>Redes e SO.md</code></td>
+<td>Redes é da área <strong>Infraestrutura</strong>, não da Desenvolvimento</td>
+</tr>
+<tr>
+<td><code>Direitos Administrativos.md</code>, <code>Maria da Penha...md</code></td>
+<td>Não caem</td>
+</tr>
+</tbody></table></div>
+<h2 id="4-2-pontos-do-edital-que-podem-nao-estar-completos-nos-seus-arquivos-confira">4.2 Pontos do edital que podem não estar completos nos seus arquivos <strong>(confira)</strong></h2>
+<p>Procure estes termos nos seus arquivos. Se não achar, me peça o aprofundamento.</p>
+<ul>
+<li><strong>Oracle PL/SQL</strong>: Procedures, Functions, Triggers, Packages, Jobs e Views.</li>
+<li><strong>Bancos vetoriais</strong> e <strong>modelagem dimensional</strong> (fato, dimensão, star schema).</li>
+<li><strong>ETL/ELT</strong>, integração por arquivos e por base de dados.</li>
+<li><strong>Visual Basic 6, VB.NET, Windows Forms e WPF</strong> (MVVM).</li>
+<li><strong>Razor</strong>, <strong>Entity Framework</strong>, <strong>ASP.NET</strong>, <strong>OData</strong>.</li>
+<li><strong>Vue.js, jQuery, Quasar, Bootstrap, Node.js</strong>.</li>
+<li><strong>TFS e Azure DevOps</strong> (ALM).</li>
+<li><strong>MCP (Model Context Protocol)</strong> e <strong>A2A (Agent2Agent)</strong>.</li>
+<li><strong>BPMN</strong> e gestão de processos.</li>
+</ul>
+<hr>
+<h1 id="5-plano-de-6-semanas-16-12-a-31-01">5. Plano de 6 semanas (16/12 a 31/01)</h1>
+<p>Premissa: estudo no ônibus (celular) e um bloco em casa. Cada semana: <strong>ler o arquivo do tema, fazer as questões do caderno, anotar o porquê no campo de anotações e revisar o caderno de erros</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Semana</th>
+<th>Datas</th>
+<th>Tema principal</th>
+<th>Caderno</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1</strong></td>
+<td>16 a 22/12</td>
+<td>Banco de dados, SQL, Engenharia de dados</td>
+<td>SARAH 1, bloco de BD</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>23 a 29/12</td>
+<td>Engenharia de software, testes, DevOps, CI/CD, Docker/K8s</td>
+<td>SARAH 1, blocos de ES e DevOps</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>30/12 a 05/01</td>
+<td>Arquitetura de software, APIs, mensageria, segurança de APIs</td>
+<td>SARAH 2, bloco de arquitetura</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td>06 a 12/01</td>
+<td>Desenvolvimento .NET e web (C#, ASP.NET, EF, front), lacunas do item 4.2</td>
+<td>SARAH 2, bloco de desenvolvimento</td>
+</tr>
+<tr>
+<td><strong>5</strong></td>
+<td>13 a 19/01</td>
+<td>IA, análise de dados, gestão e LGPD</td>
+<td>Blocos de IA e gestão</td>
+</tr>
+<tr>
+<td><strong>6</strong></td>
+<td>20 a 26/01</td>
+<td><strong>Simulados cronometrados</strong> (SARAH 1 e 2) + <strong>3 discursivas técnicas</strong> à mão + revisão do caderno de erros</td>
+<td>Todos, só os erros</td>
+</tr>
+<tr>
+<td><strong>Final</strong></td>
+<td>27 a 30/01</td>
+<td>Revisão leve, logística, sono</td>
+<td>Só o caderno de erros</td>
+</tr>
+</tbody></table></div>
+<p><strong>Regra de ouro:</strong> não comece tema novo nos últimos 4 dias.</p>
+<h2 id="5-1-a-discursiva-tecnica-nas-semanas-1-a-5">5.1 A discursiva técnica nas semanas 1 a 5</h2>
+<p>Toda semana, <strong>uma vez</strong>, escolha um tema do banco abaixo e escreva <strong>à mão, em 30 linhas, em 40 minutos</strong>, usando a estrutura de 5 passos do documento 16:</p>
+<ol>
+<li>Posicionamento. 2. Diagnóstico. 3. Solução (curto e médio prazo). 4. Riscos e cuidados. 5. Indicadores.</li>
+</ol>
+<p>Temas prováveis (tirados do conteúdo do edital):</p>
+<ol>
+<li>Normalização x desnormalização: quando usar cada uma.</li>
+<li>Monolito x microsserviços para um sistema hospitalar.</li>
+<li>Como estruturar um pipeline de CI/CD com testes automatizados e análise estática.</li>
+<li>REST x gRPC x mensageria: quando escolher cada um.</li>
+<li>Lentidão em uma consulta SQL: análise do plano de execução e índices.</li>
+<li>Uso de IA generativa no desenvolvimento: ganhos, riscos e proteção de dados.</li>
+<li>Segurança de APIs: OAuth, JWT e boas práticas.</li>
+<li>Modernização de um sistema legado em Visual Basic para .NET.</li>
+</ol>
+<hr>
+<h1 id="6-estrategia-para-a-prova">6. Estratégia para a prova</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Situação</th>
+<th>O que fazer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Tempo</strong></td>
+<td>4 horas para 60 questões <strong>e</strong> a discursiva. Sugestão: <strong>2h30 na objetiva, 1h10 na discursiva, 20 min de revisão</strong></td>
+</tr>
+<tr>
+<td><strong>Ordem</strong></td>
+<td>Comece pelas questões que você tem certeza. Marque as duvidosas e volte</td>
+</tr>
+<tr>
+<td><strong>Chute</strong></td>
+<td>Se não houver desconto por erro <strong>(confira o caderno de prova)</strong>, marque todas</td>
+</tr>
+<tr>
+<td><strong>Discursiva</strong></td>
+<td>Rascunhe o mapa em 5 minutos. Escreva <strong>até o limite de 30 linhas</strong>. Revise a gramática por último</td>
+</tr>
+<tr>
+<td><strong>Folha</strong></td>
+<td>Só caneta <strong>preta transparente</strong>. Sem corretivo. Não rasure. Um campo marcado por questão</td>
+</tr>
+</tbody></table></div>
+<h2 id="6-1-checklist-do-dia-da-prova">6.1 Checklist do dia da prova</h2>
+<ul>
+<li><input disabled="" type="checkbox"> Documento de identidade válido (a CNH digital, o RG digital e a CIN digital são aceitos nos aplicativos oficiais).</li>
+<li><input disabled="" type="checkbox"> <strong>Caneta esferográfica preta de corpo transparente</strong> (leve duas ou três).</li>
+<li><input disabled="" type="checkbox"> Garrafa de água <strong>transparente</strong> e lanche em embalagem transparente (outros recipientes podem eliminar).</li>
+<li><input disabled="" type="checkbox"> <strong>Sem relógio, celular ou fones</strong>: eles vão para a embalagem lacrada, desligados.</li>
+<li><input disabled="" type="checkbox"> <strong>Sem boné, gorro ou óculos escuros.</strong></li>
+<li><input disabled="" type="checkbox"> Chegar cedo e conhecer o local antes (a consulta sai em 17/01).</li>
+<li><input disabled="" type="checkbox"> Não escrever nada que o identifique na discursiva.</li>
+</ul>
+<hr>
+<h1 id="7-checklist-de-burocracia">7. Checklist de burocracia</h1>
+<ul>
+<li><input disabled="" type="checkbox"> Inscrição feita no processo <strong>13.1/2026</strong> (Desenvolvimento, Brasília).</li>
+<li><input disabled="" type="checkbox"> Boleto pago até <strong>18/12/2026</strong> <strong>(confira o comprovante)</strong>.</li>
+<li><input disabled="" type="checkbox"> Guardar o comprovante de pagamento.</li>
+<li><input disabled="" type="checkbox"> Anotar o site oficial: <strong><a href="http://www.sarah.br/rh">www.sarah.br/rh</a></strong> (é onde saem locais, gabaritos e recursos).</li>
+<li><input disabled="" type="checkbox"> Marcar na agenda: <strong>17/01</strong> (local), <strong>31/01</strong> (prova), <strong>02/02</strong> (gabarito), <strong>03 e 04/02</strong> (recurso).</li>
+<li><input disabled="" type="checkbox"> Ter o <strong>diploma</strong> à mão (é pré-requisito para a convocação).</li>
+</ul>
+<hr>
+<h1 id="8-como-usar-este-guia-com-o-caderno-de-questoes">8. Como usar este guia com o caderno de questões</h1>
+<ol>
+<li>Faça as questões do caderno <strong>SARAH 1</strong> e <strong>SARAH 2</strong>.</li>
+<li>Em cada questão, escreva <strong>por que a sua resposta está errada ou certa</strong> e <strong>o macete</strong>.</li>
+<li>Baixe as anotações em <code>.md</code> pela aba <strong>Minhas anotações</strong> e cole no seu Obsidian.</li>
+<li>Toda semana, refaça só as questões do <strong>caderno de erros</strong>.</li>
+<li>Me mande o que você <strong>errou várias vezes</strong>: eu monto uma explicação focada e mais questões do mesmo ponto.</li>
+</ol>
+</article>
+<div class="pn"><i></i><i></i></div></div>
+<script>
+(function(){var K='bib-fs',P='bib-pos:sarah-guia',fs=parseInt(localStorage.getItem(K)||'18',10),r=document.documentElement;
+function set(n){fs=Math.min(26,Math.max(14,n));r.style.setProperty('--fs',fs+'px');try{localStorage.setItem(K,fs)}catch(e){}}
+set(fs);document.getElementById('am').onclick=function(){set(fs-1)};document.getElementById('ap').onclick=function(){set(fs+1)};
+try{localStorage.setItem('bib-last',JSON.stringify({u:'/docs/sarah-guia.html',t:"Guia do concurso: Rede SARAH (Edital 13/2026)"}));var y=parseInt(localStorage.getItem(P)||'0',10);if(y&&!location.hash)setTimeout(function(){scrollTo(0,y)},50)}catch(e){}
+var tm;addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){try{localStorage.setItem(P,Math.round(scrollY))}catch(e){}},300)});
+document.querySelectorAll('details.toc a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('details.toc').open=false})});
+// busca dentro do documento (o app instalado na tela inicial não tem Ctrl+F)
+var art=document.getElementById('art'),bar=document.getElementById('sbar'),si=document.getElementById('si'),sn=document.getElementById('sn'),hits=[],cur=-1,t2;
+function nz(c){return c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function clear(){art.querySelectorAll('mark.f').forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()});hits=[];cur=-1}
+function show(i){if(!hits.length){sn.textContent='0/0';return}if(cur>=0)hits[cur].classList.remove('cur');cur=(i+hits.length)%hits.length;hits[cur].classList.add('cur');sn.textContent=(cur+1)+'/'+hits.length;var r=hits[cur].getBoundingClientRect();scrollTo(0,scrollY+r.top-window.innerHeight/3)}
+function find(){clear();var q=si.value.trim();if(q.length<2){sn.textContent='0/0';return}var nq=nz(q),w=document.createTreeWalker(art,NodeFilter.SHOW_TEXT),nodes=[],n;while(n=w.nextNode())nodes.push(n);
+nodes.forEach(function(node){var txt=node.nodeValue,map=[],ns='';for(var i=0;i<txt.length;i++){var c=nz(txt[i]);for(var j=0;j<c.length;j++){ns+=c[j];map.push(i)}}
+var pos=[],k=-1;while((k=ns.indexOf(nq,k+1))>=0)pos.push(k);if(!pos.length)return;
+var frag=document.createDocumentFragment(),last=0;pos.forEach(function(s){var a=map[s],b=map[s+nq.length-1]+1;if(a<last)return;frag.appendChild(document.createTextNode(txt.slice(last,a)));var m=document.createElement('mark');m.className='f';m.textContent=txt.slice(a,b);frag.appendChild(m);hits.push(m);last=b});
+frag.appendChild(document.createTextNode(txt.slice(last)));node.parentNode.replaceChild(frag,node)});show(0)}
+function open(){bar.classList.add('on');si.focus();si.select()}
+function close(){bar.classList.remove('on');clear();si.value='';sn.textContent='0/0'}
+document.getElementById('sb').onclick=function(){bar.classList.contains('on')?close():open()};
+document.getElementById('sc').onclick=close;
+document.getElementById('sx').onclick=function(){show(cur+1)};document.getElementById('sp').onclick=function(){show(cur-1)};
+si.addEventListener('input',function(){clearTimeout(t2);t2=setTimeout(find,250)});
+si.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();show(e.shiftKey?cur-1:cur+1)}else if(e.key==='Escape')close()});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('/sw.js').catch(function(){});})();
+</script></body></html>

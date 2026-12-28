@@ -1,0 +1,2233 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0b6b82"><link rel="manifest" href="/manifest.webmanifest"><title>1. Fundamentos da engenharia de software</title><style>
+:root{--bg:#f6f7f9;--surface:#fff;--ink:#1b2430;--muted:#5b6675;--line:#dfe3e9;--accent:#0b6b82;--soft:#e3f1f5;--code:#eef1f4;--fs:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#12161b;--surface:#1a2027;--ink:#e6eaf0;--muted:#9aa6b4;--line:#2b343e;--accent:#58b6cf;--soft:#173038;--code:#222a33}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;padding:8px 12px}
+.bar a.b,.bar button{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;text-decoration:none;cursor:pointer}
+.bar .sp{flex:1;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+h1.t{font-size:24px;margin:8px 0 4px}p.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+article{font-size:var(--fs);line-height:1.65;overflow-wrap:anywhere}
+article h1{font-size:1.5em;line-height:1.25;margin:1.2em 0 .5em}article h2{font-size:1.28em;margin:1.8em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}
+article h3{font-size:1.1em;margin:1.4em 0 .4em}article h4{font-size:1em;margin:1.2em 0 .3em}
+article p,article li{text-wrap:pretty}article img{max-width:100%}
+article code{font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:.1em .35em;border-radius:4px}
+article pre{background:var(--code);border-radius:8px;padding:12px 14px;overflow-x:auto;line-height:1.5}
+article pre code{background:none;padding:0;font-size:.82em;white-space:pre}
+article blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+.tw{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;font-size:.88em;min-width:100%}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--code)}
+details.toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0 6px}
+details.toc summary{cursor:pointer;font-weight:600;font-size:15px}details.toc ol{margin:8px 0 2px;padding-left:0;list-style:none;font-size:15px}
+details.toc li.l3{padding-left:16px;font-size:14px}details.toc li{padding:3px 0}
+.sbar{position:sticky;top:49px;z-index:4;display:none;gap:6px;align-items:center;background:var(--surface);border-bottom:1px solid var(--line);padding:8px 12px}
+.sbar.on{display:flex}.sbar input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.sbar button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}
+.sbar .n{font-size:13px;color:var(--muted);min-width:42px;text-align:center;white-space:nowrap}
+mark.f{background:#ffe38a;color:#000;border-radius:2px}mark.f.cur{background:#ff9f43;outline:2px solid #ff9f43}
+@media(max-width:480px){.bar .sp{font-size:0}}
+.pn{display:flex;gap:10px;justify-content:space-between;margin-top:34px;font-size:15px}.pn a{flex:1;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;text-decoration:none}
+.pn span{display:block;font-size:12px;color:var(--muted)}
+input[type=search]{width:100%;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.g{margin:22px 0 6px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.li{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:7px 0;text-decoration:none;color:var(--ink)}
+.li small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.li mark,.sn mark{background:#ffe38a;color:#000;border-radius:2px}
+.sn{font-size:14px;color:var(--muted);margin-top:4px}
+.cont{display:block;background:var(--soft);border:1px solid var(--accent);border-radius:10px;padding:11px 14px;margin:12px 0;text-decoration:none;color:var(--ink)}
+</style></head><body>
+<div class="bar"><a class="b" href="/docs/">Biblioteca</a><a class="b" href="/">Caderno</a><span class="sp">1. Fundamentos da engenharia de software</span><button id="sb" aria-label="Buscar neste documento">Buscar</button><button id="am" aria-label="Diminuir letra">A-</button><button id="ap" aria-label="Aumentar letra">A+</button></div>
+<div class="sbar" id="sbar"><input id="si" type="search" placeholder="Buscar neste documento" autocomplete="off"><span class="n" id="sn">0/0</span><button id="sp" aria-label="Anterior">&#8249;</button><button id="sx" aria-label="Próximo">&#8250;</button><button id="sc" aria-label="Fechar">&#215;</button></div>
+<div class="wrap"><details class="toc"><summary>Sumário (109)</summary><ol><li class="l2"><a href="#1-1-o-que-e">1.1 O que é</a></li><li class="l2"><a href="#1-2-software-e-diferente-de-um-produto-fisico">1.2 Software é diferente de um produto físico</a></li><li class="l2"><a href="#1-3-erro-defeito-e-falha">1.3 Erro, defeito e falha</a></li><li class="l2"><a href="#1-4-verificacao-x-validacao">1.4 Verificação x validação</a></li><li class="l2"><a href="#1-5-atributos-de-qualidade-de-um-bom-software">1.5 Atributos de qualidade de um bom software</a></li><li class="l2"><a href="#1-6-como-isso-cai-em-prova">1.6 Como isso cai em prova</a></li><li class="l2"><a href="#2-1-atividades-fundamentais">2.1 Atividades fundamentais</a></li><li class="l2"><a href="#2-2-modelo-em-cascata-waterfall">2.2 Modelo em cascata (waterfall)</a></li><li class="l2"><a href="#2-3-modelo-em-v">2.3 Modelo em V</a></li><li class="l2"><a href="#2-4-prototipacao">2.4 Prototipação</a></li><li class="l2"><a href="#2-5-modelo-incremental">2.5 Modelo incremental</a></li><li class="l2"><a href="#2-6-modelo-iterativo">2.6 Modelo iterativo</a></li><li class="l2"><a href="#2-7-modelo-espiral-boehm">2.7 Modelo espiral (Boehm)</a></li><li class="l2"><a href="#2-8-desenvolvimento-baseado-em-reuso-componentes">2.8 Desenvolvimento baseado em reuso / componentes</a></li><li class="l2"><a href="#2-9-rup-rational-unified-process">2.9 RUP (Rational Unified Process)</a></li><li class="l2"><a href="#2-10-quadro-comparativo">2.10 Quadro comparativo</a></li><li class="l2"><a href="#2-11-como-isso-cai-em-prova">2.11 Como isso cai em prova</a></li><li class="l2"><a href="#3-1-manifesto-agil-2001">3.1 Manifesto Ágil (2001)</a></li><li class="l2"><a href="#3-2-scrum">3.2 Scrum</a></li><li class="l3"><a href="#pilares-e-valores">Pilares e valores</a></li><li class="l3"><a href="#papeis-scrum-team">Papéis (Scrum Team)</a></li><li class="l3"><a href="#eventos">Eventos</a></li><li class="l3"><a href="#artefatos-e-seus-compromissos">Artefatos e seus compromissos</a></li><li class="l2"><a href="#3-3-kanban">3.3 Kanban</a></li><li class="l2"><a href="#3-4-xp-extreme-programming">3.4 XP (Extreme Programming)</a></li><li class="l2"><a href="#3-5-outras-abordagens">3.5 Outras abordagens</a></li><li class="l2"><a href="#3-6-historias-de-usuario">3.6 Histórias de usuário</a></li><li class="l2"><a href="#3-7-estimativas-ageis">3.7 Estimativas ágeis</a></li><li class="l2"><a href="#3-8-mvp-e-product-discovery">3.8 MVP e Product Discovery</a></li><li class="l2"><a href="#3-9-agilidade-em-uma-frase-para-provas">3.9 Agilidade em uma frase para provas</a></li><li class="l2"><a href="#3-10-como-isso-cai-em-prova">3.10 Como isso cai em prova</a></li><li class="l2"><a href="#4-1-o-que-e-um-requisito">4.1 O que é um requisito</a></li><li class="l2"><a href="#4-2-tipos">4.2 Tipos</a></li><li class="l3"><a href="#requisito-funcional-rf">Requisito funcional (RF)</a></li><li class="l3"><a href="#requisito-nao-funcional-rnf">Requisito não funcional (RNF)</a></li><li class="l3"><a href="#requisitos-de-dominio-e-restricoes">Requisitos de domínio e restrições</a></li><li class="l3"><a href="#niveis-sommerville">Níveis (Sommerville)</a></li><li class="l2"><a href="#4-3-qualidades-de-um-bom-requisito">4.3 Qualidades de um bom requisito</a></li><li class="l2"><a href="#4-4-o-processo-as-atividades">4.4 O processo (as atividades)</a></li><li class="l2"><a href="#4-5-tecnicas-de-elicitacao">4.5 Técnicas de elicitação</a></li><li class="l2"><a href="#4-6-casos-de-uso">4.6 Casos de uso</a></li><li class="l2"><a href="#4-7-requisitos-e-testabilidade-exemplo-de-melhoria">4.7 Requisitos e testabilidade: exemplo de melhoria</a></li><li class="l2"><a href="#4-8-rastreabilidade-e-gerenciamento-de-mudancas">4.8 Rastreabilidade e gerenciamento de mudanças</a></li><li class="l2"><a href="#4-9-priorizacao">4.9 Priorização</a></li><li class="l2"><a href="#4-10-como-isso-cai-em-prova">4.10 Como isso cai em prova</a></li><li class="l2"><a href="#5-1-o-que-e-uml">5.1 O que é UML</a></li><li class="l2"><a href="#5-2-os-diagramas">5.2 Os diagramas</a></li><li class="l3"><a href="#diagramas-estruturais-mostram-a-estrutura-estatica">Diagramas estruturais (mostram a estrutura estática)</a></li><li class="l3"><a href="#diagramas-comportamentais-mostram-o-comportamento">Diagramas comportamentais (mostram o comportamento)</a></li><li class="l3"><a href="#diagramas-de-interacao-subgrupo-do-comportamental">Diagramas de interação (subgrupo do comportamental)</a></li><li class="l2"><a href="#5-3-diagrama-de-classes-o-mais-cobrado">5.3 Diagrama de classes (o mais cobrado)</a></li><li class="l3"><a href="#relacionamentos">Relacionamentos</a></li><li class="l2"><a href="#5-4-diagrama-de-sequencia">5.4 Diagrama de sequência</a></li><li class="l2"><a href="#5-5-diagrama-de-atividades">5.5 Diagrama de atividades</a></li><li class="l2"><a href="#5-6-diagrama-de-maquina-de-estados">5.6 Diagrama de máquina de estados</a></li><li class="l2"><a href="#5-7-componentes-e-implantacao">5.7 Componentes e implantação</a></li><li class="l2"><a href="#5-8-outras-notacoes">5.8 Outras notações</a></li><li class="l2"><a href="#5-9-como-isso-cai-em-prova">5.9 Como isso cai em prova</a></li><li class="l2"><a href="#6-1-para-que-testar">6.1 Para que testar</a></li><li class="l3"><a href="#os-7-principios-istqb">Os 7 princípios (ISTQB)</a></li><li class="l2"><a href="#6-2-niveis-de-teste">6.2 Níveis de teste</a></li><li class="l2"><a href="#6-3-tipos-de-teste">6.3 Tipos de teste</a></li><li class="l3"><a href="#funcionais-x-nao-funcionais">Funcionais x não funcionais</a></li><li class="l3"><a href="#relacionados-a-mudanca">Relacionados à mudança</a></li><li class="l2"><a href="#6-4-tecnicas">6.4 Técnicas</a></li><li class="l3"><a href="#caixa-preta-black-box">Caixa-preta (black box)</a></li><li class="l3"><a href="#caixa-branca-white-box-estrutural">Caixa-branca (white box / estrutural)</a></li><li class="l3"><a href="#caixa-cinza">Caixa-cinza</a></li><li class="l3"><a href="#teste-baseado-em-experiencia">Teste baseado em experiência</a></li><li class="l2"><a href="#6-5-complexidade-ciclomatica">6.5 Complexidade ciclomática</a></li><li class="l2"><a href="#6-6-piramide-de-testes">6.6 Pirâmide de testes</a></li><li class="l2"><a href="#6-7-tdd-bdd-e-atdd">6.7 TDD, BDD e ATDD</a></li><li class="l2"><a href="#6-8-dubles-de-teste-test-doubles">6.8 Dublês de teste (test doubles)</a></li><li class="l2"><a href="#6-9-boas-caracteristicas-de-um-teste-unitario-first">6.9 Boas características de um teste unitário (FIRST)</a></li><li class="l2"><a href="#6-10-cobertura-de-codigo">6.10 Cobertura de código</a></li><li class="l2"><a href="#6-11-gestao-de-defeitos">6.11 Gestão de defeitos</a></li><li class="l2"><a href="#6-12-como-isso-cai-em-prova">6.12 Como isso cai em prova</a></li><li class="l2"><a href="#7-1-gerencia-de-configuracao-gcs-scm">7.1 Gerência de configuração (GCS / SCM)</a></li><li class="l2"><a href="#7-2-controle-de-mudancas">7.2 Controle de mudanças</a></li><li class="l2"><a href="#7-3-como-isso-cai-em-prova">7.3 Como isso cai em prova</a></li><li class="l2"><a href="#8-1-tipos-de-manutencao">8.1 Tipos de manutenção</a></li><li class="l2"><a href="#8-2-refatoracao">8.2 Refatoração</a></li><li class="l2"><a href="#8-3-divida-tecnica">8.3 Dívida técnica</a></li><li class="l2"><a href="#8-4-engenharia-reversa-e-reengenharia">8.4 Engenharia reversa e reengenharia</a></li><li class="l2"><a href="#8-5-estrategias-de-legado">8.5 Estratégias de legado</a></li><li class="l2"><a href="#8-6-como-isso-cai-em-prova">8.6 Como isso cai em prova</a></li><li class="l2"><a href="#9-1-qualidade-de-produto-e-de-processo">9.1 Qualidade de produto e de processo</a></li><li class="l2"><a href="#9-2-iso-iec-25010-modelo-de-qualidade-do-produto">9.2 ISO/IEC 25010 (modelo de qualidade do produto)</a></li><li class="l2"><a href="#9-3-modelos-de-maturidade">9.3 Modelos de maturidade</a></li><li class="l3"><a href="#cmmi-capability-maturity-model-integration">CMMI (Capability Maturity Model Integration)</a></li><li class="l3"><a href="#mps-br-modelo-brasileiro-gerido-pela-softex">MPS.BR (modelo brasileiro, gerido pela Softex)</a></li><li class="l2"><a href="#9-4-metricas-de-software">9.4 Métricas de software</a></li><li class="l2"><a href="#9-5-revisoes-e-inspecoes">9.5 Revisões e inspeções</a></li><li class="l2"><a href="#9-6-custo-de-corrigir-defeitos">9.6 Custo de corrigir defeitos</a></li><li class="l2"><a href="#9-7-como-isso-cai-em-prova">9.7 Como isso cai em prova</a></li><li class="l2"><a href="#10-1-por-que-e-dificil">10.1 Por que é difícil</a></li><li class="l2"><a href="#10-2-estimativa-por-tres-pontos-pert">10.2 Estimativa por três pontos (PERT)</a></li><li class="l2"><a href="#10-3-analise-de-pontos-de-funcao-apf">10.3 Análise de pontos de função (APF)</a></li><li class="l3"><a href="#componentes-funcionais">Componentes funcionais</a></li><li class="l3"><a href="#processo-basico">Processo básico</a></li><li class="l3"><a href="#vantagens-e-limites">Vantagens e limites</a></li><li class="l2"><a href="#10-4-pontos-de-caso-de-uso">10.4 Pontos de caso de uso</a></li><li class="l2"><a href="#10-5-cocomo">10.5 COCOMO</a></li><li class="l2"><a href="#10-6-lei-de-brooks">10.6 Lei de Brooks</a></li><li class="l2"><a href="#10-7-como-isso-cai-em-prova">10.7 Como isso cai em prova</a></li><li class="l2"><a href="#11-1-o-triangulo-de-ferro">11.1 O triângulo de ferro</a></li><li class="l2"><a href="#11-2-riscos">11.2 Riscos</a></li><li class="l2"><a href="#11-3-riscos-tipicos-de-software">11.3 Riscos típicos de software</a></li><li class="l2"><a href="#11-4-como-isso-cai-em-prova">11.4 Como isso cai em prova</a></li></ol></details><article id="art"><h1 id="1-fundamentos-da-engenharia-de-software">1. Fundamentos da engenharia de software</h1>
+<h2 id="1-1-o-que-e">1.1 O que é</h2>
+<p><strong>Engenharia de software</strong> é a aplicação de uma abordagem <strong>sistemática, disciplinada e quantificável</strong> ao desenvolvimento, operação e manutenção de software. Em outras palavras: fazer software com <strong>método</strong>, e não só &quot;programar até funcionar&quot;.</p>
+<p>Por que existe? Nos anos 1960 houve a chamada <strong>crise do software</strong>: projetos estourando prazo e orçamento, entregando algo diferente do que o cliente queria, com muitos defeitos e quase impossíveis de manter. A resposta foi tratar software como uma disciplina de engenharia (termo cunhado na conferência da OTAN em 1968).</p>
+<h2 id="1-2-software-e-diferente-de-um-produto-fisico">1.2 Software é diferente de um produto físico</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Característica</th>
+<th>Explicação</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Intangível</td>
+<td>Não se vê nem se toca, o que dificulta medir o progresso</td>
+</tr>
+<tr>
+<td>Não se desgasta</td>
+<td>Não &quot;enferruja&quot;, mas <strong>se deteriora</strong> com as mudanças acumuladas (degradação da arquitetura)</td>
+</tr>
+<tr>
+<td>Custo está no desenvolvimento</td>
+<td>Copiar custa quase zero, projetar custa muito</td>
+</tr>
+<tr>
+<td>É feito sob medida (em geral)</td>
+<td>Menos peças prontas que a engenharia civil</td>
+</tr>
+<tr>
+<td>Muda o tempo todo</td>
+<td>Requisitos evoluem durante e depois do projeto</td>
+</tr>
+</tbody></table></div>
+<p>Curva de falhas: no hardware, a curva é de &quot;banheira&quot; (muitas falhas no início, estabiliza, sobe no fim por desgaste). No software, falhas caem com as correções, mas <strong>sobem de novo a cada mudança</strong> que introduz novos defeitos.</p>
+<h2 id="1-3-erro-defeito-e-falha">1.3 Erro, defeito e falha</h2>
+<p>Três palavras que parecem iguais e a prova gosta de separar:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>Quem é</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Erro</strong> (<em>error</em>, <em>mistake</em>)</td>
+<td>Ação <strong>humana</strong> equivocada</td>
+<td>O programador achou que a faixa de desconto era <code>&gt;=</code>, mas a regra era <code>&gt;</code></td>
+</tr>
+<tr>
+<td><strong>Defeito</strong> (<em>defect</em>, <em>bug</em>, <em>fault</em>)</td>
+<td>O <strong>problema no código/artefato</strong>, resultado do erro</td>
+<td>O <code>if (idade &gt;= 18)</code> no código</td>
+</tr>
+<tr>
+<td><strong>Falha</strong> (<em>failure</em>)</td>
+<td>O <strong>comportamento errado observado</strong> na execução</td>
+<td>O sistema aprova um menor de 18 anos</td>
+</tr>
+</tbody></table></div>
+<p>Cadeia: <strong>erro humano gera defeito no código, que pode causar falha ao executar</strong>. Um defeito pode existir sem nunca causar falha (código morto, caminho nunca executado).</p>
+<h2 id="1-4-verificacao-x-validacao">1.4 Verificação x validação</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Verificação</th>
+<th>Validação</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Pergunta</td>
+<td>&quot;Estamos construindo o produto <strong>corretamente</strong>?&quot;</td>
+<td>&quot;Estamos construindo o <strong>produto certo</strong>?&quot;</td>
+</tr>
+<tr>
+<td>Compara com</td>
+<td>A <strong>especificação</strong></td>
+<td>A <strong>necessidade real</strong> do usuário</td>
+</tr>
+<tr>
+<td>Exemplos</td>
+<td>Revisões, inspeções, análise estática, testes unitários</td>
+<td>Testes de aceitação, homologação, protótipo mostrado ao cliente</td>
+</tr>
+</tbody></table></div>
+<p>Frase para decorar: &quot;<strong>Verificar</strong> é conferir se <strong>fiz certo</strong>. <strong>Validar</strong> é conferir se <strong>fiz o que precisavam</strong>.&quot;</p>
+<h2 id="1-5-atributos-de-qualidade-de-um-bom-software">1.5 Atributos de qualidade de um bom software</h2>
+<p>Manutenibilidade, confiabilidade, eficiência, usabilidade e segurança (os &quot;cinco&quot; clássicos de Sommerville). A seção 9 detalha a norma ISO 25010.</p>
+<h2 id="1-6-como-isso-cai-em-prova">1.6 Como isso cai em prova</h2>
+<ul>
+<li>Distinguir erro, defeito e falha.</li>
+<li>Verificação (especificação) x validação (necessidade).</li>
+<li>Software &quot;não se desgasta&quot;, mas se deteriora com mudanças.</li>
+</ul>
+<hr>
+<h1 id="2-processos-e-modelos-de-ciclo-de-vida">2. Processos e modelos de ciclo de vida</h1>
+<h2 id="2-1-atividades-fundamentais">2.1 Atividades fundamentais</h2>
+<p>Todo processo de software, qualquer modelo, tem (de alguma forma) estas atividades:</p>
+<ol>
+<li><strong>Especificação</strong> (levantar e definir o que o software deve fazer).</li>
+<li><strong>Projeto e implementação</strong> (como será feito e codificar).</li>
+<li><strong>Verificação e validação</strong> (testar).</li>
+<li><strong>Evolução</strong> (manutenção e mudanças).</li>
+</ol>
+<p>Modelos diferentes apenas <strong>organizam</strong> essas atividades de formas distintas.</p>
+<h2 id="2-2-modelo-em-cascata-waterfall">2.2 Modelo em cascata (waterfall)</h2>
+<p>Fases <strong>sequenciais</strong>, e só passa para a próxima quando termina a anterior.</p>
+<pre><code>Requisitos -&gt; Projeto -&gt; Implementação -&gt; Testes -&gt; Implantação -&gt; Manutenção
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Prós</th>
+<th>Contras</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Simples de entender e gerenciar</td>
+<td>Pouca flexibilidade para mudanças</td>
+</tr>
+<tr>
+<td>Documentação forte</td>
+<td>O cliente só vê o produto no <strong>final</strong></td>
+</tr>
+<tr>
+<td>Bom quando requisitos são <strong>estáveis e bem conhecidos</strong></td>
+<td>Erros de requisitos só aparecem tarde (custo alto)</td>
+</tr>
+</tbody></table></div>
+<p>Quando usar: requisitos claros e estáveis, projetos regulados (sistemas críticos, contratos fechados).</p>
+<p>Variação <strong>cascata com retroalimentação</strong>: permite voltar a fases anteriores.</p>
+<h2 id="2-3-modelo-em-v">2.3 Modelo em V</h2>
+<p>Evolução do cascata que <strong>associa cada fase de desenvolvimento a uma fase de teste</strong> correspondente.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Fase de desenvolvimento (descida)</th>
+<th>Teste correspondente (subida)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Requisitos do usuário</td>
+<td><strong>Teste de aceitação</strong></td>
+</tr>
+<tr>
+<td>Requisitos do sistema / especificação</td>
+<td><strong>Teste de sistema</strong></td>
+</tr>
+<tr>
+<td>Projeto da arquitetura</td>
+<td><strong>Teste de integração</strong></td>
+</tr>
+<tr>
+<td>Projeto detalhado / código</td>
+<td><strong>Teste unitário</strong></td>
+</tr>
+</tbody></table></div>
+<p>Ideia: o planejamento dos testes começa <strong>cedo</strong>, junto com cada fase de projeto.</p>
+<h2 id="2-4-prototipacao">2.4 Prototipação</h2>
+<p>Cria um <strong>protótipo</strong> (versão simplificada) para <strong>esclarecer requisitos</strong> com o usuário.</p>
+<ul>
+<li><strong>Descartável (throwaway)</strong>: serve só para entender; depois joga fora.</li>
+<li><strong>Evolutivo</strong>: o protótipo vira o sistema final, refinado em ciclos.</li>
+</ul>
+<p>Ajuda quando os requisitos são <strong>incertos</strong>. Risco: o cliente achar que o protótipo &quot;já é o produto&quot; e a equipe manter um código de baixa qualidade.</p>
+<h2 id="2-5-modelo-incremental">2.5 Modelo incremental</h2>
+<p>O sistema é entregue em <strong>partes (incrementos)</strong>. Cada incremento adiciona funcionalidades. O cliente recebe valor cedo.</p>
+<p>Exemplo: sistema de loja. Incremento 1: cadastro de produtos. Incremento 2: carrinho. Incremento 3: pagamento. Incremento 4: relatórios.</p>
+<p>Cada incremento passa por um <strong>mini-ciclo</strong> de especificação, projeto, codificação e teste.</p>
+<h2 id="2-6-modelo-iterativo">2.6 Modelo iterativo</h2>
+<p>Em vez de entregar parte do sistema completo (incremental), <strong>refina o sistema inteiro</strong> a cada ciclo (iteração). Ex.: a 1ª iteração faz uma versão simples de tudo, a 2ª melhora, a 3ª melhora de novo.</p>
+<p>Diferença que cai em prova:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Incremental</th>
+<th>Iterativo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Entrega <strong>partes completas</strong> do produto</td>
+<td>Entrega o <strong>todo</strong>, cada vez mais refinado</td>
+</tr>
+<tr>
+<td>Escopo cresce a cada entrega</td>
+<td>Qualidade/detalhe cresce a cada ciclo</td>
+</tr>
+</tbody></table></div>
+<p>Na prática, os métodos modernos (RUP, Scrum) são <strong>iterativos e incrementais</strong> ao mesmo tempo.</p>
+<h2 id="2-7-modelo-espiral-boehm">2.7 Modelo espiral (Boehm)</h2>
+<p>Ciclos em espiral, <strong>centrado na análise de risco</strong>. Cada volta passa por quatro quadrantes:</p>
+<ol>
+<li>Determinar objetivos, alternativas e restrições.</li>
+<li><strong>Avaliar e reduzir riscos</strong> (inclusive com protótipos).</li>
+<li>Desenvolver e verificar.</li>
+<li>Planejar a próxima volta.</li>
+</ol>
+<p>Bom para projetos <strong>grandes, caros e arriscados</strong>. Contra: exige experiência em análise de risco, é complexo de gerenciar.</p>
+<h2 id="2-8-desenvolvimento-baseado-em-reuso-componentes">2.8 Desenvolvimento baseado em reuso / componentes</h2>
+<p>Monta o sistema a partir de <strong>componentes já existentes</strong> (COTS, bibliotecas, serviços). Reduz custo e prazo; arrisca depender de terceiros e perder controle de evolução.</p>
+<h2 id="2-9-rup-rational-unified-process">2.9 RUP (Rational Unified Process)</h2>
+<p>Processo da Rational/IBM, <strong>dirigido por casos de uso, centrado na arquitetura, iterativo e incremental</strong>.</p>
+<p><strong>Quatro fases</strong> (dimensão do tempo):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Foco</th>
+<th>Marco ao final</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Concepção</strong> (Inception)</td>
+<td>Escopo, viabilidade, caso de negócio</td>
+<td>Objetivos do ciclo de vida</td>
+</tr>
+<tr>
+<td><strong>Elaboração</strong> (Elaboration)</td>
+<td>Arquitetura estável, riscos principais</td>
+<td>Arquitetura do ciclo de vida</td>
+</tr>
+<tr>
+<td><strong>Construção</strong> (Construction)</td>
+<td>Desenvolver o restante do produto</td>
+<td>Capacidade operacional inicial</td>
+</tr>
+<tr>
+<td><strong>Transição</strong> (Transition)</td>
+<td>Entregar ao usuário, beta, treinamento</td>
+<td>Release do produto</td>
+</tr>
+</tbody></table></div>
+<p><strong>Disciplinas</strong> (dimensão da atividade): modelagem de negócios, requisitos, análise e projeto, implementação, teste, implantação, gerência de configuração e mudança, gerência de projeto, ambiente.</p>
+<p>Cada fase tem várias <strong>iterações</strong>, e cada iteração percorre as disciplinas em intensidades diferentes (o &quot;gráfico das baleias&quot;: requisitos pesam mais no começo, implementação no meio).</p>
+<p>Práticas-chave do RUP: desenvolver iterativamente, gerenciar requisitos, usar arquiteturas baseadas em componentes, <strong>modelar visualmente (UML)</strong>, verificar a qualidade continuamente, controlar mudanças.</p>
+<h2 id="2-10-quadro-comparativo">2.10 Quadro comparativo</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Característica principal</th>
+<th>Melhor para</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cascata</td>
+<td>Sequencial rígido</td>
+<td>Requisitos estáveis</td>
+</tr>
+<tr>
+<td>V</td>
+<td>Teste associado a cada fase</td>
+<td>Sistemas críticos</td>
+</tr>
+<tr>
+<td>Prototipação</td>
+<td>Esclarece requisitos</td>
+<td>Requisitos incertos</td>
+</tr>
+<tr>
+<td>Incremental</td>
+<td>Entrega por partes</td>
+<td>Valor cedo</td>
+</tr>
+<tr>
+<td>Iterativo</td>
+<td>Refina o todo</td>
+<td>Requisitos que evoluem</td>
+</tr>
+<tr>
+<td>Espiral</td>
+<td>Gestão de <strong>riscos</strong></td>
+<td>Projetos grandes e arriscados</td>
+</tr>
+<tr>
+<td>RUP</td>
+<td>Casos de uso, arquitetura, iterativo</td>
+<td>Projetos grandes com UML</td>
+</tr>
+<tr>
+<td>Ágil</td>
+<td>Adaptação, entregas curtas</td>
+<td>Mudanças frequentes</td>
+</tr>
+</tbody></table></div>
+<h2 id="2-11-como-isso-cai-em-prova">2.11 Como isso cai em prova</h2>
+<ul>
+<li>Espiral = risco. Cascata = sequencial e documentação. V = teste espelhando cada fase.</li>
+<li>RUP: 4 fases (Concepção, Elaboração, Construção, Transição), dirigido por casos de uso.</li>
+<li>Incremental x iterativo.</li>
+</ul>
+<hr>
+<h1 id="3-metodos-ageis">3. Métodos ágeis</h1>
+<h2 id="3-1-manifesto-agil-2001">3.1 Manifesto Ágil (2001)</h2>
+<p>Valoriza:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Mais</th>
+<th>Menos</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Indivíduos e interações</strong></td>
+<td>processos e ferramentas</td>
+</tr>
+<tr>
+<td><strong>Software em funcionamento</strong></td>
+<td>documentação abrangente</td>
+</tr>
+<tr>
+<td><strong>Colaboração com o cliente</strong></td>
+<td>negociação de contratos</td>
+</tr>
+<tr>
+<td><strong>Responder a mudanças</strong></td>
+<td>seguir um plano</td>
+</tr>
+</tbody></table></div>
+<p>&quot;Mesmo havendo valor nos itens à direita, valorizamos mais os itens à esquerda.&quot; (Não é que o da direita seja inútil.)</p>
+<p>Princípios que aparecem: entregar valor cedo e continuamente, aceitar mudanças mesmo tarde, entregas frequentes (semanas), pessoas de negócio e desenvolvedores juntos, equipes motivadas e autoorganizadas, <strong>software funcionando é a principal medida de progresso</strong>, ritmo sustentável, excelência técnica, <strong>simplicidade</strong> (&quot;a arte de maximizar a quantidade de trabalho <strong>não</strong> realizado&quot;), reflexão e ajuste periódico.</p>
+<h2 id="3-2-scrum">3.2 Scrum</h2>
+<p>Framework <strong>empírico</strong> (transparência, inspeção, adaptação) para gerenciar trabalho complexo. Baseado em <strong>Sprints</strong> (ciclos curtos).</p>
+<h3 id="pilares-e-valores">Pilares e valores</h3>
+<ul>
+<li><strong>Pilares</strong>: <strong>Transparência</strong>, <strong>Inspeção</strong>, <strong>Adaptação</strong>.</li>
+<li><strong>Valores</strong>: Coragem, Foco, Comprometimento, Respeito, Abertura.</li>
+</ul>
+<h3 id="papeis-scrum-team">Papéis (Scrum Team)</h3>
+<p>Uma equipe só, sem hierarquia interna, com três responsabilidades:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Papel</th>
+<th>Responsabilidade</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Product Owner (PO)</strong></td>
+<td>Maximiza o <strong>valor</strong> do produto. Dono do <strong>Product Backlog</strong> (ordena e comunica os itens). <strong>Uma pessoa</strong></td>
+</tr>
+<tr>
+<td><strong>Scrum Master</strong></td>
+<td>Garante que o Scrum seja entendido e aplicado. Remove impedimentos, facilita, <strong>serve</strong> a equipe e a organização. <strong>Não é gerente de projeto</strong></td>
+</tr>
+<tr>
+<td><strong>Developers</strong> (Desenvolvedores)</td>
+<td>Quem constrói o incremento. Autogerenciados. Criam o <strong>Sprint Backlog</strong> e garantem a <strong>Definição de Pronto</strong></td>
+</tr>
+</tbody></table></div>
+<h3 id="eventos">Eventos</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Evento</th>
+<th>Duração máxima</th>
+<th>Objetivo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Sprint</strong></td>
+<td>1 mês ou menos (em geral 1 a 4 semanas)</td>
+<td>Contêiner de todos os outros eventos. Produz um incremento &quot;pronto&quot;</td>
+</tr>
+<tr>
+<td><strong>Sprint Planning</strong></td>
+<td>8h (para sprint de 1 mês)</td>
+<td>Definir <strong>por que</strong> (Sprint Goal), <strong>o que</strong> (itens) e <strong>como</strong> fazer</td>
+</tr>
+<tr>
+<td><strong>Daily Scrum</strong></td>
+<td><strong>15 minutos</strong></td>
+<td>Os Developers inspecionam o progresso rumo ao Sprint Goal e ajustam o plano</td>
+</tr>
+<tr>
+<td><strong>Sprint Review</strong></td>
+<td>4h (sprint de 1 mês)</td>
+<td>Inspecionar o <strong>incremento</strong> com os interessados e adaptar o Product Backlog</td>
+</tr>
+<tr>
+<td><strong>Sprint Retrospective</strong></td>
+<td>3h (sprint de 1 mês)</td>
+<td>Inspecionar o <strong>processo</strong> (pessoas, relações, ferramentas) e planejar melhorias</td>
+</tr>
+</tbody></table></div>
+<p>Regra de proporção: para sprints menores, os eventos são proporcionalmente menores. O Daily é sempre 15 minutos.</p>
+<p>Durante a Sprint: não se faz mudança que <strong>ponha em risco o Sprint Goal</strong>, a qualidade não diminui, o Product Backlog é refinado e o escopo pode ser <strong>renegociado</strong> com o PO. Só o PO pode <strong>cancelar</strong> a Sprint (quando o Sprint Goal fica obsoleto).</p>
+<h3 id="artefatos-e-seus-compromissos">Artefatos e seus compromissos</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Artefato</th>
+<th>Compromisso</th>
+<th>O que é</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Product Backlog</strong></td>
+<td><strong>Product Goal</strong></td>
+<td>Lista ordenada e emergente de tudo que o produto pode precisar</td>
+</tr>
+<tr>
+<td><strong>Sprint Backlog</strong></td>
+<td><strong>Sprint Goal</strong></td>
+<td>Itens selecionados para a Sprint, mais o plano para entregá-los</td>
+</tr>
+<tr>
+<td><strong>Incremento</strong></td>
+<td><strong>Definição de Pronto (DoD)</strong></td>
+<td>Um passo concreto rumo ao Product Goal, <strong>utilizável</strong></td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Definição de Pronto (DoD)</strong>: descrição formal do estado do incremento quando atinge a qualidade necessária. Se um item não atende à DoD, <strong>não pode ser lançado nem apresentado</strong> na Review (volta ao Product Backlog).</li>
+<li><strong>Refinamento (Backlog Refinement)</strong>: atividade contínua de detalhar, estimar e ordenar itens. Não é um evento formal, mas é prática comum.</li>
+<li><strong>Burndown</strong>: gráfico do trabalho restante ao longo do tempo (não é artefato oficial do guia, mas aparece em prova).</li>
+</ul>
+<p>Observação: o Guia Scrum 2020 deixou de falar em &quot;Development Team&quot; separado e passou a falar em um único <strong>Scrum Team</strong> (PO, Scrum Master e Developers), sem subtimes. Também acrescentou o <strong>Product Goal</strong> como compromisso do Product Backlog.</p>
+<h2 id="3-3-kanban">3.3 Kanban</h2>
+<p>Método para <strong>visualizar o fluxo</strong> de trabalho e <strong>limitar o trabalho em andamento (WIP)</strong>.</p>
+<p>Práticas centrais:</p>
+<ol>
+<li><strong>Visualizar</strong> o fluxo (quadro com colunas: A fazer, Em andamento, Em teste, Pronto).</li>
+<li><strong>Limitar o WIP</strong> (por exemplo, no máximo 3 itens em &quot;Em andamento&quot;).</li>
+<li><strong>Gerenciar o fluxo</strong> (medir e melhorar).</li>
+<li>Tornar as políticas explícitas.</li>
+<li>Ciclos de feedback.</li>
+<li>Melhorar de forma colaborativa e evolutiva.</li>
+</ol>
+<p>Métricas: <strong>Lead time</strong> (da entrada do pedido até a entrega), <strong>Cycle time</strong> (do início do trabalho até a entrega), <strong>Throughput</strong> (itens concluídos por período).</p>
+<p>Diferenças para o Scrum:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Scrum</th>
+<th>Kanban</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ciclos</td>
+<td>Sprints fixas</td>
+<td>Fluxo contínuo</td>
+</tr>
+<tr>
+<td>Papéis</td>
+<td>PO, SM, Developers</td>
+<td>Nenhum papel obrigatório</td>
+</tr>
+<tr>
+<td>Limite</td>
+<td>Capacidade da Sprint</td>
+<td><strong>WIP</strong> por coluna</td>
+</tr>
+<tr>
+<td>Mudança durante o ciclo</td>
+<td>Evita-se</td>
+<td>Permitida a qualquer momento</td>
+</tr>
+<tr>
+<td>Métrica típica</td>
+<td>Velocity, burndown</td>
+<td>Lead time, cycle time</td>
+</tr>
+</tbody></table></div>
+<p><strong>Scrumban</strong> mistura os dois.</p>
+<h2 id="3-4-xp-extreme-programming">3.4 XP (Extreme Programming)</h2>
+<p>Foco em <strong>práticas técnicas</strong> de engenharia.</p>
+<p>Valores: Comunicação, Simplicidade, Feedback, Coragem, Respeito.</p>
+<p>Práticas principais:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Prática</th>
+<th>Em uma frase</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Programação em pares</strong> (<em>pair programming</em>)</td>
+<td>Dois devs, um teclado: um digita (<em>driver</em>), outro revisa (<em>navigator</em>)</td>
+</tr>
+<tr>
+<td><strong>TDD</strong></td>
+<td>Escrever o teste antes do código</td>
+</tr>
+<tr>
+<td><strong>Integração contínua</strong></td>
+<td>Integrar o código várias vezes ao dia, com build e testes automáticos</td>
+</tr>
+<tr>
+<td><strong>Refatoração</strong></td>
+<td>Melhorar a estrutura interna sem mudar o comportamento</td>
+</tr>
+<tr>
+<td><strong>Design simples</strong></td>
+<td>Faz a coisa mais simples que funciona (YAGNI)</td>
+</tr>
+<tr>
+<td><strong>Propriedade coletiva do código</strong></td>
+<td>Qualquer um pode alterar qualquer parte</td>
+</tr>
+<tr>
+<td><strong>Padrão de codificação</strong></td>
+<td>Todos escrevem no mesmo estilo</td>
+</tr>
+<tr>
+<td><strong>Releases pequenos</strong></td>
+<td>Entregas frequentes</td>
+</tr>
+<tr>
+<td><strong>Jogo do planejamento</strong></td>
+<td>Cliente prioriza, equipe estima</td>
+</tr>
+<tr>
+<td><strong>Cliente presente</strong> (<em>on-site customer</em>)</td>
+<td>Cliente à disposição da equipe</td>
+</tr>
+<tr>
+<td><strong>Metáfora do sistema</strong></td>
+<td>Visão comum de como o sistema funciona</td>
+</tr>
+<tr>
+<td><strong>Ritmo sustentável</strong></td>
+<td>Sem horas extras crônicas (40h semanais)</td>
+</tr>
+</tbody></table></div>
+<h2 id="3-5-outras-abordagens">3.5 Outras abordagens</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Abordagem</th>
+<th>Ideia</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>FDD</strong> (Feature-Driven Development)</td>
+<td>Desenvolvimento orientado a <strong>funcionalidades</strong> (pequenas, entregáveis em até 2 semanas)</td>
+</tr>
+<tr>
+<td><strong>DSDM</strong></td>
+<td>Time-box fixo, <strong>requisitos variáveis</strong> (MoSCoW)</td>
+</tr>
+<tr>
+<td><strong>Crystal</strong></td>
+<td>Família de métodos conforme tamanho e criticidade do projeto, foco em pessoas</td>
+</tr>
+<tr>
+<td><strong>Lean Software Development</strong></td>
+<td>Eliminar desperdício, entregar rápido, empoderar a equipe</td>
+</tr>
+<tr>
+<td><strong>SAFe</strong></td>
+<td>Escala Agile em grandes organizações (Agile Release Train)</td>
+</tr>
+<tr>
+<td><strong>LeSS</strong></td>
+<td>Scrum em escala, com poucas regras</td>
+</tr>
+<tr>
+<td><strong>Design Thinking / Lean Startup</strong></td>
+<td>Entender o usuário e validar hipóteses com MVP</td>
+</tr>
+</tbody></table></div>
+<h2 id="3-6-historias-de-usuario">3.6 Histórias de usuário</h2>
+<p>Descrevem <strong>o que o usuário quer</strong> do ponto de vista dele:</p>
+<pre><code>Como &lt;papel&gt;, eu quero &lt;funcionalidade&gt;, para que &lt;benefício&gt;.
+</code></pre>
+<p>Exemplo: &quot;Como cliente, eu quero salvar meu cartão, para que eu pague mais rápido nas próximas compras.&quot;</p>
+<p><strong>3C</strong>: <strong>Card</strong> (o cartão com o texto), <strong>Conversation</strong> (a conversa que detalha), <strong>Confirmation</strong> (os critérios de aceitação).</p>
+<p><strong>INVEST</strong> (história boa é):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Letra</th>
+<th>Significa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>I</strong>ndependent</td>
+<td>Independente das outras</td>
+</tr>
+<tr>
+<td><strong>N</strong>egotiable</td>
+<td>Negociável (não é contrato)</td>
+</tr>
+<tr>
+<td><strong>V</strong>aluable</td>
+<td>Entrega valor</td>
+</tr>
+<tr>
+<td><strong>E</strong>stimable</td>
+<td>Dá para estimar</td>
+</tr>
+<tr>
+<td><strong>S</strong>mall</td>
+<td>Pequena (cabe em uma Sprint)</td>
+</tr>
+<tr>
+<td><strong>T</strong>estable</td>
+<td>Testável</td>
+</tr>
+</tbody></table></div>
+<p><strong>Critérios de aceitação</strong> (formato Gherkin, usado em BDD):</p>
+<pre><code class="language-gherkin">Dado que o cliente está logado
+E tem um cartão cadastrado
+Quando ele escolhe pagar com o cartão salvo
+Então o pagamento é processado sem pedir os dados novamente
+</code></pre>
+<p><strong>Épico</strong> é uma história grande, que se divide em histórias menores. <strong>Tema</strong> agrupa épicos.</p>
+<h2 id="3-7-estimativas-ageis">3.7 Estimativas ágeis</h2>
+<ul>
+<li><strong>Story points</strong>: medida <strong>relativa</strong> de esforço, complexidade e incerteza (não é hora). Sequência de Fibonacci (1, 2, 3, 5, 8, 13...).</li>
+<li><strong>Planning Poker</strong>: cada um escolhe uma carta em segredo, revela ao mesmo tempo, e quem deu os extremos explica. Reduz viés de <strong>ancoragem</strong>.</li>
+<li><strong>Velocity</strong>: quantidade de pontos entregues por Sprint, usada para prever a capacidade (média das últimas Sprints).</li>
+<li><strong>T-shirt sizing</strong>: P, M, G.</li>
+<li><strong>#NoEstimates</strong>: foco em fluxo e itens de tamanho parecido.</li>
+</ul>
+<p>Exemplo: backlog de 120 pontos, velocity média 20. Previsão: cerca de 6 Sprints.</p>
+<h2 id="3-8-mvp-e-product-discovery">3.8 MVP e Product Discovery</h2>
+<ul>
+<li><strong>MVP</strong> (<em>Minimum Viable Product</em>): a <strong>menor versão</strong> do produto que permite <strong>aprender</strong> com o cliente real. Não é um produto &quot;mal feito&quot;, é um experimento.</li>
+<li><strong>Dual-track agile</strong>: uma trilha de <strong>descoberta</strong> (o que construir) e outra de <strong>entrega</strong> (construir).</li>
+</ul>
+<h2 id="3-9-agilidade-em-uma-frase-para-provas">3.9 Agilidade em uma frase para provas</h2>
+<p>Agilidade favorece <strong>adaptação, entregas curtas e colaboração</strong>, mas <strong>não dispensa</strong> planejamento, arquitetura ou testes.</p>
+<h2 id="3-10-como-isso-cai-em-prova">3.10 Como isso cai em prova</h2>
+<ul>
+<li>Daily Scrum: <strong>15 minutos</strong>, para os Developers.</li>
+<li>Scrum Master <strong>não</strong> é gerente do projeto nem atribui tarefas.</li>
+<li>PO é <strong>uma pessoa</strong> e dono do Product Backlog.</li>
+<li>Os pilares do Scrum: transparência, inspeção, adaptação.</li>
+<li>Kanban: WIP, fluxo contínuo, sem papéis fixos.</li>
+<li>XP: pair programming, TDD, integração contínua, refatoração.</li>
+<li>Story points são <strong>relativos</strong>, não horas.</li>
+<li>Retrospectiva olha o <strong>processo</strong>. Review olha o <strong>produto</strong>.</li>
+</ul>
+<hr>
+<h1 id="4-engenharia-de-requisitos">4. Engenharia de requisitos</h1>
+<h2 id="4-1-o-que-e-um-requisito">4.1 O que é um requisito</h2>
+<p>Uma <strong>condição ou capacidade</strong> que o sistema deve atender. Serve de base para o projeto, a construção e o teste. Requisito errado ou ambíguo é a <strong>maior fonte de retrabalho</strong>.</p>
+<h2 id="4-2-tipos">4.2 Tipos</h2>
+<h3 id="requisito-funcional-rf">Requisito funcional (RF)</h3>
+<p><strong>O que</strong> o sistema faz (funções, serviços, comportamento).</p>
+<ul>
+<li>&quot;O sistema deve permitir que o cliente cancele um pedido até 24h após a compra.&quot;</li>
+<li>&quot;O sistema deve gerar um relatório mensal de vendas em PDF.&quot;</li>
+</ul>
+<h3 id="requisito-nao-funcional-rnf">Requisito não funcional (RNF)</h3>
+<p><strong>Como</strong> o sistema se comporta (qualidade e restrições). Medido, não só afirmado.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Categoria</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Desempenho</td>
+<td>&quot;95% das consultas devem responder em menos de 2 segundos com 1.000 usuários simultâneos&quot;</td>
+</tr>
+<tr>
+<td>Segurança</td>
+<td>&quot;Senhas devem ser armazenadas com hash e salt&quot;</td>
+</tr>
+<tr>
+<td>Usabilidade</td>
+<td>&quot;Um usuário novo deve concluir a compra em menos de 5 cliques&quot;</td>
+</tr>
+<tr>
+<td>Confiabilidade/Disponibilidade</td>
+<td>&quot;Disponibilidade de 99,9% ao mês&quot;</td>
+</tr>
+<tr>
+<td>Manutenibilidade</td>
+<td>&quot;Cobertura de testes mínima de 80%&quot;</td>
+</tr>
+<tr>
+<td>Portabilidade</td>
+<td>&quot;Deve funcionar em Chrome, Firefox e Edge&quot;</td>
+</tr>
+<tr>
+<td>Legal</td>
+<td>&quot;Deve atender à LGPD&quot;</td>
+</tr>
+</tbody></table></div>
+<p>Dica: RNF <strong>vago</strong> (&quot;o sistema deve ser rápido&quot;) não é verificável. Um bom RNF tem <strong>métrica</strong>.</p>
+<h3 id="requisitos-de-dominio-e-restricoes">Requisitos de domínio e restrições</h3>
+<ul>
+<li><strong>Domínio</strong>: regras do negócio (&quot;o cálculo de IR segue a tabela vigente&quot;).</li>
+<li><strong>Restrições</strong>: tecnológicas, orçamentárias, prazos, normas.</li>
+</ul>
+<h3 id="niveis-sommerville">Níveis (Sommerville)</h3>
+<ul>
+<li><strong>Requisitos de usuário</strong>: linguagem natural, para clientes e gestores.</li>
+<li><strong>Requisitos de sistema</strong>: detalhados, técnicos, para desenvolvedores (base do contrato).</li>
+</ul>
+<h2 id="4-3-qualidades-de-um-bom-requisito">4.3 Qualidades de um bom requisito</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Característica</th>
+<th>Pergunta</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Correto</strong></td>
+<td>Reflete a necessidade real?</td>
+</tr>
+<tr>
+<td><strong>Completo</strong></td>
+<td>Tem tudo o que é necessário?</td>
+</tr>
+<tr>
+<td><strong>Consistente</strong></td>
+<td>Não contradiz outro?</td>
+</tr>
+<tr>
+<td><strong>Não ambíguo</strong></td>
+<td>Só tem uma interpretação?</td>
+</tr>
+<tr>
+<td><strong>Verificável/Testável</strong></td>
+<td>Dá para provar que foi atendido?</td>
+</tr>
+<tr>
+<td><strong>Rastreável</strong></td>
+<td>Dá para ligá-lo à origem e ao teste?</td>
+</tr>
+<tr>
+<td><strong>Priorizado</strong></td>
+<td>Tem importância definida?</td>
+</tr>
+<tr>
+<td><strong>Modificável</strong></td>
+<td>É fácil de alterar?</td>
+</tr>
+</tbody></table></div>
+<p>Palavras suspeitas: &quot;rápido&quot;, &quot;fácil&quot;, &quot;amigável&quot;, &quot;etc.&quot;, &quot;geralmente&quot;, &quot;otimizado&quot;.</p>
+<h2 id="4-4-o-processo-as-atividades">4.4 O processo (as atividades)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Atividade</th>
+<th>O que faz</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Elicitação</strong> (levantamento)</td>
+<td><strong>Descobrir</strong> as necessidades</td>
+</tr>
+<tr>
+<td><strong>Análise</strong></td>
+<td>Resolver conflitos, detectar omissões, classificar</td>
+</tr>
+<tr>
+<td><strong>Especificação</strong></td>
+<td><strong>Documentar</strong> de forma clara (Documento de Requisitos, SRS)</td>
+</tr>
+<tr>
+<td><strong>Validação</strong></td>
+<td>Conferir com o cliente se está correto</td>
+</tr>
+<tr>
+<td><strong>Gerenciamento</strong></td>
+<td>Controlar <strong>mudanças</strong> e a <strong>rastreabilidade</strong></td>
+</tr>
+</tbody></table></div>
+<p>Na prática, é <strong>iterativo</strong>, não linear.</p>
+<h2 id="4-5-tecnicas-de-elicitacao">4.5 Técnicas de elicitação</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Técnica</th>
+<th>Quando é boa</th>
+<th>Limitação</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Entrevista</strong></td>
+<td>Entender necessidades detalhadas</td>
+<td>Depende do entrevistado, conhecimento tácito se perde</td>
+</tr>
+<tr>
+<td><strong>Questionário</strong></td>
+<td>Muitas pessoas, dados quantitativos</td>
+<td>Respostas rasas</td>
+</tr>
+<tr>
+<td><strong>Observação (etnografia)</strong></td>
+<td>Descobrir como o trabalho <strong>realmente</strong> é feito</td>
+<td>Demorada</td>
+</tr>
+<tr>
+<td><strong>Workshop / JAD</strong></td>
+<td>Reunir partes interessadas e decidir juntos</td>
+<td>Difícil de agendar</td>
+</tr>
+<tr>
+<td><strong>Brainstorming</strong></td>
+<td>Gerar muitas ideias</td>
+<td>Precisa de filtro depois</td>
+</tr>
+<tr>
+<td><strong>Prototipação</strong></td>
+<td>Requisitos incertos, interface</td>
+<td>Pode gerar falsas expectativas</td>
+</tr>
+<tr>
+<td><strong>Análise de documentos</strong></td>
+<td>Regras já escritas, legados</td>
+<td>Podem estar desatualizados</td>
+</tr>
+<tr>
+<td><strong>Cenários / casos de uso</strong></td>
+<td>Descrever interações</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Grupo focal</strong></td>
+<td>Percepção de usuários</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Engenharia reversa</strong></td>
+<td>Sistema legado sem documentação</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p><strong>Conhecimento tácito</strong>: o que o usuário faz sem perceber que faz. A observação ajuda a trazê-lo à tona.</p>
+<h2 id="4-6-casos-de-uso">4.6 Casos de uso</h2>
+<p>Descrevem uma <strong>interação entre um ator e o sistema</strong> para atingir um objetivo.</p>
+<p>Elementos do <strong>diagrama</strong>:</p>
+<ul>
+<li><strong>Ator</strong>: quem interage (pessoa, outro sistema). Fica <strong>fora</strong> da fronteira do sistema.</li>
+<li><strong>Caso de uso</strong>: elipse, uma funcionalidade com resultado de valor para o ator.</li>
+<li><strong>Fronteira do sistema</strong>: retângulo.</li>
+<li>Relacionamentos:</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Relação</th>
+<th>Significa</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Associação</strong></td>
+<td>Ator participa do caso de uso</td>
+<td>Cliente ---- Fazer pedido</td>
+</tr>
+<tr>
+<td><strong>Inclusão</strong> (<code>&lt;&lt;include&gt;&gt;</code>)</td>
+<td>Comportamento <strong>obrigatório</strong> reutilizado</td>
+<td>Fazer pedido <code>&lt;&lt;include&gt;&gt;</code> Autenticar</td>
+</tr>
+<tr>
+<td><strong>Extensão</strong> (<code>&lt;&lt;extend&gt;&gt;</code>)</td>
+<td>Comportamento <strong>opcional/condicional</strong></td>
+<td>Fazer pedido <code>&lt;&lt;extend&gt;&gt;</code> Aplicar cupom</td>
+</tr>
+<tr>
+<td><strong>Generalização</strong></td>
+<td>Especialização (de ator ou caso de uso)</td>
+<td>Pagar com cartão e Pagar com Pix generalizam Pagar</td>
+</tr>
+</tbody></table></div>
+<p>Memória: a seta do <strong>include</strong> vai do caso base para o incluído. A seta do <strong>extend</strong> vai do que <strong>estende</strong> para o caso base.</p>
+<p><strong>Descrição textual</strong> de um caso de uso:</p>
+<pre><code>Nome: Fazer pedido
+Ator principal: Cliente
+Pré-condição: Cliente autenticado, carrinho com itens
+Fluxo principal:
+  1. O cliente solicita finalizar a compra
+  2. O sistema exibe o resumo e o endereço
+  3. O cliente confirma o pagamento
+  4. O sistema registra o pedido e envia a confirmação
+Fluxos alternativos:
+  3a. Pagamento recusado: o sistema informa e permite tentar outro meio
+Pós-condição: Pedido registrado com status &quot;Aguardando envio&quot;
+</code></pre>
+<h2 id="4-7-requisitos-e-testabilidade-exemplo-de-melhoria">4.7 Requisitos e testabilidade: exemplo de melhoria</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ruim</th>
+<th>Bom</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>&quot;O sistema deve ser rápido.&quot;</td>
+<td>&quot;A busca deve retornar em até 2 s para 95% das consultas.&quot;</td>
+</tr>
+<tr>
+<td>&quot;Deve ser seguro.&quot;</td>
+<td>&quot;Todo acesso deve exigir autenticação, com bloqueio após 5 tentativas.&quot;</td>
+</tr>
+<tr>
+<td>&quot;Gerar relatórios etc.&quot;</td>
+<td>&quot;Gerar os relatórios A, B e C em PDF e CSV.&quot;</td>
+</tr>
+</tbody></table></div>
+<h2 id="4-8-rastreabilidade-e-gerenciamento-de-mudancas">4.8 Rastreabilidade e gerenciamento de mudanças</h2>
+<ul>
+<li><strong>Matriz de rastreabilidade</strong>: liga cada requisito a (origem, caso de uso, componente, teste).</li>
+<li><strong>Rastreabilidade para frente</strong> (do requisito ao código/teste) e <strong>para trás</strong> (do código ao requisito).</li>
+<li>Mudança: registra-se o pedido, <strong>analisa-se o impacto</strong> (custo, prazo, outros requisitos), aprova-se e implementa-se. Uma baseline controla a versão aprovada.</li>
+</ul>
+<h2 id="4-9-priorizacao">4.9 Priorização</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Técnica</th>
+<th>Como funciona</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>MoSCoW</strong></td>
+<td><strong>M</strong>ust have (precisa ter), <strong>S</strong>hould (deveria), <strong>C</strong>ould (poderia), <strong>W</strong>on&#39;t (não desta vez)</td>
+</tr>
+<tr>
+<td><strong>Matriz valor x esforço</strong></td>
+<td>Alto valor e baixo esforço primeiro</td>
+</tr>
+<tr>
+<td><strong>Kano</strong></td>
+<td>Básicos, desempenho, <strong>encantadores</strong></td>
+</tr>
+<tr>
+<td><strong>Votação / 100 dólares</strong></td>
+<td>Cada participante distribui pontos</td>
+</tr>
+</tbody></table></div>
+<h2 id="4-10-como-isso-cai-em-prova">4.10 Como isso cai em prova</h2>
+<ul>
+<li>RF = o que faz. RNF = como se comporta (desempenho, segurança...).</li>
+<li>Elicitação = descobrir. Validação = confirmar com o cliente.</li>
+<li><code>&lt;&lt;include&gt;&gt;</code> é obrigatório. <code>&lt;&lt;extend&gt;&gt;</code> é opcional.</li>
+<li>Requisito deve ser <strong>verificável</strong>.</li>
+<li>Rastreabilidade liga requisito, projeto e teste.</li>
+</ul>
+<hr>
+<h1 id="5-modelagem-e-uml">5. Modelagem e UML</h1>
+<h2 id="5-1-o-que-e-uml">5.1 O que é UML</h2>
+<p><strong>UML</strong> (Unified Modeling Language) é uma <strong>linguagem gráfica padrão</strong> (mantida pela OMG) para <strong>especificar, visualizar e documentar</strong> sistemas orientados a objetos. <strong>Não é método nem processo</strong>, é só notação.</p>
+<p>Versão atual: UML 2.x, com <strong>14 diagramas</strong>, em dois grupos.</p>
+<h2 id="5-2-os-diagramas">5.2 Os diagramas</h2>
+<h3 id="diagramas-estruturais-mostram-a-estrutura-estatica">Diagramas estruturais (mostram a estrutura estática)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Diagrama</th>
+<th>Mostra</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Classes</strong></td>
+<td>Classes, atributos, métodos, relacionamentos</td>
+</tr>
+<tr>
+<td><strong>Objetos</strong></td>
+<td>Instâncias em um instante</td>
+</tr>
+<tr>
+<td><strong>Componentes</strong></td>
+<td>Módulos e interfaces</td>
+</tr>
+<tr>
+<td><strong>Implantação</strong> (deployment)</td>
+<td>Nós de hardware e onde os artefatos rodam</td>
+</tr>
+<tr>
+<td><strong>Pacotes</strong></td>
+<td>Agrupamento e dependências</td>
+</tr>
+<tr>
+<td><strong>Estrutura composta</strong></td>
+<td>Estrutura interna de uma classe</td>
+</tr>
+<tr>
+<td><strong>Perfil</strong></td>
+<td>Extensões da UML</td>
+</tr>
+</tbody></table></div>
+<h3 id="diagramas-comportamentais-mostram-o-comportamento">Diagramas comportamentais (mostram o comportamento)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Diagrama</th>
+<th>Mostra</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Casos de uso</strong></td>
+<td>Atores e funcionalidades</td>
+</tr>
+<tr>
+<td><strong>Atividades</strong></td>
+<td>Fluxo de trabalho (parecido com fluxograma, com paralelismo)</td>
+</tr>
+<tr>
+<td><strong>Máquina de estados</strong></td>
+<td>Estados de <strong>um objeto</strong> e suas transições</td>
+</tr>
+</tbody></table></div>
+<h3 id="diagramas-de-interacao-subgrupo-do-comportamental">Diagramas de interação (subgrupo do comportamental)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Diagrama</th>
+<th>Mostra</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Sequência</strong></td>
+<td>Mensagens entre objetos <strong>ao longo do tempo</strong></td>
+</tr>
+<tr>
+<td><strong>Comunicação</strong> (colaboração)</td>
+<td>Mensagens e a <strong>organização</strong> dos objetos</td>
+</tr>
+<tr>
+<td><strong>Visão geral da interação</strong></td>
+<td>Atividades que englobam interações</td>
+</tr>
+<tr>
+<td><strong>Temporização</strong> (timing)</td>
+<td>Mudanças de estado em escala de tempo</td>
+</tr>
+</tbody></table></div>
+<p>Truque para memorizar: a UML tem 7 estruturais, 7 comportamentais, e 4 dos comportamentais são de interação.</p>
+<h2 id="5-3-diagrama-de-classes-o-mais-cobrado">5.3 Diagrama de classes (o mais cobrado)</h2>
+<p>Uma classe é um retângulo com <strong>três compartimentos</strong>:</p>
+<pre><code>+---------------------+
+|      Cliente        |   &lt;- nome
++---------------------+
+| - id: int           |   &lt;- atributos
+| - nome: String      |
+| # saldo: double     |
++---------------------+
+| + comprar(): void   |   &lt;- métodos
+| + getNome(): String |
++---------------------+
+</code></pre>
+<p><strong>Visibilidade</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Símbolo</th>
+<th>Significa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>+</code></td>
+<td>público</td>
+</tr>
+<tr>
+<td><code>-</code></td>
+<td>privado</td>
+</tr>
+<tr>
+<td><code>#</code></td>
+<td>protegido</td>
+</tr>
+<tr>
+<td><code>~</code></td>
+<td>pacote</td>
+</tr>
+</tbody></table></div>
+<p>Elementos <strong>estáticos</strong> ficam <strong>sublinhados</strong>. Classe <strong>abstrata</strong> e métodos abstratos em <em>itálico</em>.</p>
+<p><strong>Multiplicidade</strong>: <code>1</code>, <code>0..1</code>, <code>*</code> (zero ou mais), <code>1..*</code>, <code>2..5</code>.</p>
+<h3 id="relacionamentos">Relacionamentos</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Relação</th>
+<th>Símbolo</th>
+<th>Significa</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Associação</strong></td>
+<td>Linha</td>
+<td>Conhece/usa</td>
+<td>Cliente ---- Pedido</td>
+</tr>
+<tr>
+<td><strong>Associação direcionada</strong></td>
+<td>Linha com seta aberta</td>
+<td>Navegação em um sentido</td>
+<td>Pedido ---&gt; Produto</td>
+</tr>
+<tr>
+<td><strong>Agregação</strong></td>
+<td>Linha com <strong>losango vazio</strong> no &quot;todo&quot;</td>
+<td>&quot;Tem um&quot;, as partes <strong>existem sozinhas</strong></td>
+<td>Time ◇---- Jogador</td>
+</tr>
+<tr>
+<td><strong>Composição</strong></td>
+<td>Linha com <strong>losango cheio</strong> no &quot;todo&quot;</td>
+<td>&quot;É parte de&quot;, <strong>parte morre com o todo</strong></td>
+<td>Pedido ◆---- ItemPedido</td>
+</tr>
+<tr>
+<td><strong>Generalização (herança)</strong></td>
+<td>Seta com <strong>triângulo vazio</strong></td>
+<td>&quot;É um&quot;</td>
+<td>Gerente ---▷ Funcionário</td>
+</tr>
+<tr>
+<td><strong>Realização</strong></td>
+<td>Seta tracejada com triângulo vazio</td>
+<td>Classe implementa interface</td>
+<td>ArrayList - - -▷ List</td>
+</tr>
+<tr>
+<td><strong>Dependência</strong></td>
+<td>Seta tracejada aberta</td>
+<td>Uso temporário</td>
+<td>Relatório - - -&gt; Impressora</td>
+</tr>
+</tbody></table></div>
+<p>Diferença agregação x composição: se apagar o <strong>todo</strong>, as partes somem? <strong>Sim</strong> é composição (item some com o pedido). <strong>Não</strong> é agregação (jogador continua existindo sem o time).</p>
+<p>Classe associativa: quando a <strong>própria relação tem atributos</strong> (Aluno e Disciplina com a classe <code>Matricula</code>, que tem <code>nota</code>).</p>
+<h2 id="5-4-diagrama-de-sequencia">5.4 Diagrama de sequência</h2>
+<p>Mostra <strong>quem chama quem, em que ordem</strong>. Tempo corre <strong>de cima para baixo</strong>.</p>
+<pre><code>Cliente        Sistema        Pagamento
+   |  fazerPedido() |             |
+   |---------------&gt;|             |
+   |                | cobrar()    |
+   |                |------------&gt;|
+   |                |&lt;--- ok -----|
+   |&lt;-- confirma ---|             |
+</code></pre>
+<p>Elementos: <strong>linha de vida</strong> (tracejado vertical), <strong>barra de ativação</strong>, mensagem <strong>síncrona</strong> (seta cheia), <strong>assíncrona</strong> (seta aberta), <strong>retorno</strong> (tracejada), e fragmentos combinados: <code>alt</code> (se/senão), <code>opt</code> (opcional), <code>loop</code>, <code>par</code> (paralelo).</p>
+<h2 id="5-5-diagrama-de-atividades">5.5 Diagrama de atividades</h2>
+<p>Fluxo do trabalho: nó inicial (círculo cheio), <strong>ação</strong>, <strong>decisão</strong> (losango), <strong>bifurcação/junção</strong> (barra, para paralelismo), nó final. <strong>Raias (swimlanes)</strong> dividem por responsável. Boa para modelar <strong>processos de negócio</strong> e algoritmos.</p>
+<h2 id="5-6-diagrama-de-maquina-de-estados">5.6 Diagrama de máquina de estados</h2>
+<p>Estados de <strong>um objeto</strong> ao longo da vida e as <strong>transições</strong> (evento, [condição] / ação).</p>
+<p>Exemplo do <code>Pedido</code>:</p>
+<pre><code>[Criado] --pagar--&gt; [Pago] --enviar--&gt; [Enviado] --entregar--&gt; [Entregue]
+    |                  |
+    +--cancelar--&gt; [Cancelado] &lt;--cancelar--+
+</code></pre>
+<h2 id="5-7-componentes-e-implantacao">5.7 Componentes e implantação</h2>
+<ul>
+<li><strong>Componentes</strong>: partes substituíveis do sistema com <strong>interfaces fornecidas</strong> (pirulito) e <strong>requeridas</strong> (soquete).</li>
+<li><strong>Implantação</strong>: <strong>nós</strong> (servidores, dispositivos) e os <strong>artefatos</strong> que rodam em cada um (por exemplo, <code>app.war</code> em um servidor de aplicação, banco em outro nó).</li>
+</ul>
+<h2 id="5-8-outras-notacoes">5.8 Outras notações</h2>
+<ul>
+<li><strong>BPMN</strong>: processos de negócio (seção do documento de Governança).</li>
+<li><strong>DER/MER</strong>: modelagem de dados.</li>
+<li><strong>DFD</strong> (Diagrama de Fluxo de Dados): processos, entidades externas, depósitos de dados e fluxos (análise estruturada).</li>
+<li><strong>C4 model</strong>: visão em 4 níveis (Contexto, Contêineres, Componentes, Código) para arquitetura.</li>
+</ul>
+<h2 id="5-9-como-isso-cai-em-prova">5.9 Como isso cai em prova</h2>
+<ul>
+<li>Composição (losango <strong>cheio</strong>) x agregação (losango <strong>vazio</strong>).</li>
+<li>Sequência mostra <strong>ordem temporal</strong> das mensagens.</li>
+<li>Atividades tem <strong>raias</strong> e paralelismo. Estados é de <strong>um objeto</strong>.</li>
+<li>UML é <strong>notação</strong>, não processo.</li>
+<li>Ator fica <strong>fora</strong> do sistema.</li>
+</ul>
+<hr>
+<h1 id="6-testes-de-software">6. Testes de software</h1>
+<h2 id="6-1-para-que-testar">6.1 Para que testar</h2>
+<p>Teste é <strong>executar</strong> o software com a intenção de <strong>encontrar defeitos</strong> e dar confiança. Ponto crucial (Dijkstra): &quot;Testes podem mostrar a <strong>presença</strong> de defeitos, mas <strong>nunca a ausência</strong>.&quot;</p>
+<h3 id="os-7-principios-istqb">Os 7 princípios (ISTQB)</h3>
+<ol>
+<li>Teste mostra a <strong>presença</strong> de defeitos, não a ausência.</li>
+<li>Teste <strong>exaustivo</strong> é impossível (use risco e prioridade).</li>
+<li>Teste <strong>antecipado</strong> economiza tempo e dinheiro (<em>shift left</em>).</li>
+<li>Defeitos <strong>se agrupam</strong> (poucos módulos concentram a maioria, Pareto).</li>
+<li><strong>Paradoxo do pesticida</strong>: repetir os mesmos testes deixa de achar defeitos novos; é preciso revisar e criar casos novos.</li>
+<li>O teste <strong>depende do contexto</strong> (um sistema bancário testa diferente de um jogo).</li>
+<li><strong>Ausência de erros é uma falácia</strong>: um sistema sem defeitos mas que não atende à necessidade é inútil.</li>
+</ol>
+<h2 id="6-2-niveis-de-teste">6.2 Níveis de teste</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Nível</th>
+<th>O que testa</th>
+<th>Quem faz</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Unitário</strong></td>
+<td>Menor parte (método, classe) <strong>isolada</strong></td>
+<td>Desenvolvedor</td>
+<td><code>calcularDesconto(100, 10)</code> retorna 90</td>
+</tr>
+<tr>
+<td><strong>Integração</strong></td>
+<td><strong>Interação</strong> entre módulos/serviços</td>
+<td>Dev/QA</td>
+<td>Serviço de pedido chama o de estoque</td>
+</tr>
+<tr>
+<td><strong>Sistema</strong></td>
+<td>O sistema <strong>completo</strong>, em ambiente parecido com produção</td>
+<td>QA</td>
+<td>Fluxo completo de compra</td>
+</tr>
+<tr>
+<td><strong>Aceitação</strong></td>
+<td>Se atende ao <strong>usuário/negócio</strong></td>
+<td>Cliente/usuário</td>
+<td>UAT, homologação</td>
+</tr>
+</tbody></table></div>
+<p>Estratégias de integração:</p>
+<ul>
+<li><strong>Big bang</strong>: junta tudo de uma vez (difícil achar a causa).</li>
+<li><strong>Incremental</strong>: <strong>top-down</strong> (usa <em>stubs</em> no lugar dos módulos de baixo), <strong>bottom-up</strong> (usa <em>drivers</em> no lugar dos de cima), <strong>sanduíche</strong> (mistura).</li>
+</ul>
+<p><strong>Stub</strong> x <strong>driver</strong>: stub <strong>simula um módulo chamado</strong> (substituto de baixo). Driver <strong>chama</strong> o módulo testado (simula o chamador).</p>
+<p>Aceitação: <strong>Alfa</strong> (no ambiente do desenvolvedor, com usuários internos) e <strong>Beta</strong> (no ambiente real, com usuários reais).</p>
+<h2 id="6-3-tipos-de-teste">6.3 Tipos de teste</h2>
+<h3 id="funcionais-x-nao-funcionais">Funcionais x não funcionais</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Foco</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Funcional</strong></td>
+<td>O que o sistema faz</td>
+</tr>
+<tr>
+<td><strong>Desempenho</strong></td>
+<td>Tempo e recursos</td>
+</tr>
+<tr>
+<td><strong>Carga (load)</strong></td>
+<td>Comportamento sob carga <strong>esperada</strong></td>
+</tr>
+<tr>
+<td><strong>Estresse (stress)</strong></td>
+<td>Comportamento <strong>além</strong> do limite, até quebrar</td>
+</tr>
+<tr>
+<td><strong>Volume</strong></td>
+<td>Grande quantidade de dados</td>
+</tr>
+<tr>
+<td><strong>Escalabilidade</strong></td>
+<td>Capacidade de crescer</td>
+</tr>
+<tr>
+<td><strong>Segurança</strong></td>
+<td>Vulnerabilidades (SAST, DAST, pentest)</td>
+</tr>
+<tr>
+<td><strong>Usabilidade</strong></td>
+<td>Facilidade de uso</td>
+</tr>
+<tr>
+<td><strong>Compatibilidade</strong></td>
+<td>Navegadores, SO, dispositivos</td>
+</tr>
+<tr>
+<td><strong>Recuperação</strong></td>
+<td>Volta depois de uma falha</td>
+</tr>
+<tr>
+<td><strong>Acessibilidade</strong></td>
+<td>Uso por pessoas com deficiência</td>
+</tr>
+</tbody></table></div>
+<h3 id="relacionados-a-mudanca">Relacionados à mudança</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Foco</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Regressão</strong></td>
+<td>Reexecutar testes para verificar se uma mudança <strong>quebrou algo que funcionava</strong></td>
+</tr>
+<tr>
+<td><strong>Confirmação (reteste)</strong></td>
+<td>Conferir se o defeito corrigido foi realmente corrigido</td>
+</tr>
+<tr>
+<td><strong>Fumaça (smoke)</strong></td>
+<td>Verificação <strong>rápida e superficial</strong> se o build está minimamente estável</td>
+</tr>
+<tr>
+<td><strong>Sanidade (sanity)</strong></td>
+<td>Verificação focada em uma correção ou funcionalidade específica</td>
+</tr>
+<tr>
+<td><strong>Exploratório</strong></td>
+<td>Aprender, projetar e executar o teste <strong>ao mesmo tempo</strong>, sem roteiro fixo</td>
+</tr>
+</tbody></table></div>
+<h2 id="6-4-tecnicas">6.4 Técnicas</h2>
+<h3 id="caixa-preta-black-box">Caixa-preta (black box)</h3>
+<p>Testa <strong>sem ver o código</strong>, só pela especificação.</p>
+<p><strong>Partição de equivalência</strong>: divide as entradas em classes em que se espera o <strong>mesmo comportamento</strong>, e testa um representante de cada.</p>
+<p>Exemplo: campo idade aceita de 18 a 65.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Classe</th>
+<th>Faixa</th>
+<th>Válida?</th>
+<th>Representante</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Menor que 18</td>
+<td>até 17</td>
+<td>Inválida</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Dentro</td>
+<td>18 a 65</td>
+<td><strong>Válida</strong></td>
+<td>40</td>
+</tr>
+<tr>
+<td>Maior que 65</td>
+<td>66 em diante</td>
+<td>Inválida</td>
+<td>80</td>
+</tr>
+</tbody></table></div>
+<p><strong>Análise do valor limite (BVA)</strong>: erros se concentram nas <strong>bordas</strong>. Testa-se o limite e os vizinhos.</p>
+<p>Para 18 a 65: <strong>17, 18, 19</strong> e <strong>64, 65, 66</strong>.</p>
+<p>Outras: <strong>tabela de decisão</strong> (combinações de condições e ações), <strong>transição de estados</strong>, <strong>teste de casos de uso</strong>, <strong>grafo causa-efeito</strong>, <strong>pairwise</strong> (combinatório, cobre todos os pares de valores).</p>
+<h3 id="caixa-branca-white-box-estrutural">Caixa-branca (white box / estrutural)</h3>
+<p>Testa <strong>conhecendo o código</strong>, cobrindo sua estrutura.</p>
+<p>Exemplo:</p>
+<pre><code class="language-java">if (a &gt; 0 &amp;&amp; b &gt; 0) {   // decisão com duas condições
+    x = 1;
+} else {
+    x = 2;
+}
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Critério de cobertura</th>
+<th>Exige</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Instrução (statement)</strong></td>
+<td>Cada comando executa pelo menos uma vez</td>
+</tr>
+<tr>
+<td><strong>Decisão (branch)</strong></td>
+<td>Cada decisão assume <strong>verdadeiro e falso</strong> pelo menos uma vez</td>
+</tr>
+<tr>
+<td><strong>Condição</strong></td>
+<td>Cada condição atômica assume V e F</td>
+</tr>
+<tr>
+<td><strong>Condição/decisão</strong></td>
+<td>Decisão e condições</td>
+</tr>
+<tr>
+<td><strong>Múltiplas condições</strong></td>
+<td><strong>Todas as combinações</strong> de V/F das condições</td>
+</tr>
+<tr>
+<td><strong>Caminhos</strong></td>
+<td>Todos os caminhos independentes</td>
+</tr>
+</tbody></table></div>
+<p>Hierarquia (mais forte inclui o mais fraco): <strong>instrução &lt; decisão &lt; condição/decisão &lt; múltiplas condições</strong>. Cobertura de decisão <strong>implica</strong> cobertura de instrução (mas o contrário não vale).</p>
+<p>No exemplo acima, para cobertura de decisão bastam 2 testes: (a=1, b=1) e (a=0, b=1). Para cobrir todas as combinações de condições, seriam 4 testes.</p>
+<h3 id="caixa-cinza">Caixa-cinza</h3>
+<p>Mistura: conhece parte da estrutura interna, mas testa pela interface.</p>
+<h3 id="teste-baseado-em-experiencia">Teste baseado em experiência</h3>
+<p>Adivinhação de erros (<em>error guessing</em>), teste exploratório, checklist.</p>
+<h2 id="6-5-complexidade-ciclomatica">6.5 Complexidade ciclomática</h2>
+<p>Mede o número de <strong>caminhos linearmente independentes</strong> em um código (McCabe). É também o <strong>número mínimo de testes</strong> para cobrir todos os caminhos independentes.</p>
+<p>Fórmulas:</p>
+<ul>
+<li><code>V(G) = E - N + 2P</code> (arestas, nós, componentes conexos, em geral P = 1).</li>
+<li><code>V(G) = número de decisões + 1</code>.</li>
+</ul>
+<p>Exemplo: um método com <code>if</code>, <code>else</code> e um <code>for</code> tem 2 decisões, então V(G) = 3.</p>
+<p>Interpretação: 1 a 10 simples. 11 a 20 moderado. 21 a 50 alto risco. Acima de 50, praticamente intestável.</p>
+<h2 id="6-6-piramide-de-testes">6.6 Pirâmide de testes</h2>
+<pre><code>        /\
+       /UI\         poucos, lentos, caros, frágeis
+      /----\
+     / API/  \      quantidade média
+    / Integração\
+   /------------\
+  /  Unitários   \  muitos, rápidos, baratos, estáveis
+ /----------------\
+</code></pre>
+<p>A ideia: <strong>muitos</strong> testes unitários, <strong>menos</strong> de integração, <strong>poucos</strong> de interface. O <strong>cone de sorvete</strong> (anti-padrão) é o inverso: muito teste manual e de UI, pouco unitário.</p>
+<h2 id="6-7-tdd-bdd-e-atdd">6.7 TDD, BDD e ATDD</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Prática</th>
+<th>Ideia</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>TDD</strong> (Test-Driven Development)</td>
+<td>Escrever o teste <strong>antes</strong> do código, em ciclos curtos</td>
+</tr>
+<tr>
+<td><strong>BDD</strong> (Behavior-Driven Development)</td>
+<td>Descrever o comportamento em linguagem de negócio (<strong>Gherkin</strong>: Dado, Quando, Então), colaboração entre negócio, dev e QA</td>
+</tr>
+<tr>
+<td><strong>ATDD</strong> (Acceptance TDD)</td>
+<td>Teste de <strong>aceitação</strong> definido antes, a partir dos critérios</td>
+</tr>
+</tbody></table></div>
+<p><strong>Ciclo do TDD (Red-Green-Refactor)</strong>:</p>
+<ol>
+<li><strong>Red</strong>: escreve um teste que <strong>falha</strong> (a funcionalidade ainda não existe).</li>
+<li><strong>Green</strong>: escreve o <strong>mínimo</strong> de código para o teste passar.</li>
+<li><strong>Refactor</strong>: melhora o código <strong>mantendo</strong> os testes verdes.</li>
+</ol>
+<p>Exemplo em Java com JUnit:</p>
+<pre><code class="language-java">// 1) RED: o teste vem primeiro
+@Test
+void desconto10PorCentoEmCemDa90() {
+    assertEquals(90.0, new Calculadora().aplicarDesconto(100.0, 10), 0.001);
+}
+
+// 2) GREEN: código mínimo
+double aplicarDesconto(double valor, double percentual) {
+    return valor - (valor * percentual / 100);
+}
+// 3) REFACTOR: melhora nomes, remove duplicação, e roda os testes de novo
+</code></pre>
+<h2 id="6-8-dubles-de-teste-test-doubles">6.8 Dublês de teste (test doubles)</h2>
+<p>Objetos que substituem dependências reais durante o teste.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Dublê</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Dummy</strong></td>
+<td>Só preenche parâmetro, nunca é usado</td>
+</tr>
+<tr>
+<td><strong>Stub</strong></td>
+<td>Devolve <strong>respostas fixas</strong> pré-programadas</td>
+</tr>
+<tr>
+<td><strong>Spy</strong></td>
+<td>Stub que <strong>registra</strong> como foi chamado</td>
+</tr>
+<tr>
+<td><strong>Mock</strong></td>
+<td>Objeto com <strong>expectativas</strong>, verifica as <strong>interações</strong> (foi chamado 1 vez com tal argumento?)</td>
+</tr>
+<tr>
+<td><strong>Fake</strong></td>
+<td>Implementação <strong>simplificada que funciona</strong> (banco em memória)</td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-java">// Mock com Mockito
+Pagamento pagamento = mock(Pagamento.class);
+when(pagamento.cobrar(100.0)).thenReturn(true);   // comportamento (stub)
+Pedido p = new Pedido(pagamento);
+p.finalizar(100.0);
+verify(pagamento, times(1)).cobrar(100.0);        // verificação de interação (mock)
+</code></pre>
+<h2 id="6-9-boas-caracteristicas-de-um-teste-unitario-first">6.9 Boas características de um teste unitário (FIRST)</h2>
+<p><strong>F</strong>ast (rápido), <strong>I</strong>ndependent (independente), <strong>R</strong>epeatable (repetível), <strong>S</strong>elf-validating (autovalidável, passa ou falha sozinho), <strong>T</strong>imely (no momento certo).</p>
+<p>Padrão <strong>AAA</strong>: <strong>A</strong>rrange (preparar), <strong>A</strong>ct (agir), <strong>A</strong>ssert (verificar).</p>
+<h2 id="6-10-cobertura-de-codigo">6.10 Cobertura de código</h2>
+<p>Percentual do código executado pelos testes. Útil, mas <strong>100% de cobertura não garante ausência de defeitos</strong> (só mostra que o código foi executado, não que foi verificado direito).</p>
+<p><strong>Teste de mutação</strong>: introduz pequenas alterações (mutantes) no código e verifica se os testes <strong>detectam</strong>. Mede a <strong>qualidade dos testes</strong>.</p>
+<h2 id="6-11-gestao-de-defeitos">6.11 Gestão de defeitos</h2>
+<p>Ciclo de vida: <strong>Novo, Atribuído, Em correção, Corrigido, Em reteste, Fechado</strong> (ou Reaberto, Rejeitado, Duplicado).</p>
+<p>Severidade (impacto técnico) x <strong>prioridade</strong> (urgência para corrigir). Um erro de ortografia no logotipo da home pode ter severidade baixa e prioridade alta.</p>
+<p>Métrica: <strong>densidade de defeitos</strong> (defeitos por KLOC ou por ponto de função).</p>
+<h2 id="6-12-como-isso-cai-em-prova">6.12 Como isso cai em prova</h2>
+<ul>
+<li>Teste prova <strong>presença</strong>, não ausência, de defeitos.</li>
+<li>Stub substitui módulo <strong>chamado</strong>. Driver substitui o <strong>chamador</strong>.</li>
+<li>Partição de equivalência + valor limite (17, 18, 19).</li>
+<li>Regressão: depois de mudança. Fumaça: build estável.</li>
+<li>Cobertura de decisão ⊃ cobertura de instrução.</li>
+<li>Complexidade ciclomática = decisões + 1.</li>
+<li>Mock verifica interações. Stub devolve respostas.</li>
+<li>TDD: Red, Green, Refactor.</li>
+</ul>
+<hr>
+<h1 id="7-gerencia-de-configuracao-e-de-mudancas">7. Gerência de configuração e de mudanças</h1>
+<h2 id="7-1-gerencia-de-configuracao-gcs-scm">7.1 Gerência de configuração (GCS / SCM)</h2>
+<p>Controla <strong>como o software evolui</strong>: quem mudou o quê, quando e por quê, e permite reproduzir qualquer versão.</p>
+<p>Conceitos:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Item de configuração (IC)</strong></td>
+<td>Qualquer artefato controlado (código, documento, script)</td>
+</tr>
+<tr>
+<td><strong>Baseline (linha de base)</strong></td>
+<td>Versão <strong>aprovada e congelada</strong> de um conjunto de ICs. Só muda por processo formal de mudança</td>
+</tr>
+<tr>
+<td><strong>Versão</strong></td>
+<td>Uma instância de um item em um momento</td>
+</tr>
+<tr>
+<td><strong>Release</strong></td>
+<td>Versão <strong>liberada</strong> para uso</td>
+</tr>
+<tr>
+<td><strong>Repositório</strong></td>
+<td>Onde os itens e o histórico ficam</td>
+</tr>
+<tr>
+<td><strong>Branch / merge</strong></td>
+<td>Ramificação / junção de linhas de desenvolvimento</td>
+</tr>
+<tr>
+<td><strong>Tag</strong></td>
+<td>Marca nomeada em um ponto (ex.: v1.2.0)</td>
+</tr>
+<tr>
+<td><strong>Check-in/commit e check-out</strong></td>
+<td>Gravar mudanças / obter cópia de trabalho</td>
+</tr>
+</tbody></table></div>
+<p>Atividades: <strong>identificação</strong> dos itens, <strong>controle de mudanças</strong>, <strong>auditoria</strong> de configuração, <strong>relato de status</strong>.</p>
+<p>Versionamento semântico (SemVer): <code>MAJOR.MINOR.PATCH</code>. <strong>MAJOR</strong> muda quando há incompatibilidade, <strong>MINOR</strong> quando adiciona funcionalidade compatível, <strong>PATCH</strong> para correções compatíveis.</p>
+<p>Os detalhes de Git estão no documento de DevOps e versionamento.</p>
+<h2 id="7-2-controle-de-mudancas">7.2 Controle de mudanças</h2>
+<p>Fluxo: solicitação de mudança, <strong>análise de impacto</strong>, decisão (comitê de controle de mudanças, <strong>CCB</strong>), implementação, verificação, atualização da baseline.</p>
+<h2 id="7-3-como-isso-cai-em-prova">7.3 Como isso cai em prova</h2>
+<ul>
+<li>Baseline só muda por processo formal.</li>
+<li>Identificação, controle, auditoria e relato de status.</li>
+<li>SemVer: MAJOR, MINOR, PATCH.</li>
+</ul>
+<hr>
+<h1 id="8-manutencao-refatoracao-e-divida-tecnica">8. Manutenção, refatoração e dívida técnica</h1>
+<h2 id="8-1-tipos-de-manutencao">8.1 Tipos de manutenção</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Objetivo</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Corretiva</strong></td>
+<td>Corrigir <strong>defeitos</strong></td>
+<td>Corrigir erro no cálculo do frete</td>
+</tr>
+<tr>
+<td><strong>Adaptativa</strong></td>
+<td>Adaptar a <strong>mudanças no ambiente</strong></td>
+<td>Nova versão do SO, nova lei, novo banco</td>
+</tr>
+<tr>
+<td><strong>Perfectiva (evolutiva)</strong></td>
+<td><strong>Melhorar/acrescentar</strong> funcionalidades ou desempenho</td>
+<td>Novo relatório, otimização</td>
+</tr>
+<tr>
+<td><strong>Preventiva</strong></td>
+<td>Evitar <strong>problemas futuros</strong></td>
+<td>Refatoração, melhorar a documentação</td>
+</tr>
+</tbody></table></div>
+<p>A maior parte do custo de um software está na <strong>manutenção</strong>, e a maior fatia é a <strong>perfectiva</strong> (evolução).</p>
+<p><strong>Lei de Lehman</strong> (evolução do software): um sistema em uso <strong>precisa mudar continuamente</strong> ou se torna progressivamente menos útil, e sua <strong>complexidade aumenta</strong> a menos que se trabalhe para reduzi-la.</p>
+<h2 id="8-2-refatoracao">8.2 Refatoração</h2>
+<p>Alterar a <strong>estrutura interna</strong> do código <strong>sem mudar o comportamento externo</strong>, para melhorar legibilidade e manutenção. Só é segura com <strong>testes automatizados</strong> como rede de proteção.</p>
+<p>Exemplos de refatoração: extrair método, renomear, mover método, substituir condicional por polimorfismo, introduzir objeto de parâmetro, remover código duplicado.</p>
+<p><strong>Code smells</strong> (cheiros de código, indícios de problema): método longo, classe grande (God Class), código duplicado, lista longa de parâmetros, <em>feature envy</em> (método que usa mais dados de outra classe), comentários que explicam código confuso, <strong>números mágicos</strong>, <em>switch</em> repetido.</p>
+<h2 id="8-3-divida-tecnica">8.3 Dívida técnica</h2>
+<p>Metáfora (Ward Cunningham): escolher uma solução rápida e &quot;suja&quot; é como tomar um <strong>empréstimo</strong>. Dá velocidade agora, mas gera <strong>juros</strong> (cada mudança futura custa mais) até ser <strong>paga</strong> (refatorando).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Deliberada e prudente</td>
+<td>&quot;Vamos entregar já e refatorar depois&quot; (consciente)</td>
+</tr>
+<tr>
+<td>Deliberada e imprudente</td>
+<td>&quot;Não temos tempo para design&quot;</td>
+</tr>
+<tr>
+<td>Inadvertida</td>
+<td>&quot;Agora sabemos como deveríamos ter feito&quot;</td>
+</tr>
+</tbody></table></div>
+<h2 id="8-4-engenharia-reversa-e-reengenharia">8.4 Engenharia reversa e reengenharia</h2>
+<ul>
+<li><strong>Engenharia reversa</strong>: a partir do sistema pronto, <strong>recuperar</strong> o projeto/especificação.</li>
+<li><strong>Reengenharia</strong>: reestruturar o sistema (muitas vezes após engenharia reversa) para melhorar qualidade e manutenção.</li>
+<li><strong>Reestruturação/refatoração</strong>: mudar a estrutura sem mudar a funcionalidade.</li>
+<li><strong>Migração</strong>: levar para outra plataforma.</li>
+</ul>
+<h2 id="8-5-estrategias-de-legado">8.5 Estratégias de legado</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Estratégia (as &quot;6 Rs&quot;)</th>
+<th>Ideia</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Rehost</strong> (lift and shift)</td>
+<td>Mover como está para a nuvem</td>
+</tr>
+<tr>
+<td><strong>Replatform</strong></td>
+<td>Pequenos ajustes ao mover</td>
+</tr>
+<tr>
+<td><strong>Refactor / Re-architect</strong></td>
+<td>Redesenhar para a nuvem</td>
+</tr>
+<tr>
+<td><strong>Repurchase</strong></td>
+<td>Trocar por um produto pronto (SaaS)</td>
+</tr>
+<tr>
+<td><strong>Retire</strong></td>
+<td>Desligar</td>
+</tr>
+<tr>
+<td><strong>Retain</strong></td>
+<td>Manter como está</td>
+</tr>
+</tbody></table></div>
+<p><strong>Strangler Fig</strong> (figueira estranguladora): substitui o legado <strong>aos poucos</strong>, rotando partes da funcionalidade para os novos serviços até o antigo poder ser desligado.</p>
+<h2 id="8-6-como-isso-cai-em-prova">8.6 Como isso cai em prova</h2>
+<ul>
+<li>Corretiva (defeito), adaptativa (ambiente), perfectiva (melhoria), preventiva (futuro).</li>
+<li>Refatoração <strong>não muda comportamento</strong>.</li>
+<li>Engenharia reversa recupera o projeto a partir do código.</li>
+</ul>
+<hr>
+<h1 id="9-qualidade-de-software">9. Qualidade de software</h1>
+<h2 id="9-1-qualidade-de-produto-e-de-processo">9.1 Qualidade de produto e de processo</h2>
+<ul>
+<li><strong>Qualidade do produto</strong>: o software em si.</li>
+<li><strong>Qualidade do processo</strong>: o jeito de produzi-lo. A premissa: <strong>bom processo tende a gerar bom produto</strong>.</li>
+</ul>
+<p><strong>Garantia da qualidade (QA)</strong>: foco <strong>preventivo</strong>, atua sobre o <strong>processo</strong>. <strong>Controle da qualidade (QC)</strong>: foco <strong>detectivo</strong>, atua sobre o <strong>produto</strong> (testes, inspeções).</p>
+<h2 id="9-2-iso-iec-25010-modelo-de-qualidade-do-produto">9.2 ISO/IEC 25010 (modelo de qualidade do produto)</h2>
+<p>Oito características (SQuaRE):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Característica</th>
+<th>Pergunta</th>
+<th>Subcaracterísticas</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Adequação funcional</strong></td>
+<td>Faz o que deve?</td>
+<td>Completude, correção, pertinência</td>
+</tr>
+<tr>
+<td><strong>Eficiência de desempenho</strong></td>
+<td>Rápido e econômico?</td>
+<td>Comportamento no tempo, uso de recursos, capacidade</td>
+</tr>
+<tr>
+<td><strong>Compatibilidade</strong></td>
+<td>Convive com outros sistemas?</td>
+<td>Coexistência, interoperabilidade</td>
+</tr>
+<tr>
+<td><strong>Usabilidade</strong> (<strong>Capacidade de interação</strong>)</td>
+<td>Fácil de usar?</td>
+<td>Reconhecibilidade, <strong>aprendizagem</strong>, operabilidade, proteção contra erro, estética, acessibilidade</td>
+</tr>
+<tr>
+<td><strong>Confiabilidade</strong></td>
+<td>Continua funcionando?</td>
+<td>Maturidade, disponibilidade, tolerância a falhas, <strong>recuperabilidade</strong></td>
+</tr>
+<tr>
+<td><strong>Segurança</strong></td>
+<td>Protege dados?</td>
+<td>Confidencialidade, integridade, não repúdio, responsabilização, autenticidade</td>
+</tr>
+<tr>
+<td><strong>Manutenibilidade</strong></td>
+<td>Fácil de mudar?</td>
+<td>Modularidade, reusabilidade, analisabilidade, <strong>modificabilidade</strong>, <strong>testabilidade</strong></td>
+</tr>
+<tr>
+<td><strong>Portabilidade</strong></td>
+<td>Funciona em outro ambiente?</td>
+<td>Adaptabilidade, instalabilidade, substituibilidade</td>
+</tr>
+</tbody></table></div>
+<p>(Na revisão de 2023, a ISO 25010 acrescentou <strong>Proteção (Safety)</strong> e <strong>Flexibilidade</strong>, e renomeou algumas. Para a prova, o conjunto de 8 acima ainda é o mais cobrado.)</p>
+<p>A norma antiga <strong>ISO 9126</strong> tinha 6 características: Funcionalidade, Confiabilidade, Usabilidade, Eficiência, Manutenibilidade, Portabilidade.</p>
+<p><strong>ISO/IEC 12207</strong>: processos de ciclo de vida do software. <strong>ISO/IEC 15504 / 33000 (SPICE)</strong>: avaliação de capacidade de processos. <strong>ISO 9001</strong>: gestão da qualidade (geral). <strong>ISO/IEC 29119</strong>: testes de software.</p>
+<h2 id="9-3-modelos-de-maturidade">9.3 Modelos de maturidade</h2>
+<h3 id="cmmi-capability-maturity-model-integration">CMMI (Capability Maturity Model Integration)</h3>
+<p>Dois modos de representação:</p>
+<ul>
+<li><strong>Em estágios</strong>: nível de <strong>maturidade da organização</strong> (1 a 5).</li>
+<li><strong>Contínua</strong>: nível de <strong>capacidade por área de processo</strong> (0 a 5).</li>
+</ul>
+<p>Níveis de maturidade:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Nível</th>
+<th>Nome</th>
+<th>Característica</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><strong>Inicial</strong></td>
+<td>Caótico, depende de heróis</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Gerenciado</strong></td>
+<td>Projetos planejados e controlados (básico de gestão)</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Definido</strong></td>
+<td>Processos <strong>padronizados</strong> na organização</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Quantitativamente gerenciado</strong></td>
+<td>Gestão com <strong>métricas estatísticas</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Em otimização</strong></td>
+<td><strong>Melhoria contínua</strong></td>
+</tr>
+</tbody></table></div>
+<h3 id="mps-br-modelo-brasileiro-gerido-pela-softex">MPS.BR (modelo brasileiro, gerido pela Softex)</h3>
+<p>Sete níveis, de G (o mais baixo) a A (o mais alto):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Nível</th>
+<th>Nome</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>G</strong></td>
+<td>Parcialmente Gerenciado</td>
+</tr>
+<tr>
+<td><strong>F</strong></td>
+<td>Gerenciado</td>
+</tr>
+<tr>
+<td><strong>E</strong></td>
+<td>Parcialmente Definido</td>
+</tr>
+<tr>
+<td><strong>D</strong></td>
+<td>Largamente Definido</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>Definido</td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td>Gerenciado Quantitativamente</td>
+</tr>
+<tr>
+<td><strong>A</strong></td>
+<td>Em Otimização</td>
+</tr>
+</tbody></table></div>
+<p>Memória: a ordem de baixo para cima é <strong>G, F, E, D, C, B, A</strong> (o A é o melhor).</p>
+<h2 id="9-4-metricas-de-software">9.4 Métricas de software</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Exemplos</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Produto</strong></td>
+<td>Linhas de código (LOC/KLOC), complexidade ciclomática, acoplamento, coesão, densidade de defeitos</td>
+</tr>
+<tr>
+<td><strong>Processo</strong></td>
+<td>Tempo de ciclo, taxa de defeitos escapados, retrabalho</td>
+</tr>
+<tr>
+<td><strong>Projeto</strong></td>
+<td>Esforço, custo, velocidade, burndown</td>
+</tr>
+</tbody></table></div>
+<p><strong>Acoplamento</strong> (quanto um módulo <strong>depende</strong> de outro): quer-se <strong>baixo</strong>. <strong>Coesão</strong> (quanto as responsabilidades de um módulo <strong>se relacionam</strong>): quer-se <strong>alta</strong>. Regra: <strong>alta coesão e baixo acoplamento</strong>.</p>
+<p>Métricas <strong>CK</strong> (Chidamber e Kemerer) para OO: WMC (métodos ponderados por classe), DIT (profundidade da herança), NOC (número de filhos), CBO (acoplamento entre objetos), RFC, LCOM (falta de coesão).</p>
+<h2 id="9-5-revisoes-e-inspecoes">9.5 Revisões e inspeções</h2>
+<p>Técnicas <strong>estáticas</strong> (não executam o código), encontram defeitos <strong>cedo</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Técnica</th>
+<th>Característica</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Inspeção (Fagan)</strong></td>
+<td><strong>Mais formal</strong>, com papéis definidos (moderador, autor, leitor, escriba), checklist, métricas. A mais eficaz</td>
+</tr>
+<tr>
+<td><strong>Revisão técnica</strong></td>
+<td>Formal, foco técnico</td>
+</tr>
+<tr>
+<td><strong>Walkthrough</strong></td>
+<td>Conduzido pelo <strong>autor</strong>, mais informal, ensina e coleta feedback</td>
+</tr>
+<tr>
+<td><strong>Revisão por pares (peer review)</strong></td>
+<td>Colegas revisam, pode ser informal (code review)</td>
+</tr>
+<tr>
+<td><strong>Revisão informal</strong></td>
+<td>Sem processo definido</td>
+</tr>
+</tbody></table></div>
+<p><strong>Análise estática</strong>: ferramentas (SonarQube) examinam o código <strong>sem executá-lo</strong> (padrões, vulnerabilidades, cheiros). Em oposição à <strong>análise dinâmica</strong>, que executa.</p>
+<h2 id="9-6-custo-de-corrigir-defeitos">9.6 Custo de corrigir defeitos</h2>
+<p>Quanto <strong>mais tarde</strong> o defeito é encontrado, <strong>mais caro</strong> é corrigir (fator que pode ser de 10x a 100x entre requisitos e produção). Por isso o <em>shift left</em>.</p>
+<p><strong>Custo da qualidade</strong>: custo de <strong>conformidade</strong> (prevenção e avaliação) mais custo de <strong>não conformidade</strong> (falhas internas e externas).</p>
+<h2 id="9-7-como-isso-cai-em-prova">9.7 Como isso cai em prova</h2>
+<ul>
+<li>QA (processo, prevenção) x QC (produto, detecção).</li>
+<li>CMMI: 5 níveis (Inicial, Gerenciado, Definido, Quantitativamente gerenciado, Em otimização).</li>
+<li>MPS.BR: G a A.</li>
+<li>Alta coesão e baixo acoplamento.</li>
+<li>Inspeção é a técnica de revisão mais formal.</li>
+</ul>
+<hr>
+<h1 id="10-estimativas-de-software">10. Estimativas de software</h1>
+<h2 id="10-1-por-que-e-dificil">10.1 Por que é difícil</h2>
+<p>Estimar é prever <strong>esforço, prazo e custo</strong> sob <strong>incerteza</strong>. Quanto mais cedo a estimativa, <strong>maior a incerteza</strong> (o <strong>cone da incerteza</strong>: no início, a estimativa pode errar por um fator de 4 para mais ou para menos, e vai afunilando com o conhecimento).</p>
+<p>Regras úteis:</p>
+<ul>
+<li>Estime em <strong>faixas</strong> (otimista, provável, pessimista), não em um número só.</li>
+<li>Estime com <strong>a equipe</strong> que vai executar.</li>
+<li>Use <strong>dados históricos</strong>.</li>
+<li><strong>Reestime</strong> durante o projeto.</li>
+<li>Estimativa <strong>não é compromisso</strong>.</li>
+</ul>
+<h2 id="10-2-estimativa-por-tres-pontos-pert">10.2 Estimativa por três pontos (PERT)</h2>
+<pre><code>Estimativa = (O + 4M + P) / 6        (média ponderada)
+Desvio-padrão = (P - O) / 6
+</code></pre>
+<p>(O = otimista, M = mais provável, P = pessimista.)</p>
+<p>Exemplo: O = 4 dias, M = 6 dias, P = 14 dias.</p>
+<pre><code>E = (4 + 4*6 + 14) / 6 = 42 / 6 = 7 dias
+DP = (14 - 4) / 6 = 1,67 dias
+</code></pre>
+<p>A estimativa de <strong>7 dias</strong> é maior que a &quot;mais provável&quot; (6) porque o cenário pessimista é bem pior que o otimista.</p>
+<h2 id="10-3-analise-de-pontos-de-funcao-apf">10.3 Análise de pontos de função (APF)</h2>
+<p>Mede o <strong>tamanho funcional</strong> do software do ponto de vista do <strong>usuário</strong>, independente de linguagem e tecnologia. Padrão <strong>IFPUG</strong>, e o <strong>NESMA</strong> é uma variante. A norma <strong>ISO/IEC 20926</strong>.</p>
+<h3 id="componentes-funcionais">Componentes funcionais</h3>
+<p><strong>Dados</strong> (ficam dentro ou fora da fronteira):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Função de dados</th>
+<th>O que é</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>ALI</strong> (Arquivo Lógico Interno)</td>
+<td>Grupo de dados <strong>mantido pela aplicação</strong></td>
+</tr>
+<tr>
+<td><strong>AIE</strong> (Arquivo de Interface Externa)</td>
+<td>Grupo de dados <strong>referenciado, mas mantido por outra aplicação</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>Transações</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Função transacional</th>
+<th>O que é</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>EE</strong> (Entrada Externa)</td>
+<td><strong>Entrada de dados</strong> que <strong>altera</strong> dados ou o comportamento do sistema (inclusão, alteração, exclusão)</td>
+</tr>
+<tr>
+<td><strong>SE</strong> (Saída Externa)</td>
+<td>Saída que envolve <strong>processamento lógico</strong> (cálculo, derivação)</td>
+</tr>
+<tr>
+<td><strong>CE</strong> (Consulta Externa)</td>
+<td>Saída <strong>sem cálculo</strong>, só recuperação de dados</td>
+</tr>
+</tbody></table></div>
+<h3 id="processo-basico">Processo básico</h3>
+<ol>
+<li>Determinar o <strong>tipo</strong> da contagem (projeto de desenvolvimento, melhoria, aplicação).</li>
+<li>Definir <strong>fronteira e escopo</strong>.</li>
+<li>Identificar as funções de <strong>dados</strong> e <strong>transacionais</strong>.</li>
+<li>Classificar a <strong>complexidade</strong> de cada uma (<strong>baixa, média, alta</strong>), por meio de <strong>TR</strong> (tipos de registro) e <strong>TD</strong> (tipos de dados), ou <strong>ALR/AIE</strong>.</li>
+<li>Somar para obter os <strong>pontos de função não ajustados (PFNA)</strong>.</li>
+<li>(Opcional) aplicar o <strong>fator de ajuste</strong> (14 características gerais do sistema).</li>
+</ol>
+<p>Pesos (valores do IFPUG):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Função</th>
+<th>Baixa</th>
+<th>Média</th>
+<th>Alta</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ALI</td>
+<td>7</td>
+<td>10</td>
+<td>15</td>
+</tr>
+<tr>
+<td>AIE</td>
+<td>5</td>
+<td>7</td>
+<td>10</td>
+</tr>
+<tr>
+<td>EE</td>
+<td>3</td>
+<td>4</td>
+<td>6</td>
+</tr>
+<tr>
+<td>SE</td>
+<td>4</td>
+<td>5</td>
+<td>7</td>
+</tr>
+<tr>
+<td>CE</td>
+<td>3</td>
+<td>4</td>
+<td>6</td>
+</tr>
+</tbody></table></div>
+<p>Exemplo simples: um cadastro de clientes.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Função</th>
+<th>Tipo</th>
+<th>Complexidade</th>
+<th>PF</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cadastro de clientes (ALI)</td>
+<td>ALI</td>
+<td>Baixa</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Incluir cliente</td>
+<td>EE</td>
+<td>Baixa</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Alterar cliente</td>
+<td>EE</td>
+<td>Baixa</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Excluir cliente</td>
+<td>EE</td>
+<td>Baixa</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Consultar cliente</td>
+<td>CE</td>
+<td>Baixa</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Relatório de clientes por região (com totais)</td>
+<td>SE</td>
+<td>Média</td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>Total (PFNA)</strong></td>
+<td></td>
+<td></td>
+<td><strong>24</strong></td>
+</tr>
+</tbody></table></div>
+<p>Fator de ajuste: <code>FA = 0,65 + 0,01 x (soma das 14 características)</code>. Os pontos ajustados são <code>PFNA x FA</code>. (Na contagem moderna do IFPUG, o ajuste é opcional, e o <strong>NESMA</strong> usa direto o PFNA.)</p>
+<p><strong>Produtividade</strong>: se a equipe produz 10 horas por PF, então 24 PF = 240 horas.</p>
+<h3 id="vantagens-e-limites">Vantagens e limites</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Vantagens</th>
+<th>Limites</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Independe de tecnologia</td>
+<td>Requer treinamento para contar</td>
+</tr>
+<tr>
+<td>Pode ser feita cedo (a partir dos requisitos)</td>
+<td>Não mede bem trabalho técnico sem função visível</td>
+</tr>
+<tr>
+<td>Base comum para <strong>contratos</strong> (muito usada no setor público)</td>
+<td>Um pouco subjetiva</td>
+</tr>
+</tbody></table></div>
+<p>Aviso: pontos de função medem <strong>tamanho</strong>; para virar esforço, multiplica-se pela <strong>produtividade</strong> da equipe.</p>
+<p><strong>Pontos de função x pontos de história</strong>: os primeiros são <strong>objetivos, padronizados, absolutos</strong> (entre equipes); os segundos são <strong>relativos a cada equipe</strong>.</p>
+<h2 id="10-4-pontos-de-caso-de-uso">10.4 Pontos de caso de uso</h2>
+<p>Estima a partir dos <strong>atores</strong> e <strong>casos de uso</strong> (cada um com um peso), com fatores técnicos e ambientais. Útil na fase inicial com UML.</p>
+<h2 id="10-5-cocomo">10.5 COCOMO</h2>
+<p>Modelo <strong>paramétrico</strong> de Boehm que estima <strong>esforço</strong> (pessoa-mês) a partir do tamanho em <strong>KLOC</strong>.</p>
+<p><strong>COCOMO básico</strong>: <code>Esforço = a x (KLOC)^b</code>, e <code>Prazo = c x (Esforço)^d</code>. Os parâmetros dependem do tipo de projeto:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Modo</th>
+<th>Característica</th>
+<th>a</th>
+<th>b</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Orgânico</strong></td>
+<td>Equipe pequena, problema conhecido</td>
+<td>2,4</td>
+<td>1,05</td>
+</tr>
+<tr>
+<td><strong>Semidestacado</strong> (semi-detached)</td>
+<td>Intermediário</td>
+<td>3,0</td>
+<td>1,12</td>
+</tr>
+<tr>
+<td><strong>Embutido</strong> (embedded)</td>
+<td>Restrições rígidas de hardware/operação</td>
+<td>3,6</td>
+<td>1,20</td>
+</tr>
+</tbody></table></div>
+<p>Exemplo: projeto orgânico de 32 KLOC.</p>
+<pre><code>Esforço = 2,4 x 32^1,05 = 2,4 x 38,05 = cerca de 91 pessoa-mês
+</code></pre>
+<p>Como b &gt; 1, há <strong>deseconomia de escala</strong>: projetos maiores custam proporcionalmente mais por linha.</p>
+<p>Evoluções: <strong>COCOMO intermediário</strong> (acrescenta 15 <em>cost drivers</em>) e <strong>COCOMO II</strong> (cobre reuso, desenvolvimento moderno, com Composição de Aplicação, Projeto Inicial e Pós-Arquitetura).</p>
+<h2 id="10-6-lei-de-brooks">10.6 Lei de Brooks</h2>
+<p>&quot;<strong>Adicionar pessoas a um projeto atrasado o atrasa ainda mais.</strong>&quot; Motivos: tempo de treinamento dos novos e <strong>sobrecarga de comunicação</strong>. O número de canais de comunicação entre <code>n</code> pessoas é <code>n(n-1)/2</code> (5 pessoas: 10 canais; 10 pessoas: 45).</p>
+<p>Também: o <strong>mês-homem é um mito</strong>, pessoas e meses não são intercambiáveis.</p>
+<h2 id="10-7-como-isso-cai-em-prova">10.7 Como isso cai em prova</h2>
+<ul>
+<li>PERT: <code>(O + 4M + P) / 6</code>.</li>
+<li>Pontos de função: ALI, AIE (dados), EE, SE, CE (transações). <strong>Independem de tecnologia</strong>.</li>
+<li>CE só consulta. SE tem processamento (cálculo).</li>
+<li>COCOMO: orgânico, semidestacado, embutido, a partir de <strong>KLOC</strong>.</li>
+<li>Lei de Brooks.</li>
+<li>Estimativa é mais incerta no início do projeto (cone da incerteza).</li>
+</ul>
+<hr>
+<h1 id="11-gestao-de-projetos-visao-da-engenharia-de-software">11. Gestão de projetos (visão da engenharia de software)</h1>
+<h2 id="11-1-o-triangulo-de-ferro">11.1 O triângulo de ferro</h2>
+<p><strong>Escopo, prazo e custo</strong>, com a <strong>qualidade</strong> no centro. Mexer em um afeta os outros. Hoje, o PMBOK fala em um conjunto mais amplo de restrições (escopo, cronograma, custo, qualidade, recursos, riscos). Mais detalhes no documento de Governança.</p>
+<h2 id="11-2-riscos">11.2 Riscos</h2>
+<p><strong>Risco</strong> é um evento <strong>incerto</strong> que, se ocorrer, afeta os objetivos (negativo = ameaça, positivo = oportunidade).</p>
+<p>Ciclo: <strong>identificar, analisar</strong> (probabilidade x impacto, qualitativa e quantitativa), <strong>planejar respostas, monitorar</strong>.</p>
+<p>Respostas a <strong>ameaças</strong>: <strong>evitar</strong>, <strong>mitigar</strong>, <strong>transferir</strong> (seguro, terceirização), <strong>aceitar</strong> (ativa ou passiva).</p>
+<p><strong>Exposição ao risco</strong> = probabilidade x impacto. Exemplo: 30% de chance de perder R$ 100.000 dá exposição de R$ 30.000.</p>
+<h2 id="11-3-riscos-tipicos-de-software">11.3 Riscos típicos de software</h2>
+<p>Requisitos instáveis, rotatividade de pessoas, estimativas otimistas demais, tecnologia nova, dependência de terceiros, integração com legado, &quot;gold plating&quot; (acrescentar o que não foi pedido), <strong>scope creep</strong> (crescimento descontrolado do escopo).</p>
+<h2 id="11-4-como-isso-cai-em-prova">11.4 Como isso cai em prova</h2>
+<ul>
+<li>Respostas a ameaças: evitar, mitigar, transferir, aceitar.</li>
+<li>Exposição = probabilidade x impacto.</li>
+<li>Scope creep = escopo crescendo sem controle.</li>
+</ul>
+<hr>
+<h1 id="12-resumao-de-pegadinhas-de-prova">12. Resumão de pegadinhas de prova</h1>
+<ol>
+<li><strong>Erro</strong> (humano), <strong>defeito</strong> (no código), <strong>falha</strong> (no comportamento).</li>
+<li><strong>Verificação</strong>: fiz certo (especificação). <strong>Validação</strong>: fiz o certo (necessidade).</li>
+<li><strong>Espiral</strong> é o modelo dirigido a <strong>risco</strong>. <strong>V</strong> liga cada fase a um teste.</li>
+<li><strong>RUP</strong>: Concepção, Elaboração, Construção, Transição.</li>
+<li><strong>Daily Scrum</strong>: 15 minutos. O <strong>Scrum Master não</strong> gerencia, serve. <strong>PO</strong> é uma só pessoa.</li>
+<li><strong>Review</strong>: inspeciona o <strong>produto</strong>. <strong>Retrospectiva</strong>: inspeciona o <strong>processo</strong>.</li>
+<li><strong>Kanban</strong>: limita <strong>WIP</strong>, fluxo contínuo. <strong>XP</strong>: pair, TDD, integração contínua, refatoração.</li>
+<li><strong>Story point</strong> é relativo, não horas.</li>
+<li><strong>RF</strong> = o que faz. <strong>RNF</strong> = como se comporta, e deve ter métrica.</li>
+<li><code>&lt;&lt;include&gt;&gt;</code> é <strong>obrigatório</strong>. <code>&lt;&lt;extend&gt;&gt;</code> é <strong>opcional</strong>.</li>
+<li><strong>Composição</strong> (losango cheio): parte morre com o todo. <strong>Agregação</strong> (vazio): parte vive sozinha.</li>
+<li><strong>Stub</strong> substitui módulo chamado. <strong>Driver</strong> substitui o chamador. <strong>Mock</strong> verifica interação.</li>
+<li>Cobertura de <strong>decisão</strong> inclui a de <strong>instrução</strong>.</li>
+<li><strong>Valor limite</strong>: para 18 a 65, teste 17, 18, 19, 64, 65, 66.</li>
+<li><strong>Regressão</strong>: depois de mudar. <strong>Fumaça</strong>: build minimamente estável.</li>
+<li><strong>Complexidade ciclomática</strong> = decisões + 1.</li>
+<li><strong>Manutenção</strong>: corretiva (defeito), adaptativa (ambiente), perfectiva (melhoria), preventiva (futuro).</li>
+<li><strong>Refatoração</strong> não muda comportamento e exige testes.</li>
+<li><strong>CMMI</strong> nível 3 = Definido. <strong>MPS.BR</strong> nível G (base) até A (topo).</li>
+<li><strong>Alta coesão, baixo acoplamento</strong>.</li>
+<li><strong>PERT</strong> = (O + 4M + P) / 6. <strong>Brooks</strong>: mais gente atrasa mais.</li>
+<li><strong>Pontos de função</strong>: ALI, AIE, EE, SE, CE, independentes de tecnologia.</li>
+<li><strong>Princípios de teste</strong>: presença (não ausência) de defeitos, exaustivo é impossível, paradoxo do pesticida.</li>
+<li><strong>Inspeção</strong> é a revisão mais formal. <strong>Walkthrough</strong> é conduzido pelo autor.</li>
+</ol>
+</article>
+<div class="pn"><a href="/docs/direitos-administrativos.html"><span>Anterior</span>14a. LODF, Defensoria Pública, LC 840/2011 e Conhecimentos do DF</a><a href="/docs/estrutura-de-dados-e-algoritmo.html" style="text-align:right"><span>Próximo</span>1. Programação orientada a objetos (POO)</a></div></div>
+<script>
+(function(){var K='bib-fs',P='bib-pos:engenharia-de-software',fs=parseInt(localStorage.getItem(K)||'18',10),r=document.documentElement;
+function set(n){fs=Math.min(26,Math.max(14,n));r.style.setProperty('--fs',fs+'px');try{localStorage.setItem(K,fs)}catch(e){}}
+set(fs);document.getElementById('am').onclick=function(){set(fs-1)};document.getElementById('ap').onclick=function(){set(fs+1)};
+try{localStorage.setItem('bib-last',JSON.stringify({u:'/docs/engenharia-de-software.html',t:"1. Fundamentos da engenharia de software"}));var y=parseInt(localStorage.getItem(P)||'0',10);if(y&&!location.hash)setTimeout(function(){scrollTo(0,y)},50)}catch(e){}
+var tm;addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){try{localStorage.setItem(P,Math.round(scrollY))}catch(e){}},300)});
+document.querySelectorAll('details.toc a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('details.toc').open=false})});
+// busca dentro do documento (o app instalado na tela inicial não tem Ctrl+F)
+var art=document.getElementById('art'),bar=document.getElementById('sbar'),si=document.getElementById('si'),sn=document.getElementById('sn'),hits=[],cur=-1,t2;
+function nz(c){return c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function clear(){art.querySelectorAll('mark.f').forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()});hits=[];cur=-1}
+function show(i){if(!hits.length){sn.textContent='0/0';return}if(cur>=0)hits[cur].classList.remove('cur');cur=(i+hits.length)%hits.length;hits[cur].classList.add('cur');sn.textContent=(cur+1)+'/'+hits.length;var r=hits[cur].getBoundingClientRect();scrollTo(0,scrollY+r.top-window.innerHeight/3)}
+function find(){clear();var q=si.value.trim();if(q.length<2){sn.textContent='0/0';return}var nq=nz(q),w=document.createTreeWalker(art,NodeFilter.SHOW_TEXT),nodes=[],n;while(n=w.nextNode())nodes.push(n);
+nodes.forEach(function(node){var txt=node.nodeValue,map=[],ns='';for(var i=0;i<txt.length;i++){var c=nz(txt[i]);for(var j=0;j<c.length;j++){ns+=c[j];map.push(i)}}
+var pos=[],k=-1;while((k=ns.indexOf(nq,k+1))>=0)pos.push(k);if(!pos.length)return;
+var frag=document.createDocumentFragment(),last=0;pos.forEach(function(s){var a=map[s],b=map[s+nq.length-1]+1;if(a<last)return;frag.appendChild(document.createTextNode(txt.slice(last,a)));var m=document.createElement('mark');m.className='f';m.textContent=txt.slice(a,b);frag.appendChild(m);hits.push(m);last=b});
+frag.appendChild(document.createTextNode(txt.slice(last)));node.parentNode.replaceChild(frag,node)});show(0)}
+function open(){bar.classList.add('on');si.focus();si.select()}
+function close(){bar.classList.remove('on');clear();si.value='';sn.textContent='0/0'}
+document.getElementById('sb').onclick=function(){bar.classList.contains('on')?close():open()};
+document.getElementById('sc').onclick=close;
+document.getElementById('sx').onclick=function(){show(cur+1)};document.getElementById('sp').onclick=function(){show(cur-1)};
+si.addEventListener('input',function(){clearTimeout(t2);t2=setTimeout(find,250)});
+si.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();show(e.shiftKey?cur-1:cur+1)}else if(e.key==='Escape')close()});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('/sw.js').catch(function(){});})();
+</script></body></html>

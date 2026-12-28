@@ -1,0 +1,1900 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0b6b82"><link rel="manifest" href="/manifest.webmanifest"><title>1. Programação orientada a objetos (POO)</title><style>
+:root{--bg:#f6f7f9;--surface:#fff;--ink:#1b2430;--muted:#5b6675;--line:#dfe3e9;--accent:#0b6b82;--soft:#e3f1f5;--code:#eef1f4;--fs:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#12161b;--surface:#1a2027;--ink:#e6eaf0;--muted:#9aa6b4;--line:#2b343e;--accent:#58b6cf;--soft:#173038;--code:#222a33}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;padding:8px 12px}
+.bar a.b,.bar button{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;text-decoration:none;cursor:pointer}
+.bar .sp{flex:1;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+h1.t{font-size:24px;margin:8px 0 4px}p.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+article{font-size:var(--fs);line-height:1.65;overflow-wrap:anywhere}
+article h1{font-size:1.5em;line-height:1.25;margin:1.2em 0 .5em}article h2{font-size:1.28em;margin:1.8em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}
+article h3{font-size:1.1em;margin:1.4em 0 .4em}article h4{font-size:1em;margin:1.2em 0 .3em}
+article p,article li{text-wrap:pretty}article img{max-width:100%}
+article code{font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:.1em .35em;border-radius:4px}
+article pre{background:var(--code);border-radius:8px;padding:12px 14px;overflow-x:auto;line-height:1.5}
+article pre code{background:none;padding:0;font-size:.82em;white-space:pre}
+article blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+.tw{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;font-size:.88em;min-width:100%}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--code)}
+details.toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0 6px}
+details.toc summary{cursor:pointer;font-weight:600;font-size:15px}details.toc ol{margin:8px 0 2px;padding-left:0;list-style:none;font-size:15px}
+details.toc li.l3{padding-left:16px;font-size:14px}details.toc li{padding:3px 0}
+.sbar{position:sticky;top:49px;z-index:4;display:none;gap:6px;align-items:center;background:var(--surface);border-bottom:1px solid var(--line);padding:8px 12px}
+.sbar.on{display:flex}.sbar input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.sbar button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}
+.sbar .n{font-size:13px;color:var(--muted);min-width:42px;text-align:center;white-space:nowrap}
+mark.f{background:#ffe38a;color:#000;border-radius:2px}mark.f.cur{background:#ff9f43;outline:2px solid #ff9f43}
+@media(max-width:480px){.bar .sp{font-size:0}}
+.pn{display:flex;gap:10px;justify-content:space-between;margin-top:34px;font-size:15px}.pn a{flex:1;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;text-decoration:none}
+.pn span{display:block;font-size:12px;color:var(--muted)}
+input[type=search]{width:100%;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.g{margin:22px 0 6px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.li{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:7px 0;text-decoration:none;color:var(--ink)}
+.li small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.li mark,.sn mark{background:#ffe38a;color:#000;border-radius:2px}
+.sn{font-size:14px;color:var(--muted);margin-top:4px}
+.cont{display:block;background:var(--soft);border:1px solid var(--accent);border-radius:10px;padding:11px 14px;margin:12px 0;text-decoration:none;color:var(--ink)}
+</style></head><body>
+<div class="bar"><a class="b" href="/docs/">Biblioteca</a><a class="b" href="/">Caderno</a><span class="sp">1. Programação orientada a objetos (POO)</span><button id="sb" aria-label="Buscar neste documento">Buscar</button><button id="am" aria-label="Diminuir letra">A-</button><button id="ap" aria-label="Aumentar letra">A+</button></div>
+<div class="sbar" id="sbar"><input id="si" type="search" placeholder="Buscar neste documento" autocomplete="off"><span class="n" id="sn">0/0</span><button id="sp" aria-label="Anterior">&#8249;</button><button id="sx" aria-label="Próximo">&#8250;</button><button id="sc" aria-label="Fechar">&#215;</button></div>
+<div class="wrap"><details class="toc"><summary>Sumário (100)</summary><ol><li class="l2"><a href="#1-1-a-ideia-central">1.1 A ideia central</a></li><li class="l2"><a href="#1-2-classe-e-objeto">1.2 Classe e objeto</a></li><li class="l2"><a href="#1-3-os-quatro-pilares">1.3 Os quatro pilares</a></li><li class="l3"><a href="#1-encapsulamento">1) Encapsulamento</a></li><li class="l3"><a href="#2-heranca">2) Herança</a></li><li class="l3"><a href="#3-polimorfismo">3) Polimorfismo</a></li><li class="l3"><a href="#4-abstracao">4) Abstração</a></li><li class="l2"><a href="#1-4-classe-abstrata-x-interface">1.4 Classe abstrata x interface</a></li><li class="l2"><a href="#1-5-associacao-agregacao-e-composicao">1.5 Associação, agregação e composição</a></li><li class="l2"><a href="#1-6-acoplamento-e-coesao">1.6 Acoplamento e coesão</a></li><li class="l2"><a href="#1-7-outros-conceitos-que-caem">1.7 Outros conceitos que caem</a></li><li class="l2"><a href="#1-8-tratamento-de-excecoes-java">1.8 Tratamento de exceções (Java)</a></li><li class="l2"><a href="#1-9-conceitos-que-costumam-ser-pegadinha">1.9 Conceitos que costumam ser pegadinha</a></li><li class="l2"><a href="#1-10-como-isso-cai-em-prova">1.10 Como isso cai em prova</a></li><li class="l2"><a href="#2-1-por-que-existem">2.1 Por que existem</a></li><li class="l2"><a href="#2-2-s-single-responsibility-principle-responsabilidade-unica">2.2 S: Single Responsibility Principle (Responsabilidade Única)</a></li><li class="l2"><a href="#2-3-o-open-closed-principle-aberto-fechado">2.3 O: Open/Closed Principle (Aberto/Fechado)</a></li><li class="l2"><a href="#2-4-l-liskov-substitution-principle-substituicao-de-liskov">2.4 L: Liskov Substitution Principle (Substituição de Liskov)</a></li><li class="l2"><a href="#2-5-i-interface-segregation-principle-segregacao-de-interfaces">2.5 I: Interface Segregation Principle (Segregação de Interfaces)</a></li><li class="l2"><a href="#2-6-d-dependency-inversion-principle-inversao-de-dependencia">2.6 D: Dependency Inversion Principle (Inversão de Dependência)</a></li><li class="l2"><a href="#2-7-resumo-solid">2.7 Resumo SOLID</a></li><li class="l2"><a href="#2-8-outros-principios">2.8 Outros princípios</a></li><li class="l2"><a href="#2-9-codigo-limpo-clean-code">2.9 Código limpo (Clean Code)</a></li><li class="l2"><a href="#2-10-como-isso-cai-em-prova">2.10 Como isso cai em prova</a></li><li class="l2"><a href="#3-1-o-que-sao">3.1 O que são</a></li><li class="l2"><a href="#3-2-criacionais">3.2 Criacionais</a></li><li class="l3"><a href="#singleton">Singleton</a></li><li class="l3"><a href="#factory-method">Factory Method</a></li><li class="l3"><a href="#abstract-factory">Abstract Factory</a></li><li class="l3"><a href="#builder">Builder</a></li><li class="l3"><a href="#prototype">Prototype</a></li><li class="l2"><a href="#3-3-estruturais">3.3 Estruturais</a></li><li class="l3"><a href="#adapter">Adapter</a></li><li class="l3"><a href="#decorator">Decorator</a></li><li class="l3"><a href="#facade-fachada">Facade (Fachada)</a></li><li class="l3"><a href="#proxy">Proxy</a></li><li class="l3"><a href="#composite">Composite</a></li><li class="l3"><a href="#bridge">Bridge</a></li><li class="l3"><a href="#flyweight">Flyweight</a></li><li class="l2"><a href="#3-4-comportamentais">3.4 Comportamentais</a></li><li class="l3"><a href="#strategy">Strategy</a></li><li class="l3"><a href="#observer">Observer</a></li><li class="l3"><a href="#command">Command</a></li><li class="l3"><a href="#template-method">Template Method</a></li><li class="l3"><a href="#state">State</a></li><li class="l3"><a href="#iterator">Iterator</a></li><li class="l3"><a href="#chain-of-responsibility">Chain of Responsibility</a></li><li class="l3"><a href="#mediator-memento-visitor">Mediator, Memento, Visitor</a></li><li class="l2"><a href="#3-5-padroes-de-arquitetura-e-outros-visao-rapida">3.5 Padrões de arquitetura e outros (visão rápida)</a></li><li class="l2"><a href="#3-6-como-isso-cai-em-prova">3.6 Como isso cai em prova</a></li><li class="l2"><a href="#4-1-por-que-importam">4.1 Por que importam</a></li><li class="l2"><a href="#4-2-notacao-big-o-complexidade">4.2 Notação Big-O (complexidade)</a></li><li class="l2"><a href="#4-3-vetores-arrays-e-listas">4.3 Vetores (arrays) e listas</a></li><li class="l3"><a href="#array">Array</a></li><li class="l3"><a href="#lista-encadeada-linked-list">Lista encadeada (linked list)</a></li><li class="l3"><a href="#array-x-lista-encadeada">Array x lista encadeada</a></li><li class="l2"><a href="#4-4-pilha-stack-e-fila-queue">4.4 Pilha (stack) e fila (queue)</a></li><li class="l3"><a href="#pilha-lifo-o-ultimo-a-entrar-e-o-primeiro-a-sair">Pilha (LIFO: o último a entrar é o primeiro a sair)</a></li><li class="l3"><a href="#fila-fifo-o-primeiro-a-entrar-e-o-primeiro-a-sair">Fila (FIFO: o primeiro a entrar é o primeiro a sair)</a></li><li class="l2"><a href="#4-5-tabela-hash-hash-table-map">4.5 Tabela hash (hash table / map)</a></li><li class="l3"><a href="#colisao">Colisão</a></li><li class="l2"><a href="#4-6-arvores">4.6 Árvores</a></li><li class="l3"><a href="#arvore-binaria">Árvore binária</a></li><li class="l3"><a href="#arvore-binaria-de-busca-bst">Árvore binária de busca (BST)</a></li><li class="l3"><a href="#percursos-travessias">Percursos (travessias)</a></li><li class="l3"><a href="#arvores-balanceadas">Árvores balanceadas</a></li><li class="l3"><a href="#heap-monte">Heap (monte)</a></li><li class="l3"><a href="#trie-arvore-de-prefixos">Trie (árvore de prefixos)</a></li><li class="l2"><a href="#4-7-grafos">4.7 Grafos</a></li><li class="l3"><a href="#representacoes">Representações</a></li><li class="l3"><a href="#percursos-em-grafos">Percursos em grafos</a></li><li class="l3"><a href="#caminho-minimo-e-outros">Caminho mínimo e outros</a></li><li class="l2"><a href="#4-8-conjuntos-e-colecoes-em-java">4.8 Conjuntos e coleções em Java</a></li><li class="l2"><a href="#4-9-escolha-rapida">4.9 Escolha rápida</a></li><li class="l2"><a href="#4-10-como-isso-cai-em-prova">4.10 Como isso cai em prova</a></li><li class="l2"><a href="#5-1-busca">5.1 Busca</a></li><li class="l3"><a href="#busca-linear-sequencial">Busca linear (sequencial)</a></li><li class="l3"><a href="#busca-binaria">Busca binária</a></li><li class="l2"><a href="#5-2-ordenacao">5.2 Ordenação</a></li><li class="l3"><a href="#passo-a-passo-insertion-sort">Passo a passo: Insertion sort</a></li><li class="l3"><a href="#passo-a-passo-merge-sort">Passo a passo: Merge sort</a></li><li class="l2"><a href="#5-3-recursao">5.3 Recursão</a></li><li class="l2"><a href="#5-4-paradigmas-de-projeto-de-algoritmos">5.4 Paradigmas de projeto de algoritmos</a></li><li class="l3"><a href="#forca-bruta">Força bruta</a></li><li class="l3"><a href="#divisao-e-conquista">Divisão e conquista</a></li><li class="l3"><a href="#programacao-dinamica-pd">Programação dinâmica (PD)</a></li><li class="l3"><a href="#algoritmos-gulosos-greedy">Algoritmos gulosos (greedy)</a></li><li class="l3"><a href="#backtracking-retrocesso">Backtracking (retrocesso)</a></li><li class="l3"><a href="#branch-and-bound-heuristicas-e-metaheuristicas">Branch and bound, heurísticas e metaheurísticas</a></li><li class="l2"><a href="#5-5-classes-de-complexidade-p-e-np">5.5 Classes de complexidade (P e NP)</a></li><li class="l2"><a href="#5-6-outros-algoritmos-classicos">5.6 Outros algoritmos clássicos</a></li><li class="l2"><a href="#5-7-como-analisar-um-trecho-de-codigo-passo-a-passo">5.7 Como analisar um trecho de código (passo a passo)</a></li><li class="l2"><a href="#5-8-como-isso-cai-em-prova">5.8 Como isso cai em prova</a></li><li class="l2"><a href="#6-1-paradigmas">6.1 Paradigmas</a></li><li class="l2"><a href="#6-2-programacao-funcional-em-poucas-linhas">6.2 Programação funcional em poucas linhas</a></li><li class="l2"><a href="#6-3-tipagem">6.3 Tipagem</a></li><li class="l2"><a href="#6-4-compilacao-x-interpretacao">6.4 Compilação x interpretação</a></li><li class="l2"><a href="#6-5-memoria-pilha-e-heap">6.5 Memória: pilha e heap</a></li><li class="l2"><a href="#6-6-concorrencia-visao-geral">6.6 Concorrência (visão geral)</a></li><li class="l2"><a href="#6-7-como-isso-cai-em-prova">6.7 Como isso cai em prova</a></li></ol></details><article id="art"><h1 id="1-programacao-orientada-a-objetos-poo">1. Programação orientada a objetos (POO)</h1>
+<h2 id="1-1-a-ideia-central">1.1 A ideia central</h2>
+<p>Em vez de pensar em &quot;funções que mexem em dados soltos&quot; (programação procedural), a POO organiza o programa em <strong>objetos</strong>: pequenas unidades que juntam <strong>dados</strong> (atributos) e <strong>comportamentos</strong> (métodos) que operam sobre esses dados.</p>
+<p>Exemplo do mundo real: uma <strong>conta bancária</strong> tem <code>saldo</code> e <code>titular</code> (dados) e sabe <code>depositar()</code> e <code>sacar()</code> (comportamento). Ninguém de fora mexe no saldo diretamente, pede para a conta fazer a operação.</p>
+<h2 id="1-2-classe-e-objeto">1.2 Classe e objeto</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Explicação</th>
+<th>Analogia</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Classe</strong></td>
+<td>Molde/modelo que define atributos e métodos</td>
+<td>A planta de uma casa</td>
+</tr>
+<tr>
+<td><strong>Objeto (instância)</strong></td>
+<td>Algo concreto criado a partir da classe</td>
+<td>Uma casa construída pela planta</td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-java">public class ContaBancaria {                // CLASSE
+    private String titular;                 // atributos
+    private double saldo;
+
+    public ContaBancaria(String titular) {  // construtor
+        this.titular = titular;
+        this.saldo = 0;
+    }
+
+    public void depositar(double valor) {   // método
+        if (valor &lt;= 0) throw new IllegalArgumentException(&quot;Valor inválido&quot;);
+        saldo += valor;
+    }
+
+    public double getSaldo() { return saldo; }
+}
+
+ContaBancaria c1 = new ContaBancaria(&quot;Ana&quot;);   // OBJETO (instância)
+ContaBancaria c2 = new ContaBancaria(&quot;Bruno&quot;); // outro objeto, outro estado
+c1.depositar(100);
+</code></pre>
+<p><code>c1</code> e <code>c2</code> vêm da mesma classe, mas têm <strong>estados independentes</strong> (o saldo de um não afeta o do outro).</p>
+<ul>
+<li><strong>Construtor</strong>: método especial, sem tipo de retorno, mesmo nome da classe, usado para <strong>inicializar</strong> o objeto. Se você não escrever nenhum, o Java cria um <strong>construtor padrão</strong> (sem parâmetros). Se escrever algum, o padrão <strong>deixa de existir</strong>.</li>
+<li><code>this</code>: referência ao <strong>próprio objeto</strong>.</li>
+<li><strong>Estado</strong> = valores dos atributos em dado momento. <strong>Identidade</strong> = é um objeto distinto dos outros. <strong>Comportamento</strong> = o que ele faz.</li>
+</ul>
+<h2 id="1-3-os-quatro-pilares">1.3 Os quatro pilares</h2>
+<h3 id="1-encapsulamento">1) Encapsulamento</h3>
+<p><strong>Esconder os detalhes internos</strong> e expor só uma <strong>interface controlada</strong>. Atributos ficam <code>private</code> e o acesso se dá por métodos, que podem <strong>validar</strong>.</p>
+<pre><code class="language-java">// Sem encapsulamento (ruim): qualquer um faz isto
+conta.saldo = -5000;
+
+// Com encapsulamento: a regra fica protegida
+conta.sacar(5000);   // o método verifica se há saldo suficiente
+</code></pre>
+<p>Benefícios: protege a <strong>integridade</strong> dos dados, permite mudar a implementação interna sem quebrar quem usa, reduz acoplamento.</p>
+<p><strong>Modificadores de acesso (Java)</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Modificador</th>
+<th>Mesma classe</th>
+<th>Mesmo pacote</th>
+<th>Subclasse (outro pacote)</th>
+<th>Qualquer lugar</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>private</code></td>
+<td>Sim</td>
+<td>Não</td>
+<td>Não</td>
+<td>Não</td>
+</tr>
+<tr>
+<td>(padrão, sem nada)</td>
+<td>Sim</td>
+<td>Sim</td>
+<td>Não</td>
+<td>Não</td>
+</tr>
+<tr>
+<td><code>protected</code></td>
+<td>Sim</td>
+<td>Sim</td>
+<td><strong>Sim</strong></td>
+<td>Não</td>
+</tr>
+<tr>
+<td><code>public</code></td>
+<td>Sim</td>
+<td>Sim</td>
+<td>Sim</td>
+<td><strong>Sim</strong></td>
+</tr>
+</tbody></table></div>
+<p>Pegadinha: encapsular <strong>não</strong> é só criar getters e setters para tudo. Isso expõe o estado do mesmo jeito. Encapsular é <strong>proteger as regras</strong>.</p>
+<h3 id="2-heranca">2) Herança</h3>
+<p>Uma classe (<strong>subclasse/filha</strong>) <strong>reaproveita e estende</strong> outra (<strong>superclasse/mãe</strong>). Relação &quot;<strong>é um</strong>&quot; (<em>is-a</em>).</p>
+<pre><code class="language-java">public class Funcionario {
+    protected String nome;
+    protected double salarioBase;
+
+    public double calcularSalario() { return salarioBase; }
+}
+
+public class Gerente extends Funcionario {
+    private double bonus;
+
+    @Override
+    public double calcularSalario() {
+        return super.calcularSalario() + bonus;   // reaproveita o da mãe
+    }
+}
+</code></pre>
+<ul>
+<li><code>extends</code> (classe), <code>implements</code> (interface).</li>
+<li><code>super</code>: acessa a superclasse (construtor ou método).</li>
+<li>Java tem <strong>herança simples de classes</strong> (uma só mãe), mas uma classe pode <strong>implementar várias interfaces</strong>.</li>
+<li>Toda classe herda de <code>Object</code> (métodos <code>toString</code>, <code>equals</code>, <code>hashCode</code>).</li>
+<li><code>final</code> em classe impede herança. <code>final</code> em método impede sobrescrita.</li>
+</ul>
+<p>Cuidado: &quot;<strong>é um</strong>&quot; x &quot;<strong>tem um</strong>&quot;. Gerente <strong>é um</strong> Funcionário (herança). Carro <strong>tem um</strong> Motor (composição). Se não for um &quot;é um&quot; genuíno, <strong>prefira composição à herança</strong>.</p>
+<h3 id="3-polimorfismo">3) Polimorfismo</h3>
+<p>&quot;Muitas formas&quot;: <strong>o mesmo comando</strong> produz <strong>comportamentos diferentes</strong> conforme o objeto.</p>
+<p><strong>Polimorfismo de sobrescrita (dinâmico, em tempo de execução)</strong>: a subclasse redefine um método da mãe. O método executado depende do <strong>tipo real do objeto</strong>, não do tipo da variável.</p>
+<pre><code class="language-java">Funcionario f1 = new Funcionario();
+Funcionario f2 = new Gerente();       // variável do tipo mãe, objeto filho
+
+f1.calcularSalario();   // versão de Funcionario
+f2.calcularSalario();   // versão de Gerente (resolvida em tempo de execução)
+</code></pre>
+<p>Esse mecanismo é a <strong>ligação dinâmica (dynamic binding / late binding)</strong>.</p>
+<p><strong>Polimorfismo de sobrecarga (estático, em tempo de compilação)</strong>: mesmo nome, <strong>parâmetros diferentes</strong> na mesma classe.</p>
+<pre><code class="language-java">double somar(int a, int b)       { return a + b; }
+double somar(double a, double b) { return a + b; }
+double somar(int a, int b, int c){ return a + b + c; }
+</code></pre>
+<p><strong>Sobrescrita x sobrecarga</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Sobrescrita (<em>override</em>)</th>
+<th>Sobrecarga (<em>overload</em>)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Onde</td>
+<td>Entre <strong>mãe e filha</strong></td>
+<td>Na <strong>mesma classe</strong></td>
+</tr>
+<tr>
+<td>Assinatura</td>
+<td><strong>Igual</strong></td>
+<td><strong>Diferente</strong> (lista de parâmetros)</td>
+</tr>
+<tr>
+<td>Resolução</td>
+<td>Execução</td>
+<td>Compilação</td>
+</tr>
+<tr>
+<td>Anotação</td>
+<td><code>@Override</code></td>
+<td>Nenhuma</td>
+</tr>
+</tbody></table></div>
+<p>Só o <strong>tipo de retorno</strong> diferente <strong>não</strong> caracteriza sobrecarga.</p>
+<p>Outros: <strong>polimorfismo paramétrico</strong> (generics: <code>List&lt;T&gt;</code>) e <strong>por coerção</strong> (conversão automática, <code>int</code> para <code>double</code>).</p>
+<h3 id="4-abstracao">4) Abstração</h3>
+<p><strong>Focar no essencial</strong>, ignorando os detalhes. Define <strong>o que</strong> algo faz, sem dizer <strong>como</strong>.</p>
+<pre><code class="language-java">public abstract class Forma {
+    public abstract double area();           // sem corpo: cada filha implementa
+    public void descrever() {                // método concreto
+        System.out.println(&quot;Área: &quot; + area());
+    }
+}
+
+public class Circulo extends Forma {
+    private double raio;
+    public Circulo(double raio) { this.raio = raio; }
+    @Override public double area() { return Math.PI * raio * raio; }
+}
+</code></pre>
+<h2 id="1-4-classe-abstrata-x-interface">1.4 Classe abstrata x interface</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Classe abstrata</th>
+<th>Interface</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Instanciar</td>
+<td><strong>Não</strong></td>
+<td><strong>Não</strong></td>
+</tr>
+<tr>
+<td>Métodos</td>
+<td>Abstratos <strong>e concretos</strong></td>
+<td>Em geral abstratos (e <code>default</code>/<code>static</code> desde o Java 8)</td>
+</tr>
+<tr>
+<td>Atributos</td>
+<td>Qualquer tipo</td>
+<td>Só <strong>constantes</strong> (<code>public static final</code>)</td>
+</tr>
+<tr>
+<td>Construtor</td>
+<td>Pode ter</td>
+<td><strong>Não</strong></td>
+</tr>
+<tr>
+<td>Herança</td>
+<td>Uma só (<code>extends</code>)</td>
+<td><strong>Várias</strong> (<code>implements</code>)</td>
+</tr>
+<tr>
+<td>Quando usar</td>
+<td>Código <strong>comum</strong> entre classes parecidas (relação &quot;é um&quot;)</td>
+<td>Definir um <strong>contrato/capacidade</strong> (<code>Comparable</code>, <code>Serializable</code>)</td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-java">public interface Pagavel {
+    void pagar(double valor);
+    default String descricao() { return &quot;Pagável&quot;; }   // método com implementação
+}
+</code></pre>
+<p>Regra de bolso: interface diz <strong>o que sabe fazer</strong> (capacidade). Classe abstrata diz <strong>o que é</strong> (base comum).</p>
+<h2 id="1-5-associacao-agregacao-e-composicao">1.5 Associação, agregação e composição</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Relação</th>
+<th>Ciclo de vida</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Associação</strong></td>
+<td>Independentes</td>
+<td>Médico e Paciente</td>
+</tr>
+<tr>
+<td><strong>Agregação</strong> (todo-parte <strong>fraca</strong>)</td>
+<td>A parte <strong>existe sem</strong> o todo</td>
+<td>Time e Jogador</td>
+</tr>
+<tr>
+<td><strong>Composição</strong> (todo-parte <strong>forte</strong>)</td>
+<td>A parte <strong>morre com</strong> o todo</td>
+<td>Pedido e ItemPedido</td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-java">public class Pedido {
+    private final List&lt;ItemPedido&gt; itens = new ArrayList&lt;&gt;();   // composição: criado e controlado pelo Pedido
+}
+</code></pre>
+<h2 id="1-6-acoplamento-e-coesao">1.6 Acoplamento e coesão</h2>
+<ul>
+<li><strong>Coesão</strong>: o quanto as responsabilidades de uma classe são <strong>relacionadas</strong>. Quer-se <strong>alta</strong>.</li>
+<li><strong>Acoplamento</strong>: o quanto uma classe <strong>depende</strong> de outras. Quer-se <strong>baixo</strong>.</li>
+</ul>
+<p>Lei de Demeter (&quot;<strong>não fale com estranhos</strong>&quot;): um método só deve chamar métodos do próprio objeto, de seus atributos, de seus parâmetros e dos objetos que ele cria. Evite <code>a.getB().getC().faz()</code>.</p>
+<h2 id="1-7-outros-conceitos-que-caem">1.7 Outros conceitos que caem</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Explicação</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Membro estático</strong> (<code>static</code>)</td>
+<td>Pertence à <strong>classe</strong>, não ao objeto. Compartilhado por todas as instâncias</td>
+</tr>
+<tr>
+<td><strong>Classe interna / aninhada</strong></td>
+<td>Classe declarada dentro de outra</td>
+</tr>
+<tr>
+<td><strong>Classe anônima</strong></td>
+<td>Classe sem nome, criada na hora (muito usada antes das lambdas)</td>
+</tr>
+<tr>
+<td><strong>Enum</strong></td>
+<td>Conjunto fixo de constantes, pode ter atributos e métodos</td>
+</tr>
+<tr>
+<td><strong>Record (Java 16+)</strong></td>
+<td>Classe <strong>imutável de dados</strong>, gera construtor, getters, <code>equals</code>, <code>hashCode</code>, <code>toString</code></td>
+</tr>
+<tr>
+<td><strong>Imutabilidade</strong></td>
+<td>Objeto que não muda depois de criado (<code>String</code>). Seguro com <em>threads</em></td>
+</tr>
+<tr>
+<td><strong>Garbage Collector</strong></td>
+<td>Libera a memória de objetos <strong>sem referências</strong></td>
+</tr>
+<tr>
+<td><strong>Sobrescrever <code>equals</code> e <code>hashCode</code> juntos</strong></td>
+<td>Se dois objetos são <code>equals</code>, devem ter o <strong>mesmo</strong> <code>hashCode</code></td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-java">public record Ponto(int x, int y) { }
+Ponto p = new Ponto(1, 2);
+p.x();            // acessor
+// equals, hashCode, toString já existem
+</code></pre>
+<p><strong>Passagem de parâmetros em Java</strong>: sempre <strong>por valor</strong>. Para objetos, passa-se <strong>uma cópia da referência</strong>, então dá para alterar o objeto, mas não trocar a referência do chamador.</p>
+<p><strong><code>==</code> x <code>equals</code></strong>: <code>==</code> compara <strong>referências</strong> (mesmo objeto?). <code>equals</code> compara <strong>conteúdo</strong> (se bem implementado). Em <code>String</code>, use <code>equals</code>.</p>
+<h2 id="1-8-tratamento-de-excecoes-java">1.8 Tratamento de exceções (Java)</h2>
+<pre><code>Throwable
+ ├── Error                (falhas graves da JVM: OutOfMemoryError, não se trata)
+ └── Exception
+      ├── Checked         (verificadas: o compilador EXIGE tratar: IOException, SQLException)
+      └── RuntimeException (não verificadas: NullPointerException, IllegalArgumentException)
+</code></pre>
+<pre><code class="language-java">try {
+    lerArquivo();
+} catch (FileNotFoundException e) {   // do mais específico para o mais geral
+    log.error(&quot;Arquivo não achado&quot;, e);
+} finally {
+    fechar();                         // executa sempre (com ou sem exceção)
+}
+
+// try-with-resources: fecha recursos AutoCloseable sozinho
+try (BufferedReader br = new BufferedReader(new FileReader(&quot;a.txt&quot;))) {
+    return br.readLine();
+}
+</code></pre>
+<ul>
+<li><code>throw</code> <strong>lança</strong> a exceção. <code>throws</code> <strong>declara</strong> na assinatura que o método pode lançar.</li>
+<li><strong>Checked</strong> devem ser tratadas ou declaradas. <strong>Unchecked</strong> (<code>RuntimeException</code>) não.</li>
+<li>O <code>catch</code> mais específico vem <strong>antes</strong> do mais geral, senão não compila.</li>
+</ul>
+<h2 id="1-9-conceitos-que-costumam-ser-pegadinha">1.9 Conceitos que costumam ser pegadinha</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Pegadinha</th>
+<th>Resposta</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Herança múltipla de classes em Java?</td>
+<td><strong>Não</strong>. Só de interfaces</td>
+</tr>
+<tr>
+<td>Dá para instanciar classe abstrata?</td>
+<td><strong>Não</strong> (mas pode ter construtor, chamado pela subclasse)</td>
+</tr>
+<tr>
+<td>Método <code>private</code> pode ser sobrescrito?</td>
+<td><strong>Não</strong> (não é visível na filha)</td>
+</tr>
+<tr>
+<td>Método <code>static</code> pode ser sobrescrito?</td>
+<td><strong>Não</strong>, apenas &quot;escondido&quot; (<em>hiding</em>)</td>
+</tr>
+<tr>
+<td>Construtor é herdado?</td>
+<td><strong>Não</strong></td>
+</tr>
+<tr>
+<td>Sobrecarga é polimorfismo?</td>
+<td>Sim, o <strong>estático</strong></td>
+</tr>
+<tr>
+<td>Quem decide qual método chamar na sobrescrita?</td>
+<td>O <strong>tipo real do objeto</strong>, em tempo de execução</td>
+</tr>
+</tbody></table></div>
+<h2 id="1-10-como-isso-cai-em-prova">1.10 Como isso cai em prova</h2>
+<ul>
+<li>Quatro pilares: encapsulamento, herança, polimorfismo, abstração.</li>
+<li>Sobrescrita (mãe e filha, mesma assinatura, execução) x sobrecarga (mesma classe, assinaturas diferentes, compilação).</li>
+<li>Classe abstrata não se instancia. Interface permite &quot;herança múltipla&quot; de tipo.</li>
+<li>Composição: parte morre com o todo.</li>
+<li>Alta coesão e baixo acoplamento.</li>
+</ul>
+<hr>
+<h1 id="2-principios-solid-e-design-limpo">2. Princípios SOLID e design limpo</h1>
+<h2 id="2-1-por-que-existem">2.1 Por que existem</h2>
+<p>Um código de qualidade deve ser fácil de <strong>entender, mudar e testar</strong>. SOLID são cinco princípios (Robert C. Martin, &quot;Uncle Bob&quot;) para projetar classes que evitam &quot;código espaguete&quot;.</p>
+<h2 id="2-2-s-single-responsibility-principle-responsabilidade-unica">2.2 S: Single Responsibility Principle (Responsabilidade Única)</h2>
+<blockquote>
+<p>Uma classe deve ter <strong>um, e apenas um, motivo para mudar</strong>.</p>
+</blockquote>
+<p><strong>Violação</strong>:</p>
+<pre><code class="language-java">class Relatorio {
+    String gerarConteudo() { ... }      // regra de negócio
+    void salvarNoBanco() { ... }        // persistência
+    void enviarPorEmail() { ... }       // comunicação
+}
+</code></pre>
+<p>Se mudar a regra, o banco <strong>ou</strong> o e-mail, a mesma classe muda. Três motivos.</p>
+<p><strong>Correção</strong>: separar em <code>GeradorRelatorio</code>, <code>RepositorioRelatorio</code>, <code>EnviadorEmail</code>.</p>
+<h2 id="2-3-o-open-closed-principle-aberto-fechado">2.3 O: Open/Closed Principle (Aberto/Fechado)</h2>
+<blockquote>
+<p>Entidades devem ser <strong>abertas para extensão</strong> e <strong>fechadas para modificação</strong>.</p>
+</blockquote>
+<p><strong>Violação</strong>: toda forma nova obriga a <strong>editar</strong> o método.</p>
+<pre><code class="language-java">double area(Object forma) {
+    if (forma instanceof Circulo c) return Math.PI * c.raio * c.raio;
+    if (forma instanceof Retangulo r) return r.largura * r.altura;
+    // e se surgir Triangulo? tenho que MEXER aqui
+    return 0;
+}
+</code></pre>
+<p><strong>Correção</strong>: polimorfismo. Cada forma implementa <code>area()</code>, e novas formas <strong>estendem</strong> sem alterar o código existente.</p>
+<pre><code class="language-java">interface Forma { double area(); }
+class Triangulo implements Forma { public double area() { ... } }   // novo, sem mexer em nada
+</code></pre>
+<h2 id="2-4-l-liskov-substitution-principle-substituicao-de-liskov">2.4 L: Liskov Substitution Principle (Substituição de Liskov)</h2>
+<blockquote>
+<p>Objetos de uma <strong>subclasse</strong> devem poder <strong>substituir</strong> os da superclasse <strong>sem quebrar</strong> o programa.</p>
+</blockquote>
+<p>Exemplo clássico de violação: <code>Quadrado extends Retangulo</code>. Se <code>setLargura(5)</code> do quadrado também muda a altura, quem usa um <code>Retangulo</code> e espera que largura e altura sejam independentes <strong>tem uma surpresa</strong>. Matematicamente um quadrado &quot;é um&quot; retângulo, mas <strong>comportamentalmente</strong> não é substituível.</p>
+<p>Sinais de violação: a subclasse <strong>lança exceção</strong> em um método herdado, <strong>enfraquece pré-condições</strong> de maneira indevida, ou <strong>ignora</strong> o contrato da mãe.</p>
+<p>Regra: pré-condição não pode ser <strong>mais forte</strong> na filha, e pós-condição não pode ser <strong>mais fraca</strong>.</p>
+<h2 id="2-5-i-interface-segregation-principle-segregacao-de-interfaces">2.5 I: Interface Segregation Principle (Segregação de Interfaces)</h2>
+<blockquote>
+<p>Nenhuma classe deve ser forçada a depender de métodos que <strong>não usa</strong>.</p>
+</blockquote>
+<p><strong>Violação</strong>:</p>
+<pre><code class="language-java">interface Trabalhador { void trabalhar(); void comer(); }
+class Robo implements Trabalhador {
+    public void trabalhar() { ... }
+    public void comer() { throw new UnsupportedOperationException(); }   // forçado
+}
+</code></pre>
+<p><strong>Correção</strong>: interfaces pequenas e específicas (<code>Trabalhavel</code>, <code>Alimentavel</code>).</p>
+<h2 id="2-6-d-dependency-inversion-principle-inversao-de-dependencia">2.6 D: Dependency Inversion Principle (Inversão de Dependência)</h2>
+<blockquote>
+<p>Módulos de <strong>alto nível</strong> não devem depender dos de <strong>baixo nível</strong>. <strong>Ambos</strong> devem depender de <strong>abstrações</strong>.</p>
+</blockquote>
+<p><strong>Violação</strong>:</p>
+<pre><code class="language-java">class Pedido {
+    private MySQLRepositorio repo = new MySQLRepositorio();   // amarrado a uma implementação concreta
+}
+</code></pre>
+<p><strong>Correção</strong>:</p>
+<pre><code class="language-java">interface RepositorioPedido { void salvar(Pedido p); }
+
+class Pedido {
+    private final RepositorioPedido repo;
+    Pedido(RepositorioPedido repo) { this.repo = repo; }   // recebe a abstração
+}
+</code></pre>
+<p>Agora dá para trocar MySQL por PostgreSQL ou por um <em>mock</em> nos testes.</p>
+<p><strong>Atenção às três coisas parecidas</strong> (cai muito):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>O que é</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>DIP</strong> (Dependency Inversion <strong>Principle</strong>)</td>
+<td>O <strong>princípio</strong>: depender de abstrações</td>
+</tr>
+<tr>
+<td><strong>DI</strong> (Dependency <strong>Injection</strong>)</td>
+<td>A <strong>técnica</strong>: receber as dependências de fora (construtor, setter)</td>
+</tr>
+<tr>
+<td><strong>IoC</strong> (Inversion of Control)</td>
+<td>O <strong>conceito geral</strong>: o framework controla o fluxo, não o seu código. Spring é um <strong>contêiner IoC</strong> que faz DI</td>
+</tr>
+</tbody></table></div>
+<h2 id="2-7-resumo-solid">2.7 Resumo SOLID</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Letra</th>
+<th>Princípio</th>
+<th>Frase</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>S</td>
+<td>Responsabilidade Única</td>
+<td>Um motivo para mudar</td>
+</tr>
+<tr>
+<td>O</td>
+<td>Aberto/Fechado</td>
+<td>Estende, não modifica</td>
+</tr>
+<tr>
+<td>L</td>
+<td>Liskov</td>
+<td>Filha substitui a mãe sem quebrar</td>
+</tr>
+<tr>
+<td>I</td>
+<td>Segregação de Interfaces</td>
+<td>Interfaces pequenas e específicas</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Inversão de Dependência</td>
+<td>Dependa de abstrações</td>
+</tr>
+</tbody></table></div>
+<h2 id="2-8-outros-principios">2.8 Outros princípios</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Princípio</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>DRY</strong> (Don&#39;t Repeat Yourself)</td>
+<td>Cada conhecimento tem <strong>uma representação única</strong></td>
+</tr>
+<tr>
+<td><strong>KISS</strong> (Keep It Simple, Stupid)</td>
+<td>Prefira o simples</td>
+</tr>
+<tr>
+<td><strong>YAGNI</strong> (You Aren&#39;t Gonna Need It)</td>
+<td>Não implemente o que <strong>ainda não precisa</strong></td>
+</tr>
+<tr>
+<td><strong>Composição sobre herança</strong></td>
+<td>Prefira montar com objetos a herdar</td>
+</tr>
+<tr>
+<td><strong>Tell, Don&#39;t Ask</strong></td>
+<td>Mande o objeto fazer, não pergunte o estado para decidir fora</td>
+</tr>
+<tr>
+<td><strong>Lei de Demeter</strong></td>
+<td>Fale só com vizinhos imediatos</td>
+</tr>
+<tr>
+<td><strong>Separação de responsabilidades</strong></td>
+<td>Cada parte cuida de uma preocupação</td>
+</tr>
+<tr>
+<td><strong>Princípio do menor privilégio / menor surpresa</strong></td>
+<td>O comportamento deve ser o esperado</td>
+</tr>
+</tbody></table></div>
+<h2 id="2-9-codigo-limpo-clean-code">2.9 Código limpo (Clean Code)</h2>
+<ul>
+<li><strong>Nomes que revelam a intenção</strong> (<code>diasDesdeCriacao</code>, não <code>d</code>).</li>
+<li><strong>Funções pequenas</strong>, que fazem <strong>uma coisa</strong>.</li>
+<li>Poucos parâmetros (evite mais de 3).</li>
+<li>Evite <strong>comentários</strong> que explicam código confuso, <strong>melhore o código</strong>.</li>
+<li>Evite <strong>números mágicos</strong>: use constantes (<code>TAXA_JUROS = 0.02</code>).</li>
+<li>Trate erros com <strong>exceções</strong>, não com códigos de retorno.</li>
+<li><strong>Regra do escoteiro</strong>: deixe o código mais limpo do que encontrou.</li>
+</ul>
+<h2 id="2-10-como-isso-cai-em-prova">2.10 Como isso cai em prova</h2>
+<ul>
+<li>Dar o nome e o significado de cada letra do SOLID.</li>
+<li>Liskov: <code>Quadrado</code>/<code>Retangulo</code>, ou subclasse que lança exceção.</li>
+<li>DIP é princípio, DI é técnica, IoC é conceito.</li>
+<li>Violação de SRP: &quot;classe que faz várias coisas&quot;.</li>
+<li>Violação de OCP: cadeia de <code>if/instanceof</code> que cresce.</li>
+</ul>
+<hr>
+<h1 id="3-padroes-de-projeto-design-patterns">3. Padrões de projeto (Design Patterns)</h1>
+<h2 id="3-1-o-que-sao">3.1 O que são</h2>
+<p><strong>Soluções reutilizáveis para problemas recorrentes</strong> de projeto de software. Catalogados pelo livro do &quot;<strong>Gang of Four</strong>&quot; (GoF, 1994) com <strong>23 padrões</strong>, em três categorias.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Categoria</th>
+<th>Foco</th>
+<th>Padrões (principais)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Criacionais</strong></td>
+<td>Como <strong>criar</strong> objetos</td>
+<td>Singleton, Factory Method, Abstract Factory, Builder, Prototype</td>
+</tr>
+<tr>
+<td><strong>Estruturais</strong></td>
+<td>Como <strong>compor</strong> classes e objetos</td>
+<td>Adapter, Decorator, Facade, Proxy, Composite, Bridge, Flyweight</td>
+</tr>
+<tr>
+<td><strong>Comportamentais</strong></td>
+<td>Como objetos <strong>interagem e dividem responsabilidades</strong></td>
+<td>Strategy, Observer, Command, Template Method, State, Iterator, Chain of Responsibility, Mediator, Memento, Visitor, Interpreter</td>
+</tr>
+</tbody></table></div>
+<h2 id="3-2-criacionais">3.2 Criacionais</h2>
+<h3 id="singleton">Singleton</h3>
+<p>Garante <strong>uma única instância</strong> da classe e um <strong>ponto global de acesso</strong>.</p>
+<pre><code class="language-java">public class Configuracao {
+    private static Configuracao instancia;
+    private Configuracao() { }                       // construtor privado
+
+    public static synchronized Configuracao getInstance() {
+        if (instancia == null) instancia = new Configuracao();
+        return instancia;
+    }
+}
+</code></pre>
+<p>Usos: configuração, pool de conexões, log. Críticas: é um <strong>estado global</strong> disfarçado, dificulta testes, e exige cuidado com <em>threads</em> (por isso o <code>synchronized</code>, ou o <em>enum singleton</em>, ou a inicialização estática).</p>
+<h3 id="factory-method">Factory Method</h3>
+<p>Define <strong>uma interface para criar um objeto</strong>, mas <strong>deixa a subclasse decidir qual classe instanciar</strong>.</p>
+<pre><code class="language-java">abstract class Notificador {
+    abstract Mensagem criarMensagem();            // factory method
+    void enviar() { criarMensagem().entregar(); }
+}
+class NotificadorEmail extends Notificador {
+    Mensagem criarMensagem() { return new Email(); }
+}
+</code></pre>
+<h3 id="abstract-factory">Abstract Factory</h3>
+<p>Cria <strong>famílias de objetos relacionados</strong> sem especificar as classes concretas (por exemplo, uma &quot;fábrica de interface Windows&quot; que cria Botão e Janela do Windows, outra para Mac).</p>
+<p><strong>Diferença</strong>: Factory Method cria <strong>um</strong> produto (via herança). Abstract Factory cria <strong>famílias</strong> de produtos.</p>
+<h3 id="builder">Builder</h3>
+<p>Constrói um <strong>objeto complexo passo a passo</strong>, separando a construção da representação. Evita construtores com muitos parâmetros.</p>
+<pre><code class="language-java">Pizza p = new Pizza.Builder()
+    .tamanho(&quot;grande&quot;)
+    .borda(&quot;recheada&quot;)
+    .adicionar(&quot;queijo&quot;)
+    .adicionar(&quot;calabresa&quot;)
+    .build();
+</code></pre>
+<h3 id="prototype">Prototype</h3>
+<p>Cria novos objetos <strong>clonando</strong> um objeto existente (<code>clone()</code>).</p>
+<h2 id="3-3-estruturais">3.3 Estruturais</h2>
+<h3 id="adapter">Adapter</h3>
+<p>Converte a interface de uma classe em <strong>outra que o cliente espera</strong>. Faz <strong>incompatíveis trabalharem juntos</strong>. Analogia: o <strong>adaptador de tomada</strong>.</p>
+<pre><code class="language-java">interface PagamentoNovo { void pagar(double v); }
+class GatewayAntigo { void efetuar(int centavos) { ... } }
+
+class GatewayAdapter implements PagamentoNovo {
+    private GatewayAntigo antigo;
+    public void pagar(double v) { antigo.efetuar((int)(v * 100)); }
+}
+</code></pre>
+<h3 id="decorator">Decorator</h3>
+<p><strong>Acrescenta responsabilidades</strong> a um objeto <strong>dinamicamente</strong>, <strong>sem herança</strong>, envolvendo-o. Pode empilhar vários.</p>
+<pre><code class="language-java">Cafe c = new Leite(new Chocolate(new CafeSimples()));
+c.custo();     // soma o custo de cada camada
+</code></pre>
+<p>Exemplo real: <code>new BufferedReader(new InputStreamReader(...))</code> em Java.</p>
+<h3 id="facade-fachada">Facade (Fachada)</h3>
+<p>Oferece uma <strong>interface simples</strong> para um <strong>subsistema complexo</strong>. O cliente chama um método só, e a fachada coordena várias classes.</p>
+<h3 id="proxy">Proxy</h3>
+<p><strong>Representante/substituto</strong> de outro objeto, que controla o acesso a ele (carregamento preguiçoso, controle de acesso, cache, log). O Hibernate usa proxies para <em>lazy loading</em>.</p>
+<h3 id="composite">Composite</h3>
+<p>Trata <strong>objetos individuais e composições</strong> de forma uniforme (<strong>árvore parte-todo</strong>). Exemplo: pasta que contém arquivos e outras pastas.</p>
+<h3 id="bridge">Bridge</h3>
+<p>Separa a <strong>abstração</strong> da <strong>implementação</strong>, para que variem de forma independente.</p>
+<h3 id="flyweight">Flyweight</h3>
+<p>Compartilha objetos para <strong>economizar memória</strong> quando há muitos iguais.</p>
+<p><strong>Adapter x Decorator x Facade x Proxy</strong> (cai muito):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Padrão</th>
+<th>Intenção</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Adapter</td>
+<td><strong>Muda</strong> a interface para outra esperada</td>
+</tr>
+<tr>
+<td>Decorator</td>
+<td><strong>Acrescenta</strong> comportamento mantendo a <strong>mesma</strong> interface</td>
+</tr>
+<tr>
+<td>Facade</td>
+<td><strong>Simplifica</strong> um subsistema</td>
+</tr>
+<tr>
+<td>Proxy</td>
+<td><strong>Controla o acesso</strong>, mesma interface do objeto real</td>
+</tr>
+</tbody></table></div>
+<h2 id="3-4-comportamentais">3.4 Comportamentais</h2>
+<h3 id="strategy">Strategy</h3>
+<p>Define uma <strong>família de algoritmos</strong>, encapsula cada um e os torna <strong>intercambiáveis</strong> em tempo de execução. Elimina grandes <code>if/else</code>.</p>
+<pre><code class="language-java">interface CalculoFrete { double calcular(Pedido p); }
+class FreteSedex implements CalculoFrete { ... }
+class FretePac implements CalculoFrete { ... }
+
+class Pedido {
+    private CalculoFrete estrategia;
+    void setEstrategia(CalculoFrete e) { this.estrategia = e; }
+    double frete() { return estrategia.calcular(this); }
+}
+</code></pre>
+<p>(Esse é o mesmo padrão que o seu projeto de dossiê PDF usa para escolher o gerador.)</p>
+<h3 id="observer">Observer</h3>
+<p>Define uma dependência <strong>um para muitos</strong>: quando o objeto observado (<em>subject</em>) muda, <strong>todos os observadores são notificados</strong>. Base do modelo <strong>publish/subscribe</strong> e dos <em>listeners</em> de eventos.</p>
+<h3 id="command">Command</h3>
+<p>Encapsula um <strong>pedido como objeto</strong> (permite fila, log, <strong>desfazer/refazer</strong>). Exemplo: botão &quot;desfazer&quot; de um editor.</p>
+<h3 id="template-method">Template Method</h3>
+<p>Define o <strong>esqueleto de um algoritmo</strong> na superclasse e deixa <strong>passos</strong> para as subclasses.</p>
+<pre><code class="language-java">abstract class ProcessadorArquivo {
+    public final void processar() {      // esqueleto fixo
+        abrir(); lerDados(); transformar(); fechar();
+    }
+    abstract void lerDados();            // passos variáveis
+    abstract void transformar();
+}
+</code></pre>
+<p><strong>Strategy x Template Method</strong>: Strategy usa <strong>composição</strong> (troca o algoritmo inteiro). Template Method usa <strong>herança</strong> (varia só passos).</p>
+<h3 id="state">State</h3>
+<p>O objeto <strong>muda seu comportamento quando muda de estado</strong> (por exemplo, <code>Pedido</code> em Criado, Pago, Enviado, cada um com seu comportamento).</p>
+<h3 id="iterator">Iterator</h3>
+<p>Percorre os elementos de uma coleção <strong>sem expor</strong> sua estrutura interna (<code>Iterator</code> do Java).</p>
+<h3 id="chain-of-responsibility">Chain of Responsibility</h3>
+<p>Passa o pedido por uma <strong>cadeia de handlers</strong>, até um tratá-lo (filtros de servlet, middlewares, aprovação por alçada).</p>
+<h3 id="mediator-memento-visitor">Mediator, Memento, Visitor</h3>
+<ul>
+<li><strong>Mediator</strong>: centraliza a comunicação entre objetos (evita que se conheçam todos).</li>
+<li><strong>Memento</strong>: guarda e restaura o <strong>estado</strong> de um objeto (desfazer).</li>
+<li><strong>Visitor</strong>: define <strong>operações novas</strong> sobre uma estrutura de objetos sem alterá-los.</li>
+</ul>
+<h2 id="3-5-padroes-de-arquitetura-e-outros-visao-rapida">3.5 Padrões de arquitetura e outros (visão rápida)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Padrão</th>
+<th>Ideia</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>MVC</strong> (Model-View-Controller)</td>
+<td>Separa dados e regras (Model), apresentação (View) e controle de entrada (Controller)</td>
+</tr>
+<tr>
+<td><strong>DAO</strong> (Data Access Object)</td>
+<td>Isola o acesso a dados</td>
+</tr>
+<tr>
+<td><strong>Repository</strong></td>
+<td>Coleção de domínio que abstrai a persistência (Spring Data)</td>
+</tr>
+<tr>
+<td><strong>DTO</strong> (Data Transfer Object)</td>
+<td>Objeto simples para <strong>transferir dados</strong> entre camadas</td>
+</tr>
+<tr>
+<td><strong>Service Layer</strong></td>
+<td>Camada de regras de negócio</td>
+</tr>
+<tr>
+<td><strong>Dependency Injection</strong></td>
+<td>Receber as dependências de fora</td>
+</tr>
+<tr>
+<td><strong>Unit of Work</strong></td>
+<td>Agrupa mudanças em uma transação</td>
+</tr>
+</tbody></table></div>
+<h2 id="3-6-como-isso-cai-em-prova">3.6 Como isso cai em prova</h2>
+<ul>
+<li>GoF: 23 padrões, em Criacionais, Estruturais e Comportamentais.</li>
+<li>Singleton: uma instância. Factory: delega a criação. Builder: monta passo a passo.</li>
+<li>Adapter (adapta interface), Decorator (acrescenta), Facade (simplifica), Proxy (controla).</li>
+<li>Strategy (algoritmos intercambiáveis), Observer (um para muitos), Template Method (esqueleto), Command (pedido como objeto).</li>
+</ul>
+<hr>
+<h1 id="4-estruturas-de-dados">4. Estruturas de dados</h1>
+<h2 id="4-1-por-que-importam">4.1 Por que importam</h2>
+<p>Uma <strong>estrutura de dados</strong> é uma forma de <strong>organizar dados na memória</strong> para que certas operações sejam eficientes. Escolher a estrutura certa muda uma operação de lenta para rápida.</p>
+<h2 id="4-2-notacao-big-o-complexidade">4.2 Notação Big-O (complexidade)</h2>
+<p>Mede <strong>como o tempo (ou memória) cresce</strong> quando o tamanho da entrada <code>n</code> cresce. Ignora constantes, olha o comportamento no <strong>pior caso</strong> (se não disser outra coisa).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Notação</th>
+<th>Nome</th>
+<th>Exemplo</th>
+<th>Para n = 1.000.000</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>O(1)</strong></td>
+<td>Constante</td>
+<td>Acessar <code>v[i]</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>O(log n)</strong></td>
+<td>Logarítmica</td>
+<td>Busca binária</td>
+<td>cerca de 20</td>
+</tr>
+<tr>
+<td><strong>O(n)</strong></td>
+<td>Linear</td>
+<td>Percorrer um vetor</td>
+<td>1 milhão</td>
+</tr>
+<tr>
+<td><strong>O(n log n)</strong></td>
+<td>Linearítmica</td>
+<td>Merge sort, quick sort (médio)</td>
+<td>cerca de 20 milhões</td>
+</tr>
+<tr>
+<td><strong>O(n²)</strong></td>
+<td>Quadrática</td>
+<td>Dois laços aninhados, bubble sort</td>
+<td>1 trilhão</td>
+</tr>
+<tr>
+<td><strong>O(2ⁿ)</strong></td>
+<td>Exponencial</td>
+<td>Subconjuntos, Fibonacci recursivo ingênuo</td>
+<td>impraticável</td>
+</tr>
+<tr>
+<td><strong>O(n!)</strong></td>
+<td>Fatorial</td>
+<td>Permutações, caixeiro viajante por força bruta</td>
+<td>impraticável</td>
+</tr>
+</tbody></table></div>
+<p>Ordem de crescimento: <code>O(1) &lt; O(log n) &lt; O(n) &lt; O(n log n) &lt; O(n²) &lt; O(2ⁿ) &lt; O(n!)</code>.</p>
+<p>Regras de simplificação:</p>
+<ul>
+<li><strong>Soma</strong>: <code>O(n) + O(n²) = O(n²)</code> (domina o maior).</li>
+<li><strong>Constantes saem</strong>: <code>O(3n) = O(n)</code>.</li>
+<li><strong>Laços sequenciais</strong> somam. <strong>Laços aninhados</strong> multiplicam.</li>
+</ul>
+<pre><code class="language-java">for (int i = 0; i &lt; n; i++) { ... }                       // O(n)
+for (int i = 0; i &lt; n; i++) for (int j = 0; j &lt; n; j++){} // O(n²)
+for (int i = 1; i &lt; n; i *= 2) { ... }                    // O(log n): i dobra a cada volta
+</code></pre>
+<p><strong>Big-O</strong> é o limite <strong>superior</strong> (pior caso). <strong>Ω (Omega)</strong> é o inferior (melhor caso). <strong>Θ (Theta)</strong> é o limite justo (quando superior e inferior coincidem).</p>
+<p><strong>Complexidade de espaço</strong>: quanta memória extra o algoritmo usa. Um algoritmo <strong>in-place</strong> usa O(1) extra.</p>
+<h2 id="4-3-vetores-arrays-e-listas">4.3 Vetores (arrays) e listas</h2>
+<h3 id="array">Array</h3>
+<p>Posições <strong>contíguas</strong> na memória, tamanho fixo.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Operação</th>
+<th>Custo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Acesso por índice</td>
+<td><strong>O(1)</strong></td>
+</tr>
+<tr>
+<td>Busca (não ordenado)</td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td>Inserir/remover no meio</td>
+<td>O(n) (desloca)</td>
+</tr>
+<tr>
+<td>Inserir no fim (se há espaço)</td>
+<td>O(1)</td>
+</tr>
+</tbody></table></div>
+<h3 id="lista-encadeada-linked-list">Lista encadeada (linked list)</h3>
+<p>Cada <strong>nó</strong> guarda o <strong>dado</strong> e um <strong>ponteiro</strong> para o próximo.</p>
+<pre><code>[10|•]---&gt;[20|•]---&gt;[30|•]---&gt;null
+ cabeça
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Operação</th>
+<th>Custo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Acesso por posição</td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td>Inserir/remover <strong>no início</strong></td>
+<td><strong>O(1)</strong></td>
+</tr>
+<tr>
+<td>Inserir/remover no meio (já tendo o nó)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>Busca</td>
+<td>O(n)</td>
+</tr>
+</tbody></table></div>
+<p>Variações: <strong>duplamente encadeada</strong> (ponteiro para o anterior também), <strong>circular</strong> (último aponta para o primeiro).</p>
+<h3 id="array-x-lista-encadeada">Array x lista encadeada</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Array / ArrayList</th>
+<th>Lista encadeada</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Acesso aleatório</td>
+<td><strong>Rápido</strong> O(1)</td>
+<td>Lento O(n)</td>
+</tr>
+<tr>
+<td>Inserir no meio</td>
+<td>Lento O(n)</td>
+<td>Rápido (se tem o nó)</td>
+</tr>
+<tr>
+<td>Memória</td>
+<td>Contígua, melhor para o cache</td>
+<td>Ponteiros extras</td>
+</tr>
+<tr>
+<td>Tamanho</td>
+<td>Fixo (array) ou cresce com cópia (ArrayList)</td>
+<td>Dinâmico</td>
+</tr>
+</tbody></table></div>
+<p><code>ArrayList</code> (Java) é um array que <strong>dobra de tamanho</strong> quando enche (a inserção no fim tem custo <strong>amortizado O(1)</strong>).</p>
+<h2 id="4-4-pilha-stack-e-fila-queue">4.4 Pilha (stack) e fila (queue)</h2>
+<h3 id="pilha-lifo-o-ultimo-a-entrar-e-o-primeiro-a-sair">Pilha (LIFO: o último a entrar é o primeiro a sair)</h3>
+<pre><code>push(3), push(7), push(9)   -&gt;  topo: 9, 7, 3
+pop()                       -&gt;  retira o 9
+</code></pre>
+<p>Operações <code>push</code>, <code>pop</code>, <code>peek</code> (olhar o topo): todas <strong>O(1)</strong>.</p>
+<p>Usos: <strong>pilha de chamadas</strong> (recursão), <strong>desfazer</strong>, avaliação de expressões, <strong>verificar parênteses balanceados</strong>, navegação (voltar).</p>
+<p>Exemplo: verificar se <code>{[()]}</code> é balanceado. Para cada abertura, empilha. Para cada fechamento, desempilha e compara. No fim a pilha deve estar vazia.</p>
+<h3 id="fila-fifo-o-primeiro-a-entrar-e-o-primeiro-a-sair">Fila (FIFO: o primeiro a entrar é o primeiro a sair)</h3>
+<p>Operações <code>enqueue</code> (entra no fim), <code>dequeue</code> (sai do início), <code>peek</code>: <strong>O(1)</strong>.</p>
+<p>Usos: fila de impressão, <strong>BFS</strong>, tarefas em ordem de chegada, filas de mensagens.</p>
+<p>Variações:</p>
+<ul>
+<li><strong>Deque</strong>: insere/remove nas <strong>duas pontas</strong>.</li>
+<li><strong>Fila de prioridade</strong>: sai primeiro o de <strong>maior prioridade</strong> (implementada com <strong>heap</strong>).</li>
+<li><strong>Fila circular</strong>: reaproveita posições do vetor.</li>
+</ul>
+<h2 id="4-5-tabela-hash-hash-table-map">4.5 Tabela hash (hash table / map)</h2>
+<p>Guarda pares <strong>chave e valor</strong>. Uma <strong>função hash</strong> transforma a chave em um <strong>índice</strong> do vetor, e o acesso é, em média, <strong>O(1)</strong>.</p>
+<pre><code>chave &quot;ana&quot;  --hash--&gt; 3  -&gt; posição 3 do vetor
+chave &quot;bia&quot;  --hash--&gt; 7  -&gt; posição 7
+</code></pre>
+<h3 id="colisao">Colisão</h3>
+<p>Quando <strong>duas chaves</strong> caem no <strong>mesmo índice</strong>. Tratamento:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Estratégia</th>
+<th>Como funciona</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Encadeamento (chaining)</strong></td>
+<td>Cada posição guarda uma <strong>lista</strong> de itens</td>
+</tr>
+<tr>
+<td><strong>Endereçamento aberto</strong></td>
+<td>Procura outra posição livre: <strong>linear probing</strong>, quadrático, hash duplo</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Fator de carga</strong> = itens / tamanho da tabela. Quando passa de um limite (0,75 no <code>HashMap</code> do Java), a tabela <strong>cresce e reorganiza (rehash)</strong>.</li>
+<li>Caso médio: busca, inserção e remoção <strong>O(1)</strong>. <strong>Pior caso: O(n)</strong> (todas as chaves colidem).</li>
+<li>Uma boa função hash <strong>distribui uniformemente</strong> e é <strong>determinística</strong>.</li>
+</ul>
+<p>Java: <code>HashMap</code> (sem ordem), <code>LinkedHashMap</code> (ordem de inserção), <code>TreeMap</code> (ordenado, árvore, O(log n)). <code>HashSet</code> é um conjunto sem repetição, baseado em hash.</p>
+<h2 id="4-6-arvores">4.6 Árvores</h2>
+<p>Estrutura <strong>hierárquica</strong>: um nó <strong>raiz</strong>, e cada nó tem <strong>filhos</strong>. Sem ciclos.</p>
+<p>Terminologia:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Raiz</strong></td>
+<td>Nó do topo</td>
+</tr>
+<tr>
+<td><strong>Folha</strong></td>
+<td>Nó <strong>sem filhos</strong></td>
+</tr>
+<tr>
+<td><strong>Altura</strong></td>
+<td>Maior distância da raiz a uma folha</td>
+</tr>
+<tr>
+<td><strong>Profundidade (nível)</strong></td>
+<td>Distância de um nó até a raiz</td>
+</tr>
+<tr>
+<td><strong>Grau</strong></td>
+<td>Número de filhos de um nó</td>
+</tr>
+<tr>
+<td><strong>Subárvore</strong></td>
+<td>Um nó e seus descendentes</td>
+</tr>
+</tbody></table></div>
+<h3 id="arvore-binaria">Árvore binária</h3>
+<p>Cada nó tem <strong>no máximo 2 filhos</strong> (esquerdo e direito).</p>
+<h3 id="arvore-binaria-de-busca-bst">Árvore binária de busca (BST)</h3>
+<p>Para todo nó: valores da <strong>subárvore esquerda &lt; nó &lt; subárvore direita</strong>.</p>
+<pre><code>        50
+       /  \
+     30    70
+    /  \  /  \
+  20  40 60  80
+</code></pre>
+<p>Busca de 60: 60 &gt; 50, vai à direita; 60 &lt; 70, vai à esquerda; achou. A cada passo descarta <strong>metade</strong>.</p>
+<ul>
+<li>Busca, inserção, remoção: <strong>O(log n)</strong> se a árvore é <strong>balanceada</strong>, e <strong>O(n)</strong> no pior caso (inserção em ordem crescente cria uma &quot;lista&quot;: degenerada).</li>
+<li><strong>Percurso em ordem (in-order)</strong> de uma BST devolve os valores <strong>ordenados</strong>.</li>
+</ul>
+<h3 id="percursos-travessias">Percursos (travessias)</h3>
+<p>Para a árvore acima:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Percurso</th>
+<th>Ordem</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Pré-ordem</strong> (raiz, esq, dir)</td>
+<td>Visita a raiz <strong>antes</strong></td>
+<td>50, 30, 20, 40, 70, 60, 80</td>
+</tr>
+<tr>
+<td><strong>Em ordem</strong> (esq, raiz, dir)</td>
+<td>Raiz <strong>no meio</strong></td>
+<td>20, 30, 40, 50, 60, 70, 80</td>
+</tr>
+<tr>
+<td><strong>Pós-ordem</strong> (esq, dir, raiz)</td>
+<td>Raiz <strong>depois</strong></td>
+<td>20, 40, 30, 60, 80, 70, 50</td>
+</tr>
+<tr>
+<td><strong>Em largura (por nível)</strong></td>
+<td>Nível a nível (usa <strong>fila</strong>)</td>
+<td>50, 30, 70, 20, 40, 60, 80</td>
+</tr>
+</tbody></table></div>
+<p>Os três primeiros são <strong>DFS</strong> (profundidade, usam pilha/recursão). O último é <strong>BFS</strong> (largura).</p>
+<p>Memória: o nome diz <strong>onde está a raiz</strong> (pré = antes, em = no meio, pós = depois).</p>
+<h3 id="arvores-balanceadas">Árvores balanceadas</h3>
+<p>Mantêm a altura em O(log n), mesmo com inserções em qualquer ordem.</p>
+<ul>
+<li><strong>AVL</strong>: diferença de altura entre as subárvores de qualquer nó é <strong>no máximo 1</strong>. Rebalanceia com <strong>rotações</strong> (simples e duplas). Muito balanceada, ótima para leitura.</li>
+<li><strong>Rubro-negra (Red-Black)</strong>: nós vermelhos e pretos com regras. Balanceamento menos rígido que a AVL, menos rotações em inserções. Usada em <code>TreeMap</code> e <code>TreeSet</code> do Java.</li>
+<li><strong>B-tree / B+ tree</strong>: <strong>muitos filhos por nó</strong>, projetada para <strong>disco</strong> (índices de bancos de dados e sistemas de arquivos). Veja a seção de índices em Banco de dados.</li>
+</ul>
+<h3 id="heap-monte">Heap (monte)</h3>
+<p>Árvore <strong>binária completa</strong> com a <strong>propriedade do heap</strong>:</p>
+<ul>
+<li><strong>Max-heap</strong>: cada pai <strong>&gt;=</strong> os filhos (a raiz é o maior).</li>
+<li><strong>Min-heap</strong>: cada pai <strong>&lt;=</strong> os filhos (a raiz é o menor).</li>
+</ul>
+<pre><code>Min-heap:      2
+             /   \
+            5     3
+           / \   /
+          9   7 8
+</code></pre>
+<p>Guardado em <strong>vetor</strong>: para o índice <code>i</code>, filhos em <code>2i+1</code> e <code>2i+2</code>, pai em <code>(i-1)/2</code>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Operação</th>
+<th>Custo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ver o mínimo/máximo</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>Inserir</td>
+<td>O(log n)</td>
+</tr>
+<tr>
+<td>Remover a raiz</td>
+<td>O(log n)</td>
+</tr>
+<tr>
+<td>Construir (build heap)</td>
+<td><strong>O(n)</strong></td>
+</tr>
+</tbody></table></div>
+<p>Usos: <strong>fila de prioridade</strong>, <strong>heapsort</strong>, Dijkstra, &quot;os k maiores&quot;.</p>
+<p><strong>Heap não é uma BST</strong>: só garante a relação pai-filho, <strong>não</strong> ordena esquerda e direita.</p>
+<h3 id="trie-arvore-de-prefixos">Trie (árvore de prefixos)</h3>
+<p>Cada nó representa <strong>um caractere</strong>; o caminho da raiz forma a palavra. Busca por prefixo em O(tamanho da palavra). Usos: <strong>autocompletar</strong>, dicionários.</p>
+<h2 id="4-7-grafos">4.7 Grafos</h2>
+<p>Conjunto de <strong>vértices (nós)</strong> e <strong>arestas (ligações)</strong>. Modela redes, mapas, relações.</p>
+<p>Tipos:</p>
+<ul>
+<li><strong>Não direcionado</strong> (aresta vale nos dois sentidos) x <strong>direcionado</strong> (dígrafo, aresta com sentido).</li>
+<li><strong>Ponderado</strong> (arestas com peso: distância, custo) x não ponderado.</li>
+<li><strong>Cíclico</strong> x <strong>acíclico</strong>. <strong>DAG</strong> = grafo direcionado acíclico (dependências de tarefas, ordenação topológica).</li>
+<li><strong>Conexo</strong>, <strong>completo</strong>, <strong>bipartido</strong>.</li>
+<li>Uma <strong>árvore</strong> é um grafo <strong>conexo e acíclico</strong>.</li>
+</ul>
+<h3 id="representacoes">Representações</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Representação</th>
+<th>Espaço</th>
+<th>Quando é boa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Matriz de adjacência</strong> (<code>V x V</code>)</td>
+<td>O(V²)</td>
+<td>Grafos <strong>densos</strong>; checar &quot;existe aresta A-B?&quot; em O(1)</td>
+</tr>
+<tr>
+<td><strong>Lista de adjacência</strong></td>
+<td>O(V + E)</td>
+<td>Grafos <strong>esparsos</strong> (a maioria dos casos reais)</td>
+</tr>
+</tbody></table></div>
+<p>Exemplo: grafo com arestas A-B, A-C, B-D.</p>
+<pre><code>Lista de adjacência:      Matriz:
+A: [B, C]                    A B C D
+B: [A, D]                 A  0 1 1 0
+C: [A]                    B  1 0 0 1
+D: [B]                    C  1 0 0 0
+                          D  0 1 0 0
+</code></pre>
+<h3 id="percursos-em-grafos">Percursos em grafos</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Algoritmo</th>
+<th>Estrutura</th>
+<th>Característica</th>
+<th>Custo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>BFS</strong> (busca em largura)</td>
+<td><strong>Fila</strong></td>
+<td>Visita por <strong>níveis</strong>; acha o <strong>menor caminho em número de arestas</strong> em grafo <strong>não ponderado</strong></td>
+<td>O(V + E)</td>
+</tr>
+<tr>
+<td><strong>DFS</strong> (busca em profundidade)</td>
+<td><strong>Pilha</strong> (ou recursão)</td>
+<td>Vai até o fundo e volta (backtracking); detecta <strong>ciclos</strong>, ordenação topológica, componentes</td>
+<td>O(V + E)</td>
+</tr>
+</tbody></table></div>
+<h3 id="caminho-minimo-e-outros">Caminho mínimo e outros</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Algoritmo</th>
+<th>Para quê</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Dijkstra</strong></td>
+<td>Menor caminho de uma origem para os demais</td>
+<td>Pesos <strong>não negativos</strong>; usa fila de prioridade, O((V + E) log V)</td>
+</tr>
+<tr>
+<td><strong>Bellman-Ford</strong></td>
+<td>Idem, aceita <strong>pesos negativos</strong></td>
+<td>Detecta ciclo negativo, O(V·E)</td>
+</tr>
+<tr>
+<td><strong>Floyd-Warshall</strong></td>
+<td>Menor caminho entre <strong>todos os pares</strong></td>
+<td>O(V³)</td>
+</tr>
+<tr>
+<td><strong>A</strong>*</td>
+<td>Menor caminho com <strong>heurística</strong></td>
+<td>Muito usado em jogos e mapas</td>
+</tr>
+<tr>
+<td><strong>Kruskal / Prim</strong></td>
+<td><strong>Árvore geradora mínima (AGM/MST)</strong>: conecta todos os vértices com o menor peso total</td>
+<td>Kruskal ordena arestas; Prim cresce a partir de um vértice</td>
+</tr>
+<tr>
+<td><strong>Ordenação topológica</strong></td>
+<td>Ordenar tarefas com dependências</td>
+<td>Só em DAG</td>
+</tr>
+</tbody></table></div>
+<h2 id="4-8-conjuntos-e-colecoes-em-java">4.8 Conjuntos e coleções em Java</h2>
+<pre><code>Collection
+ ├── List  (ordenada, aceita repetidos): ArrayList, LinkedList, Vector
+ ├── Set   (sem repetidos): HashSet, LinkedHashSet, TreeSet
+ └── Queue / Deque: PriorityQueue, ArrayDeque, LinkedList
+Map (chave e valor, não é Collection): HashMap, LinkedHashMap, TreeMap
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Estrutura</th>
+<th>Característica</th>
+<th>Ordem</th>
+<th>Nulos</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ArrayList</code></td>
+<td>Vetor dinâmico, acesso O(1)</td>
+<td>Inserção</td>
+<td>Sim</td>
+</tr>
+<tr>
+<td><code>LinkedList</code></td>
+<td>Lista duplamente encadeada</td>
+<td>Inserção</td>
+<td>Sim</td>
+</tr>
+<tr>
+<td><code>HashSet</code></td>
+<td>Sem repetição, O(1) médio</td>
+<td><strong>Nenhuma</strong></td>
+<td>1 nulo</td>
+</tr>
+<tr>
+<td><code>LinkedHashSet</code></td>
+<td>Hash + ordem de inserção</td>
+<td>Inserção</td>
+<td>Sim</td>
+</tr>
+<tr>
+<td><code>TreeSet</code></td>
+<td>Árvore rubro-negra, <strong>ordenado</strong></td>
+<td>Natural/<code>Comparator</code></td>
+<td>Não</td>
+</tr>
+<tr>
+<td><code>HashMap</code></td>
+<td>Chave-valor, O(1) médio</td>
+<td>Nenhuma</td>
+<td>1 chave nula</td>
+</tr>
+<tr>
+<td><code>TreeMap</code></td>
+<td>Chave-valor <strong>ordenado</strong>, O(log n)</td>
+<td>Por chave</td>
+<td>Chave nula <strong>não</strong></td>
+</tr>
+<tr>
+<td><code>PriorityQueue</code></td>
+<td>Heap</td>
+<td>Prioridade</td>
+<td>Não</td>
+</tr>
+<tr>
+<td><code>Vector</code>, <code>Hashtable</code></td>
+<td>Antigos, <strong>sincronizados</strong></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p>Para uso com várias <em>threads</em>: <code>ConcurrentHashMap</code>, <code>CopyOnWriteArrayList</code>.</p>
+<p><code>equals</code> e <code>hashCode</code> precisam ser coerentes para objetos em <code>HashSet</code> e chaves de <code>HashMap</code>.</p>
+<h2 id="4-9-escolha-rapida">4.9 Escolha rápida</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Preciso de...</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Acesso por posição</td>
+<td>Array / ArrayList</td>
+</tr>
+<tr>
+<td>Muitas inserções/remoções no início</td>
+<td>Lista encadeada / Deque</td>
+</tr>
+<tr>
+<td>Desfazer, recursão</td>
+<td>Pilha</td>
+</tr>
+<tr>
+<td>Ordem de chegada</td>
+<td>Fila</td>
+</tr>
+<tr>
+<td>Buscar por chave rápido</td>
+<td>Hash</td>
+</tr>
+<tr>
+<td>Dados ordenados com busca</td>
+<td>Árvore balanceada (TreeMap)</td>
+</tr>
+<tr>
+<td>Sempre o menor/maior</td>
+<td>Heap (PriorityQueue)</td>
+</tr>
+<tr>
+<td>Sem repetição</td>
+<td>Set</td>
+</tr>
+<tr>
+<td>Relações/rede/rota</td>
+<td>Grafo</td>
+</tr>
+<tr>
+<td>Autocompletar</td>
+<td>Trie</td>
+</tr>
+</tbody></table></div>
+<h2 id="4-10-como-isso-cai-em-prova">4.10 Como isso cai em prova</h2>
+<ul>
+<li>Pilha LIFO, fila FIFO.</li>
+<li>Hash: O(1) médio, O(n) pior. Colisão: encadeamento ou endereçamento aberto.</li>
+<li>BST: busca O(log n) balanceada. In-order devolve ordenado.</li>
+<li>AVL: diferença de altura de no máximo 1. Heap não é BST.</li>
+<li>BFS usa fila, DFS usa pilha.</li>
+<li>Dijkstra não aceita pesos negativos.</li>
+<li>Lista de adjacência para grafos esparsos.</li>
+</ul>
+<hr>
+<h1 id="5-algoritmos">5. Algoritmos</h1>
+<h2 id="5-1-busca">5.1 Busca</h2>
+<h3 id="busca-linear-sequencial">Busca linear (sequencial)</h3>
+<p>Percorre elemento por elemento. <strong>O(n)</strong>. Funciona em dados <strong>não ordenados</strong>.</p>
+<h3 id="busca-binaria">Busca binária</h3>
+<p>Exige dados <strong>ordenados</strong>. Compara com o <strong>meio</strong> e descarta metade. <strong>O(log n)</strong>.</p>
+<pre><code class="language-java">int buscaBinaria(int[] v, int alvo) {
+    int ini = 0, fim = v.length - 1;
+    while (ini &lt;= fim) {
+        int meio = ini + (fim - ini) / 2;      // evita overflow de (ini + fim)
+        if (v[meio] == alvo) return meio;
+        if (v[meio] &lt; alvo) ini = meio + 1;    // descarta a metade esquerda
+        else fim = meio - 1;                   // descarta a metade direita
+    }
+    return -1;                                 // não achou
+}
+</code></pre>
+<p>Passo a passo: <code>v = [2, 5, 8, 12, 16, 23, 38]</code>, alvo = 23.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Passo</th>
+<th>ini</th>
+<th>fim</th>
+<th>meio</th>
+<th>v[meio]</th>
+<th>Decisão</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>0</td>
+<td>6</td>
+<td>3</td>
+<td>12</td>
+<td>12 &lt; 23, ini = 4</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4</td>
+<td>6</td>
+<td>5</td>
+<td>23</td>
+<td>achou, retorna 5</td>
+</tr>
+</tbody></table></div>
+<h2 id="5-2-ordenacao">5.2 Ordenação</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Algoritmo</th>
+<th>Melhor</th>
+<th>Médio</th>
+<th>Pior</th>
+<th>Espaço</th>
+<th>Estável?</th>
+<th>Ideia</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Bubble sort</strong></td>
+<td>O(n) (com flag)</td>
+<td>O(n²)</td>
+<td>O(n²)</td>
+<td>O(1)</td>
+<td>Sim</td>
+<td>Troca vizinhos fora de ordem, &quot;borbulha&quot; o maior</td>
+</tr>
+<tr>
+<td><strong>Selection sort</strong></td>
+<td>O(n²)</td>
+<td>O(n²)</td>
+<td>O(n²)</td>
+<td>O(1)</td>
+<td>Não</td>
+<td>Seleciona o menor e coloca na posição</td>
+</tr>
+<tr>
+<td><strong>Insertion sort</strong></td>
+<td><strong>O(n)</strong></td>
+<td>O(n²)</td>
+<td>O(n²)</td>
+<td>O(1)</td>
+<td>Sim</td>
+<td>Insere cada item na posição certa da parte já ordenada</td>
+</tr>
+<tr>
+<td><strong>Merge sort</strong></td>
+<td>O(n log n)</td>
+<td>O(n log n)</td>
+<td><strong>O(n log n)</strong></td>
+<td><strong>O(n)</strong></td>
+<td>Sim</td>
+<td>Divide ao meio, ordena e <strong>intercala</strong></td>
+</tr>
+<tr>
+<td><strong>Quick sort</strong></td>
+<td>O(n log n)</td>
+<td>O(n log n)</td>
+<td><strong>O(n²)</strong></td>
+<td>O(log n)</td>
+<td>Não</td>
+<td>Escolhe um <strong>pivô</strong>, separa menores e maiores</td>
+</tr>
+<tr>
+<td><strong>Heap sort</strong></td>
+<td>O(n log n)</td>
+<td>O(n log n)</td>
+<td>O(n log n)</td>
+<td>O(1)</td>
+<td>Não</td>
+<td>Usa um <strong>heap</strong></td>
+</tr>
+<tr>
+<td><strong>Counting sort</strong></td>
+<td>O(n + k)</td>
+<td>O(n + k)</td>
+<td>O(n + k)</td>
+<td>O(k)</td>
+<td>Sim</td>
+<td><strong>Não compara</strong>, conta ocorrências (inteiros em faixa pequena)</td>
+</tr>
+<tr>
+<td><strong>Radix sort</strong></td>
+<td>O(d·(n + k))</td>
+<td></td>
+<td></td>
+<td></td>
+<td>Sim</td>
+<td>Ordena dígito a dígito</td>
+</tr>
+</tbody></table></div>
+<p>Pontos de memória:</p>
+<ul>
+<li><strong>Estável</strong>: elementos <strong>iguais mantêm a ordem relativa</strong> original. Importa ao ordenar por vários critérios.</li>
+<li><strong>In-place</strong>: usa pouca memória extra (O(1) ou O(log n)).</li>
+<li>Qualquer ordenação <strong>por comparação</strong> tem limite inferior de <strong>O(n log n)</strong>.</li>
+<li>O pior caso do <strong>Quick sort</strong> acontece com <strong>pivô ruim</strong> (por exemplo, vetor já ordenado e pivô sendo o primeiro). Mitiga-se escolhendo o pivô <strong>aleatório</strong> ou a <strong>mediana de três</strong>.</li>
+<li><strong>Merge sort</strong> é bom para <strong>listas encadeadas</strong> e <strong>dados em disco</strong>, mas gasta O(n) de memória.</li>
+<li><code>Arrays.sort</code> para primitivos usa <strong>Dual-Pivot Quicksort</strong>. Para objetos, <code>Collections.sort</code> usa <strong>TimSort</strong> (híbrido de merge e insertion, estável).</li>
+</ul>
+<h3 id="passo-a-passo-insertion-sort">Passo a passo: Insertion sort</h3>
+<p><code>[5, 2, 4, 1]</code>:</p>
+<pre><code>[5 | 2 4 1]  pega 2, insere antes do 5  -&gt; [2 5 | 4 1]
+[2 5 | 4 1]  pega 4, insere entre 2 e 5 -&gt; [2 4 5 | 1]
+[2 4 5 | 1]  pega 1, insere no início   -&gt; [1 2 4 5]
+</code></pre>
+<h3 id="passo-a-passo-merge-sort">Passo a passo: Merge sort</h3>
+<pre><code>[38, 27, 43, 3]
+   divide:   [38, 27]   [43, 3]
+   divide:   [38] [27]  [43] [3]
+   intercala: [27, 38]  [3, 43]
+   intercala: [3, 27, 38, 43]
+</code></pre>
+<p>Recorrência: <code>T(n) = 2T(n/2) + O(n)</code>, que resulta em <strong>O(n log n)</strong>.</p>
+<h2 id="5-3-recursao">5.3 Recursão</h2>
+<p>Uma função que <strong>chama a si mesma</strong>, com:</p>
+<ol>
+<li><strong>Caso base</strong>: condição de parada.</li>
+<li><strong>Passo recursivo</strong>: reduz o problema em direção ao caso base.</li>
+</ol>
+<pre><code class="language-java">int fatorial(int n) {
+    if (n &lt;= 1) return 1;          // caso base
+    return n * fatorial(n - 1);    // passo recursivo
+}
+// fatorial(4) = 4 * 3 * 2 * 1 = 24
+</code></pre>
+<p>Sem caso base, ocorre <strong>estouro de pilha (StackOverflowError)</strong>. Cada chamada ocupa um <strong>quadro na pilha de chamadas</strong>.</p>
+<p><strong>Fibonacci ingênuo</strong>: <code>fib(n) = fib(n-1) + fib(n-2)</code>, custa <strong>O(2ⁿ)</strong> porque recalcula os mesmos valores. Com <strong>memoização</strong> ou programação dinâmica, vira <strong>O(n)</strong>.</p>
+<p><strong>Recursão de cauda (tail recursion)</strong>: a chamada recursiva é a <strong>última operação</strong>; alguns compiladores a otimizam em laço (a JVM <strong>não</strong> faz isso).</p>
+<h2 id="5-4-paradigmas-de-projeto-de-algoritmos">5.4 Paradigmas de projeto de algoritmos</h2>
+<h3 id="forca-bruta">Força bruta</h3>
+<p>Testa <strong>todas</strong> as possibilidades. Simples, mas custa caro.</p>
+<h3 id="divisao-e-conquista">Divisão e conquista</h3>
+<p>Divide em subproblemas <strong>independentes</strong>, resolve e <strong>combina</strong>. Exemplos: merge sort, quick sort, busca binária.</p>
+<h3 id="programacao-dinamica-pd">Programação dinâmica (PD)</h3>
+<p>Para problemas com <strong>subestrutura ótima</strong> e <strong>subproblemas sobrepostos</strong>. Guarda os resultados (memoização, de cima para baixo, ou tabela, de baixo para cima) para <strong>não recalcular</strong>.</p>
+<p>Exemplo: Fibonacci com tabela.</p>
+<pre><code class="language-java">long fib(int n) {
+    long[] f = new long[n + 1];
+    f[0] = 0; f[1] = 1;
+    for (int i = 2; i &lt;= n; i++) f[i] = f[i-1] + f[i-2];   // reaproveita
+    return f[n];                                          // O(n)
+}
+</code></pre>
+<p>Problemas clássicos: <strong>mochila (knapsack)</strong>, <strong>maior subsequência comum (LCS)</strong>, <strong>troco com menos moedas</strong>, caminho mínimo (Floyd-Warshall).</p>
+<p><strong>Divisão e conquista x PD</strong>: na divisão e conquista os subproblemas são <strong>independentes</strong>; na PD eles se <strong>sobrepõem</strong>, e por isso vale guardar os resultados.</p>
+<h3 id="algoritmos-gulosos-greedy">Algoritmos gulosos (greedy)</h3>
+<p>A cada passo escolhe a <strong>melhor opção local</strong>, esperando chegar ao ótimo global. <strong>Nem sempre</strong> dá o ótimo.</p>
+<p>Exemplo de quando o guloso <strong>acerta</strong>: troco de 30 centavos com moedas {25, 10, 5, 1}. Guloso: 25 + 5 = 2 moedas (ótimo).</p>
+<p>Exemplo de quando o guloso <strong>erra</strong>: troco de 6 com moedas {1, 3, 4}.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Estratégia</th>
+<th>Escolhas</th>
+<th>Moedas</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Guloso (sempre a maior moeda que cabe)</td>
+<td>4 + 1 + 1</td>
+<td><strong>3</strong></td>
+</tr>
+<tr>
+<td>Ótimo (programação dinâmica)</td>
+<td>3 + 3</td>
+<td><strong>2</strong></td>
+</tr>
+</tbody></table></div>
+<p>Lição: <strong>guloso não é sempre ótimo</strong>. Funciona (com prova de correção) em Dijkstra, Prim, Kruskal, Huffman e seleção de atividades.</p>
+<h3 id="backtracking-retrocesso">Backtracking (retrocesso)</h3>
+<p>Tenta construir a solução passo a passo e, se chega a um beco sem saída, <strong>volta atrás</strong> e tenta outra opção. Exemplos: N rainhas, Sudoku, labirinto, permutações.</p>
+<h3 id="branch-and-bound-heuristicas-e-metaheuristicas">Branch and bound, heurísticas e metaheurísticas</h3>
+<p>Para problemas muito difíceis (otimização), aceitam soluções <strong>boas, não necessariamente ótimas</strong>: algoritmos genéticos, simulated annealing, colônia de formigas.</p>
+<h2 id="5-5-classes-de-complexidade-p-e-np">5.5 Classes de complexidade (P e NP)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Classe</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>P</strong></td>
+<td>Problemas <strong>resolvíveis</strong> em tempo <strong>polinomial</strong></td>
+</tr>
+<tr>
+<td><strong>NP</strong></td>
+<td>Problemas cuja <strong>solução pode ser verificada</strong> em tempo polinomial</td>
+</tr>
+<tr>
+<td><strong>NP-completo</strong></td>
+<td>Os mais difíceis de NP: se um deles tiver solução polinomial, <strong>todos</strong> têm</td>
+</tr>
+<tr>
+<td><strong>NP-difícil</strong></td>
+<td>Pelo menos tão difíceis quanto os NP-completos (não precisam estar em NP)</td>
+</tr>
+</tbody></table></div>
+<p>Exemplos NP-completos: <strong>SAT</strong>, <strong>caixeiro viajante</strong> (versão de decisão), <strong>mochila</strong> (decisão), coloração de grafos, clique. A pergunta &quot;<strong>P = NP?</strong>&quot; está em aberto.</p>
+<h2 id="5-6-outros-algoritmos-classicos">5.6 Outros algoritmos clássicos</h2>
+<ul>
+<li><strong>Euclides</strong> (MDC): <code>mdc(a, b) = mdc(b, a % b)</code>, até <code>b = 0</code>. <strong>O(log n)</strong>.</li>
+<li><strong>Crivo de Eratóstenes</strong>: acha todos os primos até n em O(n log log n).</li>
+<li><strong>Algoritmos de hash</strong> e criptografia: no documento de Segurança.</li>
+<li><strong>Compressão</strong>: <strong>Huffman</strong> (códigos menores para símbolos mais frequentes, guloso, árvore binária), <strong>LZ77/LZ78</strong>.</li>
+<li><strong>Busca em strings</strong>: <strong>KMP</strong>, Rabin-Karp, Boyer-Moore.</li>
+</ul>
+<pre><code class="language-java">int mdc(int a, int b) {
+    return b == 0 ? a : mdc(b, a % b);
+}
+// mdc(48, 18) -&gt; mdc(18, 12) -&gt; mdc(12, 6) -&gt; mdc(6, 0) = 6
+</code></pre>
+<h2 id="5-7-como-analisar-um-trecho-de-codigo-passo-a-passo">5.7 Como analisar um trecho de código (passo a passo)</h2>
+<ol>
+<li>Identifique o <strong>tamanho da entrada</strong> <code>n</code>.</li>
+<li>Conte quantas vezes o <strong>comando mais repetido</strong> executa em função de n.</li>
+<li>Laços <strong>aninhados</strong> multiplicam. Laços <strong>em sequência</strong> somam.</li>
+<li>Se o contador <strong>dobra ou divide</strong> a cada volta, é <strong>log n</strong>.</li>
+<li>Para recursão, monte a <strong>recorrência</strong> (<code>T(n) = 2T(n/2) + n</code> é n log n; <code>T(n) = T(n-1) + 1</code> é n; <code>T(n) = 2T(n-1)</code> é 2ⁿ).</li>
+<li>Fique com o <strong>termo dominante</strong>.</li>
+</ol>
+<p>Exemplo:</p>
+<pre><code class="language-java">for (int i = 0; i &lt; n; i++) {          // n vezes
+    for (int j = i; j &lt; n; j++) {      // n-i vezes
+        // trabalho constante
+    }
+}
+// total = n + (n-1) + ... + 1 = n(n+1)/2 -&gt; O(n²)
+</code></pre>
+<h2 id="5-8-como-isso-cai-em-prova">5.8 Como isso cai em prova</h2>
+<ul>
+<li>Busca binária: precisa de <strong>ordenação</strong>, O(log n).</li>
+<li>Merge sort: O(n log n) sempre, estável, O(n) de memória. Quick sort: O(n²) no pior caso.</li>
+<li>Insertion sort: bom para dados quase ordenados (O(n) no melhor caso).</li>
+<li>Programação dinâmica: subproblemas <strong>sobrepostos</strong>.</li>
+<li>Guloso nem sempre é ótimo. Dijkstra e Huffman são gulosos.</li>
+<li>Recursão precisa de caso base.</li>
+<li>NP-completo, P x NP.</li>
+</ul>
+<hr>
+<h1 id="6-paradigmas-de-programacao-e-conceitos-gerais">6. Paradigmas de programação e conceitos gerais</h1>
+<h2 id="6-1-paradigmas">6.1 Paradigmas</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Paradigma</th>
+<th>Ideia</th>
+<th>Exemplos</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Imperativo / procedural</strong></td>
+<td>Sequência de comandos que alteram estado, organizados em procedimentos</td>
+<td>C, Pascal</td>
+</tr>
+<tr>
+<td><strong>Orientado a objetos</strong></td>
+<td>Objetos com estado e comportamento</td>
+<td>Java, C#, Python</td>
+</tr>
+<tr>
+<td><strong>Funcional</strong></td>
+<td>Funções <strong>puras</strong>, imutabilidade, funções como valores, sem efeitos colaterais</td>
+<td>Haskell, Elixir, partes de Java e JS</td>
+</tr>
+<tr>
+<td><strong>Lógico</strong></td>
+<td>Fatos e regras, o sistema infere</td>
+<td>Prolog</td>
+</tr>
+<tr>
+<td><strong>Declarativo</strong></td>
+<td>Diz <strong>o quê</strong>, não <strong>como</strong></td>
+<td>SQL, HTML</td>
+</tr>
+<tr>
+<td><strong>Orientado a eventos</strong></td>
+<td>Reage a eventos</td>
+<td>JavaScript, interfaces gráficas</td>
+</tr>
+<tr>
+<td><strong>Concorrente / paralelo</strong></td>
+<td>Várias tarefas ao mesmo tempo</td>
+<td>Go, Java com threads</td>
+</tr>
+</tbody></table></div>
+<h2 id="6-2-programacao-funcional-em-poucas-linhas">6.2 Programação funcional em poucas linhas</h2>
+<ul>
+<li><strong>Função pura</strong>: mesmo argumento, <strong>mesmo resultado</strong>, sem <strong>efeito colateral</strong> (não altera nada fora).</li>
+<li><strong>Função de ordem superior</strong>: recebe ou devolve funções (<code>map</code>, <code>filter</code>, <code>reduce</code>).</li>
+<li><strong>Imutabilidade</strong>: dados não mudam, cria-se uma cópia nova.</li>
+<li><strong>Lambda</strong>: função anônima.</li>
+</ul>
+<pre><code class="language-java">List&lt;Integer&gt; nums = List.of(1, 2, 3, 4, 5, 6);
+
+int somaDosQuadradosPares = nums.stream()
+    .filter(n -&gt; n % 2 == 0)        // 2, 4, 6
+    .map(n -&gt; n * n)                // 4, 16, 36
+    .reduce(0, Integer::sum);       // 56
+</code></pre>
+<h2 id="6-3-tipagem">6.3 Tipagem</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Explicação</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Estática</strong></td>
+<td>Tipos verificados em <strong>compilação</strong> (Java, C#)</td>
+</tr>
+<tr>
+<td><strong>Dinâmica</strong></td>
+<td>Tipos verificados em <strong>execução</strong> (Python, JavaScript)</td>
+</tr>
+<tr>
+<td><strong>Forte</strong></td>
+<td>Não faz conversões implícitas &quot;perigosas&quot;</td>
+</tr>
+<tr>
+<td><strong>Fraca</strong></td>
+<td>Converte tipos automaticamente (<code>&quot;5&quot; + 1</code> em JS vira <code>&quot;51&quot;</code>)</td>
+</tr>
+<tr>
+<td><strong>Inferência de tipos</strong></td>
+<td>Compilador deduz (<code>var x = 10;</code>)</td>
+</tr>
+</tbody></table></div>
+<h2 id="6-4-compilacao-x-interpretacao">6.4 Compilação x interpretação</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Compilada</th>
+<th>Interpretada</th>
+<th>Híbrida (Java)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Processo</td>
+<td>Código vira <strong>código de máquina</strong> antes de rodar</td>
+<td>Executado <strong>linha a linha</strong> por um interpretador</td>
+<td>Compila para <strong>bytecode</strong>, a <strong>JVM</strong> interpreta e usa <strong>JIT</strong></td>
+</tr>
+<tr>
+<td>Velocidade</td>
+<td>Rápida</td>
+<td>Mais lenta</td>
+<td>Boa</td>
+</tr>
+<tr>
+<td>Exemplos</td>
+<td>C, C++, Go</td>
+<td>Python, JS (clássico)</td>
+<td>Java, C#</td>
+</tr>
+</tbody></table></div>
+<p>Java: <code>.java</code> -&gt; <code>javac</code> -&gt; <code>.class</code> (bytecode) -&gt; <strong>JVM</strong> (interpreta e o <strong>JIT</strong> compila trechos quentes em código nativo). &quot;<strong>Escreva uma vez, rode em qualquer lugar</strong>.&quot;</p>
+<h2 id="6-5-memoria-pilha-e-heap">6.5 Memória: pilha e heap</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Pilha (stack)</th>
+<th>Heap (monte)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Guarda</td>
+<td><strong>Variáveis locais</strong> e <strong>chamadas de método</strong></td>
+<td><strong>Objetos</strong></td>
+</tr>
+<tr>
+<td>Gerência</td>
+<td>Automática (entra e sai com o método)</td>
+<td><strong>Garbage Collector</strong></td>
+</tr>
+<tr>
+<td>Tamanho</td>
+<td>Pequeno</td>
+<td>Grande</td>
+</tr>
+<tr>
+<td>Erro típico</td>
+<td><code>StackOverflowError</code> (recursão infinita)</td>
+<td><code>OutOfMemoryError</code></td>
+</tr>
+</tbody></table></div>
+<h2 id="6-6-concorrencia-visao-geral">6.6 Concorrência (visão geral)</h2>
+<ul>
+<li><strong>Processo</strong>: programa em execução, com <strong>memória própria</strong>. <strong>Thread</strong>: fluxo de execução <strong>dentro</strong> de um processo, <strong>compartilha</strong> a memória.</li>
+<li><strong>Condição de corrida (race condition)</strong>: resultado depende da ordem imprevisível de threads acessando o mesmo dado.</li>
+<li><strong>Seção crítica</strong>: trecho que acessa recurso compartilhado, deve ser executado por <strong>uma thread por vez</strong>.</li>
+<li><strong>Exclusão mútua</strong>: <code>synchronized</code>, locks, semáforos, mutex.</li>
+<li><strong>Deadlock</strong>: threads esperando umas pelas outras para sempre. Quatro condições: exclusão mútua, posse e espera, não preempção, espera circular.</li>
+<li><strong>Starvation (inanição)</strong>: uma thread nunca consegue o recurso.</li>
+<li><strong>volatile</strong>: garante <strong>visibilidade</strong> da variável entre threads (não garante atomicidade).</li>
+<li><strong>Atomicidade</strong>: operação indivisível (<code>AtomicInteger</code>).</li>
+</ul>
+<pre><code class="language-java">class Contador {
+    private int valor = 0;
+    public synchronized void incrementar() { valor++; }   // sem synchronized: race condition
+}
+</code></pre>
+<p><code>valor++</code> <strong>não</strong> é atômico: lê, soma, grava. Duas threads podem ler o mesmo valor e perder um incremento.</p>
+<h2 id="6-7-como-isso-cai-em-prova">6.7 Como isso cai em prova</h2>
+<ul>
+<li>Função pura: sem efeitos colaterais.</li>
+<li>Estática (compilação) x dinâmica (execução).</li>
+<li>Java: bytecode na JVM com JIT.</li>
+<li>Pilha: variáveis locais. Heap: objetos.</li>
+<li>Race condition e deadlock.</li>
+</ul>
+<hr>
+<h1 id="7-resumao-de-pegadinhas-de-prova">7. Resumão de pegadinhas de prova</h1>
+<ol>
+<li><strong>Sobrecarga</strong> (mesma classe, assinaturas diferentes) x <strong>sobrescrita</strong> (mãe e filha, mesma assinatura).</li>
+<li>Java: <strong>herança simples de classes</strong>, múltiplas <strong>interfaces</strong>.</li>
+<li><strong>Classe abstrata</strong> não instancia. Interface não tem construtor.</li>
+<li><strong>Composição</strong>: parte morre com o todo. <strong>Agregação</strong>: não.</li>
+<li>Encapsular <strong>não</strong> é só criar getter e setter.</li>
+<li><strong>DIP</strong> (princípio) x <strong>DI</strong> (técnica) x <strong>IoC</strong> (conceito).</li>
+<li><strong>Liskov</strong>: a filha tem de poder substituir a mãe (<code>Quadrado</code>/<code>Retangulo</code>).</li>
+<li><strong>GoF</strong>: 23 padrões, 3 categorias. Adapter x Decorator x Facade x Proxy.</li>
+<li><strong>Strategy</strong>: troca o algoritmo. <strong>Template Method</strong>: esqueleto fixo, passos variam.</li>
+<li><strong>Pilha</strong> LIFO. <strong>Fila</strong> FIFO.</li>
+<li><strong>Hash</strong>: O(1) médio, <strong>O(n)</strong> no pior caso. Colisão: encadeamento ou endereçamento aberto.</li>
+<li><strong>BST</strong> balanceada: O(log n). <strong>In-order</strong> devolve ordenado. <strong>Heap não é BST</strong>.</li>
+<li><strong>BFS</strong> usa fila e acha o menor caminho (sem pesos). <strong>DFS</strong> usa pilha. <strong>Dijkstra</strong> não aceita pesos negativos.</li>
+<li><strong>Busca binária</strong> exige vetor <strong>ordenado</strong>.</li>
+<li><strong>Merge sort</strong>: n log n sempre, estável, O(n) de memória. <strong>Quick sort</strong>: pior caso n².</li>
+<li><strong>Programação dinâmica</strong>: subproblemas <strong>sobrepostos</strong>. <strong>Guloso</strong>: ótimo local, nem sempre ótimo global.</li>
+<li>Recursão exige <strong>caso base</strong>, senão <code>StackOverflowError</code>.</li>
+<li>Big-O é o <strong>limite superior</strong>. Laços aninhados multiplicam. Divisão pela metade é log n.</li>
+<li><code>==</code> compara <strong>referência</strong>. <code>equals</code> compara <strong>conteúdo</strong>. <code>equals</code> e <code>hashCode</code> andam juntos.</li>
+<li>Java passa <strong>tudo por valor</strong> (referências por cópia).</li>
+<li><strong>Checked exception</strong>: o compilador exige tratar. <code>RuntimeException</code> não.</li>
+<li><code>finally</code> executa <strong>sempre</strong> (com ou sem exceção).</li>
+<li><strong>Race condition</strong>: acesso concorrente sem sincronização. <strong>Deadlock</strong>: espera circular.</li>
+<li><code>ArrayList</code>: acesso O(1). <code>LinkedList</code>: inserção no início O(1). <code>TreeMap</code>: ordenado, O(log n).</li>
+</ol>
+</article>
+<div class="pn"><a href="/docs/engenharia-de-software.html"><span>Anterior</span>1. Fundamentos da engenharia de software</a><a href="/docs/governanca-e-gestao-de-ti.html" style="text-align:right"><span>Próximo</span>1. Governança x gestão e conceitos de base</a></div></div>
+<script>
+(function(){var K='bib-fs',P='bib-pos:estrutura-de-dados-e-algoritmo',fs=parseInt(localStorage.getItem(K)||'18',10),r=document.documentElement;
+function set(n){fs=Math.min(26,Math.max(14,n));r.style.setProperty('--fs',fs+'px');try{localStorage.setItem(K,fs)}catch(e){}}
+set(fs);document.getElementById('am').onclick=function(){set(fs-1)};document.getElementById('ap').onclick=function(){set(fs+1)};
+try{localStorage.setItem('bib-last',JSON.stringify({u:'/docs/estrutura-de-dados-e-algoritmo.html',t:"1. Programação orientada a objetos (POO)"}));var y=parseInt(localStorage.getItem(P)||'0',10);if(y&&!location.hash)setTimeout(function(){scrollTo(0,y)},50)}catch(e){}
+var tm;addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){try{localStorage.setItem(P,Math.round(scrollY))}catch(e){}},300)});
+document.querySelectorAll('details.toc a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('details.toc').open=false})});
+// busca dentro do documento (o app instalado na tela inicial não tem Ctrl+F)
+var art=document.getElementById('art'),bar=document.getElementById('sbar'),si=document.getElementById('si'),sn=document.getElementById('sn'),hits=[],cur=-1,t2;
+function nz(c){return c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function clear(){art.querySelectorAll('mark.f').forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()});hits=[];cur=-1}
+function show(i){if(!hits.length){sn.textContent='0/0';return}if(cur>=0)hits[cur].classList.remove('cur');cur=(i+hits.length)%hits.length;hits[cur].classList.add('cur');sn.textContent=(cur+1)+'/'+hits.length;var r=hits[cur].getBoundingClientRect();scrollTo(0,scrollY+r.top-window.innerHeight/3)}
+function find(){clear();var q=si.value.trim();if(q.length<2){sn.textContent='0/0';return}var nq=nz(q),w=document.createTreeWalker(art,NodeFilter.SHOW_TEXT),nodes=[],n;while(n=w.nextNode())nodes.push(n);
+nodes.forEach(function(node){var txt=node.nodeValue,map=[],ns='';for(var i=0;i<txt.length;i++){var c=nz(txt[i]);for(var j=0;j<c.length;j++){ns+=c[j];map.push(i)}}
+var pos=[],k=-1;while((k=ns.indexOf(nq,k+1))>=0)pos.push(k);if(!pos.length)return;
+var frag=document.createDocumentFragment(),last=0;pos.forEach(function(s){var a=map[s],b=map[s+nq.length-1]+1;if(a<last)return;frag.appendChild(document.createTextNode(txt.slice(last,a)));var m=document.createElement('mark');m.className='f';m.textContent=txt.slice(a,b);frag.appendChild(m);hits.push(m);last=b});
+frag.appendChild(document.createTextNode(txt.slice(last)));node.parentNode.replaceChild(frag,node)});show(0)}
+function open(){bar.classList.add('on');si.focus();si.select()}
+function close(){bar.classList.remove('on');clear();si.value='';sn.textContent='0/0'}
+document.getElementById('sb').onclick=function(){bar.classList.contains('on')?close():open()};
+document.getElementById('sc').onclick=close;
+document.getElementById('sx').onclick=function(){show(cur+1)};document.getElementById('sp').onclick=function(){show(cur-1)};
+si.addEventListener('input',function(){clearTimeout(t2);t2=setTimeout(find,250)});
+si.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();show(e.shiftKey?cur-1:cur+1)}else if(e.key==='Escape')close()});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('/sw.js').catch(function(){});})();
+</script></body></html>

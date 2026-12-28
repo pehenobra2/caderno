@@ -1,0 +1,1704 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0b6b82"><link rel="manifest" href="/manifest.webmanifest"><title>1. Interpretação e compreensão de texto</title><style>
+:root{--bg:#f6f7f9;--surface:#fff;--ink:#1b2430;--muted:#5b6675;--line:#dfe3e9;--accent:#0b6b82;--soft:#e3f1f5;--code:#eef1f4;--fs:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#12161b;--surface:#1a2027;--ink:#e6eaf0;--muted:#9aa6b4;--line:#2b343e;--accent:#58b6cf;--soft:#173038;--code:#222a33}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;padding:8px 12px}
+.bar a.b,.bar button{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;text-decoration:none;cursor:pointer}
+.bar .sp{flex:1;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+h1.t{font-size:24px;margin:8px 0 4px}p.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+article{font-size:var(--fs);line-height:1.65;overflow-wrap:anywhere}
+article h1{font-size:1.5em;line-height:1.25;margin:1.2em 0 .5em}article h2{font-size:1.28em;margin:1.8em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}
+article h3{font-size:1.1em;margin:1.4em 0 .4em}article h4{font-size:1em;margin:1.2em 0 .3em}
+article p,article li{text-wrap:pretty}article img{max-width:100%}
+article code{font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:.1em .35em;border-radius:4px}
+article pre{background:var(--code);border-radius:8px;padding:12px 14px;overflow-x:auto;line-height:1.5}
+article pre code{background:none;padding:0;font-size:.82em;white-space:pre}
+article blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+.tw{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;font-size:.88em;min-width:100%}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--code)}
+details.toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0 6px}
+details.toc summary{cursor:pointer;font-weight:600;font-size:15px}details.toc ol{margin:8px 0 2px;padding-left:0;list-style:none;font-size:15px}
+details.toc li.l3{padding-left:16px;font-size:14px}details.toc li{padding:3px 0}
+.sbar{position:sticky;top:49px;z-index:4;display:none;gap:6px;align-items:center;background:var(--surface);border-bottom:1px solid var(--line);padding:8px 12px}
+.sbar.on{display:flex}.sbar input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.sbar button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}
+.sbar .n{font-size:13px;color:var(--muted);min-width:42px;text-align:center;white-space:nowrap}
+mark.f{background:#ffe38a;color:#000;border-radius:2px}mark.f.cur{background:#ff9f43;outline:2px solid #ff9f43}
+@media(max-width:480px){.bar .sp{font-size:0}}
+.pn{display:flex;gap:10px;justify-content:space-between;margin-top:34px;font-size:15px}.pn a{flex:1;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;text-decoration:none}
+.pn span{display:block;font-size:12px;color:var(--muted)}
+input[type=search]{width:100%;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.g{margin:22px 0 6px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.li{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:7px 0;text-decoration:none;color:var(--ink)}
+.li small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.li mark,.sn mark{background:#ffe38a;color:#000;border-radius:2px}
+.sn{font-size:14px;color:var(--muted);margin-top:4px}
+.cont{display:block;background:var(--soft);border:1px solid var(--accent);border-radius:10px;padding:11px 14px;margin:12px 0;text-decoration:none;color:var(--ink)}
+</style></head><body>
+<div class="bar"><a class="b" href="/docs/">Biblioteca</a><a class="b" href="/">Caderno</a><span class="sp">1. Interpretação e compreensão de texto</span><button id="sb" aria-label="Buscar neste documento">Buscar</button><button id="am" aria-label="Diminuir letra">A-</button><button id="ap" aria-label="Aumentar letra">A+</button></div>
+<div class="sbar" id="sbar"><input id="si" type="search" placeholder="Buscar neste documento" autocomplete="off"><span class="n" id="sn">0/0</span><button id="sp" aria-label="Anterior">&#8249;</button><button id="sx" aria-label="Próximo">&#8250;</button><button id="sc" aria-label="Fechar">&#215;</button></div>
+<div class="wrap"><details class="toc"><summary>Sumário (54)</summary><ol><li class="l2"><a href="#1-1-a-regra-de-ouro">1.1 A regra de ouro</a></li><li class="l2"><a href="#1-2-compreensao-x-interpretacao-x-extrapolacao">1.2 Compreensão x interpretação x extrapolação</a></li><li class="l2"><a href="#1-3-como-resolver-metodo">1.3 Como resolver (método)</a></li><li class="l2"><a href="#1-4-pressuposto-e-subentendido">1.4 Pressuposto e subentendido</a></li><li class="l2"><a href="#1-5-ideia-central-tema-tese-e-argumentos">1.5 Ideia central, tema, tese e argumentos</a></li><li class="l2"><a href="#1-6-tipos-de-argumento">1.6 Tipos de argumento</a></li><li class="l2"><a href="#1-7-generos-e-tipos-textuais">1.7 Gêneros e tipos textuais</a></li><li class="l2"><a href="#1-8-variacao-linguistica">1.8 Variação linguística</a></li><li class="l2"><a href="#1-9-como-isso-cai-em-prova">1.9 Como isso cai em prova</a></li><li class="l2"><a href="#2-1-diferenca">2.1 Diferença</a></li><li class="l2"><a href="#2-2-mecanismos-de-coesao">2.2 Mecanismos de coesão</a></li><li class="l3"><a href="#coesao-referencial-retomar-termos">Coesão referencial (retomar termos)</a></li><li class="l3"><a href="#coesao-sequencial-ligar-ideias">Coesão sequencial (ligar ideias)</a></li><li class="l2"><a href="#2-3-conectivos-e-relacoes-de-sentido">2.3 Conectivos e relações de sentido</a></li><li class="l3"><a href="#pegadinhas-dos-conectivos">Pegadinhas dos conectivos</a></li><li class="l2"><a href="#2-4-coerencia-o-que-a-prejudica">2.4 Coerência: o que a prejudica</a></li><li class="l2"><a href="#2-5-como-isso-cai-em-prova">2.5 Como isso cai em prova</a></li><li class="l2"><a href="#3-1-visao-geral">3.1 Visão geral</a></li><li class="l2"><a href="#3-2-substantivo">3.2 Substantivo</a></li><li class="l2"><a href="#3-3-adjetivo-e-locucao-adjetiva">3.3 Adjetivo e locução adjetiva</a></li><li class="l2"><a href="#3-4-artigo">3.4 Artigo</a></li><li class="l2"><a href="#3-5-numeral">3.5 Numeral</a></li><li class="l2"><a href="#3-6-pronomes">3.6 Pronomes</a></li><li class="l2"><a href="#3-7-adverbio">3.7 Advérbio</a></li><li class="l2"><a href="#3-8-preposicao">3.8 Preposição</a></li><li class="l2"><a href="#3-9-verbos">3.9 Verbos</a></li><li class="l2"><a href="#3-10-como-isso-cai-em-prova">3.10 Como isso cai em prova</a></li><li class="l2"><a href="#4-1-termos-da-oracao">4.1 Termos da oração</a></li><li class="l2"><a href="#4-2-periodo-composto">4.2 Período composto</a></li><li class="l2"><a href="#4-3-concordancia-verbal">4.3 Concordância verbal</a></li><li class="l2"><a href="#4-4-concordancia-nominal">4.4 Concordância nominal</a></li><li class="l2"><a href="#4-5-regencia-verbal">4.5 Regência verbal</a></li><li class="l2"><a href="#4-6-regencia-nominal">4.6 Regência nominal</a></li><li class="l2"><a href="#4-7-crase">4.7 Crase</a></li><li class="l2"><a href="#4-8-colocacao-pronominal-proclise-mesoclise-enclise">4.8 Colocação pronominal (próclise, mesóclise, ênclise)</a></li><li class="l2"><a href="#4-9-como-isso-cai-em-prova">4.9 Como isso cai em prova</a></li><li class="l2"><a href="#5-1-virgula">5.1 Vírgula</a></li><li class="l2"><a href="#5-2-ponto-e-virgula">5.2 Ponto e vírgula</a></li><li class="l2"><a href="#5-3-dois-pontos">5.3 Dois-pontos</a></li><li class="l2"><a href="#5-4-ponto-de-interrogacao-e-exclamacao-reticencias-aspas-parenteses-travessao">5.4 Ponto de interrogação e exclamação, reticências, aspas, parênteses, travessão</a></li><li class="l2"><a href="#5-5-como-isso-cai-em-prova">5.5 Como isso cai em prova</a></li><li class="l2"><a href="#6-1-acordo-ortografico-em-vigor-desde-2009-obrigatorio-desde-2016">6.1 Acordo Ortográfico (em vigor desde 2009, obrigatório desde 2016)</a></li><li class="l2"><a href="#6-2-acentuacao-grafica">6.2 Acentuação gráfica</a></li><li class="l2"><a href="#6-3-grafia-paronimos-e-homonimos-pegadinhas">6.3 Grafia: parônimos e homônimos (pegadinhas)</a></li><li class="l2"><a href="#6-4-semantica">6.4 Semântica</a></li><li class="l2"><a href="#6-5-formacao-de-palavras">6.5 Formação de palavras</a></li><li class="l2"><a href="#7-1-reescrita-o-que-pode-e-o-que-nao-pode-mudar">7.1 Reescrita: o que pode e o que não pode mudar</a></li><li class="l2"><a href="#7-2-manual-de-redacao-da-presidencia-da-republica-3-ed-2018-confira">7.2 Manual de Redação da Presidência da República (3ª ed., 2018) (confira)</a></li><li class="l2"><a href="#7-3-redacao-discursiva-prova-com-30-linhas">7.3 Redação discursiva (prova com 30 linhas)</a></li><li class="l2"><a href="#interpretacao-e-coesao">Interpretação e coesão</a></li><li class="l2"><a href="#morfologia">Morfologia</a></li><li class="l2"><a href="#sintaxe">Sintaxe</a></li><li class="l2"><a href="#pontuacao-e-ortografia">Pontuação e ortografia</a></li><li class="l2"><a href="#redacao-oficial">Redação oficial</a></li></ol></details><article id="art"><h1 id="1-interpretacao-e-compreensao-de-texto">1. Interpretação e compreensão de texto</h1>
+<h2 id="1-1-a-regra-de-ouro">1.1 A regra de ouro</h2>
+<p>Em prova, <strong>a resposta está no texto</strong>. Quem responde com <strong>opinião própria</strong> ou <strong>conhecimento externo</strong> erra. As bancas (como o Instituto ACCESS e bancas parecidas) cobram <strong>o que o texto diz, sugere ou permite concluir</strong>, e <strong>não</strong> o que você acha.</p>
+<p>Três níveis de leitura:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Nível</th>
+<th>Pergunta</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Literal</strong></td>
+<td><strong>O que o texto diz?</strong></td>
+<td>&quot;O prefeito inaugurou a escola.&quot;</td>
+</tr>
+<tr>
+<td><strong>Inferencial</strong></td>
+<td><strong>O que o texto permite concluir?</strong></td>
+<td>A escola <strong>não existia ou estava fechada antes</strong>.</td>
+</tr>
+<tr>
+<td><strong>Crítico</strong></td>
+<td><strong>O que penso sobre isso?</strong></td>
+<td>(Não cai como resposta, só como reflexão.)</td>
+</tr>
+</tbody></table></div>
+<h2 id="1-2-compreensao-x-interpretacao-x-extrapolacao">1.2 Compreensão x interpretação x extrapolação</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>O que é</th>
+<th>Está certo?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Compreensão</strong></td>
+<td>Entende o que está <strong>explícito</strong></td>
+<td>Sim</td>
+</tr>
+<tr>
+<td><strong>Interpretação</strong></td>
+<td>Conclui o que está <strong>implícito</strong> (pressupostos e subentendidos) com base no texto</td>
+<td>Sim</td>
+</tr>
+<tr>
+<td><strong>Extrapolação</strong></td>
+<td>Vai <strong>além</strong> do texto (generaliza, acrescenta, supõe causas)</td>
+<td><strong>Não</strong> (é a principal &quot;pegadinha&quot;)</td>
+</tr>
+<tr>
+<td><strong>Redução</strong></td>
+<td><strong>Diminui</strong> o texto, tratando uma parte como o todo</td>
+<td><strong>Não</strong></td>
+</tr>
+<tr>
+<td><strong>Contradição</strong></td>
+<td>Diz o <strong>oposto</strong> do texto</td>
+<td><strong>Não</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>Exemplo</strong>: texto: <em>&quot;Muitos servidores aderiram ao teletrabalho em 2023.&quot;</em></p>
+<ul>
+<li>&quot;<strong>Alguns</strong> servidores trabalharam remotamente.&quot; -&gt; <strong>Correto</strong> (decorre do texto).</li>
+<li>&quot;<strong>Todos</strong> os servidores aderiram.&quot; -&gt; <strong>Errado</strong> (extrapolação: &quot;muitos&quot; não é &quot;todos&quot;).</li>
+<li>&quot;O teletrabalho <strong>aumentou a produtividade</strong>.&quot; -&gt; <strong>Errado</strong> (extrapolação: o texto não fala de produtividade).</li>
+</ul>
+<h2 id="1-3-como-resolver-metodo">1.3 Como resolver (método)</h2>
+<ol>
+<li><strong>Leia o enunciado primeiro</strong> (para saber o que procurar: o que <strong>diz</strong>, o que <strong>infere</strong>, o que <strong>não</strong> se pode concluir).</li>
+<li>Leia o texto <strong>uma vez com atenção</strong>. Marque <strong>ideia central, conectivos e palavras de ligação</strong> (mas, porém, portanto, embora).</li>
+<li><strong>Elimine</strong> alternativas com <strong>palavras absolutas</strong> (&quot;sempre&quot;, &quot;nunca&quot;, &quot;todos&quot;, &quot;apenas&quot;, &quot;somente&quot;, &quot;exclusivamente&quot;, &quot;inevitavelmente&quot;) <strong>quando o texto não as sustenta</strong>. Atenção: às vezes o texto também é absoluto.</li>
+<li>Desconfie de alternativas que <strong>trazem informação nova</strong> (que não está no texto).</li>
+<li>Em questões de &quot;<strong>não é correto afirmar</strong>&quot;, <strong>inverta o critério</strong> (procure a <strong>errada</strong>).</li>
+<li><strong>Troque a palavra pelo sinônimo</strong> e releia para ver se o sentido se mantém.</li>
+</ol>
+<h2 id="1-4-pressuposto-e-subentendido">1.4 Pressuposto e subentendido</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Pressuposto</strong></th>
+<th><strong>Subentendido</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>O que é</td>
+<td>Informação <strong>implícita que decorre de uma palavra ou expressão</strong> do texto (marcada <strong>linguisticamente</strong>)</td>
+<td>Informação <strong>sugerida</strong>, que <strong>depende do contexto e do leitor</strong>, e que o autor pode <strong>negar</strong></td>
+</tr>
+<tr>
+<td>Exemplo</td>
+<td>&quot;<strong>Parou</strong> de fumar.&quot; -&gt; pressupõe que <strong>fumava</strong></td>
+<td>&quot;Hoje está um calor!&quot; -&gt; pode <strong>sugerir</strong> &quot;abra a janela&quot;</td>
+</tr>
+<tr>
+<td>Marcadores</td>
+<td><strong>Verbos</strong> (parar, deixar, continuar, voltar), advérbios (já, ainda), adjetivos (<strong>ex-</strong>), conjunções</td>
+<td>Ironia, contexto</td>
+</tr>
+<tr>
+<td>Responsabilidade</td>
+<td><strong>Verdadeiro</strong> se a frase é verdadeira (não há como negar)</td>
+<td>O falante <strong>pode alegar</strong> que não quis dizer isso</td>
+</tr>
+</tbody></table></div>
+<h2 id="1-5-ideia-central-tema-tese-e-argumentos">1.5 Ideia central, tema, tese e argumentos</h2>
+<ul>
+<li><strong>Tema</strong>: <strong>assunto</strong> geral (ex.: &quot;violência urbana&quot;).</li>
+<li><strong>Tese</strong>: <strong>posição</strong> do autor sobre o tema (ex.: &quot;a violência urbana só diminui com investimento em educação&quot;).</li>
+<li><strong>Argumentos</strong>: <strong>razões</strong> que <strong>sustentam a tese</strong> (dados, exemplos, autoridade, causa e consequência, comparação).</li>
+<li><strong>Ideia central</strong>: o que <strong>resume</strong> o texto. Costuma aparecer na <strong>introdução</strong> ou na <strong>conclusão</strong>.</li>
+<li><strong>Ideia secundária</strong>: detalhes, exemplos.</li>
+</ul>
+<h2 id="1-6-tipos-de-argumento">1.6 Tipos de argumento</h2>
+<p><strong>Autoridade</strong> (citação de especialista), <strong>exemplificação</strong>, <strong>dados estatísticos</strong>, <strong>causa e consequência</strong>, <strong>comparação/analogia</strong>, <strong>princípio</strong> (valores), <strong>contra-argumento</strong> (refutar o oposto).</p>
+<p><strong>Falácias</strong> (raciocínios falhos): <em><strong>ad hominem</strong></em> (ataca a pessoa, não o argumento), <strong>generalização apressada</strong>, <strong>falso dilema</strong> (só duas opções), <strong>apelo à autoridade indevido</strong>, <strong>apelo à emoção</strong>, <strong>pós hoc</strong> (confundir sucessão com causa), <strong>petição de princípio</strong> (círculo vicioso), <strong>espantalho</strong> (distorcer o argumento alheio).</p>
+<h2 id="1-7-generos-e-tipos-textuais">1.7 Gêneros e tipos textuais</h2>
+<p><strong>Tipologia</strong> (a <strong>estrutura</strong> do trecho): <strong>narração</strong> (fatos no tempo, personagens, <strong>verbos de ação no passado</strong>), <strong>descrição</strong> (características, <strong>verbos de ligação, adjetivos</strong>), <strong>dissertação</strong> (<strong>ideias, argumentos</strong>; <strong>expositiva</strong> ou <strong>argumentativa</strong>), <strong>injunção/instrução</strong> (ordens, <strong>verbos no imperativo</strong>: receitas, manuais), <strong>exposição</strong>.</p>
+<p><strong>Gêneros</strong> (a <strong>função social</strong>): notícia, reportagem, editorial, artigo de opinião, crônica, carta, e-mail, <strong>ofício</strong>, <strong>parecer</strong>, <strong>memorando</strong>, <strong>requerimento</strong>, ata, bula, receita, edital, <strong>resumo, resenha</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Gênero</th>
+<th>Traço</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Notícia</strong></td>
+<td>Fato <strong>recente</strong>, <strong>objetividade</strong>, <strong>3ª pessoa</strong>, lide (o quê, quem, quando, onde, como, por quê)</td>
+</tr>
+<tr>
+<td><strong>Reportagem</strong></td>
+<td>Aprofundamento, <strong>mais extensa</strong></td>
+</tr>
+<tr>
+<td><strong>Editorial</strong></td>
+<td><strong>Posição do veículo</strong> (jornal), sem assinatura de um autor</td>
+</tr>
+<tr>
+<td><strong>Artigo de opinião</strong></td>
+<td><strong>Opinião assinada</strong>, argumentação</td>
+</tr>
+<tr>
+<td><strong>Crônica</strong></td>
+<td>Cotidiano, <strong>tom leve</strong>, <strong>subjetiva</strong>, narrativa curta</td>
+</tr>
+<tr>
+<td><strong>Charge / cartum</strong></td>
+<td><strong>Humor crítico</strong>, imagem + texto, <strong>ironia</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>Funções da linguagem</strong> (Jakobson):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Função</th>
+<th>Foco</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Referencial (denotativa)</strong></td>
+<td><strong>Contexto/assunto</strong> (informar). <strong>3ª pessoa</strong></td>
+<td>Notícia, texto didático</td>
+</tr>
+<tr>
+<td><strong>Emotiva (expressiva)</strong></td>
+<td><strong>Emissor</strong> (sentimentos). <strong>1ª pessoa</strong></td>
+<td>Poema lírico, diário</td>
+</tr>
+<tr>
+<td><strong>Conativa (apelativa)</strong></td>
+<td><strong>Receptor</strong> (convencer). <strong>Imperativo e vocativo</strong></td>
+<td>Propaganda, discurso político</td>
+</tr>
+<tr>
+<td><strong>Fática</strong></td>
+<td><strong>Canal</strong> (manter o contato)</td>
+<td>&quot;Alô?&quot;, &quot;Entendeu?&quot;, &quot;Certo?&quot;</td>
+</tr>
+<tr>
+<td><strong>Metalinguística</strong></td>
+<td><strong>Código</strong> (a língua falando da língua)</td>
+<td>Dicionário, poema sobre poema</td>
+</tr>
+<tr>
+<td><strong>Poética</strong></td>
+<td><strong>Mensagem</strong> (a forma, o jeito de dizer)</td>
+<td>Poesia, slogan, trava-língua</td>
+</tr>
+</tbody></table></div>
+<p><strong>Denotação</strong> (sentido <strong>literal, dicionarizado</strong>) x <strong>conotação</strong> (sentido <strong>figurado</strong>, subjetivo).</p>
+<p><strong>Figuras de linguagem</strong> (frequentes):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Figura</th>
+<th>Definição</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Metáfora</strong></td>
+<td>Comparação <strong>implícita</strong> (sem &quot;como&quot;)</td>
+<td>&quot;Ele é uma <strong>fera</strong>.&quot;</td>
+</tr>
+<tr>
+<td><strong>Comparação</strong></td>
+<td>Comparação <strong>explícita</strong> (como, tal qual)</td>
+<td>&quot;Forte <strong>como</strong> um touro.&quot;</td>
+</tr>
+<tr>
+<td><strong>Metonímia</strong></td>
+<td>Troca por <strong>relação</strong> (parte pelo todo, autor pela obra, continente pelo conteúdo)</td>
+<td>&quot;Li <strong>Machado de Assis</strong>.&quot; &quot;Tomei um <strong>copo</strong>.&quot;</td>
+</tr>
+<tr>
+<td><strong>Catacrese</strong></td>
+<td>Metáfora <strong>desgastada</strong> pelo uso</td>
+<td>&quot;<strong>Pé</strong> da mesa&quot;, &quot;<strong>braço</strong> da cadeira&quot;</td>
+</tr>
+<tr>
+<td><strong>Antítese</strong></td>
+<td><strong>Ideias opostas</strong></td>
+<td>&quot;Amor e ódio.&quot;</td>
+</tr>
+<tr>
+<td><strong>Paradoxo</strong></td>
+<td><strong>Contradição aparente</strong> que faz sentido</td>
+<td>&quot;Estou <strong>sozinho na multidão</strong>.&quot;</td>
+</tr>
+<tr>
+<td><strong>Hipérbole</strong></td>
+<td><strong>Exagero</strong></td>
+<td>&quot;Morrendo de fome.&quot;</td>
+</tr>
+<tr>
+<td><strong>Eufemismo</strong></td>
+<td><strong>Suaviza</strong></td>
+<td>&quot;Ele <strong>nos deixou</strong>&quot; (morreu).</td>
+</tr>
+<tr>
+<td><strong>Ironia</strong></td>
+<td><strong>Diz o contrário</strong> do que pensa</td>
+<td>&quot;Que <strong>belo</strong> serviço!&quot; (sobre um trabalho ruim).</td>
+</tr>
+<tr>
+<td><strong>Personificação (prosopopeia)</strong></td>
+<td><strong>Atribui ações humanas</strong> a seres não humanos</td>
+<td>&quot;O vento <strong>sussurrava</strong>.&quot;</td>
+</tr>
+<tr>
+<td><strong>Pleonasmo</strong></td>
+<td><strong>Repetição</strong> de ideia (ênfase ou vício)</td>
+<td>&quot;Subir <strong>para cima</strong>.&quot;</td>
+</tr>
+<tr>
+<td><strong>Gradação</strong></td>
+<td>Sequência <strong>crescente ou decrescente</strong></td>
+<td>&quot;Chegou, viu, venceu.&quot;</td>
+</tr>
+<tr>
+<td><strong>Elipse</strong></td>
+<td><strong>Omissão</strong> de termo subentendido</td>
+<td>&quot;Ele comprou pão; eu, leite.&quot; (omitiu &quot;comprei&quot;)</td>
+</tr>
+<tr>
+<td><strong>Zeugma</strong></td>
+<td>Omissão de termo <strong>já citado</strong></td>
+<td>Idem</td>
+</tr>
+</tbody></table></div>
+<h2 id="1-8-variacao-linguistica">1.8 Variação linguística</h2>
+<ul>
+<li><strong>Norma-padrão</strong> (<strong>culta</strong>, prescrita pela gramática) x <strong>norma culta</strong> (uso real dos falantes escolarizados) x <strong>variedades</strong>.</li>
+<li>Tipos: <strong>geográfica (regional/diatópica)</strong>, <strong>social (diastrática)</strong>, <strong>de situação/registro (diafásica)</strong>: <strong>formal x informal</strong>, <strong>histórica (diacrônica)</strong>.</li>
+<li><strong>Preconceito linguístico</strong>: considerar <strong>erradas</strong> as variedades diferentes da norma-padrão. A prova costuma tratar a <strong>variação como legítima</strong>, mas <strong>exige a norma-padrão</strong> em redação oficial.</li>
+<li><strong>Gíria</strong>, <strong>jargão</strong> (linguagem <strong>técnica de um grupo profissional</strong>), <strong>regionalismo</strong>, <strong>estrangeirismo</strong>, <strong>neologismo</strong>.</li>
+</ul>
+<h2 id="1-9-como-isso-cai-em-prova">1.9 Como isso cai em prova</h2>
+<ul>
+<li><strong>Extrapolação, redução, contradição</strong>: cuidado com &quot;sempre/nunca/todos&quot;.</li>
+<li><strong>Pressuposto</strong> (marcado por palavra) x <strong>subentendido</strong>.</li>
+<li><strong>Tese e argumentos</strong>. <strong>Funções da linguagem</strong>. <strong>Figuras</strong>.</li>
+<li><strong>Substituição de palavras</strong> mantendo o sentido.</li>
+</ul>
+<hr>
+<h1 id="2-coesao-e-coerencia">2. Coesão e coerência</h1>
+<h2 id="2-1-diferenca">2.1 Diferença</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Coesão</strong></th>
+<th><strong>Coerência</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>O que é</td>
+<td><strong>Ligação entre as partes</strong> do texto <strong>pelos recursos da língua</strong> (conectivos, pronomes, repetições)</td>
+<td><strong>Sentido lógico</strong>, <strong>sem contradições</strong>, que faz o texto <strong>fazer sentido</strong></td>
+</tr>
+<tr>
+<td>Nível</td>
+<td><strong>Linguístico</strong> (a &quot;costura&quot;)</td>
+<td><strong>Semântico/lógico</strong> (a &quot;lógica&quot;)</td>
+</tr>
+<tr>
+<td>Exemplo de falha</td>
+<td>Usar <strong>&quot;mas&quot;</strong> onde deveria ser <strong>&quot;portanto&quot;</strong></td>
+<td>&quot;Choveu, <strong>por isso</strong> a rua ficou seca.&quot; (ilógico)</td>
+</tr>
+</tbody></table></div>
+<p>Um texto pode ter <strong>coesão e ser incoerente</strong> (bem costurado, mas sem sentido), ou ser <strong>coerente com pouca coesão</strong>.</p>
+<h2 id="2-2-mecanismos-de-coesao">2.2 Mecanismos de coesão</h2>
+<h3 id="coesao-referencial-retomar-termos">Coesão referencial (retomar termos)</h3>
+<ul>
+<li><strong>Anáfora</strong>: o termo <strong>retoma</strong> algo <strong>já dito</strong>. &quot;<strong>Maria</strong> chegou. <strong>Ela</strong> sorriu.&quot; (<em>ela</em> retoma Maria)</li>
+<li><strong>Catáfora</strong>: o termo <strong>antecipa</strong> algo que <strong>ainda será dito</strong>. &quot;Ele só quer <strong>isto</strong>: dinheiro.&quot; / &quot;Sabe <strong>o que</strong> aconteceu? Perdi o emprego.&quot;</li>
+<li>Recursos: <strong>pronomes</strong> (pessoais, demonstrativos, relativos, possessivos), <strong>sinônimos</strong>, <strong>hiperônimos</strong> (&quot;o animal&quot; retomando &quot;o cachorro&quot;), <strong>repetição</strong>, <strong>elipse</strong>, <strong>expressões nominais</strong> (&quot;o ex-presidente&quot;).</li>
+</ul>
+<h3 id="coesao-sequencial-ligar-ideias">Coesão sequencial (ligar ideias)</h3>
+<p>Feita por <strong>conectivos</strong> (conjunções, preposições, advérbios, locuções).</p>
+<h2 id="2-3-conectivos-e-relacoes-de-sentido">2.3 Conectivos e relações de sentido</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Relação</th>
+<th>Conectivos</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Adição</strong></td>
+<td>e, nem, também, além disso, ademais, ainda, <strong>não só... mas também</strong></td>
+</tr>
+<tr>
+<td><strong>Oposição / adversidade</strong></td>
+<td><strong>mas, porém, contudo, todavia, entretanto, no entanto, não obstante</strong></td>
+</tr>
+<tr>
+<td><strong>Concessão</strong> (admite um fato <strong>contrário</strong> que <strong>não impede</strong>)</td>
+<td><strong>embora, conquanto, ainda que, mesmo que, se bem que, apesar de, posto que, por mais que, não obstante</strong></td>
+</tr>
+<tr>
+<td><strong>Causa</strong></td>
+<td><strong>porque, pois</strong> (antes do verbo), <strong>já que, visto que, uma vez que, como</strong> (no início), <strong>dado que, haja vista</strong></td>
+</tr>
+<tr>
+<td><strong>Consequência</strong></td>
+<td><strong>de modo que, tanto que, tão... que, a ponto de, de forma que, por isso, assim</strong></td>
+</tr>
+<tr>
+<td><strong>Conclusão</strong></td>
+<td><strong>logo, portanto, por conseguinte, então, assim, pois</strong> (depois do verbo)</td>
+</tr>
+<tr>
+<td><strong>Explicação</strong></td>
+<td><strong>pois</strong> (depois do verbo), <strong>porque</strong>, que, isto é</td>
+</tr>
+<tr>
+<td><strong>Condição</strong></td>
+<td><strong>se, caso, desde que, contanto que, a menos que, salvo se, sem que, a não ser que</strong></td>
+</tr>
+<tr>
+<td><strong>Finalidade</strong></td>
+<td><strong>para que, a fim de que, para, a fim de</strong></td>
+</tr>
+<tr>
+<td><strong>Comparação</strong></td>
+<td>como, que nem, tal qual, mais... (do) que</td>
+</tr>
+<tr>
+<td><strong>Conformidade</strong></td>
+<td><strong>conforme, segundo, consoante, como</strong></td>
+</tr>
+<tr>
+<td><strong>Proporção</strong></td>
+<td><strong>à medida que, à proporção que, quanto mais... mais</strong></td>
+</tr>
+<tr>
+<td><strong>Tempo</strong></td>
+<td>quando, enquanto, assim que, logo que, depois que, antes que, até que, mal</td>
+</tr>
+<tr>
+<td><strong>Exemplificação</strong></td>
+<td>por exemplo, como, a saber</td>
+</tr>
+<tr>
+<td><strong>Ênfase / retificação</strong></td>
+<td>aliás, ou melhor, isto é</td>
+</tr>
+</tbody></table></div>
+<h3 id="pegadinhas-dos-conectivos">Pegadinhas dos conectivos</h3>
+<ul>
+<li><strong>&quot;Embora&quot;</strong> e <strong>&quot;apesar de&quot;</strong> exprimem <strong>concessão</strong>, não oposição. <strong>Mas, porém, contudo</strong> exprimem <strong>oposição</strong>. Diferença: na <strong>concessão</strong> o fato é uma <strong>subordinada</strong> que &quot;cede&quot;; na <strong>oposição</strong> há <strong>coordenação</strong>.<ul>
+<li>&quot;<strong>Embora</strong> estivesse cansado, trabalhou.&quot; = &quot;Estava cansado, <strong>mas</strong> trabalhou.&quot; (sentido parecido, estrutura diferente)</li>
+</ul>
+</li>
+<li><strong>&quot;Pois&quot;</strong>: <strong>antes do verbo</strong> = <strong>causa/explicação</strong> (&quot;Saí cedo, <strong>pois</strong> tinha prova&quot; = porque). <strong>Depois do verbo</strong> (entre vírgulas) = <strong>conclusão</strong> (&quot;Tinha prova; saiu, <strong>pois</strong>, cedo&quot; = portanto).</li>
+<li><strong>&quot;Como&quot;</strong>: <strong>causa</strong> (&quot;<strong>Como</strong> estava doente, faltou&quot; = porque), <strong>comparação</strong>, <strong>conformidade</strong>, <strong>modo</strong>.</li>
+<li><strong>&quot;Que&quot;</strong> pode ser <strong>conjunção integrante, pronome relativo, conjunção causal, consecutiva</strong> etc. Teste: se dá para trocar por <strong>&quot;o qual/a qual&quot;</strong> -&gt; <strong>pronome relativo</strong>.</li>
+<li><strong>&quot;Se&quot;</strong>: <strong>condição</strong> (&quot;<strong>Se</strong> chover, fico&quot;) ou <strong>integrante</strong> (&quot;Não sei <strong>se</strong> ele vem&quot; = indagação indireta).</li>
+<li><strong>&quot;Mas&quot; x &quot;mais&quot;</strong>: <strong>mas</strong> = oposição; <strong>mais</strong> = quantidade (oposto de menos).</li>
+<li><strong>&quot;Porém&quot;, &quot;contudo&quot;, &quot;todavia&quot;, &quot;entretanto&quot;, &quot;no entanto&quot;</strong> podem ficar <strong>no meio da oração</strong>, entre vírgulas.</li>
+<li><strong>Substituir um conectivo</strong> por outro de <strong>mesmo valor</strong> mantém o sentido. <strong>Troque o valor</strong> e muda o sentido (<strong>erro frequente</strong> em questões de reescrita).</li>
+</ul>
+<h2 id="2-4-coerencia-o-que-a-prejudica">2.4 Coerência: o que a prejudica</h2>
+<ul>
+<li><strong>Contradição</strong> (&quot;Ele é solteiro e casado&quot;).</li>
+<li><strong>Quebra da progressão</strong> (digressão sem relação).</li>
+<li><strong>Ambiguidade</strong> (duplo sentido não intencional).</li>
+<li><strong>Redundância</strong> vazia, <strong>circularidade</strong>.</li>
+<li><strong>Falta de relação</strong> entre causa e consequência.</li>
+<li><strong>Fuga do tema</strong>.</li>
+</ul>
+<p><strong>Progressão temática</strong>: o texto <strong>traz informação nova</strong> (<strong>tema -&gt; rema</strong>) mantendo a <strong>continuidade</strong>.</p>
+<h2 id="2-5-como-isso-cai-em-prova">2.5 Como isso cai em prova</h2>
+<ul>
+<li><strong>Valor semântico dos conectivos</strong> (concessão x oposição, causa x consequência, <strong>pois</strong>).</li>
+<li><strong>Referência</strong>: a que se refere o pronome (&quot;o qual&quot;, &quot;isso&quot;, &quot;este&quot;). <strong>Anáfora x catáfora</strong>.</li>
+<li>Reescrita <strong>sem alterar o sentido</strong>.</li>
+</ul>
+<hr>
+<h1 id="3-classes-de-palavras-morfologia">3. Classes de palavras (morfologia)</h1>
+<h2 id="3-1-visao-geral">3.1 Visão geral</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Classe</th>
+<th>Função</th>
+<th>Variável?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Substantivo</strong></td>
+<td><strong>Nomeia</strong> seres</td>
+<td>Sim (gênero, número)</td>
+</tr>
+<tr>
+<td><strong>Adjetivo</strong></td>
+<td><strong>Caracteriza</strong> o substantivo</td>
+<td>Sim</td>
+</tr>
+<tr>
+<td><strong>Artigo</strong></td>
+<td><strong>Define ou indefine</strong> o substantivo</td>
+<td>Sim</td>
+</tr>
+<tr>
+<td><strong>Numeral</strong></td>
+<td><strong>Quantidade/ordem</strong></td>
+<td>Sim</td>
+</tr>
+<tr>
+<td><strong>Pronome</strong></td>
+<td><strong>Substitui ou acompanha</strong> o substantivo</td>
+<td>Sim</td>
+</tr>
+<tr>
+<td><strong>Verbo</strong></td>
+<td><strong>Ação, estado, fenômeno</strong></td>
+<td>Sim (tempo, modo, pessoa, número)</td>
+</tr>
+<tr>
+<td><strong>Advérbio</strong></td>
+<td><strong>Modifica</strong> verbo, adjetivo ou outro advérbio</td>
+<td><strong>Não</strong></td>
+</tr>
+<tr>
+<td><strong>Preposição</strong></td>
+<td><strong>Liga</strong> termos (relação)</td>
+<td><strong>Não</strong></td>
+</tr>
+<tr>
+<td><strong>Conjunção</strong></td>
+<td><strong>Liga</strong> orações ou termos</td>
+<td><strong>Não</strong></td>
+</tr>
+<tr>
+<td><strong>Interjeição</strong></td>
+<td><strong>Emoção</strong></td>
+<td><strong>Não</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>Invariáveis</strong>: advérbio, preposição, conjunção, interjeição.</p>
+<h2 id="3-2-substantivo">3.2 Substantivo</h2>
+<ul>
+<li><strong>Comum</strong> x <strong>próprio</strong> (Brasília). <strong>Concreto</strong> x <strong>abstrato</strong>. <strong>Simples</strong> x <strong>composto</strong>. <strong>Primitivo</strong> x <strong>derivado</strong>. <strong>Coletivo</strong> (<strong>bando, cardume, enxame</strong>).</li>
+<li><strong>Gênero</strong>: <strong>biforme</strong> (menino/menina), <strong>uniforme</strong>: <strong>epiceno</strong> (<strong>sexo não marcado</strong>: a <strong>cobra</strong> macho/fêmea), <strong>sobrecomum</strong> (<strong>pessoas</strong>, um só gênero para os dois sexos: a <strong>testemunha</strong>, a <strong>vítima</strong>, o <strong>cônjuge</strong>), <strong>comum de dois gêneros</strong> (<strong>artigo muda</strong>: o/a <strong>estudante</strong>, o/a <strong>colega</strong>).</li>
+<li><strong>Gêneros com pegadinha</strong>: <strong>o</strong> dó, <strong>o</strong> guaraná, <strong>o</strong> champanhe, <strong>a</strong> alface, <strong>a</strong> cal, <strong>a</strong> dengue, <strong>o</strong> grama (unidade de peso), <strong>a</strong> grama (planta), <strong>a</strong> personagem (também se aceita <strong>o</strong> personagem), <strong>o</strong> telefonema, <strong>o</strong> eclipse, <strong>a</strong> libido, <strong>a</strong> sósia, <strong>o</strong> diabete ou <strong>a</strong> diabetes (ambos aceitos), <strong>o</strong> lança-perfume, <strong>a</strong> mascote.</li>
+<li><strong>Plural</strong>: terminados em <strong>-ão</strong>: <strong>-ões</strong> (mamão), <strong>-ães</strong> (pães, cães, capitães), <strong>-ãos</strong> (mão, cidadão, irmão, órgão, órfão, chão). <strong>-r/-z</strong>: <strong>+es</strong> (mulheres, vozes). <strong>-s</strong> (oxítonas: <strong>+es</strong> português/portugueses; <strong>paroxítonas e proparoxítonas</strong> invariáveis: lápis, ônibus). <strong>-al, -el, -ol, -ul</strong>: <strong>-ais, -éis, -óis, -uis</strong> (jornais, papéis, lençóis, azuis). <strong>-il</strong>: oxítonas <strong>-is</strong> (<strong>funil/funis</strong>); paroxítonas <strong>-eis</strong> (<strong>réptil/répteis</strong>, fóssil/fósseis).</li>
+<li><strong>Substantivos compostos</strong>: o plural depende da <strong>classe das palavras</strong>:<ul>
+<li><strong>Substantivo + substantivo</strong>: <strong>ambos</strong> variam (<strong>couves-flores</strong>, <strong>cirurgiões-dentistas</strong>). Se o 2º <strong>determina o 1º</strong> (indica tipo/finalidade), <strong>só o 1º</strong> varia (<strong>cavalos-vapor</strong>, <strong>pombos-correio</strong>, <strong>bananas-prata</strong>). Com <strong>preposição</strong>, <strong>só o 1º</strong> varia (<strong>pés de moleque</strong>, <strong>mulas sem cabeça</strong>).</li>
+<li><strong>Substantivo + adjetivo</strong> ou <strong>adjetivo + substantivo</strong>: <strong>ambos</strong> variam (<strong>amores-perfeitos</strong>, <strong>altos-falantes</strong>).</li>
+<li><strong>Verbo + substantivo</strong>: <strong>só o substantivo</strong> varia (<strong>guarda-chuvas</strong>, <strong>beija-flores</strong>). Se o substantivo já é plural ou o sentido é de singular, fica invariável (<strong>o/os guarda-roupa(s)</strong>: ambas as formas aparecem em fontes; <strong>confira</strong> a banca).</li>
+<li><strong>Palavra invariável + substantivo</strong>: <strong>só o substantivo</strong> varia (<strong>ex-alunos</strong>, <strong>vice-presidentes</strong>, <strong>sempre-vivas</strong>).</li>
+<li><strong>Elementos repetidos</strong> (onomatopeias): <strong>só o último</strong> varia (<strong>reco-recos</strong>, <strong>tique-taques</strong>).</li>
+</ul>
+</li>
+</ul>
+<h2 id="3-3-adjetivo-e-locucao-adjetiva">3.3 Adjetivo e locução adjetiva</h2>
+<ul>
+<li><strong>Locução adjetiva</strong> (<strong>preposição + substantivo</strong> com valor de adjetivo) x <strong>adjetivo correspondente</strong>: <strong>de boca = bucal</strong>, <strong>de olho = ocular</strong>, <strong>de rim = renal</strong>, <strong>de coração = cardíaco</strong>, <strong>de fígado = hepático</strong>, <strong>de pulmão = pulmonar</strong>, <strong>de estômago = estomacal/gástrico</strong>, <strong>de cabelo = capilar</strong>, <strong>de campo = campestre</strong>, <strong>de cidade = urbano</strong>, <strong>de verão = estival</strong>, <strong>de inverno = hibernal</strong>, <strong>de pai = paterno</strong>, <strong>de mãe = materno</strong>, <strong>de irmão = fraterno</strong>, <strong>de ouro = áureo</strong>, <strong>de prata = argênteo</strong>, <strong>de ferro = férreo</strong>, <strong>de chuva = pluvial</strong>, <strong>de rio = fluvial</strong>, <strong>de ilha = insular</strong>, <strong>de lua = lunar</strong>, <strong>de sol = solar</strong>, <strong>de guerra = bélico</strong>, <strong>de mês = mensal</strong>.</li>
+<li><strong>Graus</strong>: <strong>comparativo</strong> (igualdade, superioridade, inferioridade) e <strong>superlativo</strong> (<strong>absoluto</strong> analítico/sintético; <strong>relativo</strong>). <strong>Formas irregulares</strong>: <strong>bom -&gt; melhor/ótimo</strong>, <strong>mau -&gt; pior/péssimo</strong>, <strong>grande -&gt; maior/máximo</strong>, <strong>pequeno -&gt; menor/mínimo</strong>. <strong>&quot;Mais bom&quot;, &quot;mais grande&quot; estão errados</strong> (exceto &quot;mais bom que mau&quot; na comparação entre qualidades do mesmo ser).</li>
+<li><strong>Superlativos eruditos</strong>: <strong>fiel -&gt; fidelíssimo</strong>, <strong>amigo -&gt; amicíssimo</strong>, <strong>pobre -&gt; paupérrimo</strong>, <strong>sábio -&gt; sapientíssimo</strong>, <strong>magro -&gt; macérrimo</strong>, <strong>negro -&gt; nigérrimo</strong>, <strong>antigo -&gt; antiquíssimo</strong>, <strong>doce -&gt; dulcíssimo</strong>, <strong>simples -&gt; simplicíssimo</strong>.</li>
+<li><strong>Adjetivos compostos</strong>: <strong>só o último</strong> varia (<strong>luso-brasileiros</strong>, <strong>histórico-sociais</strong>). <strong>Exceção</strong>: <strong>surdo-mudo</strong> (<strong>surdos-mudos</strong>, ambos variam). Cores formadas com <strong>substantivo</strong> ficam <strong>invariáveis</strong> (<strong>camisas verde-musgo</strong>, <strong>azul-marinho</strong>, <strong>cor-de-rosa</strong>). <strong>Azul-celeste</strong> e <strong>furta-cor</strong> também ficam invariáveis.</li>
+</ul>
+<h2 id="3-4-artigo">3.4 Artigo</h2>
+<ul>
+<li><strong>Definido</strong> (o, a, os, as) x <strong>indefinido</strong> (um, uma, uns, umas).</li>
+<li><strong>Pegadinha</strong>: <strong>&quot;todo o&quot;</strong> (<strong>todo o dia</strong> = o dia inteiro) x <strong>&quot;todo&quot;</strong> (<strong>todo dia</strong> = cada dia). <strong>&quot;Todo o país&quot;</strong> = o país inteiro. <strong>&quot;Todo país&quot;</strong> = qualquer país.</li>
+</ul>
+<h2 id="3-5-numeral">3.5 Numeral</h2>
+<p>Cardinal, ordinal, multiplicativo, fracionário. <strong>Meio</strong> = adjetivo (<strong>varia</strong>: <strong>meia</strong> hora, <strong>meio</strong> dia) ou <strong>advérbio</strong> (<strong>invariável</strong>: ela está <strong>meio</strong> cansada).</p>
+<h2 id="3-6-pronomes">3.6 Pronomes</h2>
+<p><strong>Pronomes pessoais</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Pessoa</th>
+<th>Reto (sujeito)</th>
+<th>Oblíquo átono</th>
+<th>Oblíquo tônico</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1ª sg</td>
+<td>eu</td>
+<td>me</td>
+<td>mim, comigo</td>
+</tr>
+<tr>
+<td>2ª sg</td>
+<td>tu</td>
+<td>te</td>
+<td>ti, contigo</td>
+</tr>
+<tr>
+<td>3ª sg</td>
+<td>ele/ela</td>
+<td><strong>o, a, lhe, se</strong></td>
+<td>ele, ela, si, <strong>consigo</strong></td>
+</tr>
+<tr>
+<td>1ª pl</td>
+<td>nós</td>
+<td>nos</td>
+<td>nós, <strong>conosco</strong></td>
+</tr>
+<tr>
+<td>2ª pl</td>
+<td>vós</td>
+<td>vos</td>
+<td>vós, <strong>convosco</strong></td>
+</tr>
+<tr>
+<td>3ª pl</td>
+<td>eles/elas</td>
+<td>os, as, lhes, se</td>
+<td>eles, elas, si, consigo</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>O, a, os, as</strong> = <strong>objeto direto</strong> (VTD). <strong>Lhe, lhes</strong> = <strong>objeto indireto</strong> (a ele/a ela). Ex.: <strong>Vi-o</strong> (vi ele). <strong>Dei-lhe</strong> o livro (dei a ele).</li>
+<li><strong>&quot;Eu&quot; x &quot;mim&quot;</strong>: <strong>depois de preposição</strong>, usa-se <strong>mim</strong> (<strong>para mim</strong>, <strong>entre mim e você</strong>, <strong>a mim</strong>). <strong>Mas</strong> se o pronome é <strong>sujeito de um verbo no infinitivo</strong>, usa-se <strong>eu</strong>: &quot;Trouxe o livro <strong>para eu ler</strong>.&quot; (sujeito de <em>ler</em>). <strong>&quot;Entre eu e você&quot; é ERRADO</strong>; <strong>&quot;entre mim e você&quot;</strong> está <strong>correto</strong>.</li>
+<li><strong>&quot;Comigo/contigo/consigo/conosco&quot;</strong>: pronomes oblíquos com <strong>com</strong>. <strong>Consigo</strong> = <strong>reflexivo</strong> (3ª pessoa: &quot;Ele levou o livro <strong>consigo</strong>&quot;). Não use &quot;consigo&quot; para &quot;com você&quot;.</li>
+<li><strong>Pronomes de tratamento</strong>: <strong>Vossa Excelência</strong> (autoridades), <strong>Vossa Senhoria</strong> (cargos de menor hierarquia e pessoas de cerimônia), <strong>Vossa Santidade</strong> (Papa), <strong>Vossa Eminência</strong> (cardeais), <strong>Vossa Magnificência</strong> (reitores). <strong>Verbo e pronomes em 3ª pessoa</strong> (&quot;Vossa Excelência <strong>vai</strong> ... <strong>seu</strong> gabinete&quot;).<ul>
+<li><strong>Vossa</strong> = a pessoa <strong>com quem se fala</strong>. <strong>Sua</strong> = a pessoa <strong>de quem se fala</strong>. &quot;Sua Excelência, o Ministro, <strong>não está</strong>&quot; (falando dele). &quot;Vossa Excelência <strong>está</strong>&quot; (falando com ele).</li>
+</ul>
+</li>
+</ul>
+<p><strong>Pronomes demonstrativos</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Referência</th>
+<th>Próximo de <strong>quem fala</strong> (1ª)</th>
+<th>Próximo de <strong>quem ouve</strong> (2ª)</th>
+<th>Distante de ambos (3ª)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Espaço</td>
+<td><strong>este, esta, isto</strong></td>
+<td><strong>esse, essa, isso</strong></td>
+<td><strong>aquele, aquela, aquilo</strong></td>
+</tr>
+<tr>
+<td>Tempo</td>
+<td><strong>Presente</strong> (este ano)</td>
+<td><strong>Passado recente</strong> (esse ano passado)</td>
+<td><strong>Passado distante</strong> (aquele tempo)</td>
+</tr>
+<tr>
+<td>No texto</td>
+<td><strong>Este</strong> = o que <strong>vem a seguir</strong> (catáfora)</td>
+<td><strong>Esse</strong> = o que <strong>acabou de ser dito</strong> (anáfora)</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Regra de texto</strong>: &quot;<strong>Isto</strong> é o que importa: honestidade.&quot; (<strong>vai ser dito</strong>). &quot;Honestidade. <strong>Isso</strong> importa.&quot; (<strong>já foi dito</strong>).</li>
+<li><strong>&quot;Este/esse&quot; para retomar o último e o penúltimo</strong>: <strong>este</strong> = o <strong>mais próximo (último citado)</strong>; <strong>aquele</strong> = o <strong>mais distante (primeiro citado)</strong>. &quot;Pedro e Paulo são amigos; <strong>este</strong> é médico e <strong>aquele</strong>, advogado.&quot;</li>
+</ul>
+<p><strong>Pronomes relativos</strong>: <strong>que</strong>, <strong>o qual</strong> (a qual, os quais, as quais), <strong>quem</strong> (<strong>só pessoas</strong>, <strong>com preposição</strong>), <strong>cujo</strong> (cuja, cujos, cujas), <strong>onde</strong>, <strong>quanto</strong>, <strong>como</strong>, <strong>quando</strong>.</p>
+<ul>
+<li><strong>Cujo</strong>: <strong>posse</strong>, <strong>concorda com a coisa possuída</strong>, <strong>nunca vem seguido de artigo</strong>. &quot;O autor <strong>cujo livro</strong> li&quot; (e não &quot;cujo o livro&quot;). Exige a <strong>preposição</strong> que o verbo pedir: &quot;A casa <strong>em cuja</strong> porta bati&quot;, &quot;O aluno <strong>cujo pai</strong> conheci&quot;.</li>
+<li><strong>Onde</strong>: <strong>lugar</strong> (<strong>a que lugar = aonde</strong>, com verbos de movimento). &quot;O local <strong>onde</strong> moro&quot;. <strong>Não use &quot;onde&quot; para tempo ou situação</strong> (use &quot;em que&quot;, &quot;no qual&quot;): &quot;A situação <strong>em que</strong> estamos&quot; (e não &quot;onde&quot;).</li>
+<li><strong>Que x o qual</strong>: após <strong>preposição de duas ou mais sílabas</strong>, ou para <strong>evitar ambiguidade</strong>, use <strong>o qual</strong>: &quot;O prédio <strong>sobre o qual</strong> falei&quot;.</li>
+</ul>
+<p><strong>Pronomes indefinidos</strong>: algum, nenhum, <strong>todo</strong>, outro, <strong>muito</strong>, <strong>pouco</strong>, <strong>certo</strong>, <strong>vários</strong>, <strong>tanto</strong>, <strong>qualquer</strong>, <strong>alguém</strong>, <strong>ninguém</strong>, <strong>tudo</strong>, <strong>nada</strong>, <strong>cada</strong> (<strong>invariável</strong>, <strong>não se usa sozinho</strong> sem substantivo: &quot;<strong>cada</strong> um&quot;).</p>
+<p><strong>Pronomes interrogativos</strong>: quem, que, qual, quanto.</p>
+<h2 id="3-7-adverbio">3.7 Advérbio</h2>
+<ul>
+<li><strong>Tipos</strong>: <strong>lugar</strong> (aqui, ali), <strong>tempo</strong> (hoje, já, ainda), <strong>modo</strong> (bem, mal, <strong>-mente</strong>), <strong>intensidade</strong> (muito, pouco, bastante, <strong>meio</strong>), <strong>afirmação</strong> (sim, certamente), <strong>negação</strong> (não, jamais), <strong>dúvida</strong> (talvez, possivelmente).</li>
+<li><strong>Mal x mau</strong>: <strong>mal</strong> (advérbio, <strong>oposto de bem</strong>; ou <strong>substantivo</strong> &quot;o mal&quot;) x <strong>mau</strong> (adjetivo, <strong>oposto de bom</strong>). &quot;Ele <strong>está mal</strong>&quot; / &quot;Ele é <strong>mau</strong>&quot; / &quot;Ele fez <strong>mau</strong> negócio&quot;.</li>
+<li><strong>Mais x mas</strong>, <strong>a gente x agente</strong>, <strong>a fim x afim</strong>, <strong>há x a</strong> (<strong>há</strong> = tempo <strong>passado</strong> (&quot;Há dez anos&quot;); <strong>a</strong> = tempo <strong>futuro</strong> ou distância (&quot;daqui <strong>a</strong> dez anos&quot;); <strong>faz/há</strong> têm o sentido de <strong>tempo decorrido</strong>).</li>
+<li><strong>Onde x aonde x donde</strong>: <strong>onde</strong> (lugar <strong>em que</strong> está), <strong>aonde</strong> (lugar <strong>a que</strong> vai, <strong>verbo de movimento</strong>), <strong>donde</strong> (de onde).</li>
+<li><strong>Meio</strong> x <strong>meia</strong>, <strong>bastante</strong> (<strong>advérbio, invariável</strong>: eles estão <strong>bastante</strong> cansados / <strong>adjetivo, varia</strong>: <strong>bastantes</strong> pessoas).</li>
+<li><strong>Advérbios que fazem a locução adverbial</strong> (de repente, às vezes, à toa).</li>
+</ul>
+<h2 id="3-8-preposicao">3.8 Preposição</h2>
+<p><strong>Essenciais</strong>: <strong>a, ante, após, até, com, contra, de, desde, em, entre, para, perante, por (per), sem, sob, sobre, trás</strong>. <strong>Locuções prepositivas</strong>: acerca de, a fim de, junto a, <strong>apesar de</strong>, em vez de.</p>
+<ul>
+<li><strong>Contração</strong> (preposição + artigo ou pronome): <strong>no</strong> (em + o), <strong>da</strong> (de + a), <strong>pelo</strong> (por + o), <strong>ao</strong> (a + o), <strong>à</strong> (a + a), <strong>dele</strong> (de + ele), <strong>neste</strong> (em + este).</li>
+</ul>
+<h2 id="3-9-verbos">3.9 Verbos</h2>
+<p><strong>Modos</strong>: <strong>indicativo</strong> (<strong>certeza, fato</strong>), <strong>subjuntivo</strong> (<strong>dúvida, hipótese, desejo</strong>), <strong>imperativo</strong> (<strong>ordem, pedido</strong>).</p>
+<p><strong>Tempos do indicativo</strong>: presente, <strong>pretérito perfeito</strong> (<strong>fiz</strong>), <strong>pretérito imperfeito</strong> (<strong>fazia</strong>), <strong>pretérito mais-que-perfeito</strong> (<strong>fizera</strong>), <strong>futuro do presente</strong> (<strong>farei</strong>), <strong>futuro do pretérito</strong> (<strong>faria</strong>).</p>
+<p><strong>Subjuntivo</strong>: presente (<strong>faça</strong>), pretérito imperfeito (<strong>fizesse</strong>), <strong>futuro</strong> (<strong>fizer</strong>).</p>
+<p><strong>Formas nominais</strong>: <strong>infinitivo</strong> (fazer), <strong>gerúndio</strong> (fazendo), <strong>particípio</strong> (feito).</p>
+<p><strong>Uso do subjuntivo</strong>: <strong>&quot;Se eu fizer&quot;</strong> (futuro do subjuntivo + <strong>futuro do presente</strong>: &quot;Se eu <strong>fizer</strong>, <strong>farei</strong>&quot;). <strong>&quot;Se eu fizesse, faria&quot;</strong> (<strong>imperfeito</strong> + <strong>futuro do pretérito</strong>). <strong>&quot;Quando eu vir&quot;</strong>, <strong>&quot;se ele vier&quot;</strong>, <strong>&quot;quando ele puser&quot;</strong>, <strong>&quot;se eu o vir&quot;</strong>, <strong>&quot;se ele compuser&quot;</strong>, <strong>&quot;se você intervier&quot;</strong>, <strong>&quot;quando eu for&quot;</strong>.</p>
+<p><strong>Verbos irregulares/pegadinhas (futuro do subjuntivo)</strong>: <strong>ver -&gt; vir</strong> (se eu <strong>vir</strong>), <strong>vir -&gt; vier</strong> (se eu <strong>vier</strong>), <strong>ter -&gt; tiver</strong>, <strong>pôr -&gt; puser</strong>, <strong>querer -&gt; quiser</strong>, <strong>trazer -&gt; trouxer</strong>, <strong>fazer -&gt; fizer</strong>, <strong>dizer -&gt; disser</strong>, <strong>haver -&gt; houver</strong>, <strong>ser/ir -&gt; for</strong>, <strong>estar -&gt; estiver</strong>.</p>
+<p><strong>Pegadinha clássica</strong>: <strong>&quot;Se você ver&quot; é ERRADO</strong>. O certo: <strong>&quot;Se você vir&quot;</strong> (verbo <strong>ver</strong>). <strong>&quot;Se ele <strong>vim</strong>&quot;</strong> errado -&gt; <strong>&quot;se ele vier&quot;</strong>. <strong>&quot;Quando você <strong>ver</strong>&quot;</strong> errado -&gt; <strong>&quot;quando você vir&quot;</strong>.</p>
+<p><strong>Imperativo</strong>:</p>
+<ul>
+<li><strong>Afirmativo</strong>: tu e vós derivam do <strong>presente do indicativo</strong> (<strong>sem o s</strong>: <strong>tu fala -&gt; fala tu</strong>, <strong>vós falais -&gt; falai vós</strong>); <strong>as demais pessoas</strong> vêm do <strong>presente do subjuntivo</strong> (<strong>fale você, falemos, falem</strong>).</li>
+<li><strong>Negativo</strong>: <strong>todas</strong> vêm do <strong>presente do subjuntivo</strong> (<strong>não fales tu</strong>, <strong>não fale você</strong>, <strong>não faleis vós</strong>).</li>
+<li><strong>&quot;Vem tu&quot;, &quot;vê tu&quot;</strong>: o certo no imperativo afirmativo de &quot;ver&quot; é <strong>vê (tu)</strong>.</li>
+</ul>
+<p><strong>Voz verbal</strong>:</p>
+<ul>
+<li><strong>Ativa</strong>: sujeito <strong>pratica</strong> a ação. &quot;O juiz <strong>assinou</strong> a sentença.&quot;</li>
+<li><strong>Passiva analítica</strong>: <strong>ser + particípio</strong>. &quot;A sentença <strong>foi assinada</strong> (pelo juiz).&quot;</li>
+<li><strong>Passiva sintética</strong>: <strong>verbo transitivo direto + se (partícula apassivadora)</strong>. &quot;<strong>Assinou-se</strong> a sentença.&quot; / &quot;<strong>Vendem-se</strong> casas.&quot; (o verbo <strong>concorda com o sujeito paciente</strong>).</li>
+<li><strong>Reflexiva</strong>: o sujeito <strong>age sobre si</strong>. &quot;Ele <strong>se feriu</strong>.&quot;</li>
+</ul>
+<p><strong>Transitividade</strong> (regência verbal):</p>
+<ul>
+<li><strong>VTD</strong> (verbo transitivo <strong>direto</strong>): <strong>sem preposição</strong>. &quot;Comprei <strong>o livro</strong>.&quot;</li>
+<li><strong>VTI</strong> (<strong>indireto</strong>): <strong>com preposição</strong>. &quot;Preciso <strong>de ajuda</strong>.&quot;</li>
+<li><strong>VTDI</strong> (<strong>direto e indireto</strong>). &quot;Dei <strong>o livro</strong> <strong>a ele</strong>.&quot;</li>
+<li><strong>VI</strong> (<strong>intransitivo</strong>): sem complemento. &quot;Ele <strong>chegou</strong>.&quot;</li>
+<li><strong>VL</strong> (<strong>de ligação</strong>): liga sujeito e <strong>predicativo</strong>. &quot;Ele <strong>é</strong> médico.&quot; Verbos: <strong>ser, estar, parecer, permanecer, continuar, ficar, andar, virar, tornar-se</strong>.</li>
+</ul>
+<p><strong>Verbos impessoais</strong> (<strong>sem sujeito</strong>, ficam na <strong>3ª pessoa do singular</strong>): <strong>haver</strong> no sentido de <strong>existir</strong> (&quot;<strong>Há</strong> muitos problemas&quot;), <strong>haver</strong> no sentido de <strong>tempo decorrido</strong> (&quot;<strong>Há</strong> dez anos&quot;), <strong>fazer</strong> indicando <strong>tempo ou clima</strong> (&quot;<strong>Faz</strong> dez anos&quot;, &quot;<strong>Faz</strong> frio&quot;), <strong>ser</strong> indicando tempo/distância/data (&quot;<strong>É</strong> uma hora&quot;, &quot;<strong>São</strong> duas horas&quot;), <strong>fenômenos da natureza</strong> (chover, nevar, anoitecer).</p>
+<ul>
+<li><strong>&quot;Haviam muitos problemas&quot;</strong> é <strong>ERRADO</strong>. O certo: <strong>&quot;Havia muitos problemas&quot;</strong>. <strong>&quot;Fazem dez anos&quot;</strong> errado -&gt; <strong>&quot;Faz dez anos&quot;</strong>.</li>
+<li><strong>Locuções verbais</strong>: o <strong>verbo auxiliar também fica no singular</strong> (<strong>&quot;Deve haver</strong> problemas&quot;, <strong>&quot;Vai fazer</strong> dez anos&quot;, &quot;Pode <strong>haver</strong> soluções&quot;). Com <strong>&quot;existir&quot;</strong>, o verbo <strong>é pessoal</strong> (&quot;<strong>Existem</strong> problemas&quot;, &quot;<strong>Devem existir</strong> problemas&quot;).</li>
+</ul>
+<h2 id="3-10-como-isso-cai-em-prova">3.10 Como isso cai em prova</h2>
+<ul>
+<li><strong>Eu x mim</strong>, <strong>entre mim e ti</strong>, <strong>para eu fazer</strong>.</li>
+<li><strong>Se eu vir / se ele vier / se eu puser / se ele tiver</strong>.</li>
+<li><strong>Haver impessoal</strong> (<strong>havia, haverá, há</strong>) e <strong>fazer</strong> de tempo.</li>
+<li><strong>Cujo</strong> (sem artigo), <strong>onde x aonde</strong>, <strong>mal x mau</strong>, <strong>a x há</strong>.</li>
+<li><strong>Este x esse x aquele</strong> (no texto e no tempo).</li>
+<li><strong>Voz passiva sintética</strong>: &quot;Vendem-se casas&quot;.</li>
+</ul>
+<hr>
+<h1 id="4-sintaxe">4. Sintaxe</h1>
+<h2 id="4-1-termos-da-oracao">4.1 Termos da oração</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Classe</th>
+<th>Termos</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Essenciais</strong></td>
+<td><strong>Sujeito</strong> e <strong>predicado</strong></td>
+</tr>
+<tr>
+<td><strong>Integrantes</strong></td>
+<td><strong>Complemento verbal</strong> (objeto direto e indireto), <strong>complemento nominal</strong>, <strong>agente da passiva</strong></td>
+</tr>
+<tr>
+<td><strong>Acessórios</strong></td>
+<td><strong>Adjunto adnominal</strong>, <strong>adjunto adverbial</strong>, <strong>aposto</strong>, (vocativo é termo à parte)</td>
+</tr>
+</tbody></table></div>
+<p><strong>Sujeito</strong>: simples, <strong>composto</strong>, <strong>oculto/elíptico (desinencial)</strong>, <strong>indeterminado</strong> (<strong>verbo na 3ª pessoa do plural sem referente</strong>: &quot;Roubaram a loja&quot;; <strong>verbo na 3ª pessoa do singular + se</strong> com VI/VTI/VL: &quot;Precisa-se de funcionários&quot;), <strong>oração sem sujeito</strong> (verbos impessoais).</p>
+<p><strong>Predicado</strong>: <strong>verbal</strong> (núcleo = verbo), <strong>nominal</strong> (<strong>verbo de ligação + predicativo do sujeito</strong>), <strong>verbo-nominal</strong> (<strong>verbo + predicativo</strong>: &quot;Ele chegou <strong>cansado</strong>&quot;).</p>
+<p><strong>Predicativo do sujeito x objeto</strong>.</p>
+<p><strong>Objeto direto</strong>: sem preposição. <strong>Pode vir com preposição</strong> nos casos de <strong>pronomes oblíquos tônicos</strong> (&quot;Amo <strong>a ti</strong>&quot;) e <strong>objeto direto preposicionado</strong>.</p>
+<p><strong>Complemento nominal x adjunto adnominal</strong>:</p>
+<ul>
+<li><strong>Complemento nominal</strong>: <strong>completa um nome</strong> (substantivo, adjetivo, advérbio) <strong>de sentido incompleto</strong>, e o termo <strong>é o alvo (paciente)</strong>. &quot;A <strong>necessidade de ajuda</strong>&quot;, &quot;<strong>medo de escuro</strong>&quot;, &quot;<strong>amor à pátria</strong>&quot;.</li>
+<li><strong>Adjunto adnominal</strong>: <strong>caracteriza</strong> o substantivo. Pode ser <strong>agente</strong> ou <strong>posse</strong> (&quot;<strong>a casa de Pedro</strong>&quot;, &quot;<strong>a decisão do juiz</strong>&quot;, em que o juiz <strong>decide</strong>, é agente).</li>
+<li><strong>Macete</strong>: se o nome <strong>complementado</strong> é <strong>abstrato derivado de verbo</strong> e o termo é o <strong>alvo</strong> da ação -&gt; <strong>complemento nominal</strong>. Se é <strong>quem pratica</strong> -&gt; <strong>adjunto adnominal</strong>. &quot;A <strong>invasão do território</strong>&quot; (o território é <strong>invadido</strong>: complemento nominal). &quot;A <strong>invasão dos bárbaros</strong>&quot; (os bárbaros <strong>invadem</strong>: adjunto adnominal).</li>
+</ul>
+<p><strong>Aposto</strong>: <strong>explica</strong> ou <strong>especifica</strong> um termo. &quot;Brasília, <strong>capital do Brasil</strong>, ...&quot; (<strong>entre vírgulas</strong>).</p>
+<p><strong>Vocativo</strong>: <strong>chamamento</strong>. &quot;<strong>Senhores</strong>, atenção!&quot; (isolado por vírgulas, <strong>não é sujeito</strong>).</p>
+<p><strong>Agente da passiva</strong>: <strong>por/de + agente</strong>. &quot;O prédio foi construído <strong>pelos operários</strong>.&quot;</p>
+<h2 id="4-2-periodo-composto">4.2 Período composto</h2>
+<p><strong>Coordenação</strong> (orações <strong>independentes</strong>) x <strong>subordinação</strong> (uma <strong>depende</strong> da outra, exerce <strong>função sintática</strong>).</p>
+<p><strong>Orações coordenadas</strong>: <strong>assindéticas</strong> (<strong>sem conectivo</strong>: &quot;Cheguei, vi, venci&quot;) e <strong>sindéticas</strong>: <strong>aditivas</strong> (e, nem), <strong>adversativas</strong> (mas, porém), <strong>alternativas</strong> (ou... ou, ora... ora), <strong>conclusivas</strong> (logo, portanto), <strong>explicativas</strong> (pois, porque, que).</p>
+<p><strong>Orações subordinadas</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Função</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Substantivas</strong></td>
+<td><strong>Função de substantivo</strong> (sujeito, objeto, predicativo, complemento nominal, aposto). <strong>Introduzidas por &quot;que&quot;, &quot;se&quot;</strong> (conjunção integrante). <em>Dica</em>: dá para trocar por <strong>&quot;isso&quot;</strong></td>
+<td>&quot;<strong>Espero que você venha</strong>.&quot; (= Espero <strong>isso</strong>)</td>
+</tr>
+<tr>
+<td><strong>Adjetivas</strong></td>
+<td><strong>Função de adjetivo</strong>. <strong>Introduzidas por pronome relativo</strong> (que, o qual, cujo, onde). <strong>Restritiva</strong> (<strong>sem vírgula</strong>, <strong>restringe</strong> o antecedente) x <strong>explicativa</strong> (<strong>com vírgula</strong>, <strong>só explica</strong>)</td>
+<td>&quot;Os alunos <strong>que estudaram</strong> passaram&quot; (<strong>só esses</strong> passaram) x &quot;Os alunos, <strong>que estudaram</strong>, passaram&quot; (<strong>todos</strong> estudaram e passaram)</td>
+</tr>
+<tr>
+<td><strong>Adverbiais</strong></td>
+<td><strong>Função de advérbio</strong>: causa, consequência, condição, concessão, finalidade, tempo, comparação, conformidade, proporção</td>
+<td>&quot;<strong>Embora chovesse</strong>, saímos&quot; (concessiva)</td>
+</tr>
+</tbody></table></div>
+<p><strong>Orações reduzidas</strong>: sem conectivo, com verbo em <strong>infinitivo, gerúndio ou particípio</strong>. &quot;Ao chegar (= Quando chegou)&quot;, &quot;Estudando (= Se estudar / Como estuda)&quot;, &quot;Terminada a aula (= Quando terminou a aula)&quot;.</p>
+<p><strong>Diferença que muda o sentido (adjetiva restritiva x explicativa)</strong> é muito cobrada: a <strong>vírgula muda o significado</strong>.</p>
+<h2 id="4-3-concordancia-verbal">4.3 Concordância verbal</h2>
+<p><strong>Regra geral</strong>: o verbo <strong>concorda com o sujeito</strong> em <strong>número e pessoa</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Regra</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Sujeito composto anteposto</strong></td>
+<td><strong>Plural</strong></td>
+<td>&quot;<strong>Pedro e Ana chegaram</strong>.&quot;</td>
+</tr>
+<tr>
+<td><strong>Sujeito composto posposto</strong></td>
+<td><strong>Plural</strong> ou <strong>concorda com o mais próximo</strong></td>
+<td>&quot;Chegaram/<strong>Chegou</strong> Pedro e Ana.&quot;</td>
+</tr>
+<tr>
+<td><strong>Núcleos sinônimos ou gradação</strong></td>
+<td><strong>Singular ou plural</strong></td>
+<td>&quot;<strong>A tristeza, o desânimo</strong> o <strong>abateu/abateram</strong>.&quot;</td>
+</tr>
+<tr>
+<td><strong>Ligados por &quot;ou&quot;</strong></td>
+<td><strong>Singular</strong> (exclusão) ou <strong>plural</strong> (soma). Se a ação <strong>só pode ser de um</strong> (exclusão): singular</td>
+<td>&quot;<strong>Pedro ou Paulo será</strong> presidente.&quot; (só um)</td>
+</tr>
+<tr>
+<td><strong>&quot;Nem... nem&quot;</strong></td>
+<td>Singular ou plural</td>
+<td>&quot;<strong>Nem</strong> o pai <strong>nem</strong> a mãe <strong>apareceu/apareceram</strong>.&quot;</td>
+</tr>
+<tr>
+<td><strong>&quot;Um ou outro&quot;</strong></td>
+<td><strong>Singular</strong></td>
+<td>&quot;<strong>Um ou outro</strong> deve ser aprovado.&quot;</td>
+</tr>
+<tr>
+<td><strong>&quot;Um dos que&quot;</strong></td>
+<td><strong>Plural</strong> (preferencial)</td>
+<td>&quot;Ele é <strong>um dos que fizeram</strong> o trabalho.&quot;</td>
+</tr>
+<tr>
+<td><strong>&quot;Mais de um&quot;</strong></td>
+<td><strong>Singular</strong></td>
+<td>&quot;<strong>Mais de um aluno faltou</strong>.&quot; (Plural se há <strong>reciprocidade</strong>: &quot;Mais de um se <strong>abraçaram</strong>.&quot;)</td>
+</tr>
+<tr>
+<td><strong>&quot;Cerca de, perto de, mais de&quot; + numeral</strong></td>
+<td>Concorda com o <strong>numeral</strong></td>
+<td>&quot;<strong>Cerca de</strong> cem <strong>pessoas</strong> chegaram.&quot;</td>
+</tr>
+<tr>
+<td><strong>Pronome relativo &quot;que&quot;</strong></td>
+<td>Concorda com o <strong>antecedente</strong></td>
+<td>&quot;<strong>Fui eu que fiz</strong>.&quot; / &quot;<strong>Foram eles que</strong> chegaram.&quot;</td>
+</tr>
+<tr>
+<td><strong>Pronome relativo &quot;quem&quot;</strong></td>
+<td><strong>3ª pessoa do singular</strong> (ou concorda com o antecedente)</td>
+<td>&quot;<strong>Fui eu quem fez</strong>.&quot; (também: &quot;quem fiz&quot;)</td>
+</tr>
+<tr>
+<td><strong>Expressão partitiva</strong> (&quot;a maioria de&quot;, &quot;grande parte de&quot;)</td>
+<td><strong>Singular ou plural</strong></td>
+<td>&quot;<strong>A maioria dos alunos chegou/chegaram</strong>.&quot;</td>
+</tr>
+<tr>
+<td><strong>Porcentagem</strong></td>
+<td>Concorda com o <strong>numeral</strong> (ou com a <strong>expressão que a segue</strong>)</td>
+<td>&quot;<strong>10%</strong> dos eleitores <strong>votaram</strong>.&quot; / &quot;<strong>1%</strong> dos eleitores <strong>votou</strong>.&quot;</td>
+</tr>
+<tr>
+<td><strong>&quot;Haja vista&quot;</strong></td>
+<td><strong>Invariável</strong> (ou &quot;haja vista a(s)&quot;)</td>
+<td>&quot;<strong>Haja vista</strong> os problemas.&quot;</td>
+</tr>
+<tr>
+<td><strong>Sujeito oracional</strong> (oração como sujeito)</td>
+<td><strong>Singular</strong></td>
+<td>&quot;<strong>Estudar e trabalhar cansa</strong>.&quot;</td>
+</tr>
+<tr>
+<td><strong>Nomes próprios no plural</strong> (Os Estados Unidos, Os Lusíadas)</td>
+<td><strong>Plural se vem com artigo plural</strong></td>
+<td>&quot;<strong>Os Estados Unidos têm</strong>...&quot; / &quot;<strong>Estados Unidos tem</strong>...&quot; sem artigo (singular)</td>
+</tr>
+<tr>
+<td><strong>&quot;Ser&quot;</strong> (<strong>verbo de ligação</strong>)</td>
+<td>Quando o sujeito é <strong>tudo, isto, isso, aquilo, o</strong> e o predicativo é plural, concorda com o <strong>predicativo</strong>. Com <strong>horas e distâncias</strong>, concorda com o <strong>numeral</strong>. Com <strong>datas</strong>, aceitam-se <strong>é</strong> e <strong>são</strong></td>
+<td>&quot;<strong>Isto são</strong> flores.&quot; / &quot;<strong>São</strong> duas horas.&quot; / &quot;<strong>Hoje é</strong> dia 15.&quot; / &quot;<strong>Hoje são</strong> 15 de março.&quot;</td>
+</tr>
+<tr>
+<td><strong>&quot;Parecer&quot; + infinitivo</strong></td>
+<td>Varia <strong>apenas um</strong> dos dois verbos</td>
+<td>&quot;Os alunos <strong>parecem</strong> estudar&quot; / &quot;Os alunos <strong>parece</strong> estudarem&quot;</td>
+</tr>
+<tr>
+<td><strong>Verbo &quot;dar&quot; (horas)</strong></td>
+<td><strong>Concorda com o numeral</strong></td>
+<td>&quot;<strong>Deram</strong> três horas.&quot;</td>
+</tr>
+<tr>
+<td><strong>&quot;Bater/soar&quot; (horas)</strong></td>
+<td><strong>Concorda com o numeral</strong></td>
+<td>&quot;<strong>Bateram</strong> cinco horas.&quot;</td>
+</tr>
+<tr>
+<td><strong>Sujeito indeterminado &quot;se&quot;</strong></td>
+<td><strong>3ª pessoa do singular</strong></td>
+<td>&quot;<strong>Precisa-se</strong> de professores.&quot; (VTI)</td>
+</tr>
+<tr>
+<td><strong>Voz passiva sintética (VTD + se)</strong></td>
+<td><strong>Concorda com o sujeito paciente</strong></td>
+<td>&quot;<strong>Alugam-se</strong> casas.&quot;</td>
+</tr>
+</tbody></table></div>
+<p><strong>Resumo do &quot;se&quot;</strong>: <strong>VTD + se = passiva sintética</strong> (o verbo <strong>concorda</strong>: &quot;<strong>Vendem-se</strong> casas&quot;). <strong>VI, VTI, VL + se = indeterminação</strong> (verbo no <strong>singular</strong>: &quot;<strong>Precisa-se</strong> de professores&quot;, &quot;<strong>Vive-se</strong> bem aqui&quot;, &quot;<strong>Era-se</strong> feliz&quot;).</p>
+<h2 id="4-4-concordancia-nominal">4.4 Concordância nominal</h2>
+<ul>
+<li><strong>Adjetivo concorda com o substantivo</strong> em gênero e número.</li>
+<li><strong>Adjetivo posposto a vários substantivos</strong>: <strong>plural</strong> ou <strong>concorda com o mais próximo</strong>: &quot;Casa e prédio <strong>antigos</strong>&quot; / &quot;Casa e prédio <strong>antigo</strong>&quot;.</li>
+<li><strong>Adjetivo anteposto a vários substantivos</strong>: concorda com o <strong>mais próximo</strong>: &quot;<strong>Bela</strong> casa e prédio&quot;.</li>
+<li><strong>&quot;Anexo&quot;, &quot;obrigado&quot;, &quot;mesmo&quot;, &quot;próprio&quot;</strong>: <strong>variam</strong> com o substantivo. &quot;<strong>Obrigado</strong>&quot; (homem) e &quot;<strong>obrigada</strong>&quot; (mulher). &quot;Seguem <strong>anexas</strong> as cartas.&quot; &quot;Em <strong>anexo</strong>&quot; é <strong>invariável</strong>.</li>
+<li><strong>&quot;Meio&quot;, &quot;bastante&quot;, &quot;só&quot;</strong>: <strong>adjetivo varia</strong>, <strong>advérbio não</strong>: &quot;Ela está <strong>meio</strong> cansada&quot; (advérbio); &quot;<strong>Meia</strong> hora&quot; (adjetivo); &quot;Eles estão <strong>sós</strong>&quot; (sozinhos), &quot;<strong>só</strong> chegaram&quot; (advérbio = apenas).</li>
+<li><strong>&quot;É proibido&quot;, &quot;é necessário&quot;, &quot;é bom&quot;, &quot;é preciso&quot;</strong>: <strong>invariáveis</strong> se o sujeito <strong>não vem determinado por artigo</strong>: &quot;<strong>É proibido</strong> entrada&quot; (sem artigo) x &quot;<strong>É proibida</strong> a entrada&quot; (com artigo). &quot;<strong>Água é bom</strong>&quot; x &quot;<strong>A água é boa</strong>&quot;.</li>
+<li><strong>&quot;Menos&quot;, &quot;alerta&quot;, &quot;pseudo&quot;</strong>: <strong>invariáveis</strong>. &quot;<strong>Estamos alerta</strong>.&quot; (advérbio). &quot;Menos pessoas&quot; (<strong>errado</strong>: menos <strong>pessoas</strong> certo; <strong>&quot;menas&quot; não existe</strong>).</li>
+<li><strong>&quot;Muito, pouco, tanto&quot;</strong>: <strong>adjetivo varia</strong> (<strong>muitas</strong> pessoas), <strong>advérbio não</strong> (<strong>muito</strong> boas).</li>
+<li><strong>&quot;Mesmo&quot;</strong>: <strong>varia</strong>: &quot;Elas <strong>mesmas</strong> fizeram&quot;. <strong>Advérbio</strong> (<strong>até</strong>): invariável: &quot;<strong>Mesmo</strong> elas fizeram&quot;.</li>
+</ul>
+<h2 id="4-5-regencia-verbal">4.5 Regência verbal</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Verbo</th>
+<th>Regência</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Assistir</strong></td>
+<td><strong>A</strong> (ver, presenciar: VTI); <strong>Ø</strong> (ajudar, dar assistência: VTD)</td>
+<td>&quot;<strong>Assisti ao</strong> filme.&quot; / &quot;O médico <strong>assistiu o</strong> paciente.&quot;</td>
+</tr>
+<tr>
+<td><strong>Visar</strong></td>
+<td><strong>Ø</strong> (mirar, rubricar); <strong>A</strong> (almejar)</td>
+<td>&quot;<strong>Visou o</strong> alvo.&quot; / &quot;<strong>Visamos ao</strong> sucesso.&quot;</td>
+</tr>
+<tr>
+<td><strong>Aspirar</strong></td>
+<td><strong>A</strong> (almejar); <strong>Ø</strong> (respirar)</td>
+<td>&quot;<strong>Aspiro ao</strong> cargo.&quot; / &quot;<strong>Aspirou o</strong> ar.&quot;</td>
+</tr>
+<tr>
+<td><strong>Preferir</strong></td>
+<td><strong>A</strong> (<strong>sem &quot;mais... do que&quot;</strong>)</td>
+<td>&quot;<strong>Prefiro</strong> o campo <strong>à</strong> cidade.&quot;</td>
+</tr>
+<tr>
+<td><strong>Obedecer / desobedecer</strong></td>
+<td><strong>A</strong></td>
+<td>&quot;<strong>Obedeça às</strong> leis.&quot;</td>
+</tr>
+<tr>
+<td><strong>Responder</strong></td>
+<td><strong>A</strong></td>
+<td>&quot;<strong>Respondeu ao</strong> e-mail.&quot;</td>
+</tr>
+<tr>
+<td><strong>Simpatizar</strong></td>
+<td><strong>COM</strong></td>
+<td>&quot;<strong>Simpatizo com</strong> ele.&quot;</td>
+</tr>
+<tr>
+<td><strong>Chegar / ir</strong></td>
+<td><strong>A</strong> (destino)</td>
+<td>&quot;<strong>Cheguei a</strong> Brasília.&quot;</td>
+</tr>
+<tr>
+<td><strong>Morar / residir</strong></td>
+<td><strong>EM</strong></td>
+<td>&quot;<strong>Moro em</strong> Taguatinga.&quot;</td>
+</tr>
+<tr>
+<td><strong>Implicar</strong></td>
+<td><strong>Ø</strong> (acarretar); <strong>EM / COM</strong> (envolver, antipatizar)</td>
+<td>&quot;A greve <strong>implica</strong> prejuízos.&quot;</td>
+</tr>
+<tr>
+<td><strong>Querer</strong></td>
+<td><strong>Ø</strong> (desejar); <strong>A</strong> (estimar)</td>
+<td>&quot;<strong>Quero</strong> um café.&quot; / &quot;<strong>Quero ao</strong> meu pai.&quot;</td>
+</tr>
+<tr>
+<td><strong>Esquecer / lembrar</strong></td>
+<td><strong>Ø</strong> (sem pronome); <strong>-se DE</strong> (com pronome)</td>
+<td>&quot;<strong>Esqueci</strong> o livro.&quot; / &quot;<strong>Esqueci-me do</strong> livro.&quot;</td>
+</tr>
+<tr>
+<td><strong>Namorar</strong></td>
+<td><strong>Ø</strong></td>
+<td>&quot;<strong>Namora</strong> a vizinha.&quot;</td>
+</tr>
+<tr>
+<td><strong>Custar</strong></td>
+<td>(<strong>ter dificuldade</strong>) <strong>A + sujeito = a coisa</strong></td>
+<td>&quot;<strong>Custou-me</strong> aceitar.&quot;</td>
+</tr>
+<tr>
+<td><strong>Pagar / perdoar</strong></td>
+<td><strong>Ø</strong> (coisa) e <strong>A</strong> (pessoa)</td>
+<td>&quot;<strong>Paguei</strong> a conta <strong>ao</strong> gerente.&quot;</td>
+</tr>
+<tr>
+<td><strong>Informar / avisar / notificar</strong></td>
+<td><strong>alguém DE/SOBRE algo</strong> ou <strong>algo A alguém</strong></td>
+<td>&quot;<strong>Informei-o</strong> do fato.&quot; / &quot;<strong>Informei</strong> o fato <strong>a ele</strong>.&quot;</td>
+</tr>
+<tr>
+<td><strong>Proceder</strong></td>
+<td><strong>A</strong> (realizar); <strong>Ø/DE</strong> (originar)</td>
+<td>&quot;<strong>Procedeu à</strong> análise.&quot;</td>
+</tr>
+<tr>
+<td><strong>Atender</strong></td>
+<td><strong>A</strong> ou <strong>Ø</strong></td>
+<td>&quot;<strong>Atendeu ao</strong> telefone.&quot;</td>
+</tr>
+<tr>
+<td><strong>Pedir</strong></td>
+<td><strong>Ø</strong></td>
+<td>&quot;<strong>Pediu</strong> ajuda.&quot;</td>
+</tr>
+<tr>
+<td><strong>Agradecer</strong></td>
+<td><strong>A + pessoa</strong>, <strong>Ø + coisa</strong></td>
+<td>&quot;<strong>Agradeci</strong> o presente <strong>a ela</strong>.&quot;</td>
+</tr>
+</tbody></table></div>
+<p><strong>Verbos &quot;ir/chegar/voltar&quot;</strong>: <strong>a</strong> (destino). <strong>&quot;Ir em&quot;</strong> é coloquial (evitar em provas). <strong>&quot;Chegar em&quot;</strong> coloquial.</p>
+<h2 id="4-6-regencia-nominal">4.6 Regência nominal</h2>
+<p>Nomes e suas preposições: <strong>acessível a</strong>, <strong>apto a/para</strong>, <strong>ávido de</strong>, <strong>capaz de/para</strong>, <strong>compatível com</strong>, <strong>confiante em</strong>, <strong>contrário a</strong>, <strong>favorável a</strong>, <strong>fiel a</strong>, <strong>imune a</strong>, <strong>indiferente a</strong>, <strong>leal a</strong>, <strong>necessário a</strong>, <strong>oposto a</strong>, <strong>preferência por</strong>, <strong>aversão a/por</strong>, <strong>curioso de/por</strong>, <strong>dúvida de/sobre</strong>, <strong>medo de</strong>, <strong>obediência a</strong>, <strong>respeito a/por</strong>, <strong>sensível a</strong>, <strong>solidário com</strong>, <strong>superior a</strong>, <strong>ódio a/de/contra</strong>, <strong>paixão por</strong>, <strong>proximidade de/a</strong>, <strong>residente em</strong>, <strong>orgulhoso de</strong>, <strong>amor a/por</strong>, <strong>atentado contra/a</strong>, <strong>alusão a</strong>, <strong>análogo a</strong>, <strong>anterior a</strong>, <strong>posterior a</strong>, <strong>paralelo a</strong>.</p>
+<p><strong>Pegadinha</strong>: <strong>&quot;mais... do que&quot; / &quot;superior a&quot;</strong>: <strong>não se usa &quot;mais&quot; com &quot;superior&quot;</strong> (&quot;<strong>superior a</strong> ele&quot;, não &quot;mais superior&quot;).</p>
+<h2 id="4-7-crase">4.7 Crase</h2>
+<p><strong>Crase</strong> = <strong>fusão da preposição &quot;a&quot; com o artigo &quot;a(s)&quot;</strong> (ou com pronomes <strong>aquele, aquela, aquilo</strong>, <strong>a qual</strong>). Marca-se com <strong>acento grave (`)</strong>.</p>
+<p><strong>Teste</strong> (macete): <strong>troque a palavra feminina por uma masculina</strong>. Se aparecer <strong>&quot;ao&quot;</strong>, <strong>há crase</strong> com a palavra feminina. &quot;Fui <strong>à</strong> escola&quot; (Fui <strong>ao</strong> colégio). &quot;Vou <strong>a</strong> pé&quot; (Vou <strong>a</strong> pé, <strong>não</strong> há &quot;ao&quot;).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Situação</th>
+<th>Crase?</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Preposição &quot;a&quot; + artigo &quot;a&quot; (palavra feminina)</strong></td>
+<td><strong>Sim</strong></td>
+<td>&quot;Fui <strong>à</strong> feira.&quot;</td>
+</tr>
+<tr>
+<td><strong>Palavras masculinas</strong></td>
+<td><strong>Não</strong> (salvo &quot;à moda de&quot;, &quot;à maneira de&quot; <strong>subentendidos</strong>)</td>
+<td>&quot;Vou <strong>a</strong> pé.&quot; / &quot;Gosto de comida <strong>à</strong> brasileira&quot;</td>
+</tr>
+<tr>
+<td><strong>Verbos</strong> (infinitivo)</td>
+<td><strong>Não</strong></td>
+<td>&quot;Começou <strong>a</strong> chover.&quot;</td>
+</tr>
+<tr>
+<td><strong>Pronomes pessoais, de tratamento, demonstrativos (exceto aquele)</strong></td>
+<td><strong>Não</strong></td>
+<td>&quot;Falei <strong>a</strong> ela.&quot; / &quot;Referi-me <strong>a</strong> Vossa Senhoria.&quot;</td>
+</tr>
+<tr>
+<td><strong>Pronome relativo &quot;que&quot;, &quot;quem&quot;</strong></td>
+<td><strong>Não</strong></td>
+<td>&quot;A pessoa <strong>a</strong> quem me referi&quot;</td>
+</tr>
+<tr>
+<td><strong>Palavra no plural, antecedida de &quot;a&quot; (preposição)</strong></td>
+<td><strong>Não</strong></td>
+<td>&quot;Fui <strong>a</strong> festas.&quot;</td>
+</tr>
+<tr>
+<td><strong>Palavras repetidas</strong></td>
+<td><strong>Não</strong></td>
+<td>&quot;Cara <strong>a</strong> cara&quot;, &quot;gota <strong>a</strong> gota&quot;</td>
+</tr>
+<tr>
+<td><strong>Antes de &quot;casa&quot; (própria)</strong></td>
+<td><strong>Não</strong> (<strong>com adjunto, sim</strong>)</td>
+<td>&quot;Voltei <strong>a</strong> casa.&quot; / &quot;Voltei <strong>à</strong> casa dos meus pais.&quot;</td>
+</tr>
+<tr>
+<td><strong>Antes de &quot;terra&quot;</strong> (<strong>em oposição a bordo</strong>)</td>
+<td><strong>Não</strong></td>
+<td>&quot;Desceram <strong>a</strong> terra.&quot;</td>
+</tr>
+<tr>
+<td><strong>Antes de nomes de lugares</strong></td>
+<td><strong>Teste: &quot;vou A... volto DA&quot;</strong>: <strong>volto da</strong> -&gt; <strong>crase</strong>; <strong>volto de</strong> -&gt; <strong>sem crase</strong></td>
+<td>&quot;Vou <strong>a</strong> Roma&quot; (volto <strong>de</strong> Roma) / &quot;Vou <strong>à</strong> Bahia&quot; (volto <strong>da</strong> Bahia)</td>
+</tr>
+<tr>
+<td><strong>Horas</strong> (hora determinada)</td>
+<td><strong>Sim</strong></td>
+<td>&quot;Cheguei <strong>às</strong> 8h.&quot; / &quot;<strong>à</strong> uma hora&quot;</td>
+</tr>
+<tr>
+<td><strong>Locuções adverbiais, prepositivas, conjuntivas femininas</strong></td>
+<td><strong>Sim</strong></td>
+<td>&quot;<strong>à</strong> vista, <strong>às</strong> vezes, <strong>à</strong> noite, <strong>à</strong> direita, <strong>à</strong> medida que, <strong>à</strong> custa de, <strong>à</strong> procura de, <strong>à</strong> força&quot;</td>
+</tr>
+<tr>
+<td><strong>Aquele, aquela, aquilo</strong></td>
+<td><strong>Sim</strong> (se o verbo pede &quot;a&quot;)</td>
+<td>&quot;Refiro-me <strong>àquele</strong> homem.&quot; / &quot;<strong>Àquilo</strong>&quot;</td>
+</tr>
+<tr>
+<td><strong>Antes de pronomes possessivos</strong> (artigo <strong>facultativo</strong>)</td>
+<td><strong>Facultativa</strong></td>
+<td>&quot;Fui <strong>à/a</strong> sua casa.&quot;</td>
+</tr>
+<tr>
+<td><strong>Antes de nome próprio feminino</strong> (artigo <strong>facultativo</strong>)</td>
+<td><strong>Facultativa</strong></td>
+<td>&quot;Falei <strong>à/a</strong> Maria.&quot;</td>
+</tr>
+<tr>
+<td><strong>Após &quot;até&quot;</strong> (artigo facultativo)</td>
+<td><strong>Facultativa</strong></td>
+<td>&quot;Fui <strong>até à/a</strong> praça.&quot;</td>
+</tr>
+<tr>
+<td><strong>&quot;A&quot; no singular antes de plural</strong></td>
+<td><strong>Não</strong></td>
+<td>&quot;Dei livros <strong>a</strong> crianças.&quot; (<strong>Sem artigo</strong>: &quot;a crianças&quot;)</td>
+</tr>
+<tr>
+<td><strong>Distância</strong></td>
+<td><strong>Sim se determinada</strong></td>
+<td>&quot;Fiquei <strong>a</strong> 5 metros.&quot; (<strong>sem crase</strong>; &quot;à distância de 5 m&quot; <strong>com</strong>)</td>
+</tr>
+<tr>
+<td><strong>&quot;A&quot; antes de palavra feminina usada em sentido genérico</strong></td>
+<td><strong>Não</strong></td>
+<td>&quot;Falou <strong>a</strong> pessoas.&quot;</td>
+</tr>
+</tbody></table></div>
+<p><strong>Mais pegadinhas</strong>:</p>
+<ul>
+<li><strong>&quot;À&quot; sem crase antes de verbo</strong>: &quot;Pronto <strong>a</strong> sair&quot; (ERRADO: &quot;à sair&quot;).</li>
+<li><strong>&quot;Prefiro a música à poesia&quot;</strong> (crase: <strong>preferir a</strong> + <strong>a poesia</strong>).</li>
+<li><strong>Expressões &quot;à toa&quot;, &quot;à direita&quot;, &quot;à esquerda&quot;, &quot;à frente&quot;, &quot;à vontade&quot;, &quot;à vista&quot;, &quot;à noite&quot;</strong>: <strong>crase</strong>.</li>
+<li><strong>Datas com &quot;a&quot;</strong>: &quot;Estamos <strong>a</strong> 5 de maio&quot; (<strong>sem crase</strong>, pois <strong>&quot;data&quot; é masculino subentendido e não há artigo</strong>).</li>
+<li><strong>&quot;Visitar a prima&quot;</strong> (crase <strong>não</strong>: verbo é <strong>VTD</strong>). &quot;Vou <strong>à</strong> casa da prima&quot;.</li>
+<li><strong>Moda</strong>: <strong>&quot;à moda&quot;</strong>: &quot;frango <strong>à</strong> milanesa&quot;, &quot;<strong>à</strong> italiana&quot;, &quot;<strong>à</strong> Luís XV&quot; (subentendido &quot;à moda de&quot;).</li>
+</ul>
+<h2 id="4-8-colocacao-pronominal-proclise-mesoclise-enclise">4.8 Colocação pronominal (próclise, mesóclise, ênclise)</h2>
+<p><strong>Próclise</strong> (pronome <strong>antes</strong> do verbo), <strong>mesóclise</strong> (<strong>no meio</strong> do verbo), <strong>ênclise</strong> (<strong>depois</strong>).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Regra</th>
+<th>Posição</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Início da frase</strong></td>
+<td><strong>Ênclise</strong></td>
+<td>&quot;<strong>Disse-me</strong> a verdade.&quot; (<strong>nunca</strong> &quot;Me disse&quot;... na norma culta)</td>
+</tr>
+<tr>
+<td><strong>Palavras atrativas</strong>: <strong>negação (não, nunca, jamais, nem)</strong>, <strong>advérbios</strong> (sem pausa), <strong>pronomes relativos e indefinidos</strong> (que, quem, tudo, todos, alguém, ninguém), <strong>conjunções subordinativas</strong> (que, se, quando, porque, embora, como), <strong>pronomes demonstrativos</strong> (isso, aquilo), <strong>palavras exclamativas e interrogativas</strong>, <strong>&quot;talvez&quot;, &quot;ainda&quot;, &quot;já&quot;, &quot;sempre&quot;, &quot;também&quot;, &quot;só&quot;, &quot;até&quot;</strong></td>
+<td><strong>Próclise</strong></td>
+<td>&quot;<strong>Não me</strong> disseram.&quot; / &quot;O livro <strong>que me</strong> deram.&quot; / &quot;<strong>Talvez me</strong> chamem.&quot;</td>
+</tr>
+<tr>
+<td><strong>Verbo no futuro do presente ou do pretérito (sem atrativa)</strong></td>
+<td><strong>Mesóclise</strong></td>
+<td>&quot;<strong>Dar-me-ia</strong>&quot;, &quot;<strong>Falar-lhe-ei</strong>&quot;</td>
+</tr>
+<tr>
+<td><strong>Futuro + atrativa</strong></td>
+<td><strong>Próclise</strong></td>
+<td>&quot;<strong>Não me</strong> darão.&quot;</td>
+</tr>
+<tr>
+<td><strong>Infinitivo (preposição + infinitivo)</strong></td>
+<td><strong>Próclise ou ênclise</strong></td>
+<td>&quot;Vim <strong>para</strong> o <strong>ajudar</strong>&quot; / &quot;para <strong>ajudá-lo</strong>&quot;</td>
+</tr>
+<tr>
+<td><strong>Infinitivo precedido de &quot;não&quot;</strong></td>
+<td><strong>Próclise</strong></td>
+<td>&quot;Para <strong>não me</strong> esquecer&quot;</td>
+</tr>
+<tr>
+<td><strong>Locuções verbais com infinitivo ou gerúndio</strong></td>
+<td><strong>Sem atrativa</strong>: ênclise ao <strong>verbo principal</strong> (<strong>Vou entregá-lo</strong>) ou ao <strong>auxiliar</strong> (<strong>Vou-lhe entregar</strong>). <strong>Com atrativa</strong>: próclise ao <strong>auxiliar</strong> (<strong>Não o vou entregar</strong>) ou ênclise ao principal (<strong>Não vou entregá-lo</strong>)</td>
+<td>&quot;<strong>Quero fazê-lo</strong>.&quot; / &quot;<strong>Não o quero</strong> fazer.&quot;</td>
+</tr>
+<tr>
+<td><strong>Particípio</strong></td>
+<td><strong>Nunca</strong> ênclise ao particípio</td>
+<td>&quot;Tinha <strong>lhe</strong> dado&quot; -&gt; <strong>&quot;Tinha-lhe dado&quot;</strong> (ênclise ao auxiliar)</td>
+</tr>
+<tr>
+<td><strong>Gerúndio</strong></td>
+<td><strong>Ênclise</strong> (salvo atrativa / &quot;em&quot; + gerúndio -&gt; <strong>próclise</strong>)</td>
+<td>&quot;<strong>Falando-lhe</strong>&quot; / &quot;<strong>Em se plantando</strong>&quot;</td>
+</tr>
+<tr>
+<td><strong>Imperativo afirmativo</strong></td>
+<td><strong>Ênclise</strong></td>
+<td>&quot;<strong>Diga-me</strong>.&quot;</td>
+</tr>
+<tr>
+<td><strong>Imperativo negativo</strong></td>
+<td><strong>Próclise</strong></td>
+<td>&quot;<strong>Não me</strong> diga.&quot;</td>
+</tr>
+<tr>
+<td><strong>Oração com sujeito antes do verbo</strong></td>
+<td><strong>Próclise</strong> (facultativa) ou <strong>ênclise</strong> (culta)</td>
+<td>&quot;<strong>Ele me viu</strong>&quot; / &quot;<strong>Ele viu-me</strong>&quot;</td>
+</tr>
+</tbody></table></div>
+<p><strong>Pegadinha</strong>: <strong>&quot;Me diga&quot;</strong> no <strong>início da frase</strong> é <strong>incorreto na norma culta</strong>; correto: &quot;<strong>Diga-me</strong>&quot;. <strong>Mas</strong> com <strong>atrativa</strong>: &quot;Não me diga.&quot;</p>
+<h2 id="4-9-como-isso-cai-em-prova">4.9 Como isso cai em prova</h2>
+<ul>
+<li><strong>Crase</strong> (teste &quot;ao/da&quot;, horas, locuções, <strong>verbos e palavras masculinas sem crase</strong>).</li>
+<li><strong>Concordância verbal</strong> (<strong>haver, fazer, &quot;se&quot;</strong> passivo x indeterminado, <strong>cerca de</strong>, <strong>mais de um</strong>, <strong>sujeito composto</strong>).</li>
+<li><strong>Regência</strong>: <strong>assistir, visar, aspirar, preferir, obedecer, esquecer, chegar, informar</strong>.</li>
+<li><strong>Colocação pronominal</strong>: <strong>início de frase = ênclise</strong>, <strong>atrativa = próclise</strong>, <strong>futuro = mesóclise</strong>.</li>
+<li><strong>Oração adjetiva restritiva x explicativa</strong> (vírgula).</li>
+<li><strong>Complemento nominal x adjunto adnominal</strong>.</li>
+</ul>
+<hr>
+<h1 id="5-pontuacao">5. Pontuação</h1>
+<h2 id="5-1-virgula">5.1 Vírgula</h2>
+<p><strong>Usa-se</strong> a vírgula para:</p>
+<ol>
+<li><strong>Separar elementos de uma enumeração</strong> (<strong>mas não antes do &quot;e&quot;</strong> final): &quot;Comprei pão, leite <strong>e</strong> café.&quot;</li>
+<li><strong>Isolar o vocativo</strong>: &quot;<strong>João</strong>, venha cá.&quot;</li>
+<li><strong>Isolar o aposto</strong> (explicativo): &quot;Brasília, <strong>capital do Brasil</strong>, é planejada.&quot;</li>
+<li><strong>Isolar adjuntos adverbiais deslocados</strong> (longos ou intercalados): &quot;<strong>Na semana passada</strong>, viajei.&quot; (facultativa se curto)</li>
+<li><strong>Separar orações coordenadas</strong> (assindéticas, adversativas, alternativas, conclusivas, explicativas): &quot;Estudei, <strong>mas</strong> não passei.&quot;</li>
+<li><strong>Orações subordinadas adverbiais antepostas</strong>: &quot;<strong>Quando chegou</strong>, todos saíram.&quot;</li>
+<li><strong>Orações adjetivas explicativas</strong>: &quot;Os alunos, <strong>que estudaram</strong>, passaram.&quot;</li>
+<li><strong>Isolar conjunções adversativas e conclusivas no meio da oração</strong>: &quot;Ele, <strong>porém</strong>, não foi.&quot; / &quot;Ele disse, <strong>portanto</strong>, que viria.&quot;</li>
+<li><strong>Isolar expressões explicativas/retificativas</strong>: &quot;isto é, ou seja, por exemplo, aliás, a saber&quot;.</li>
+<li><strong>Indicar elipse (omissão) do verbo</strong>: &quot;Eu estudei Direito; ele, Medicina.&quot;</li>
+<li><strong>Separar local e data</strong>: &quot;Brasília, 16 de dezembro de 2026.&quot;</li>
+<li><strong>Em datas e endereços</strong>: &quot;Rua das Flores, 123.&quot;</li>
+</ol>
+<p><strong>NÃO se usa</strong> a vírgula:</p>
+<ul>
+<li><strong>Entre sujeito e verbo</strong> (&quot;O prefeito, inaugurou a obra&quot; <strong>errado</strong>).</li>
+<li><strong>Entre verbo e complemento</strong> (&quot;Comprei, um livro&quot; <strong>errado</strong>).</li>
+<li><strong>Entre nome e complemento nominal</strong>.</li>
+<li><strong>Antes de &quot;que&quot; integrante</strong> (&quot;Espero, que venha&quot; <strong>errado</strong>).</li>
+<li><strong>Antes do &quot;e&quot; que liga orações de mesmo sujeito</strong> (em geral); <strong>antes do &quot;e&quot; com sujeitos diferentes, pode haver vírgula</strong>.</li>
+<li><strong>Entre o antecedente e a oração adjetiva restritiva</strong>.</li>
+</ul>
+<p><strong>Pegadinha</strong>: vírgula <strong>antes de &quot;e&quot; com sujeitos diferentes</strong> é <strong>aceita</strong>: &quot;Ele chegou, <strong>e</strong> todos saíram.&quot;</p>
+<p><strong>Vírgula e mudança de sentido</strong>:</p>
+<ul>
+<li>&quot;<strong>Não, aceito.</strong>&quot; x &quot;<strong>Não aceito.</strong>&quot;</li>
+<li>&quot;Os políticos <strong>que mentem</strong> são punidos&quot; (<strong>só alguns</strong>, os que mentem) x &quot;Os políticos, <strong>que mentem</strong>, são punidos&quot; (<strong>todos</strong> mentem).</li>
+</ul>
+<h2 id="5-2-ponto-e-virgula">5.2 Ponto e vírgula</h2>
+<ul>
+<li><strong>Separa orações coordenadas de certa extensão</strong> ou que já têm vírgulas.</li>
+<li><strong>Separa itens de uma enumeração</strong> (leis, artigos, itens de lista).</li>
+<li>Antes de <strong>conjunções adversativas/conclusivas</strong> em períodos longos.</li>
+<li>&quot;<strong>Estudou muito; passou.</strong>&quot;</li>
+</ul>
+<h2 id="5-3-dois-pontos">5.3 Dois-pontos</h2>
+<ul>
+<li><strong>Introduzem enumeração, explicação, citação, consequência</strong>: &quot;Comprei: pão, leite e café.&quot; / &quot;Ele disse: &#39;Vamos.&#39;&quot;</li>
+<li><strong>Depois de &quot;a saber&quot;, &quot;por exemplo&quot;</strong> (opcional).</li>
+</ul>
+<h2 id="5-4-ponto-de-interrogacao-e-exclamacao-reticencias-aspas-parenteses-travessao">5.4 Ponto de interrogação e exclamação, reticências, aspas, parênteses, travessão</h2>
+<ul>
+<li><strong>Reticências</strong>: <strong>interrupção</strong>, <strong>hesitação</strong>, <strong>suspense</strong>, ou <strong>omissão</strong> de trecho (entre <strong>colchetes</strong> na citação: <strong>[...]</strong>).</li>
+<li><strong>Aspas</strong>: <strong>citação</strong>, <strong>ironia</strong>, <strong>estrangeirismo</strong>, <strong>gíria</strong>, <strong>sentido especial</strong>.</li>
+<li><strong>Parênteses</strong>: <strong>informação acessória</strong>, <strong>explicação</strong>. <strong>Colchetes</strong>: acréscimos do autor em citação.</li>
+<li><strong>Travessão</strong>: <strong>diálogo</strong>, <strong>explicação/intercalação</strong> (<strong>pode substituir vírgula, dois-pontos</strong>), <strong>ênfase</strong>. <strong>Hífen</strong> (une) x <strong>travessão</strong> (separa).</li>
+<li><strong>Barra (/)</strong>.</li>
+</ul>
+<h2 id="5-5-como-isso-cai-em-prova">5.5 Como isso cai em prova</h2>
+<ul>
+<li><strong>Vírgula entre sujeito e verbo = erro</strong>. <strong>Vírgula antes de &quot;que&quot; integrante = erro</strong>.</li>
+<li><strong>Vírgula que muda o sentido</strong> (restritiva x explicativa).</li>
+<li><strong>Vírgula na elipse do verbo</strong>. <strong>Vírgula com adversativas deslocadas</strong> (porém, contudo, entretanto).</li>
+<li><strong>Vírgula em enumeração</strong> (não antes do &quot;e&quot;).</li>
+</ul>
+<hr>
+<h1 id="6-ortografia-acentuacao-e-semantica">6. Ortografia, acentuação e semântica</h1>
+<h2 id="6-1-acordo-ortografico-em-vigor-desde-2009-obrigatorio-desde-2016">6.1 Acordo Ortográfico (em vigor desde 2009, obrigatório desde 2016)</h2>
+<ul>
+<li><strong>Alfabeto</strong>: <strong>26 letras</strong> (<strong>k, w, y</strong> incluídas).</li>
+<li><strong>Trema</strong> foi <strong>abolido</strong> (<strong>só</strong> em nomes próprios estrangeiros): <strong>linguiça, frequência, cinquenta</strong>.</li>
+<li><strong>Ditongos abertos &quot;ei&quot; e &quot;oi&quot; nas paroxítonas perdem o acento</strong>: <strong>ideia</strong> (era idéia), <strong>heroico</strong>, <strong>jiboia</strong>, <strong>assembleia</strong>, <strong>boia</strong>, <strong>paranoico</strong>. (<strong>Oxítonas continuam</strong>: <strong>herói, papéis, céu, chapéu, dói, troféu</strong>.)</li>
+<li><strong>&quot;i&quot; e &quot;u&quot; tônicos depois de ditongo (em paroxítonas) perdem o acento</strong>: <strong>feiura</strong> (era feiúra), <strong>baiuca</strong>.</li>
+<li><strong>&quot;êem&quot; e &quot;ôo&quot;</strong>: <strong>perdem o circunflexo</strong>: <strong>voo</strong>, <strong>enjoo</strong>, <strong>leem</strong>, <strong>veem</strong>, <strong>creem</strong>, <strong>deem</strong>.</li>
+<li><strong>Acento diferencial</strong>: <strong>permanecem</strong>: <strong>pôr</strong> (verbo) x <strong>por</strong>; <strong>pôde</strong> (passado) x <strong>pode</strong> (presente). <strong>Perdem</strong>: <strong>para</strong> (verbo parar; <strong>pára</strong> deixou de existir); <strong>pelo/pela</strong> (verbo pelar); <strong>pera</strong>; <strong>polo</strong>; <strong>coa</strong>. <strong>&quot;Fôrma&quot; (opcional)</strong>.</li>
+<li><strong>Hífen</strong>:<ul>
+<li><strong>Prefixo + palavra iniciada por H</strong>: <strong>hífen</strong> (<strong>anti-higiênico, super-homem, pré-história, sub-hepático</strong>).</li>
+<li><strong>Prefixo terminado em vogal + palavra iniciada pela mesma vogal</strong>: <strong>hífen</strong> (<strong>anti-inflamatório, micro-ondas, contra-ataque, arqui-inimigo</strong>). <strong>Exceção: &quot;co-&quot; (coordenar, cooperar)</strong> e <strong>&quot;re-&quot;</strong>: <strong>sem hífen</strong>.</li>
+<li><strong>Prefixo terminado em vogal + palavra iniciada por consoante (r, s)</strong>: <strong>sem hífen</strong> e <strong>dobra a consoante</strong>: <strong>antirreligioso, antissocial, contrarregra, ultrassom, microssistema, minissaia, semirreta</strong>.</li>
+<li><strong>Prefixos circum-, pan-</strong>: <strong>hífen</strong> antes de vogal, <strong>m, n, h</strong>: <strong>circum-navegação, pan-americano</strong>.</li>
+<li><strong>Prefixos ex-, vice-, sota-, soto-, pós-, pré-, pró-</strong> (tônicos): <strong>sempre hífen</strong>: <strong>ex-presidente, vice-reitor, pré-natal, pós-graduação, pró-reitor</strong> (<strong>pró</strong> = a favor; <strong>pro</strong> átono: <strong>proativo</strong>).</li>
+<li><strong>Sub-</strong>: <strong>hífen antes de &quot;b&quot;, &quot;h&quot; e &quot;r&quot;</strong> (<strong>sub-base, sub-hepático, sub-região</strong>).</li>
+<li><strong>Super-, hiper-, inter-</strong>: <strong>hífen antes de &quot;r&quot;</strong> (<strong>super-resistente, hiper-realista, inter-regional</strong>).</li>
+<li><strong>Palavras compostas</strong>: <strong>guarda-chuva, arco-íris, segunda-feira, mal-educado</strong>.</li>
+<li><strong>Locuções</strong> (sem hífen): <strong>café da manhã, cor de vinho, ponto de vista</strong>; <strong>exceções</strong>: <strong>água-de-colônia, arco-da-velha, mais-que-perfeito, pé-de-meia</strong>.</li>
+<li><strong>&quot;Bem&quot; e &quot;mal&quot;</strong>: <strong>mal-</strong> (hífen antes de vogal, h, l: <strong>mal-humorado, mal-estar</strong>); <strong>bem-</strong> (<strong>bem-vindo, bem-estar</strong>).</li>
+</ul>
+</li>
+<li><strong>Mudanças de grafia</strong>: <strong>ideia, europeia, assembleia, voo, enjoo, microondas -&gt; micro-ondas</strong>.</li>
+</ul>
+<h2 id="6-2-acentuacao-grafica">6.2 Acentuação gráfica</h2>
+<p><strong>Sílaba tônica</strong>: <strong>oxítonas</strong> (última), <strong>paroxítonas</strong> (penúltima), <strong>proparoxítonas</strong> (antepenúltima).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Regra</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Todas as proparoxítonas</strong> são acentuadas</td>
+<td><strong>lâmpada, médico, cérebro, ônibus, público</strong></td>
+</tr>
+<tr>
+<td><strong>Oxítonas</strong> terminadas em <strong>a, e, o (seguidas ou não de s)</strong> e <strong>em</strong> (<strong>-em, -ens</strong>)</td>
+<td><strong>sofá, café, cipó, também, parabéns, alguém</strong></td>
+</tr>
+<tr>
+<td><strong>Paroxítonas</strong> terminadas em: <strong>l, n, r, x, ps, i(s), um(ns), ão(s), ã(s), ei(s), on(s), us, ditongo crescente</strong></td>
+<td><strong>útil, hífen, caráter, tórax, bíceps, táxi, álbum, órfão, ímã, jóquei, próton, vírus, história</strong></td>
+</tr>
+<tr>
+<td><strong>Hiato com &quot;i&quot; e &quot;u&quot; tônicos</strong> (sozinhos ou seguidos de <strong>s</strong> na sílaba)</td>
+<td><strong>saída, país, baú, ruído, saúde, juízo</strong>. <strong>Sem acento</strong> quando seguidos de outra consoante na mesma sílaba (<strong>ruim, juiz, paul</strong>) ou de <strong>nh</strong> (<strong>rainha, moinho</strong>)</td>
+</tr>
+<tr>
+<td><strong>Ditongos abertos éi, éu, ói</strong> (<strong>oxítonas e monossílabos tônicos</strong>)</td>
+<td><strong>céu, chapéu, herói, papéis, troféu</strong></td>
+</tr>
+<tr>
+<td><strong>Monossílabos tônicos terminados em a, e, o</strong></td>
+<td><strong>má, pé, nó, já, há, só, pá, fé, pó, mês, lá</strong></td>
+</tr>
+<tr>
+<td><strong>Acento diferencial permanente</strong></td>
+<td><strong>pôde / pode</strong>, <strong>pôr / por</strong>; <strong>têm / tem</strong> (3ª plural), <strong>vêm / vem</strong>; <strong>mantêm / mantém</strong>, <strong>detêm / detém</strong>, <strong>convêm / convém</strong></td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Plural dos verbos &quot;ter&quot;, &quot;vir&quot; e derivados</strong>: <strong>ele tem / eles têm; ele vem / eles vêm; ele mantém / eles mantêm; ele intervém / eles intervêm</strong>.</li>
+<li><strong>Verbos &quot;ver&quot;, &quot;ler&quot;, &quot;crer&quot;, &quot;dar&quot;</strong>: <strong>eles veem, leem, creem, deem</strong> (<strong>sem acento</strong>).</li>
+<li><strong>Palavras com hiato (dois &quot;o&quot; ou dois &quot;e&quot;)</strong>: <strong>voo, enjoo, leem</strong> (sem acento).</li>
+<li><strong>Acentos confundidos</strong>: <strong>&quot;há&quot; (verbo haver)</strong> x <strong>&quot;a&quot;</strong>; <strong>&quot;é&quot;</strong> (verbo ser) x <strong>&quot;e&quot;</strong>.</li>
+<li><strong>Palavras que dependem da sílaba tônica</strong> (<strong>prosódia</strong>): <strong>rubrica</strong> (ru-BRI-ca), <strong>recorde</strong> (re-COR-de), <strong>ibero</strong> (i-BE-ro), <strong>pudico</strong> (pu-DI-co), <strong>gratuito</strong> (gra-TUI-to), <strong>filantropo</strong>, <strong>maquinaria</strong> (ma-qui-na-RI-a), <strong>avaro</strong>, <strong>aziago</strong>, <strong>hieróglifo</strong>, <strong>Nobel</strong> (no-BEL, oxítona), <strong>zênite</strong>, <strong>misantropo</strong>, <strong>cânone</strong> (também <strong>cânon</strong>).</li>
+<li><strong>Dica</strong>: <strong>-ar/-er/-ir</strong> (infinitivos) são <strong>oxítonos</strong>, sem acento (comer, partir).</li>
+</ul>
+<h2 id="6-3-grafia-paronimos-e-homonimos-pegadinhas">6.3 Grafia: parônimos e homônimos (pegadinhas)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Par</th>
+<th>Diferença</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>mal / mau</strong></td>
+<td><strong>mal</strong> (oposto de bem) / <strong>mau</strong> (oposto de bom)</td>
+</tr>
+<tr>
+<td><strong>mas / mais</strong></td>
+<td>oposição / quantidade</td>
+</tr>
+<tr>
+<td><strong>a / há</strong></td>
+<td><strong>há</strong> = tempo passado, existir / <strong>a</strong> = futuro, distância</td>
+</tr>
+<tr>
+<td><strong>afim / a fim</strong></td>
+<td><strong>afim</strong> (semelhante) / <strong>a fim de</strong> (finalidade)</td>
+</tr>
+<tr>
+<td><strong>porque / por que / porquê / por quê</strong></td>
+<td>ver abaixo</td>
+</tr>
+<tr>
+<td><strong>onde / aonde</strong></td>
+<td><strong>onde</strong> (lugar em que) / <strong>aonde</strong> (lugar a que, <strong>movimento</strong>)</td>
+</tr>
+<tr>
+<td><strong>traz / trás</strong></td>
+<td><strong>traz</strong> (verbo trazer) / <strong>trás</strong> (atrás)</td>
+</tr>
+<tr>
+<td><strong>senão / se não</strong></td>
+<td><strong>senão</strong> (caso contrário, a não ser, defeito) / <strong>se não</strong> (condição negada)</td>
+</tr>
+<tr>
+<td><strong>acerca de / a cerca de / há cerca de</strong></td>
+<td><strong>acerca de</strong> (sobre) / <strong>a cerca de</strong> (distância aproximada) / <strong>há cerca de</strong> (tempo decorrido aproximado)</td>
+</tr>
+<tr>
+<td><strong>tampouco / tão pouco</strong></td>
+<td><strong>tampouco</strong> (também não) / <strong>tão pouco</strong> (muito pouco)</td>
+</tr>
+<tr>
+<td><strong>demais / de mais</strong></td>
+<td><strong>demais</strong> (advérbio de intensidade; &quot;falou demais&quot;) / <strong>de mais</strong> (oposto de &quot;de menos&quot;)</td>
+</tr>
+<tr>
+<td><strong>ao encontro de / de encontro a</strong></td>
+<td><strong>ao encontro de</strong> (a favor, ao lado) / <strong>de encontro a</strong> (contra, choque)</td>
+</tr>
+<tr>
+<td><strong>cumprimento / comprimento</strong></td>
+<td><strong>cumprimento</strong> (saudação; ato de cumprir) / <strong>comprimento</strong> (extensão)</td>
+</tr>
+<tr>
+<td><strong>eminente / iminente</strong></td>
+<td><strong>eminente</strong> (ilustre) / <strong>iminente</strong> (prestes a acontecer)</td>
+</tr>
+<tr>
+<td><strong>emigrar / imigrar</strong></td>
+<td>sair de / entrar em um país</td>
+</tr>
+<tr>
+<td><strong>ratificar / retificar</strong></td>
+<td><strong>confirmar</strong> / <strong>corrigir</strong></td>
+</tr>
+<tr>
+<td><strong>infringir / infligir</strong></td>
+<td><strong>infringir</strong> (violar a lei) / <strong>infligir</strong> (aplicar pena)</td>
+</tr>
+<tr>
+<td><strong>descrição / discrição</strong></td>
+<td>relato / reserva, discreto</td>
+</tr>
+<tr>
+<td><strong>espectador / expectador</strong></td>
+<td>quem assiste / quem espera</td>
+</tr>
+<tr>
+<td><strong>deferir / diferir</strong></td>
+<td><strong>deferir</strong> (conceder, aprovar) / <strong>diferir</strong> (distinguir; adiar)</td>
+</tr>
+<tr>
+<td><strong>ascender / acender</strong></td>
+<td>subir / ligar luz</td>
+</tr>
+<tr>
+<td><strong>absolver / absorver</strong></td>
+<td>perdoar (livrar de culpa) / aspirar, assimilar</td>
+</tr>
+<tr>
+<td><strong>cesta / sexta / sesta</strong></td>
+<td>cesto / dia / descanso</td>
+</tr>
+<tr>
+<td><strong>conserto / concerto</strong></td>
+<td>reparo / apresentação musical, acordo</td>
+</tr>
+<tr>
+<td><strong>tráfego / tráfico</strong></td>
+<td>movimento de veículos / comércio ilegal</td>
+</tr>
+<tr>
+<td><strong>intercessão / interseção / intersecção</strong></td>
+<td><strong>intercessão</strong> (interceder, pedir a favor de) / <strong>interseção/intersecção</strong> (cruzamento)</td>
+</tr>
+<tr>
+<td><strong>flagrante / fragrante</strong></td>
+<td>evidente / perfumado</td>
+</tr>
+<tr>
+<td><strong>soar / suar</strong></td>
+<td><strong>soar</strong> (produzir som) / <strong>suar</strong> (transpirar)</td>
+</tr>
+<tr>
+<td><strong>mandado / mandato</strong></td>
+<td>ordem judicial / período de poder</td>
+</tr>
+<tr>
+<td><strong>arrear / arriar</strong></td>
+<td>pôr arreios / abaixar</td>
+</tr>
+<tr>
+<td><strong>insipiente / incipiente</strong></td>
+<td>ignorante / inicial</td>
+</tr>
+<tr>
+<td><strong>estada / estadia</strong></td>
+<td><strong>estada</strong> (permanência de pessoa) / <strong>estadia</strong> (de veículo, navio)</td>
+</tr>
+</tbody></table></div>
+<p><strong>Porque, por que, porquê, por quê</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Forma</th>
+<th>Uso</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>por que</strong></td>
+<td><strong>Interrogativa</strong> (início ou meio da frase), ou <strong>&quot;por que motivo&quot;</strong>, ou <strong>&quot;pelo qual&quot;</strong></td>
+<td>&quot;<strong>Por que</strong> você veio?&quot; / &quot;Ignoro <strong>por que</strong> ele saiu.&quot;</td>
+</tr>
+<tr>
+<td><strong>por quê</strong></td>
+<td><strong>Interrogativa no final da frase</strong> (<strong>antes de pontuação</strong>), <strong>tônico</strong></td>
+<td>&quot;Você saiu <strong>por quê</strong>?&quot;</td>
+</tr>
+<tr>
+<td><strong>porque</strong></td>
+<td><strong>Causa/explicação</strong> (<strong>conjunção</strong>)</td>
+<td>&quot;Saí <strong>porque</strong> quis.&quot;</td>
+</tr>
+<tr>
+<td><strong>porquê</strong></td>
+<td><strong>Substantivo</strong> (<strong>motivo</strong>), vem com <strong>artigo</strong>/pronome</td>
+<td>&quot;Não sei <strong>o porquê</strong> da decisão.&quot;</td>
+</tr>
+</tbody></table></div>
+<h2 id="6-4-semantica">6.4 Semântica</h2>
+<ul>
+<li><strong>Sinonímia</strong> (sentido igual), <strong>antonímia</strong> (oposto), <strong>homonímia</strong> (<strong>mesma grafia/som</strong>, sentidos diferentes: <strong>manga</strong> fruta/roupa), <strong>paronímia</strong> (parecidas), <strong>polissemia</strong> (<strong>uma palavra, vários sentidos relacionados</strong>: &quot;<strong>cabeça</strong> do prego, da equipe&quot;), <strong>hiperonímia/hiponímia</strong> (<strong>animal &gt; cachorro</strong>).</li>
+<li><strong>Homônimos</strong>: <strong>homógrafos</strong> (mesma escrita: <strong>sede</strong>/sede) e <strong>homófonos</strong> (mesmo som: <strong>cela/sela</strong>, <strong>concerto/conserto</strong>), <strong>homônimos perfeitos</strong>.</li>
+<li><strong>Ambiguidade</strong>: duplo sentido (vício se involuntária). &quot;<strong>Vendo</strong> fogão <strong>usado de</strong> minha <strong>avó</strong>&quot;.</li>
+<li><strong>Vícios de linguagem</strong>: <strong>barbarismo</strong> (erro de grafia/pronúncia: &quot;<strong>rúbrica</strong>&quot;), <strong>solecismo</strong> (erro de sintaxe: &quot;<strong>Haviam</strong> problemas&quot;), <strong>cacofonia</strong> (&quot;<strong>por cada</strong> dia&quot;), <strong>ambiguidade</strong>, <strong>pleonasmo vicioso</strong> (&quot;<strong>subir para cima</strong>&quot;, &quot;<strong>elo de ligação</strong>&quot;, &quot;<strong>surpresa inesperada</strong>&quot;, &quot;<strong>encarar de frente</strong>&quot;, &quot;<strong>hemorragia de sangue</strong>&quot;, &quot;<strong>breve resumo</strong>&quot;, &quot;<strong>repetir de novo</strong>&quot;), <strong>neologismo</strong>, <strong>arcaísmo</strong>, <strong>estrangeirismo</strong>, <strong>eco</strong>, <strong>prolixidade</strong>.</li>
+<li><strong>Palavras com sentido que depende do contexto</strong>: &quot;<strong>cabo</strong>&quot;, &quot;<strong>banco</strong>&quot;, &quot;<strong>manga</strong>&quot;, &quot;<strong>gato</strong>&quot;.</li>
+</ul>
+<h2 id="6-5-formacao-de-palavras">6.5 Formação de palavras</h2>
+<ul>
+<li><strong>Radical</strong>, <strong>vogal temática</strong>, <strong>tema</strong>, <strong>desinências</strong>, <strong>afixos</strong> (<strong>prefixos</strong>, <strong>sufixos</strong>).</li>
+<li><strong>Derivação prefixal</strong> (in-feliz), <strong>sufixal</strong> (feliz-mente), <strong>parassintética</strong> (<strong>prefixo + sufixo ao mesmo tempo</strong>: <strong>en</strong>tard<strong>ecer</strong>, <strong>a</strong>manh<strong>ecer</strong>, <strong>em</strong>pobr<strong>ecer</strong>), <strong>regressiva</strong> (<strong>deverbal</strong>: <strong>ajuda</strong> de ajudar, <strong>corte</strong> de cortar), <strong>imprópria</strong> (<strong>conversão</strong> de classe: &quot;o <strong>jantar</strong>&quot;).</li>
+<li><strong>Composição por justaposição</strong> (<strong>guarda-chuva</strong>, <strong>passatempo</strong>: <strong>sem alteração</strong>) e <strong>aglutinação</strong> (<strong>perda de fonema</strong>: <strong>planalto</strong> = plano + alto, <strong>embora</strong>, <strong>fidalgo</strong>).</li>
+<li><strong>Abreviação</strong> (<strong>foto</strong>, <strong>pneu</strong>), <strong>sigla</strong>, <strong>acrônimo</strong> (<strong>Detran</strong>), <strong>onomatopeia</strong>, <strong>hibridismo</strong> (<strong>elementos de línguas diferentes</strong>: <strong>automóvel</strong>, <strong>sociologia</strong>, <strong>televisão</strong>).</li>
+<li><strong>Prefixos e radicais gregos e latinos</strong>: <strong>anti-</strong> (contra), <strong>auto-</strong> (próprio), <strong>bi-</strong> (dois), <strong>hiper-</strong> (excesso), <strong>hipo-</strong> (falta), <strong>macro-</strong> (grande), <strong>micro-</strong> (pequeno), <strong>poli-</strong> (muitos), <strong>pseudo-</strong> (falso), <strong>tele-</strong> (longe), <strong>bio-</strong> (vida), <strong>geo-</strong> (terra), <strong>-cracia</strong> (governo), <strong>-logia</strong> (estudo), <strong>-fobia</strong> (medo), <strong>-latria</strong> (adoração), <strong>-cida</strong> (que mata).</li>
+</ul>
+<hr>
+<h1 id="7-reescrita-de-frases-e-redacao-oficial">7. Reescrita de frases e redação oficial</h1>
+<h2 id="7-1-reescrita-o-que-pode-e-o-que-nao-pode-mudar">7.1 Reescrita: o que pode e o que não pode mudar</h2>
+<p>Em questões de &quot;<strong>reescrita que mantém o sentido</strong>&quot;, verifique:</p>
+<ol>
+<li><strong>Troca de conectivo</strong> (o <strong>valor semântico</strong> é o mesmo?).</li>
+<li><strong>Mudança de voz</strong> (ativa &lt;-&gt; passiva) <strong>mantém</strong> o sentido.</li>
+<li><strong>Mudança de ordem</strong> pode mudar o <strong>sentido</strong> (&quot;<strong>Só</strong> ele comprou&quot; x &quot;Ele comprou <strong>só</strong>&quot;).</li>
+<li><strong>Concordância e regência</strong> continuam corretas?</li>
+<li><strong>Pontuação</strong> (a vírgula pode mudar o sentido).</li>
+<li><strong>Crase</strong> e <strong>pronomes</strong> (a que se refere?).</li>
+<li><strong>Oração reduzida &lt;-&gt; desenvolvida</strong>.</li>
+<li><strong>Substituição de palavra por sinônimo</strong> com <strong>sentido idêntico</strong> (cuidado com <strong>nuances</strong>).</li>
+<li><strong>Substantivação</strong> (transformar verbo em nome).</li>
+</ol>
+<p>Exemplos:</p>
+<ul>
+<li>&quot;<strong>Embora</strong> tenha estudado, não passou.&quot; = &quot;<strong>Apesar de</strong> ter estudado, não passou.&quot; (concessão) ✔</li>
+<li>&quot;O candidato <strong>foi aprovado pela banca</strong>.&quot; = &quot;A banca <strong>aprovou o candidato</strong>.&quot; (voz) ✔</li>
+<li>&quot;<strong>Ele só vai</strong> amanhã.&quot; x &quot;<strong>Só ele</strong> vai amanhã.&quot; ✘ (sentido muda)</li>
+</ul>
+<h2 id="7-2-manual-de-redacao-da-presidencia-da-republica-3-ed-2018-confira">7.2 Manual de Redação da Presidência da República (3ª ed., 2018) (confira)</h2>
+<p>Para <strong>correspondências oficiais</strong> (<strong>ofício, memorando, aviso, exposição de motivos, mensagem, telegrama, fax, correio eletrônico</strong>).</p>
+<p><strong>Características da redação oficial</strong>: <strong>impessoalidade, clareza, concisão, formalidade, padronização, uniformidade, uso da norma culta</strong>. <strong>Sem</strong> gírias, abreviações excessivas ou adjetivação desnecessária.</p>
+<p><strong>Pronomes de tratamento</strong> (concordância sempre em <strong>3ª pessoa</strong>): <strong>Vossa Excelência</strong> (Presidente, Ministros, <strong>Governadores</strong>, <strong>Parlamentares</strong>, <strong>Juízes</strong>, <strong>Embaixadores</strong>, <strong>Oficiais-generais</strong>), <strong>Vossa Senhoria</strong> (demais autoridades e particulares), <strong>Vossa Magnificência</strong> (<strong>reitores</strong>), <strong>Vossa Santidade</strong> (<strong>Papa</strong>), <strong>Vossa Eminência/Eminentíssima</strong> (cardeais), <strong>Vossa Reverendíssima</strong> (sacerdotes). <strong>&quot;Doutor&quot;</strong> é tratamento <strong>comum</strong>, não exige título de doutor.</p>
+<p><strong>Fechos</strong>:</p>
+<ul>
+<li><strong>Para autoridades superiores</strong> (hierarquia superior, inclusive Presidente): &quot;<strong>Respeitosamente,</strong>&quot;</li>
+<li><strong>Para autoridades de mesma hierarquia ou inferiores</strong>: &quot;<strong>Atenciosamente,</strong>&quot; (Desde a 3ª edição: <strong>somente esses dois fechos</strong>.)</li>
+</ul>
+<p><strong>Vocativo</strong>: <strong>&quot;Senhor + cargo&quot;</strong> (<strong>Senhor Presidente, Senhora Ministra</strong>) e <strong>não</strong> &quot;Excelentíssimo Senhor&quot; no corpo (no <strong>endereçamento</strong>, sim).</p>
+<p><strong>Ofício x Memorando x Aviso</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Documento</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Ofício</strong></td>
+<td>Comunicação <strong>entre órgãos públicos</strong> e <strong>destinatários externos</strong> (particulares)</td>
+</tr>
+<tr>
+<td><strong>Memorando</strong></td>
+<td>Comunicação <strong>entre unidades do mesmo órgão</strong> (<strong>interna</strong>)</td>
+</tr>
+<tr>
+<td><strong>Aviso</strong></td>
+<td>Comunicação de <strong>Ministros de Estado</strong> entre si e com <strong>autoridades de mesmo nível</strong>; (e do <strong>Secretário-executivo</strong>)</td>
+</tr>
+<tr>
+<td><strong>Exposição de Motivos</strong></td>
+<td>Dirigida ao <strong>Presidente da República</strong> (proposição, informação ou prestação de contas)</td>
+</tr>
+<tr>
+<td><strong>Mensagem</strong></td>
+<td>Comunicação <strong>do Presidente</strong> ao <strong>Congresso Nacional</strong></td>
+</tr>
+<tr>
+<td><strong>Parecer, Relatório, Ata, Requerimento, Procuração, Declaração, Circular, Edital, Portaria</strong></td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p><strong>Estrutura</strong>: <strong>tipo e número</strong> (Ofício nº 15/2026), <strong>local e data</strong>, <strong>destinatário</strong> (nome e cargo), <strong>assunto</strong>, <strong>vocativo</strong>, <strong>texto</strong> (introdução, desenvolvimento e conclusão), <strong>fecho</strong>, <strong>assinatura</strong> (nome e cargo; <strong>sem</strong> traço sobre o nome).</p>
+<p><strong>Siglas e abreviaturas</strong>: <strong>na primeira menção, por extenso e a sigla entre parênteses</strong> (Instituto Brasileiro de Geografia e Estatística (IBGE)).<br><strong>Numerais</strong>: <strong>datas</strong> (1º de maio, <strong>sem zero à esquerda</strong>, <strong>&quot;1º&quot; apenas no primeiro dia</strong>; demais &quot;2 de maio&quot;), <strong>horas</strong> (<strong>8h30min</strong> ou 8h30), <strong>valores</strong> (R$ 1.234,56 (<strong>mil duzentos e trinta e quatro reais e cinquenta e seis centavos</strong>)).<br><strong>Formatação</strong>: o Manual orienta <strong>fonte padrão (Calibri/Carlito, corpo 12)</strong> e <strong>parágrafos sem recuo</strong> (<strong>confira</strong> o manual vigente).<br><strong>Evitar</strong>: <strong>gerundismo</strong> (&quot;vou estar enviando&quot;), <strong>abreviações informais</strong> (&quot;vc&quot;), <strong>adjetivação desnecessária</strong>.<br><strong>Numeração</strong>: sequencial por <strong>ano</strong> e <strong>órgão</strong>, ex.: &quot;Memorando nº 12/2026/SEC&quot;.</p>
+<h2 id="7-3-redacao-discursiva-prova-com-30-linhas">7.3 Redação discursiva (prova com 30 linhas)</h2>
+<p>Na prova discursiva de concursos (como a do <strong>SARAH</strong>: ~30 linhas; <strong>DPDF</strong>: só para os 42 melhores):</p>
+<ul>
+<li><strong>Estrutura de uma dissertação técnica</strong>: <strong>introdução</strong> (contextualiza e <strong>apresenta a tese</strong>), <strong>desenvolvimento</strong> (<strong>2 ou 3 parágrafos</strong> com <strong>argumentos, exemplos, conceitos técnicos</strong>), <strong>conclusão</strong> (<strong>retoma a tese</strong> e fecha).</li>
+<li><strong>Responda exatamente ao que foi pedido</strong> (<strong>tema e comando</strong>: &quot;defina&quot;, &quot;compare&quot;, &quot;justifique&quot;, &quot;proponha&quot;).</li>
+<li><strong>Conteúdo técnico preciso</strong> (vale mais do que o estilo). <strong>Cite conceitos corretos</strong> (sem inventar siglas ou normas).</li>
+<li><strong>Respeite o limite de linhas</strong> (<strong>mínimo e máximo</strong>), <strong>letra legível</strong>, <strong>sem rasuras</strong>, <strong>sem identificação</strong> no texto.</li>
+<li><strong>Norma-padrão</strong>: concordância, regência, <strong>crase</strong>, pontuação. <strong>Cuidado com</strong> o &quot;<strong>eu</strong>&quot; e <strong>linguagem informal</strong>.</li>
+<li><strong>Coesão</strong>: use <strong>conectivos</strong> variados (<strong>ademais, contudo, nesse sentido, dessa forma, portanto</strong>).</li>
+<li><strong>Evite</strong>: <strong>copiar o texto-base</strong>, <strong>repetir palavras</strong>, <strong>generalizações</strong> (&quot;sempre&quot;, &quot;todos&quot;), <strong>clichês</strong> (&quot;desde os primórdios&quot;), <strong>juízos de valor</strong> sem argumento, <strong>parágrafos longos demais</strong>.</li>
+<li><strong>Treino</strong>: <strong>escreva à mão</strong>, <strong>cronometre</strong> (~40 min), <strong>corrija com os critérios</strong> da banca (<strong>tema/estrutura</strong>, <strong>domínio da norma</strong>, <strong>conteúdo técnico</strong>).</li>
+</ul>
+<p>Modelo de esqueleto (tema técnico: &quot;Importância da LGPD nos sistemas de informação&quot;):</p>
+<pre><code> §1 Introdução:  [Contexto] + [Tese: LGPD é essencial para...]
+ §2 Desenvolvimento 1:  Conceito/princípios (finalidade, necessidade, segurança)
+ §3 Desenvolvimento 2:  Impacto técnico (privacy by design, controles, incidentes)
+ §4 Conclusão:  Retoma a tese + consequência/proposta de ação
+</code></pre>
+<hr>
+<h1 id="8-resumao-de-pegadinhas-de-prova">8. Resumão de pegadinhas de prova</h1>
+<h2 id="interpretacao-e-coesao">Interpretação e coesão</h2>
+<ol>
+<li><strong>Extrapolação</strong> (vai além), <strong>redução</strong> (diminui) e <strong>contradição</strong> são <strong>erros</strong>. Cuidado com <strong>&quot;sempre, nunca, todos, apenas&quot;</strong>.</li>
+<li><strong>Pressuposto</strong> vem de <strong>palavras</strong> do texto (parar, ainda, já). <strong>Subentendido</strong> depende do contexto.</li>
+<li><strong>Coesão</strong> é a ligação <strong>linguística</strong>; <strong>coerência</strong> é o <strong>sentido lógico</strong>.</li>
+<li><strong>Concessivas</strong>: <strong>embora, ainda que, conquanto, mesmo que, apesar de</strong> (admitem um fato contrário <strong>que não impede</strong>).</li>
+<li><strong>Oposição</strong>: <strong>mas, porém, contudo, todavia, entretanto, no entanto</strong>.</li>
+<li><strong>&quot;Pois&quot;</strong>: <strong>antes do verbo</strong> = <strong>explicação</strong> (porque). <strong>Depois do verbo</strong> = <strong>conclusão</strong> (portanto).</li>
+<li><strong>Anáfora</strong> retoma; <strong>catáfora</strong> antecipa.</li>
+<li><strong>Este/isto</strong> = o que <strong>vem a seguir</strong>/o presente. <strong>Esse/isso</strong> = o que <strong>já foi dito</strong>.</li>
+</ol>
+<h2 id="morfologia">Morfologia</h2>
+<ol start="9">
+<li><strong>Entre mim e você</strong> (nunca &quot;entre eu e você&quot;). <strong>Para eu fazer</strong> (sujeito do infinitivo).</li>
+<li><strong>Se eu vir / se ele vier / se eu puser / se ele tiver / se eu for</strong>. <strong>&quot;Se você ver&quot; é erro.</strong></li>
+<li><strong>Cujo</strong> nunca vem com artigo e concorda com a coisa possuída. <strong>Onde</strong> só para <strong>lugar</strong>.</li>
+<li><strong>Mal</strong> (advérbio/oposto de bem) x <strong>mau</strong> (adjetivo/oposto de bom).</li>
+<li><strong>Todo o</strong> (inteiro) x <strong>todo</strong> (cada). <strong>Meio</strong> (advérbio) invariável; <strong>meia</strong> (adjetivo).</li>
+<li><strong>Vossa</strong> (com quem se fala) x <strong>Sua</strong> (de quem se fala). Verbo em <strong>3ª pessoa</strong>.</li>
+<li><strong>Superlativos</strong>: <strong>paupérrimo, ótimo, péssimo, máximo, mínimo</strong>.</li>
+</ol>
+<h2 id="sintaxe">Sintaxe</h2>
+<ol start="16">
+<li><strong>Haver (existir/tempo)</strong> e <strong>fazer (tempo/clima)</strong> são <strong>impessoais</strong>: <strong>&quot;Havia&quot; problemas, &quot;Faz&quot; dez anos</strong>. Em locução: <strong>&quot;Deve haver&quot;</strong>.</li>
+<li><strong>VTD + se</strong> = passiva sintética (concorda: <strong>Vendem-se casas</strong>). <strong>VI/VTI/VL + se</strong> = indeterminação (singular: <strong>Precisa-se de funcionários</strong>).</li>
+<li><strong>&quot;Mais de um&quot;</strong> = singular. <strong>&quot;Cerca de/perto de/mais de&quot; + numeral</strong> = concorda com o numeral.</li>
+<li><strong>&quot;Um dos que&quot;</strong> = verbo no <strong>plural</strong>. <strong>&quot;Fui eu que fiz&quot;</strong> (concorda com o antecedente).</li>
+<li><strong>Adjetiva restritiva (sem vírgula)</strong> restringe; <strong>explicativa (com vírgula)</strong> apenas explica.</li>
+<li><strong>Complemento nominal</strong> (alvo) x <strong>adjunto adnominal</strong> (agente/posse).</li>
+<li><strong>Regência</strong>: <strong>assistir ao filme</strong>, <strong>visar ao cargo</strong>, <strong>aspirar ao</strong>, <strong>preferir A a B</strong>, <strong>obedecer a</strong>, <strong>responder a</strong>, <strong>esquecer-se de</strong>, <strong>chegar a</strong>, <strong>morar em</strong>, <strong>simpatizar com</strong>.</li>
+<li><strong>Crase</strong>: <strong>teste &quot;ao&quot;</strong> (volto <strong>da</strong> -&gt; crase). <strong>Sem crase antes de verbo, palavra masculina, pronome pessoal, palavra repetida</strong>. <strong>Há crase em horas e locuções femininas (às vezes, à noite, à vista)</strong>.</li>
+<li><strong>Colocação</strong>: <strong>início de frase = ênclise</strong> (Diga-me). <strong>Atrativas</strong> (não, que, talvez, já) = <strong>próclise</strong>. <strong>Futuro sem atrativa</strong> = <strong>mesóclise</strong> (Dar-me-ia).</li>
+</ol>
+<h2 id="pontuacao-e-ortografia">Pontuação e ortografia</h2>
+<ol start="25">
+<li><strong>Nunca vírgula</strong> entre <strong>sujeito e verbo</strong>, entre <strong>verbo e complemento</strong>, antes de <strong>&quot;que&quot; integrante</strong>.</li>
+<li><strong>Vírgula</strong> isola <strong>aposto, vocativo, adjunto deslocado, oração adjetiva explicativa</strong>, e marca <strong>elipse de verbo</strong>.</li>
+<li><strong>Acordo</strong>: <strong>ideia, heroico, voo, enjoo, leem, veem</strong> (sem acento). <strong>Herói, papéis, chapéu</strong> (com). <strong>Trema</strong> só em nomes estrangeiros.</li>
+<li><strong>Hífen</strong>: <strong>anti-inflamatório, micro-ondas, super-homem, ex-presidente, pós-graduação</strong> (com). <strong>Antissocial, contrarregra, ultrassom, autoescola, extraoficial</strong> (sem).</li>
+<li><strong>Têm / vêm</strong> (plural) x <strong>tem / vem</strong> (singular). <strong>Mantém / mantêm</strong>.</li>
+<li><strong>Porque</strong> (causa), <strong>por que</strong> (pergunta/&quot;pelo qual&quot;), <strong>por quê</strong> (fim de frase), <strong>porquê</strong> (substantivo, &quot;o porquê&quot;).</li>
+<li><strong>A / há</strong>: <strong>há dez anos</strong> (passado). <strong>Daqui a dez anos</strong> (futuro).</li>
+<li><strong>Ao encontro de</strong> (a favor) x <strong>de encontro a</strong> (contra). <strong>Tampouco</strong> (também não) x <strong>tão pouco</strong>. <strong>Senão</strong> (caso contrário) x <strong>se não</strong> (condição).</li>
+<li><strong>Ratificar</strong> (confirmar) x <strong>retificar</strong> (corrigir). <strong>Eminente</strong> (ilustre) x <strong>iminente</strong> (prestes a). <strong>Deferir</strong> (conceder) x <strong>diferir</strong> (adiar/distinguir). <strong>Infringir</strong> (violar) x <strong>infligir</strong> (aplicar).</li>
+</ol>
+<h2 id="redacao-oficial">Redação oficial</h2>
+<ol start="34">
+<li><strong>Fechos</strong>: <strong>Respeitosamente</strong> (a autoridade superior), <strong>Atenciosamente</strong> (mesma hierarquia/inferior).</li>
+<li><strong>Ofício</strong> = entre órgãos e para particulares. <strong>Memorando</strong> = <strong>interno</strong>.</li>
+<li><strong>Vossa Excelência</strong> (autoridades), <strong>Vossa Senhoria</strong> (demais), <strong>Vossa Magnificência</strong> (reitores).</li>
+<li><strong>Redação oficial</strong>: <strong>impessoalidade, clareza, concisão, formalidade, padronização</strong>.</li>
+</ol>
+</article>
+<div class="pn"><a href="/docs/maria-da-penha-politica-para-mulheres-no-df-informatica-basica-e-primeiros-socorros.html"><span>Anterior</span>14b. Lei Maria da Penha, Política para Mulheres no DF, Informática Básica e Primeiros Socorros</a><a href="/docs/redacao.html" style="text-align:right"><span>Próximo</span>16. Redação e Prova Discursiva para Concurso</a></div></div>
+<script>
+(function(){var K='bib-fs',P='bib-pos:portugues',fs=parseInt(localStorage.getItem(K)||'18',10),r=document.documentElement;
+function set(n){fs=Math.min(26,Math.max(14,n));r.style.setProperty('--fs',fs+'px');try{localStorage.setItem(K,fs)}catch(e){}}
+set(fs);document.getElementById('am').onclick=function(){set(fs-1)};document.getElementById('ap').onclick=function(){set(fs+1)};
+try{localStorage.setItem('bib-last',JSON.stringify({u:'/docs/portugues.html',t:"1. Interpretação e compreensão de texto"}));var y=parseInt(localStorage.getItem(P)||'0',10);if(y&&!location.hash)setTimeout(function(){scrollTo(0,y)},50)}catch(e){}
+var tm;addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){try{localStorage.setItem(P,Math.round(scrollY))}catch(e){}},300)});
+document.querySelectorAll('details.toc a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('details.toc').open=false})});
+// busca dentro do documento (o app instalado na tela inicial não tem Ctrl+F)
+var art=document.getElementById('art'),bar=document.getElementById('sbar'),si=document.getElementById('si'),sn=document.getElementById('sn'),hits=[],cur=-1,t2;
+function nz(c){return c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function clear(){art.querySelectorAll('mark.f').forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()});hits=[];cur=-1}
+function show(i){if(!hits.length){sn.textContent='0/0';return}if(cur>=0)hits[cur].classList.remove('cur');cur=(i+hits.length)%hits.length;hits[cur].classList.add('cur');sn.textContent=(cur+1)+'/'+hits.length;var r=hits[cur].getBoundingClientRect();scrollTo(0,scrollY+r.top-window.innerHeight/3)}
+function find(){clear();var q=si.value.trim();if(q.length<2){sn.textContent='0/0';return}var nq=nz(q),w=document.createTreeWalker(art,NodeFilter.SHOW_TEXT),nodes=[],n;while(n=w.nextNode())nodes.push(n);
+nodes.forEach(function(node){var txt=node.nodeValue,map=[],ns='';for(var i=0;i<txt.length;i++){var c=nz(txt[i]);for(var j=0;j<c.length;j++){ns+=c[j];map.push(i)}}
+var pos=[],k=-1;while((k=ns.indexOf(nq,k+1))>=0)pos.push(k);if(!pos.length)return;
+var frag=document.createDocumentFragment(),last=0;pos.forEach(function(s){var a=map[s],b=map[s+nq.length-1]+1;if(a<last)return;frag.appendChild(document.createTextNode(txt.slice(last,a)));var m=document.createElement('mark');m.className='f';m.textContent=txt.slice(a,b);frag.appendChild(m);hits.push(m);last=b});
+frag.appendChild(document.createTextNode(txt.slice(last)));node.parentNode.replaceChild(frag,node)});show(0)}
+function open(){bar.classList.add('on');si.focus();si.select()}
+function close(){bar.classList.remove('on');clear();si.value='';sn.textContent='0/0'}
+document.getElementById('sb').onclick=function(){bar.classList.contains('on')?close():open()};
+document.getElementById('sc').onclick=close;
+document.getElementById('sx').onclick=function(){show(cur+1)};document.getElementById('sp').onclick=function(){show(cur-1)};
+si.addEventListener('input',function(){clearTimeout(t2);t2=setTimeout(find,250)});
+si.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();show(e.shiftKey?cur-1:cur+1)}else if(e.key==='Escape')close()});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('/sw.js').catch(function(){});})();
+</script></body></html>

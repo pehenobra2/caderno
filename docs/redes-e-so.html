@@ -1,0 +1,1993 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0b6b82"><link rel="manifest" href="/manifest.webmanifest"><title>1. Redes de computadores: fundamentos</title><style>
+:root{--bg:#f6f7f9;--surface:#fff;--ink:#1b2430;--muted:#5b6675;--line:#dfe3e9;--accent:#0b6b82;--soft:#e3f1f5;--code:#eef1f4;--fs:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#12161b;--surface:#1a2027;--ink:#e6eaf0;--muted:#9aa6b4;--line:#2b343e;--accent:#58b6cf;--soft:#173038;--code:#222a33}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;padding:8px 12px}
+.bar a.b,.bar button{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;text-decoration:none;cursor:pointer}
+.bar .sp{flex:1;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+h1.t{font-size:24px;margin:8px 0 4px}p.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+article{font-size:var(--fs);line-height:1.65;overflow-wrap:anywhere}
+article h1{font-size:1.5em;line-height:1.25;margin:1.2em 0 .5em}article h2{font-size:1.28em;margin:1.8em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}
+article h3{font-size:1.1em;margin:1.4em 0 .4em}article h4{font-size:1em;margin:1.2em 0 .3em}
+article p,article li{text-wrap:pretty}article img{max-width:100%}
+article code{font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:.1em .35em;border-radius:4px}
+article pre{background:var(--code);border-radius:8px;padding:12px 14px;overflow-x:auto;line-height:1.5}
+article pre code{background:none;padding:0;font-size:.82em;white-space:pre}
+article blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+.tw{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;font-size:.88em;min-width:100%}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--code)}
+details.toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0 6px}
+details.toc summary{cursor:pointer;font-weight:600;font-size:15px}details.toc ol{margin:8px 0 2px;padding-left:0;list-style:none;font-size:15px}
+details.toc li.l3{padding-left:16px;font-size:14px}details.toc li{padding:3px 0}
+.sbar{position:sticky;top:49px;z-index:4;display:none;gap:6px;align-items:center;background:var(--surface);border-bottom:1px solid var(--line);padding:8px 12px}
+.sbar.on{display:flex}.sbar input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.sbar button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}
+.sbar .n{font-size:13px;color:var(--muted);min-width:42px;text-align:center;white-space:nowrap}
+mark.f{background:#ffe38a;color:#000;border-radius:2px}mark.f.cur{background:#ff9f43;outline:2px solid #ff9f43}
+@media(max-width:480px){.bar .sp{font-size:0}}
+.pn{display:flex;gap:10px;justify-content:space-between;margin-top:34px;font-size:15px}.pn a{flex:1;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;text-decoration:none}
+.pn span{display:block;font-size:12px;color:var(--muted)}
+input[type=search]{width:100%;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.g{margin:22px 0 6px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.li{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:7px 0;text-decoration:none;color:var(--ink)}
+.li small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.li mark,.sn mark{background:#ffe38a;color:#000;border-radius:2px}
+.sn{font-size:14px;color:var(--muted);margin-top:4px}
+.cont{display:block;background:var(--soft);border:1px solid var(--accent);border-radius:10px;padding:11px 14px;margin:12px 0;text-decoration:none;color:var(--ink)}
+</style></head><body>
+<div class="bar"><a class="b" href="/docs/">Biblioteca</a><a class="b" href="/">Caderno</a><span class="sp">1. Redes de computadores: fundamentos</span><button id="sb" aria-label="Buscar neste documento">Buscar</button><button id="am" aria-label="Diminuir letra">A-</button><button id="ap" aria-label="Aumentar letra">A+</button></div>
+<div class="sbar" id="sbar"><input id="si" type="search" placeholder="Buscar neste documento" autocomplete="off"><span class="n" id="sn">0/0</span><button id="sp" aria-label="Anterior">&#8249;</button><button id="sx" aria-label="Próximo">&#8250;</button><button id="sc" aria-label="Fechar">&#215;</button></div>
+<div class="wrap"><details class="toc"><summary>Sumário (56)</summary><ol><li class="l2"><a href="#1-1-classificacao-das-redes">1.1 Classificação das redes</a></li><li class="l2"><a href="#1-2-unidades-e-desempenho">1.2 Unidades e desempenho</a></li><li class="l2"><a href="#2-1-modelo-osi-7-camadas">2.1 Modelo OSI (7 camadas)</a></li><li class="l2"><a href="#2-2-modelo-tcp-ip-4-camadas-as-vezes-5">2.2 Modelo TCP/IP (4 camadas, às vezes 5)</a></li><li class="l2"><a href="#2-3-dispositivos-por-camada">2.3 Dispositivos por camada</a></li><li class="l2"><a href="#2-4-como-isso-cai-em-prova">2.4 Como isso cai em prova</a></li><li class="l2"><a href="#3-1-endereco-mac">3.1 Endereço MAC</a></li><li class="l2"><a href="#3-2-ethernet">3.2 Ethernet</a></li><li class="l2"><a href="#3-3-wi-fi-ieee-802-11">3.3 Wi-Fi (IEEE 802.11)</a></li><li class="l2"><a href="#3-4-como-isso-cai-em-prova">3.4 Como isso cai em prova</a></li><li class="l2"><a href="#4-1-ipv4">4.1 IPv4</a></li><li class="l2"><a href="#4-2-mascara-de-sub-rede-e-cidr">4.2 Máscara de sub-rede e CIDR</a></li><li class="l3"><a href="#exemplo-resolvido-sub-rede-de-um-ip">Exemplo resolvido: sub-rede de um IP</a></li><li class="l3"><a href="#exemplo-dividir-uma-rede">Exemplo: dividir uma rede</a></li><li class="l2"><a href="#4-3-cabecalho-ip-e-icmp">4.3 Cabeçalho IP e ICMP</a></li><li class="l2"><a href="#4-4-nat-e-pat">4.4 NAT e PAT</a></li><li class="l2"><a href="#4-5-ipv6">4.5 IPv6</a></li><li class="l2"><a href="#4-6-roteamento">4.6 Roteamento</a></li><li class="l2"><a href="#4-7-como-isso-cai-em-prova">4.7 Como isso cai em prova</a></li><li class="l2"><a href="#5-1-portas">5.1 Portas</a></li><li class="l2"><a href="#5-2-tcp-x-udp">5.2 TCP x UDP</a></li><li class="l2"><a href="#5-3-estabelecimento-e-encerramento-da-conexao-tcp">5.3 Estabelecimento e encerramento da conexão TCP</a></li><li class="l2"><a href="#5-4-portas-e-protocolos-que-voce-precisa-saber">5.4 Portas e protocolos que você precisa saber</a></li><li class="l2"><a href="#5-5-como-isso-cai-em-prova">5.5 Como isso cai em prova</a></li><li class="l2"><a href="#6-1-dns-domain-name-system">6.1 DNS (Domain Name System)</a></li><li class="l2"><a href="#6-2-dhcp">6.2 DHCP</a></li><li class="l2"><a href="#6-3-http-e-https">6.3 HTTP e HTTPS</a></li><li class="l2"><a href="#6-4-tls-e-certificados">6.4 TLS e certificados</a></li><li class="l2"><a href="#6-5-e-mail">6.5 E-mail</a></li><li class="l2"><a href="#6-6-outros-protocolos">6.6 Outros protocolos</a></li><li class="l2"><a href="#6-7-como-isso-cai-em-prova">6.7 Como isso cai em prova</a></li><li class="l2"><a href="#7-1-firewall">7.1 Firewall</a></li><li class="l2"><a href="#7-2-vpn">7.2 VPN</a></li><li class="l2"><a href="#7-3-balanceamento-alta-disponibilidade-e-qos">7.3 Balanceamento, alta disponibilidade e QoS</a></li><li class="l2"><a href="#7-4-monitoramento-e-diagnostico">7.4 Monitoramento e diagnóstico</a></li><li class="l2"><a href="#7-5-como-isso-cai-em-prova">7.5 Como isso cai em prova</a></li><li class="l2"><a href="#8-1-o-que-e-e-o-que-faz">8.1 O que é e o que faz</a></li><li class="l2"><a href="#8-2-processos-e-threads">8.2 Processos e threads</a></li><li class="l2"><a href="#8-3-escalonamento-de-cpu">8.3 Escalonamento de CPU</a></li><li class="l3"><a href="#exemplo-fcfs-x-sjf">Exemplo: FCFS x SJF</a></li><li class="l3"><a href="#exemplo-round-robin-quantum-4-ms">Exemplo: Round Robin (quantum 4 ms)</a></li><li class="l2"><a href="#8-4-sincronizacao-deadlock">8.4 Sincronização, deadlock</a></li><li class="l2"><a href="#8-5-gerencia-de-memoria">8.5 Gerência de memória</a></li><li class="l3"><a href="#exemplo-fifo-x-lru">Exemplo: FIFO x LRU</a></li><li class="l2"><a href="#8-6-sistemas-de-arquivos-e-e-s">8.6 Sistemas de arquivos e E/S</a></li><li class="l2"><a href="#8-7-como-isso-cai-em-prova">8.7 Como isso cai em prova</a></li><li class="l2"><a href="#9-1-estrutura-de-diretorios-fhs">9.1 Estrutura de diretórios (FHS)</a></li><li class="l2"><a href="#9-2-comandos-essenciais">9.2 Comandos essenciais</a></li><li class="l2"><a href="#9-3-permissoes">9.3 Permissões</a></li><li class="l2"><a href="#9-4-boot-do-linux">9.4 Boot do Linux</a></li><li class="l2"><a href="#9-5-shell-script-basico">9.5 Shell script básico</a></li><li class="l2"><a href="#11-1-armazenamento">11.1 Armazenamento</a></li><li class="l2"><a href="#11-2-virtualizacao-e-nuvem">11.2 Virtualização e nuvem</a></li><li class="l2"><a href="#redes">Redes</a></li><li class="l2"><a href="#sistemas-operacionais">Sistemas operacionais</a></li><li class="l2"><a href="#linux-e-windows">Linux e Windows</a></li></ol></details><article id="art"><h1 id="1-redes-de-computadores-fundamentos">1. Redes de computadores: fundamentos</h1>
+<h2 id="1-1-classificacao-das-redes">1.1 Classificação das redes</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Alcance</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>PAN</strong></td>
+<td>Pessoal (~metros)</td>
+<td>Bluetooth, celular e fone</td>
+</tr>
+<tr>
+<td><strong>LAN</strong></td>
+<td><strong>Local</strong> (casa, escritório, prédio)</td>
+<td>Rede Ethernet/Wi-Fi do trabalho</td>
+</tr>
+<tr>
+<td><strong>MAN</strong></td>
+<td><strong>Metropolitana</strong> (cidade)</td>
+<td>Rede de uma prefeitura</td>
+</tr>
+<tr>
+<td><strong>WAN</strong></td>
+<td><strong>Extensa</strong> (países, continentes)</td>
+<td><strong>Internet</strong>, link entre filiais</td>
+</tr>
+</tbody></table></div>
+<p><strong>Topologias físicas e lógicas</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Topologia</th>
+<th>Característica</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Barramento</strong></td>
+<td>Um cabo único. Se o cabo quebra, tudo cai (obsoleta)</td>
+</tr>
+<tr>
+<td><strong>Anel</strong></td>
+<td>Cada nó liga ao próximo, formando um círculo</td>
+</tr>
+<tr>
+<td><strong>Estrela</strong></td>
+<td><strong>Todos ligados a um dispositivo central</strong> (switch). <strong>Mais usada</strong>. Se o central cai, a rede cai; se um nó cai, só ele</td>
+</tr>
+<tr>
+<td><strong>Malha (<em>mesh</em>)</strong></td>
+<td>Muitas conexões (<strong>redundância</strong>, alto custo)</td>
+</tr>
+<tr>
+<td><strong>Árvore / híbrida</strong></td>
+<td>Combinação</td>
+</tr>
+</tbody></table></div>
+<p><strong>Meios de transmissão</strong>:</p>
+<ul>
+<li><strong>Par trançado</strong> (UTP/STP): cabos <strong>Cat5e (1 Gbps), Cat6 (1 a 10 Gbps, até 55 m a 10G), Cat6a (10 Gbps, 100 m)</strong>. <strong>Distância máxima do segmento Ethernet de par trançado: 100 m</strong>.</li>
+<li><strong>Fibra óptica</strong>: <strong>luz</strong>, imune a interferência eletromagnética, longas distâncias, alta velocidade. <strong>Monomodo</strong> (núcleo fino, <strong>longas distâncias</strong>, laser) x <strong>multimodo</strong> (núcleo grosso, <strong>curtas distâncias</strong>, LED).</li>
+<li><strong>Cabo coaxial</strong>, <strong>rádio (Wi-Fi)</strong>, <strong>micro-ondas</strong>, <strong>satélite</strong>.</li>
+</ul>
+<p><strong>Modos de transmissão</strong>: <strong>simplex</strong> (um só sentido: TV), <strong>half-duplex</strong> (os dois sentidos, <strong>não simultâneos</strong>: rádio walkie-talkie, hub), <strong>full-duplex</strong> (<strong>simultâneo</strong>: telefone, switch).</p>
+<p><strong>Comutação</strong>: <strong>de circuitos</strong> (caminho dedicado: telefonia clássica) x <strong>de pacotes</strong> (dados divididos em pacotes que seguem caminhos independentes: <strong>Internet</strong>).</p>
+<p><strong>Cliente-servidor</strong> x <strong>P2P (peer-to-peer)</strong>.</p>
+<h2 id="1-2-unidades-e-desempenho">1.2 Unidades e desempenho</h2>
+<ul>
+<li><strong>Largura de banda (bandwidth)</strong>: <strong>capacidade máxima</strong> do link (bits por segundo).</li>
+<li><strong>Throughput (vazão)</strong>: taxa <strong>realmente alcançada</strong>.</li>
+<li><strong>Latência</strong>: <strong>atraso</strong> (tempo para um pacote ir de A a B). <strong>RTT</strong>: tempo de ida e volta (<strong><code>ping</code></strong>).</li>
+<li><strong>Jitter</strong>: <strong>variação da latência</strong> (crítico em voz e vídeo).</li>
+<li><strong>Perda de pacotes</strong>.</li>
+<li><strong>bit (b)</strong> x <strong>byte (B)</strong>: <strong>1 B = 8 b</strong>. Link de <strong>100 Mbps</strong> transfere no máximo <strong>12,5 MB/s</strong>.</li>
+<li>Exemplo: baixar um arquivo de <strong>500 MB</strong> em <strong>100 Mbps</strong>: 500 MB = 4.000 Mb; 4.000 / 100 = <strong>40 s</strong> (teórico).</li>
+</ul>
+<hr>
+<h1 id="2-modelos-de-camadas-osi-e-tcp-ip">2. Modelos de camadas: OSI e TCP/IP</h1>
+<h2 id="2-1-modelo-osi-7-camadas">2.1 Modelo OSI (7 camadas)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Camada</th>
+<th>Função</th>
+<th>PDU</th>
+<th>Exemplos</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>7</td>
+<td><strong>Aplicação</strong></td>
+<td>Interface com o usuário/aplicações</td>
+<td>Dados</td>
+<td>HTTP, FTP, SMTP, DNS, DHCP</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Apresentação</strong></td>
+<td><strong>Formato, criptografia, compressão</strong></td>
+<td>Dados</td>
+<td>SSL/TLS (conceitualmente), JPEG, ASCII</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Sessão</strong></td>
+<td>Estabelece, mantém e encerra <strong>sessões</strong> (diálogos)</td>
+<td>Dados</td>
+<td>NetBIOS, RPC</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Transporte</strong></td>
+<td><strong>Comunicação fim a fim</strong>, portas, confiabilidade</td>
+<td><strong>Segmento</strong> (TCP) / <strong>Datagrama</strong> (UDP)</td>
+<td><strong>TCP, UDP</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Rede</strong></td>
+<td><strong>Endereçamento lógico (IP) e roteamento</strong></td>
+<td><strong>Pacote</strong></td>
+<td><strong>IP, ICMP, OSPF, BGP</strong>, roteador</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Enlace de dados</strong></td>
+<td><strong>Endereçamento físico (MAC)</strong>, acesso ao meio, detecção de erros</td>
+<td><strong>Quadro (frame)</strong></td>
+<td>Ethernet, Wi-Fi, <strong>switch</strong>, ARP (entre 2 e 3), PPP, VLAN</td>
+</tr>
+<tr>
+<td>1</td>
+<td><strong>Física</strong></td>
+<td><strong>Bits</strong> no meio (cabos, sinais)</td>
+<td><strong>Bit</strong></td>
+<td>Cabos, <strong>hub</strong>, repetidor, fibra</td>
+</tr>
+</tbody></table></div>
+<p>Memória (de cima para baixo): <strong>A</strong>ll <strong>P</strong>eople <strong>S</strong>eem <strong>T</strong>o <strong>N</strong>eed <strong>D</strong>ata <strong>P</strong>rocessing (Aplicação, Apresentação, Sessão, Transporte, Rede, Dados/Enlace, Física).</p>
+<h2 id="2-2-modelo-tcp-ip-4-camadas-as-vezes-5">2.2 Modelo TCP/IP (4 camadas, às vezes 5)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Camada TCP/IP</th>
+<th>Equivale no OSI</th>
+<th>Protocolos</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Aplicação</strong></td>
+<td>7, 6, 5</td>
+<td>HTTP, HTTPS, FTP, SMTP, POP3, IMAP, DNS, DHCP, SSH, Telnet, SNMP, NTP</td>
+</tr>
+<tr>
+<td><strong>Transporte</strong></td>
+<td>4</td>
+<td><strong>TCP, UDP</strong></td>
+</tr>
+<tr>
+<td><strong>Internet (Rede)</strong></td>
+<td>3</td>
+<td><em><em>IP, ICMP, ARP</em>, IGMP</em>*, roteamento</td>
+</tr>
+<tr>
+<td><strong>Acesso à rede (Enlace/Interface)</strong></td>
+<td>2 e 1</td>
+<td>Ethernet, Wi-Fi</td>
+</tr>
+</tbody></table></div>
+<p>(*ARP é frequentemente colocado entre enlace e rede.)</p>
+<p><strong>Encapsulamento</strong>: ao descer as camadas, cada uma <strong>acrescenta seu cabeçalho</strong>.</p>
+<pre><code> Aplicação:   [        DADOS         ]
+ Transporte:  [TCP][    DADOS         ]               -&gt; segmento
+ Rede:        [IP][TCP][    DADOS     ]               -&gt; pacote
+ Enlace:      [Eth][IP][TCP][ DADOS ][FCS]            -&gt; quadro
+ Física:      010101110101...                         -&gt; bits
+</code></pre>
+<h2 id="2-3-dispositivos-por-camada">2.3 Dispositivos por camada</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Dispositivo</th>
+<th>Camada OSI</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Hub</strong></td>
+<td>1</td>
+<td><strong>Repete o sinal para todas as portas</strong> (um <strong>domínio de colisão</strong> único; half-duplex)</td>
+</tr>
+<tr>
+<td><strong>Repetidor</strong></td>
+<td>1</td>
+<td>Regenera o sinal</td>
+</tr>
+<tr>
+<td><strong>Switch</strong></td>
+<td><strong>2</strong></td>
+<td>Encaminha <strong>quadros pelo endereço MAC</strong> (<strong>cada porta é um domínio de colisão</strong>). <strong>Tabela MAC (CAM)</strong></td>
+</tr>
+<tr>
+<td><strong>Ponte (bridge)</strong></td>
+<td>2</td>
+<td>Liga segmentos</td>
+</tr>
+<tr>
+<td><strong>Roteador</strong></td>
+<td><strong>3</strong></td>
+<td>Encaminha <strong>pacotes pelo IP</strong> entre redes diferentes. <strong>Separa domínios de broadcast</strong></td>
+</tr>
+<tr>
+<td><strong>Switch camada 3</strong></td>
+<td>2 e 3</td>
+<td>Switch com roteamento</td>
+</tr>
+<tr>
+<td><strong>Firewall</strong></td>
+<td>3 a 7</td>
+<td>Filtra tráfego</td>
+</tr>
+<tr>
+<td><strong>Access Point</strong></td>
+<td>1 e 2</td>
+<td>Ponto de acesso Wi-Fi</td>
+</tr>
+<tr>
+<td><strong>Gateway</strong></td>
+<td>Qualquer (em geral 7)</td>
+<td>Conecta redes com protocolos diferentes</td>
+</tr>
+</tbody></table></div>
+<p><strong>Domínios</strong>:</p>
+<ul>
+<li><strong>Domínio de colisão</strong>: onde <strong>colisões</strong> podem ocorrer (cada <strong>porta de switch</strong> é um; um hub é um só).</li>
+<li><strong>Domínio de broadcast</strong>: onde um <strong>broadcast</strong> é recebido por todos. <strong>Switch</strong> (sem VLAN) = <strong>um</strong> domínio de broadcast. <strong>Roteador</strong> <strong>separa</strong> domínios de broadcast. <strong>VLANs</strong> também.</li>
+</ul>
+<h2 id="2-4-como-isso-cai-em-prova">2.4 Como isso cai em prova</h2>
+<ul>
+<li>Ordem das 7 camadas e <strong>onde cada protocolo/dispositivo</strong> atua.</li>
+<li><strong>PDU</strong>: bit, quadro, pacote, segmento.</li>
+<li><strong>Hub (1)</strong>, <strong>switch (2)</strong>, <strong>roteador (3)</strong>.</li>
+<li>Switch separa <strong>domínios de colisão</strong>; roteador separa <strong>domínios de broadcast</strong>.</li>
+</ul>
+<hr>
+<h1 id="3-camada-de-enlace-e-ethernet">3. Camada de enlace e Ethernet</h1>
+<h2 id="3-1-endereco-mac">3.1 Endereço MAC</h2>
+<ul>
+<li><strong>48 bits</strong> (6 bytes), escrito em hexadecimal: <code>00:1A:2B:3C:4D:5E</code>. Os <strong>3 primeiros bytes</strong> identificam o <strong>fabricante (OUI)</strong>.</li>
+<li><strong>Endereço físico</strong>, gravado na placa (pode ser alterado por software, <strong>MAC spoofing</strong>).</li>
+<li><strong>Broadcast MAC</strong>: <code>FF:FF:FF:FF:FF:FF</code>.</li>
+</ul>
+<h2 id="3-2-ethernet">3.2 Ethernet</h2>
+<ul>
+<li>Padrão <strong>IEEE 802.3</strong>. <strong>Quadro Ethernet</strong>: preâmbulo, <strong>MAC destino</strong>, <strong>MAC origem</strong>, tipo, <strong>dados (46 a 1500 bytes; MTU = 1500)</strong>, <strong>FCS (CRC)</strong> para detecção de erros.</li>
+<li><strong>CSMA/CD</strong> (Carrier Sense Multiple Access with Collision Detection): acesso ao meio em redes <strong>half-duplex</strong> (hubs). Em redes <strong>full-duplex com switch</strong>, <strong>não há colisões</strong>.</li>
+<li><strong>Velocidades</strong>: Fast Ethernet <strong>100 Mbps</strong>, Gigabit <strong>1 Gbps</strong>, 10 Gigabit.</li>
+<li><strong>Switch aprende</strong>: ao receber um quadro, <strong>registra o MAC de origem e a porta</strong> na tabela. Se o <strong>MAC de destino é desconhecido</strong>, faz <strong>flooding</strong> (envia por todas as portas, menos a de origem).</li>
+<li><strong>ARP (Address Resolution Protocol)</strong>: <strong>descobre o MAC a partir do IP</strong> (na mesma rede). Envia um <strong>broadcast</strong> &quot;quem tem o IP X?&quot;. O dono responde com seu MAC. <strong>ARP spoofing/poisoning</strong> é um ataque.</li>
+<li><strong>STP (Spanning Tree Protocol, 802.1D)</strong>: <strong>evita loops</strong> de camada 2 em redes com caminhos redundantes (bloqueia portas).</li>
+<li><strong>VLAN (802.1Q)</strong>: <strong>segmenta logicamente</strong> a rede em <strong>domínios de broadcast separados</strong>, no mesmo switch. <strong>Porta de acesso</strong> (uma VLAN) x <strong>porta tronco (trunk)</strong> (várias VLANs, com <strong>tag 802.1Q</strong>). Comunicação <strong>entre VLANs</strong> exige <strong>roteamento</strong> (roteador ou switch L3).</li>
+<li><strong>PoE (802.3af/at)</strong>: energia pela rede.</li>
+<li><strong>Agregação de links (LACP, 802.3ad)</strong>.</li>
+</ul>
+<h2 id="3-3-wi-fi-ieee-802-11">3.3 Wi-Fi (IEEE 802.11)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Padrão</th>
+<th>Nome comercial</th>
+<th>Faixa</th>
+<th>Velocidade (teórica)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>802.11b</td>
+<td></td>
+<td>2,4 GHz</td>
+<td>11 Mbps</td>
+</tr>
+<tr>
+<td>802.11a</td>
+<td></td>
+<td>5 GHz</td>
+<td>54 Mbps</td>
+</tr>
+<tr>
+<td>802.11g</td>
+<td></td>
+<td>2,4 GHz</td>
+<td>54 Mbps</td>
+</tr>
+<tr>
+<td>802.11n</td>
+<td><strong>Wi-Fi 4</strong></td>
+<td>2,4 e 5 GHz</td>
+<td>até 600 Mbps (MIMO)</td>
+</tr>
+<tr>
+<td>802.11ac</td>
+<td><strong>Wi-Fi 5</strong></td>
+<td><strong>5 GHz</strong></td>
+<td>até ~3,5 Gbps</td>
+</tr>
+<tr>
+<td>802.11ax</td>
+<td><strong>Wi-Fi 6</strong> (e 6E, 6 GHz)</td>
+<td>2,4 / 5 (/6) GHz</td>
+<td>até ~9,6 Gbps (OFDMA)</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>2,4 GHz</strong>: <strong>maior alcance</strong>, atravessa melhor obstáculos, <strong>mais interferência</strong> (poucos canais não sobrepostos: <strong>1, 6 e 11</strong>). <strong>5 GHz</strong>: <strong>mais rápida</strong>, <strong>menor alcance</strong>, <strong>mais canais</strong>.</li>
+<li><strong>CSMA/CA</strong> (com <strong>evitação</strong> de colisão): o Wi-Fi <strong>não detecta</strong> colisões, <strong>evita</strong> (e usa <strong>ACK</strong>).</li>
+<li><strong>SSID</strong>: nome da rede. <strong>BSSID</strong>: MAC do AP.</li>
+<li><strong>Segurança Wi-Fi</strong>: <strong>WEP</strong> (<strong>quebrado</strong>, nunca usar), <strong>WPA</strong> (TKIP, obsoleto), <strong>WPA2</strong> (<strong>AES-CCMP</strong>), <strong>WPA3</strong> (<strong>SAE</strong>, mais seguro; protege contra ataque de dicionário offline). <strong>WPA2/WPA3-Personal</strong> (senha compartilhada, PSK) x <strong>Enterprise</strong> (<strong>802.1X + RADIUS</strong>, autenticação individual). Ocultar o SSID <strong>não é segurança</strong>.</li>
+<li><strong>Modos</strong>: <strong>infraestrutura</strong> (com AP) x <strong>ad-hoc</strong>.</li>
+<li><strong>Roaming</strong> entre APs (802.11r/k/v). <strong>Mesh</strong>.</li>
+</ul>
+<h2 id="3-4-como-isso-cai-em-prova">3.4 Como isso cai em prova</h2>
+<ul>
+<li><strong>MAC</strong> (48 bits), <strong>ARP</strong> (IP -&gt; MAC). <strong>Switch</strong> tem tabela MAC. <strong>CSMA/CD</strong> (cabo) x <strong>CSMA/CA</strong> (Wi-Fi).</li>
+<li><strong>VLAN</strong> = domínios de broadcast separados. <strong>STP</strong> evita loops.</li>
+<li><strong>WEP</strong> inseguro, <strong>WPA2</strong> AES, <strong>WPA3</strong> SAE. <strong>Enterprise = 802.1X + RADIUS</strong>.</li>
+<li><strong>2,4 GHz</strong> alcance x <strong>5 GHz</strong> velocidade.</li>
+</ul>
+<hr>
+<h1 id="4-camada-de-rede-ip-sub-redes-e-roteamento">4. Camada de rede: IP, sub-redes e roteamento</h1>
+<h2 id="4-1-ipv4">4.1 IPv4</h2>
+<ul>
+<li><strong>32 bits</strong>, notação decimal pontuada: <code>192.168.10.25</code> (4 octetos de 0 a 255). <strong>~4,3 bilhões</strong> de endereços (esgotaram, daí NAT e IPv6).</li>
+<li>Um IP tem <strong>parte de rede</strong> e <strong>parte de host</strong>, separadas pela <strong>máscara</strong>.</li>
+</ul>
+<p><strong>Classes (histórico)</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Classe</th>
+<th>1º octeto</th>
+<th>Máscara padrão</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>A</strong></td>
+<td>1 a 126</td>
+<td>/8 (255.0.0.0)</td>
+<td>Redes enormes</td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td>128 a 191</td>
+<td>/16 (255.255.0.0)</td>
+<td>Médias</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>192 a 223</td>
+<td>/24 (255.255.255.0)</td>
+<td>Pequenas</td>
+</tr>
+<tr>
+<td>D</td>
+<td>224 a 239</td>
+<td></td>
+<td><strong>Multicast</strong></td>
+</tr>
+<tr>
+<td>E</td>
+<td>240 a 255</td>
+<td></td>
+<td>Reservada</td>
+</tr>
+</tbody></table></div>
+<p>(127.0.0.0/8 é <strong>loopback</strong>, <code>127.0.0.1</code>.)</p>
+<p><strong>Endereços privados (RFC 1918)</strong> (não roteados na Internet):</p>
+<ul>
+<li><strong>10.0.0.0/8</strong> (10.0.0.0 a 10.255.255.255)</li>
+<li><strong>172.16.0.0/12</strong> (172.16.0.0 a <strong>172.31</strong>.255.255)</li>
+<li><strong>192.168.0.0/16</strong> (192.168.0.0 a 192.168.255.255)</li>
+</ul>
+<p>Outros especiais: <strong>169.254.0.0/16</strong> (<strong>APIPA / link-local</strong>: o SO se autoatribui quando <strong>não acha DHCP</strong>), <strong>100.64.0.0/10</strong> (CGNAT), <strong>0.0.0.0</strong> (rota padrão/“este host”), <strong>255.255.255.255</strong> (broadcast limitado).</p>
+<h2 id="4-2-mascara-de-sub-rede-e-cidr">4.2 Máscara de sub-rede e CIDR</h2>
+<p><strong>CIDR</strong> (Classless Inter-Domain Routing): <code>/n</code> indica quantos bits são de <strong>rede</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>CIDR</th>
+<th>Máscara</th>
+<th>Hosts úteis</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>/8</td>
+<td>255.0.0.0</td>
+<td>16.777.214</td>
+</tr>
+<tr>
+<td>/16</td>
+<td>255.255.0.0</td>
+<td>65.534</td>
+</tr>
+<tr>
+<td>/24</td>
+<td>255.255.255.0</td>
+<td><strong>254</strong></td>
+</tr>
+<tr>
+<td>/25</td>
+<td>255.255.255.128</td>
+<td>126</td>
+</tr>
+<tr>
+<td>/26</td>
+<td>255.255.255.192</td>
+<td>62</td>
+</tr>
+<tr>
+<td>/27</td>
+<td>255.255.255.224</td>
+<td>30</td>
+</tr>
+<tr>
+<td>/28</td>
+<td>255.255.255.240</td>
+<td>14</td>
+</tr>
+<tr>
+<td>/29</td>
+<td>255.255.255.248</td>
+<td>6</td>
+</tr>
+<tr>
+<td>/30</td>
+<td>255.255.255.252</td>
+<td><strong>2</strong> (enlaces ponto a ponto)</td>
+</tr>
+<tr>
+<td>/31</td>
+<td>255.255.255.254</td>
+<td>2 (ponto a ponto, RFC 3021)</td>
+</tr>
+</tbody></table></div>
+<p><strong>Fórmula</strong>: hosts úteis = <strong>2^(bits de host) - 2</strong> (subtrai <strong>endereço de rede</strong> e <strong>endereço de broadcast</strong>).</p>
+<h3 id="exemplo-resolvido-sub-rede-de-um-ip">Exemplo resolvido: sub-rede de um IP</h3>
+<p><strong>Qual é a rede, o broadcast e a faixa de hosts de <code>192.168.10.77/26</code>?</strong></p>
+<ol>
+<li>/26 -&gt; máscara <strong>255.255.255.192</strong>. Bits de host = 32 - 26 = <strong>6</strong>. Tamanho do bloco = 2^6 = <strong>64</strong>.</li>
+<li>Sub-redes no último octeto: <strong>0, 64, 128, 192</strong>.</li>
+<li>O 77 está entre 64 e 127, então:<ul>
+<li><strong>Endereço de rede</strong>: <code>192.168.10.64</code></li>
+<li><strong>Broadcast</strong>: <code>192.168.10.127</code></li>
+<li><strong>Hosts úteis</strong>: <code>192.168.10.65</code> a <code>192.168.10.126</code> (<strong>62 hosts</strong>)</li>
+</ul>
+</li>
+</ol>
+<h3 id="exemplo-dividir-uma-rede">Exemplo: dividir uma rede</h3>
+<p><strong>Dividir <code>192.168.1.0/24</code> em 4 sub-redes iguais</strong>: emprestar <strong>2 bits</strong> (2² = 4) -&gt; <strong>/26</strong>, blocos de <strong>64</strong>:</p>
+<ul>
+<li>192.168.1.0/26 (hosts .1 a .62, broadcast .63)</li>
+<li>192.168.1.64/26 (.65 a .126, broadcast .127)</li>
+<li>192.168.1.128/26 (.129 a .190, broadcast .191)</li>
+<li>192.168.1.192/26 (.193 a .254, broadcast .255)</li>
+</ul>
+<p><strong>VLSM</strong> (máscara de tamanho variável): sub-redes de <strong>tamanhos diferentes</strong>, conforme a necessidade. <strong>Sumarização/agregação de rotas</strong> (supernetting): reunir várias redes em <strong>um prefixo menor</strong>.</p>
+<p>Exemplo de sumarização: 192.168.0.0/24, 192.168.1.0/24, 192.168.2.0/24, 192.168.3.0/24 -&gt; <strong>192.168.0.0/22</strong>.</p>
+<h2 id="4-3-cabecalho-ip-e-icmp">4.3 Cabeçalho IP e ICMP</h2>
+<ul>
+<li><strong>TTL (Time To Live)</strong>: <strong>decrementado a cada roteador</strong>; ao chegar a <strong>0</strong>, o pacote é <strong>descartado</strong> (evita loops). É a base do <strong><code>traceroute</code></strong>.</li>
+<li><strong>Fragmentação</strong>: quando o pacote é maior que o <strong>MTU</strong> do enlace.</li>
+<li><strong>ICMP</strong>: <strong>mensagens de controle e erro</strong> (não transporta dados de aplicação). <strong><code>ping</code></strong> = ICMP <strong>Echo Request/Reply</strong>. <strong><code>traceroute</code></strong>: usa <strong>TTL</strong> e a mensagem ICMP <strong>&quot;Time Exceeded&quot;</strong>. Também <strong>&quot;Destination Unreachable&quot;</strong>.</li>
+</ul>
+<h2 id="4-4-nat-e-pat">4.4 NAT e PAT</h2>
+<ul>
+<li><strong>NAT (Network Address Translation)</strong>: traduz <strong>IP privado &lt;-&gt; público</strong>. Permite que <strong>muitos hosts internos</strong> usem <strong>um IP público</strong>.</li>
+<li><strong>PAT (NAT com sobrecarga / NAPT)</strong>: usa <strong>portas</strong> para distinguir as conexões (o mais comum em roteadores domésticos).</li>
+<li><strong>NAT estático</strong> (1:1), <strong>dinâmico</strong> (pool).</li>
+<li><strong>NAT não é segurança</strong> (embora oculte a rede interna) e <strong>dificulta</strong> conexões de fora para dentro (usa-se <strong>port forwarding</strong>).</li>
+<li><strong>CGNAT</strong>: NAT na operadora.</li>
+</ul>
+<h2 id="4-5-ipv6">4.5 IPv6</h2>
+<ul>
+<li><strong>128 bits</strong>, em <strong>hexadecimal</strong>, 8 grupos de 16 bits separados por <code>:</code>. Ex.: <code>2001:0db8:0000:0000:0000:ff00:0042:8329</code>.</li>
+<li><strong>Abreviação</strong>: omitir zeros à esquerda de cada grupo e <strong>uma única vez</strong> substituir uma sequência de grupos zero por <code>::</code>. Ex.: <code>2001:db8::ff00:42:8329</code>.</li>
+<li><strong>Sem broadcast</strong> (usa <strong>multicast</strong> e <strong>anycast</strong>). <strong>Sem NAT</strong> necessário. <strong>IPsec</strong> previsto. <strong>Autoconfiguração (SLAAC)</strong>.</li>
+<li>Tipos: <strong>Unicast</strong>, <strong>Multicast</strong> (<code>ff00::/8</code>), <strong>Anycast</strong>. <strong>Link-local</strong>: <code>fe80::/10</code>. <strong>Loopback</strong>: <code>::1</code>. <strong>Global unicast</strong>: <code>2000::/3</code>. <strong>ULA</strong> (privado): <code>fc00::/7</code>.</li>
+<li><strong>Cabeçalho simplificado</strong> (tamanho fixo de 40 bytes). <strong>Não há fragmentação por roteadores</strong> (só na origem).</li>
+<li><strong>ARP</strong> é substituído por <strong>NDP (Neighbor Discovery Protocol)</strong>, via <strong>ICMPv6</strong>.</li>
+<li><strong>Transição</strong>: <strong>dual stack</strong> (IPv4 e IPv6 juntos), <strong>tunelamento</strong> (6to4, Teredo), <strong>NAT64/DNS64</strong>.</li>
+</ul>
+<h2 id="4-6-roteamento">4.6 Roteamento</h2>
+<ul>
+<li><strong>Tabela de roteamento</strong>: destino/máscara, <strong>próximo salto (next hop)</strong>, interface, <strong>métrica</strong>. O roteador usa a regra do <strong>prefixo mais longo (longest prefix match)</strong>.</li>
+<li><strong>Rota padrão (default gateway)</strong>: <code>0.0.0.0/0</code>.</li>
+<li><strong>Estático</strong> (configurado manualmente) x <strong>dinâmico</strong> (protocolos).</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Protocolo</th>
+<th>Tipo</th>
+<th>Algoritmo/Métrica</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>RIP</strong></td>
+<td><strong>Vetor de distâncias</strong> (IGP)</td>
+<td><strong>Número de saltos</strong> (máx. 15; 16 = inalcançável)</td>
+</tr>
+<tr>
+<td><strong>OSPF</strong></td>
+<td><strong>Estado de enlace</strong> (IGP)</td>
+<td><strong>Custo</strong> (baseado na largura de banda). <strong>Dijkstra (SPF)</strong>. <strong>Áreas</strong>. Rápida convergência</td>
+</tr>
+<tr>
+<td><strong>EIGRP</strong></td>
+<td>Híbrido (Cisco)</td>
+<td>Banda, atraso etc.</td>
+</tr>
+<tr>
+<td><strong>IS-IS</strong></td>
+<td>Estado de enlace</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>BGP</strong></td>
+<td><strong>Vetor de caminhos</strong> (<strong>EGP</strong>)</td>
+<td><strong>Entre sistemas autônomos (AS)</strong>. Protocolo da <strong>Internet</strong>. Políticas</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>IGP</strong> (Interior Gateway Protocol): <strong>dentro</strong> de um <strong>sistema autônomo</strong> (RIP, OSPF, EIGRP). <strong>EGP</strong>: <strong>entre</strong> AS (<strong>BGP</strong>).</li>
+<li><strong>Vetor de distâncias</strong>: o roteador conhece a <strong>distância</strong> e o <strong>vizinho</strong>, &quot;por boatos&quot;. <strong>Estado de enlace</strong>: <strong>todos conhecem a topologia completa</strong> e calculam o menor caminho.</li>
+<li><strong>Convergência</strong>: tempo para todos os roteadores terem uma visão consistente.</li>
+<li><strong>Distância administrativa</strong>: confiabilidade da fonte da rota (conectada 0, estática 1, OSPF 110, RIP 120, BGP externo 20).</li>
+<li><strong>Roteamento por política</strong>, <strong>VRRP/HSRP</strong> (<strong>redundância do gateway</strong> com IP virtual).</li>
+</ul>
+<h2 id="4-7-como-isso-cai-em-prova">4.7 Como isso cai em prova</h2>
+<ul>
+<li><strong>Calcular rede, broadcast, hosts</strong> (2^h - 2). <strong>RFC 1918</strong>. <strong>APIPA 169.254</strong>.</li>
+<li><strong>IPv6</strong>: 128 bits, sem broadcast, <code>::</code> só uma vez, NDP.</li>
+<li><strong>NAT/PAT</strong>. <strong>TTL/traceroute/ping (ICMP)</strong>.</li>
+<li><strong>RIP</strong> (saltos, máx. 15), <strong>OSPF</strong> (estado de enlace, Dijkstra), <strong>BGP</strong> (entre AS).</li>
+</ul>
+<hr>
+<h1 id="5-camada-de-transporte-tcp-e-udp">5. Camada de transporte: TCP e UDP</h1>
+<h2 id="5-1-portas">5.1 Portas</h2>
+<ul>
+<li><strong>16 bits</strong> (0 a 65535). <strong>Identificam a aplicação</strong>. O <strong>socket</strong> = IP + porta.</li>
+<li><strong>Bem conhecidas (0 a 1023)</strong>, <strong>registradas (1024 a 49151)</strong>, <strong>dinâmicas/efêmeras (49152 a 65535)</strong>.</li>
+</ul>
+<h2 id="5-2-tcp-x-udp">5.2 TCP x UDP</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>TCP</strong></th>
+<th><strong>UDP</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Conexão</td>
+<td><strong>Orientado à conexão</strong> (handshake)</td>
+<td><strong>Sem conexão</strong></td>
+</tr>
+<tr>
+<td>Confiabilidade</td>
+<td><strong>Confiável</strong>: <strong>confirmações (ACK)</strong>, <strong>retransmissão</strong>, <strong>ordenação</strong>, <strong>detecção de erros</strong></td>
+<td><strong>Não confiável</strong> (sem garantia de entrega ou ordem)</td>
+</tr>
+<tr>
+<td>Controle de fluxo e congestionamento</td>
+<td><strong>Sim</strong> (janela deslizante)</td>
+<td>Não</td>
+</tr>
+<tr>
+<td>Cabeçalho</td>
+<td>20 bytes (mínimo)</td>
+<td><strong>8 bytes</strong></td>
+</tr>
+<tr>
+<td>Velocidade/latência</td>
+<td>Mais lento</td>
+<td><strong>Mais rápido e leve</strong></td>
+</tr>
+<tr>
+<td>Uso</td>
+<td><strong>Web, e-mail, arquivos, SSH</strong></td>
+<td><strong>DNS, DHCP, VoIP, streaming, jogos online, SNMP, NTP</strong></td>
+</tr>
+</tbody></table></div>
+<h2 id="5-3-estabelecimento-e-encerramento-da-conexao-tcp">5.3 Estabelecimento e encerramento da conexão TCP</h2>
+<p><strong>Three-way handshake</strong> (abertura):</p>
+<pre><code> Cliente                       Servidor
+    |------- SYN (seq=x) --------&gt;|
+    |&lt;--- SYN+ACK (seq=y, ack=x+1)|
+    |------- ACK (ack=y+1) ------&gt;|
+        (conexão estabelecida)
+</code></pre>
+<p><strong>Encerramento</strong>: normalmente <strong>4 vias</strong> (<strong>FIN, ACK, FIN, ACK</strong>). <strong>RST</strong> aborta a conexão.</p>
+<p><strong>Flags TCP</strong>: <strong>SYN, ACK, FIN, RST, PSH, URG</strong>.</p>
+<p><strong>Estados</strong>: LISTEN, SYN_SENT, SYN_RECEIVED, ESTABLISHED, FIN_WAIT, TIME_WAIT, CLOSE_WAIT.</p>
+<p><strong>Controle de fluxo</strong>: <strong>janela deslizante (window)</strong>; o <strong>receptor</strong> informa quanto pode receber. Evita sobrecarregar o <strong>receptor</strong>.</p>
+<p><strong>Controle de congestionamento</strong>: evita sobrecarregar a <strong>rede</strong>. <strong>Slow start</strong>, <strong>congestion avoidance</strong>, <strong>fast retransmit/recovery</strong>. Perda de pacote reduz a janela.</p>
+<p><strong>Ataque SYN Flood</strong>: o atacante <strong>envia muitos SYN e não conclui o handshake</strong>, esgotando a fila de conexões semiabertas. Defesa: <strong>SYN cookies</strong>.</p>
+<p><strong>QUIC</strong> (base do <strong>HTTP/3</strong>): roda sobre <strong>UDP</strong>, com confiabilidade e <strong>TLS 1.3</strong> embutidos, <strong>sem bloqueio de cabeça de fila</strong>.</p>
+<h2 id="5-4-portas-e-protocolos-que-voce-precisa-saber">5.4 Portas e protocolos que você precisa saber</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Porta</th>
+<th>Protocolo</th>
+<th>Transporte</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>20/21</strong></td>
+<td><strong>FTP</strong> (dados/controle)</td>
+<td>TCP</td>
+<td>Texto puro. <strong>FTPS</strong> (TLS), <strong>SFTP</strong> usa a <strong>22</strong></td>
+</tr>
+<tr>
+<td><strong>22</strong></td>
+<td><strong>SSH</strong> (e SFTP/SCP)</td>
+<td>TCP</td>
+<td>Acesso remoto <strong>seguro</strong></td>
+</tr>
+<tr>
+<td><strong>23</strong></td>
+<td><strong>Telnet</strong></td>
+<td>TCP</td>
+<td>Acesso remoto <strong>inseguro</strong> (texto puro)</td>
+</tr>
+<tr>
+<td><strong>25</strong></td>
+<td><strong>SMTP</strong></td>
+<td>TCP</td>
+<td><strong>Envio</strong> de e-mail entre servidores</td>
+</tr>
+<tr>
+<td><strong>53</strong></td>
+<td><strong>DNS</strong></td>
+<td><strong>UDP</strong> (consultas) e <strong>TCP</strong> (transferência de zona, respostas grandes)</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>67/68</strong></td>
+<td><strong>DHCP</strong></td>
+<td>UDP</td>
+<td>67 servidor, 68 cliente</td>
+</tr>
+<tr>
+<td><strong>69</strong></td>
+<td>TFTP</td>
+<td>UDP</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>80</strong></td>
+<td><strong>HTTP</strong></td>
+<td>TCP</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>110</strong></td>
+<td><strong>POP3</strong></td>
+<td>TCP</td>
+<td>Baixa e-mail (em geral remove do servidor)</td>
+</tr>
+<tr>
+<td><strong>123</strong></td>
+<td><strong>NTP</strong></td>
+<td>UDP</td>
+<td>Sincronia de relógio</td>
+</tr>
+<tr>
+<td><strong>143</strong></td>
+<td><strong>IMAP</strong></td>
+<td>TCP</td>
+<td>Sincroniza e-mail no servidor</td>
+</tr>
+<tr>
+<td><strong>161/162</strong></td>
+<td><strong>SNMP</strong></td>
+<td>UDP</td>
+<td>Gerência de rede (162 = traps)</td>
+</tr>
+<tr>
+<td><strong>389</strong></td>
+<td><strong>LDAP</strong></td>
+<td>TCP/UDP</td>
+<td>Diretório. <strong>636</strong> = LDAPS</td>
+</tr>
+<tr>
+<td><strong>443</strong></td>
+<td><strong>HTTPS</strong></td>
+<td>TCP (e UDP para HTTP/3)</td>
+<td>HTTP sobre TLS</td>
+</tr>
+<tr>
+<td><strong>445</strong></td>
+<td><strong>SMB</strong></td>
+<td>TCP</td>
+<td>Compartilhamento Windows</td>
+</tr>
+<tr>
+<td><strong>465 / 587</strong></td>
+<td><strong>SMTPS / SMTP submission</strong></td>
+<td>TCP</td>
+<td>Envio autenticado de e-mail (587 é o padrão atual)</td>
+</tr>
+<tr>
+<td><strong>514</strong></td>
+<td><strong>Syslog</strong></td>
+<td>UDP</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>993 / 995</strong></td>
+<td><strong>IMAPS / POP3S</strong></td>
+<td>TCP</td>
+<td>Seguros</td>
+</tr>
+<tr>
+<td><strong>1433</strong></td>
+<td><strong>SQL Server</strong></td>
+<td>TCP</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>1521</strong></td>
+<td><strong>Oracle</strong></td>
+<td>TCP</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>3306</strong></td>
+<td><strong>MySQL/MariaDB</strong></td>
+<td>TCP</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>3389</strong></td>
+<td><strong>RDP</strong></td>
+<td>TCP</td>
+<td>Área de trabalho remota</td>
+</tr>
+<tr>
+<td><strong>5432</strong></td>
+<td><strong>PostgreSQL</strong></td>
+<td>TCP</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>6379</strong></td>
+<td><strong>Redis</strong></td>
+<td>TCP</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>8080</strong></td>
+<td>HTTP alternativo</td>
+<td>TCP</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>27017</strong></td>
+<td><strong>MongoDB</strong></td>
+<td>TCP</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<h2 id="5-5-como-isso-cai-em-prova">5.5 Como isso cai em prova</h2>
+<ul>
+<li><strong>TCP</strong> confiável com handshake de <strong>3 vias</strong> (SYN, SYN+ACK, ACK) x <strong>UDP</strong> leve.</li>
+<li><strong>Portas</strong> (22 SSH, 53 DNS, 80/443, 25/110/143, 3389).</li>
+<li><strong>Controle de fluxo (janela)</strong> x <strong>congestionamento</strong>. <strong>SYN flood</strong>.</li>
+<li><strong>DNS</strong>: UDP e TCP.</li>
+</ul>
+<hr>
+<h1 id="6-camada-de-aplicacao-dns-dhcp-http-e-mail-e-outros">6. Camada de aplicação: DNS, DHCP, HTTP, e-mail e outros</h1>
+<h2 id="6-1-dns-domain-name-system">6.1 DNS (Domain Name System)</h2>
+<p><strong>Resolve nomes em endereços IP</strong> (e o contrário). <strong>Banco de dados distribuído e hierárquico</strong>.</p>
+<pre><code>              .  (raiz)
+              |
+        +-----+-----+------+
+       com   org    br   ...        &lt;- TLDs
+                    |
+              +-----+----+
+             gov   com   edu...     &lt;- domínios de 2º nível
+              |
+            planalto   -&gt;  www.planalto.gov.br
+</code></pre>
+<ul>
+<li><strong>Hierarquia</strong>: <strong>raiz (.)</strong> -&gt; <strong>TLD</strong> (<code>.br</code>, <code>.com</code>) -&gt; domínio -&gt; subdomínio. <strong>FQDN</strong>: nome completo (<code>www.exemplo.com.br.</code>).</li>
+<li><strong>Servidores</strong>: <strong>raiz</strong>, <strong>TLD</strong>, <strong>autoritativos</strong> (donos da zona), <strong>recursivos/resolvers</strong> (o do provedor, 8.8.8.8, 1.1.1.1; <strong>consultam por você</strong> e <strong>fazem cache</strong>).</li>
+<li><strong>Consulta recursiva</strong> (o cliente pede o resultado final) x <strong>iterativa</strong> (o servidor devolve a próxima referência).</li>
+<li><strong>Cache</strong> e <strong>TTL</strong>: tempo de validade do registro em cache.</li>
+<li><strong>Registros</strong>:</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>A</strong></td>
+<td>Nome -&gt; <strong>IPv4</strong></td>
+</tr>
+<tr>
+<td><strong>AAAA</strong></td>
+<td>Nome -&gt; <strong>IPv6</strong></td>
+</tr>
+<tr>
+<td><strong>CNAME</strong></td>
+<td><strong>Apelido</strong> (alias) para outro nome</td>
+</tr>
+<tr>
+<td><strong>MX</strong></td>
+<td><strong>Servidor de e-mail</strong> do domínio (com prioridade)</td>
+</tr>
+<tr>
+<td><strong>NS</strong></td>
+<td><strong>Servidores de nomes</strong> autoritativos da zona</td>
+</tr>
+<tr>
+<td><strong>PTR</strong></td>
+<td><strong>Reverso</strong>: IP -&gt; nome</td>
+</tr>
+<tr>
+<td><strong>SOA</strong></td>
+<td><strong>Início de autoridade</strong> (zona, serial, tempos)</td>
+</tr>
+<tr>
+<td><strong>TXT</strong></td>
+<td>Texto livre (<strong>SPF, DKIM, DMARC</strong>, verificações)</td>
+</tr>
+<tr>
+<td><strong>SRV</strong></td>
+<td>Localização de serviços (porta e host)</td>
+</tr>
+<tr>
+<td><strong>CAA</strong></td>
+<td>Quais AC podem emitir certificados</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Transferência de zona (AXFR)</strong>: do <strong>primário</strong> para o <strong>secundário</strong>, via <strong>TCP/53</strong>. Deve ser <strong>restrita</strong>.</li>
+<li><strong>DNSSEC</strong>: <strong>assina</strong> os registros (<strong>autenticidade e integridade</strong>), <strong>não</strong> criptografa. <strong>DNS over HTTPS/TLS (DoH/DoT)</strong>: <strong>criptografam</strong> a consulta.</li>
+<li><strong>Ataques</strong>: <strong>DNS spoofing / cache poisoning</strong>, <strong>DNS tunneling</strong>, <strong>amplificação (DDoS)</strong>.</li>
+<li><strong>Ferramentas</strong>: <code>nslookup</code>, <code>dig</code>, <code>host</code>.</li>
+<li>Registro.br: responsável pelo <strong><code>.br</code></strong> (NIC.br/CGI.br).</li>
+</ul>
+<h2 id="6-2-dhcp">6.2 DHCP</h2>
+<p>Atribui <strong>automaticamente</strong> IP, máscara, <strong>gateway</strong>, <strong>DNS</strong> e <strong>tempo de concessão (lease)</strong>.</p>
+<p><strong>Processo DORA</strong> (usa UDP, <strong>broadcast</strong>):</p>
+<pre><code> Cliente                          Servidor
+   |--- DISCOVER (broadcast) -------&gt;|   &quot;alguém é servidor DHCP?&quot;
+   |&lt;-- OFFER -----------------------|   &quot;ofereço este IP&quot;
+   |--- REQUEST --------------------&gt;|   &quot;quero esse IP&quot;
+   |&lt;-- ACK -------------------------|   &quot;confirmado&quot;
+</code></pre>
+<ul>
+<li><strong>Portas UDP 67 (servidor) e 68 (cliente)</strong>.</li>
+<li><strong>Reserva (<em>reservation</em>)</strong>: um <strong>MAC sempre recebe o mesmo IP</strong>.</li>
+<li><strong>Relay agent (DHCP relay)</strong>: encaminha DISCOVER entre <strong>sub-redes</strong> (broadcast não atravessa roteador).</li>
+<li><strong>Sem resposta DHCP</strong>: o Windows usa <strong>APIPA (169.254.x.x)</strong>.</li>
+<li><strong>DHCP starvation</strong> e <strong>rogue DHCP</strong> (servidor falso): defesa com <strong>DHCP snooping</strong> no switch.</li>
+</ul>
+<h2 id="6-3-http-e-https">6.3 HTTP e HTTPS</h2>
+<p><strong>HTTP</strong> (HyperText Transfer Protocol): <strong>cliente-servidor</strong>, <strong>sem estado (<em>stateless</em>)</strong>, <strong>texto</strong>, porta <strong>80</strong>. <strong>HTTPS</strong> = HTTP sobre <strong>TLS</strong> (porta <strong>443</strong>).</p>
+<p><strong>Métodos</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Função</th>
+<th><strong>Seguro</strong> (não altera)</th>
+<th><strong>Idempotente</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>GET</strong></td>
+<td>Lê um recurso</td>
+<td>Sim</td>
+<td>Sim</td>
+</tr>
+<tr>
+<td><strong>POST</strong></td>
+<td><strong>Cria</strong> / processa dados</td>
+<td>Não</td>
+<td><strong>Não</strong></td>
+</tr>
+<tr>
+<td><strong>PUT</strong></td>
+<td><strong>Substitui</strong> o recurso inteiro (ou cria)</td>
+<td>Não</td>
+<td><strong>Sim</strong></td>
+</tr>
+<tr>
+<td><strong>PATCH</strong></td>
+<td><strong>Altera parcialmente</strong></td>
+<td>Não</td>
+<td>Não (em geral)</td>
+</tr>
+<tr>
+<td><strong>DELETE</strong></td>
+<td>Remove</td>
+<td>Não</td>
+<td><strong>Sim</strong></td>
+</tr>
+<tr>
+<td><strong>HEAD</strong></td>
+<td>Como GET, <strong>só cabeçalhos</strong></td>
+<td>Sim</td>
+<td>Sim</td>
+</tr>
+<tr>
+<td><strong>OPTIONS</strong></td>
+<td>Métodos permitidos (<strong>preflight do CORS</strong>)</td>
+<td>Sim</td>
+<td>Sim</td>
+</tr>
+</tbody></table></div>
+<p><strong>Códigos de status</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Faixa</th>
+<th>Significado</th>
+<th>Exemplos</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1xx</strong></td>
+<td>Informativo</td>
+<td>100 Continue</td>
+</tr>
+<tr>
+<td><strong>2xx</strong></td>
+<td><strong>Sucesso</strong></td>
+<td><strong>200</strong> OK, <strong>201</strong> Created, <strong>204</strong> No Content</td>
+</tr>
+<tr>
+<td><strong>3xx</strong></td>
+<td><strong>Redirecionamento</strong></td>
+<td><strong>301</strong> Moved Permanently, <strong>302</strong> Found (temporário), <strong>304</strong> Not Modified (cache)</td>
+</tr>
+<tr>
+<td><strong>4xx</strong></td>
+<td><strong>Erro do cliente</strong></td>
+<td><strong>400</strong> Bad Request, <strong>401</strong> Unauthorized, <strong>403</strong> Forbidden, <strong>404</strong> Not Found, <strong>405</strong> Method Not Allowed, <strong>409</strong> Conflict, <strong>429</strong> Too Many Requests</td>
+</tr>
+<tr>
+<td><strong>5xx</strong></td>
+<td><strong>Erro do servidor</strong></td>
+<td><strong>500</strong> Internal Server Error, <strong>502</strong> Bad Gateway, <strong>503</strong> Service Unavailable, <strong>504</strong> Gateway Timeout</td>
+</tr>
+</tbody></table></div>
+<p><strong>Evolução</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Versão</th>
+<th>Característica</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>HTTP/1.0</strong></td>
+<td>Uma conexão por requisição</td>
+</tr>
+<tr>
+<td><strong>HTTP/1.1</strong></td>
+<td><strong>Conexões persistentes (keep-alive)</strong>, <strong>pipelining</strong>, cabeçalho <code>Host</code> (<strong>hospedagem virtual</strong>)</td>
+</tr>
+<tr>
+<td><strong>HTTP/2</strong></td>
+<td><strong>Binário</strong>, <strong>multiplexação</strong> (várias requisições na <strong>mesma conexão TCP</strong>), <strong>compressão de cabeçalhos (HPACK)</strong>, <strong>server push</strong></td>
+</tr>
+<tr>
+<td><strong>HTTP/3</strong></td>
+<td>Sobre <strong>QUIC (UDP)</strong>, elimina o bloqueio de cabeça de fila do TCP</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Cabeçalhos úteis</strong>: <code>Host</code>, <code>User-Agent</code>, <code>Accept</code>, <code>Content-Type</code>, <code>Content-Length</code>, <code>Authorization</code>, <code>Cookie</code>/<code>Set-Cookie</code>, <code>Cache-Control</code>, <code>ETag</code>, <code>Location</code>.</li>
+<li><strong>Sem estado</strong>: o servidor <strong>não guarda</strong> o contexto entre requisições; usa-se <strong>cookies</strong>, <strong>sessões</strong> ou <strong>tokens</strong>.</li>
+<li><strong>Cache</strong>: <code>Cache-Control: max-age</code>, <strong>validação</strong> com <code>ETag</code>/<code>If-None-Match</code> (resposta <strong>304</strong>).</li>
+<li><strong>Proxy</strong> (cliente), <strong>proxy reverso</strong> (servidor; balanceamento, TLS, cache), <strong>CDN</strong>, <strong>WAF</strong>.</li>
+</ul>
+<h2 id="6-4-tls-e-certificados">6.4 TLS e certificados</h2>
+<ul>
+<li><strong>TLS</strong> (sucessor do <strong>SSL</strong>) garante <strong>confidencialidade, integridade e autenticação do servidor</strong>. Versões seguras: <strong>TLS 1.2 e 1.3</strong>. <strong>SSL 2/3 e TLS 1.0/1.1 são obsoletos</strong>.</li>
+<li><strong>Handshake (resumo)</strong>: o servidor envia o <strong>certificado</strong>; o cliente <strong>valida a cadeia</strong>; negociam <strong>cifras</strong> e trocam chaves (<strong>assimétrica</strong> para acordar uma <strong>chave de sessão simétrica</strong>, que cifra os dados).</li>
+<li><strong>Certificado digital X.509</strong>: contém <strong>chave pública</strong>, titular, validade, emissor, assinatura da <strong>AC (Autoridade Certificadora)</strong>. <strong>Cadeia de confiança</strong>: certificado do site -&gt; <strong>AC intermediária</strong> -&gt; <strong>AC raiz</strong> (confiável no sistema).</li>
+<li><strong>ICP-Brasil</strong>: infraestrutura brasileira de chaves públicas (MP 2.200-2/2001), <strong>AC Raiz</strong> mantida pelo <strong>ITI</strong>.</li>
+<li><strong>HSTS</strong>: força o navegador a usar <strong>HTTPS</strong>. <strong>Let&#39;s Encrypt</strong>: AC gratuita.</li>
+</ul>
+<h2 id="6-5-e-mail">6.5 E-mail</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Protocolo</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>SMTP</strong></td>
+<td><strong>Envio</strong> (cliente -&gt; servidor e servidor -&gt; servidor)</td>
+</tr>
+<tr>
+<td><strong>POP3</strong></td>
+<td><strong>Recebimento</strong>: <strong>baixa</strong> as mensagens (tipicamente apaga do servidor)</td>
+</tr>
+<tr>
+<td><strong>IMAP</strong></td>
+<td><strong>Recebimento</strong>: <strong>mantém no servidor</strong>, <strong>sincroniza</strong> vários dispositivos</td>
+</tr>
+<tr>
+<td><strong>MIME</strong></td>
+<td>Anexos e conteúdo não texto</td>
+</tr>
+</tbody></table></div>
+<pre><code> Remetente -&gt; [MUA] --SMTP--&gt; [MTA origem] --SMTP--&gt; [MTA destino] -&gt; [MDA/caixa] &lt;--IMAP/POP3-- [MUA] &lt;- Destinatário
+</code></pre>
+<p><strong>Anti-spoofing/phishing</strong>:</p>
+<ul>
+<li><strong>SPF</strong>: lista (<strong>TXT no DNS</strong>) <strong>quais IPs podem enviar</strong> pelo domínio.</li>
+<li><strong>DKIM</strong>: <strong>assinatura digital</strong> (chave pública no DNS) que garante <strong>integridade e origem</strong>.</li>
+<li><strong>DMARC</strong>: <strong>política</strong> (nada, quarentena ou rejeitar) quando SPF/DKIM falham, e <strong>relatórios</strong>.</li>
+</ul>
+<h2 id="6-6-outros-protocolos">6.6 Outros protocolos</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Protocolo</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>FTP</strong></td>
+<td>Transferência de arquivos. <strong>Modo ativo x passivo</strong>. <strong>Texto puro</strong></td>
+</tr>
+<tr>
+<td><strong>SFTP</strong></td>
+<td>Transferência <strong>sobre SSH</strong> (porta 22)</td>
+</tr>
+<tr>
+<td><strong>SSH</strong></td>
+<td><strong>Acesso remoto seguro</strong>, túneis, autenticação por <strong>chave pública</strong></td>
+</tr>
+<tr>
+<td><strong>Telnet</strong></td>
+<td>Acesso remoto <strong>inseguro</strong></td>
+</tr>
+<tr>
+<td><strong>SNMP</strong></td>
+<td><strong>Gerência de rede</strong>: <strong>Manager</strong>, <strong>Agent</strong>, <strong>MIB</strong>. <strong>GET, SET, TRAP</strong>. <strong>v1/v2c</strong> (comunidade em texto puro), <strong>v3</strong> (autenticação e criptografia)</td>
+</tr>
+<tr>
+<td><strong>NTP</strong></td>
+<td><strong>Sincronização de relógio</strong></td>
+</tr>
+<tr>
+<td><strong>LDAP</strong></td>
+<td>Acesso a <strong>diretórios</strong> (usuários). <strong>Active Directory</strong> usa LDAP e Kerberos</td>
+</tr>
+<tr>
+<td><strong>Kerberos</strong></td>
+<td>Autenticação por <strong>tickets</strong>, usa <strong>KDC</strong></td>
+</tr>
+<tr>
+<td><strong>RADIUS</strong></td>
+<td><strong>AAA</strong> (autenticação, autorização e contabilização) para Wi-Fi/VPN. <strong>TACACS+</strong> (Cisco)</td>
+</tr>
+<tr>
+<td><strong>SMB/CIFS</strong></td>
+<td>Compartilhamento de arquivos Windows</td>
+</tr>
+<tr>
+<td><strong>NFS</strong></td>
+<td>Compartilhamento de arquivos Unix/Linux</td>
+</tr>
+<tr>
+<td><strong>Syslog</strong></td>
+<td>Centralização de logs</td>
+</tr>
+<tr>
+<td><strong>SIP / RTP</strong></td>
+<td><strong>Voz sobre IP (VoIP)</strong>: SIP sinaliza, RTP transporta a mídia</td>
+</tr>
+<tr>
+<td><strong>MQTT</strong></td>
+<td><strong>IoT</strong>, leve, <strong>publicador/assinante</strong></td>
+</tr>
+<tr>
+<td><strong>WebSocket</strong></td>
+<td><strong>Comunicação bidirecional</strong> persistente sobre uma conexão HTTP</td>
+</tr>
+</tbody></table></div>
+<h2 id="6-7-como-isso-cai-em-prova">6.7 Como isso cai em prova</h2>
+<ul>
+<li><strong>DNS</strong>: registros A, AAAA, CNAME, MX, NS, PTR, TXT. <strong>DNSSEC</strong> assina, não cifra.</li>
+<li><strong>DHCP</strong>: <strong>DORA</strong>, UDP 67/68, <strong>APIPA</strong> na falta.</li>
+<li><strong>HTTP</strong>: métodos (<strong>PUT idempotente, POST não</strong>), códigos (<strong>401 x 403</strong>, <strong>301 x 302</strong>), <strong>stateless</strong>, HTTP/2 (multiplexação), HTTP/3 (QUIC/UDP).</li>
+<li><strong>TLS</strong> e certificados. <strong>SMTP envia; POP3 baixa; IMAP sincroniza</strong>. <strong>SPF, DKIM, DMARC</strong>.</li>
+</ul>
+<hr>
+<h1 id="7-seguranca-de-redes-vpn-e-servicos-de-rede">7. Segurança de redes, VPN e serviços de rede</h1>
+<h2 id="7-1-firewall">7.1 Firewall</h2>
+<ul>
+<li><strong>Filtro de pacotes (stateless)</strong>: decide por <strong>IP, porta, protocolo</strong>, <strong>sem memória</strong> das conexões.</li>
+<li><strong>Stateful (com estado)</strong>: <strong>rastreia as conexões</strong> (tabela de estados), permite o <strong>retorno</strong> de tráfego iniciado de dentro.</li>
+<li><strong>Proxy / camada de aplicação</strong>: <strong>inspeciona o conteúdo</strong> do protocolo.</li>
+<li><strong>NGFW (Next-Generation Firewall)</strong>: <strong>stateful + inspeção profunda (DPI)</strong>, <strong>controle de aplicações</strong>, <strong>IPS</strong>, <strong>identidade do usuário</strong>, <strong>inspeção TLS</strong>.</li>
+<li><strong>WAF (Web Application Firewall)</strong>: protege <strong>aplicações web</strong> (SQL injection, XSS).</li>
+<li><strong>DMZ (zona desmilitarizada)</strong>: rede <strong>intermediária</strong> para servidores <strong>expostos</strong> (web, e-mail), <strong>isolada</strong> da rede interna.</li>
+</ul>
+<pre><code> Internet --[Firewall externo]-- DMZ (web, DNS) --[Firewall interno]-- Rede interna
+</code></pre>
+<ul>
+<li><strong>Regra implícita final: &quot;deny all&quot;</strong> (negar tudo que não foi permitido). <strong>Ordem das regras importa</strong> (a <strong>primeira que casa</strong> vale).</li>
+<li><strong>ACL (Lista de Controle de Acesso)</strong>: regras de permissão/negação em roteadores e firewalls.</li>
+<li><strong>IDS</strong> (<strong>detecta</strong> e alerta) x <strong>IPS</strong> (<strong>detecta e bloqueia</strong>, fica <strong>em linha</strong>). <strong>Baseado em assinaturas</strong> x <strong>em anomalias</strong>.</li>
+<li><strong>Honeypot</strong>: sistema <strong>isca</strong> para atrair e estudar atacantes.</li>
+</ul>
+<h2 id="7-2-vpn">7.2 VPN</h2>
+<p><strong>Rede privada virtual</strong>: <strong>túnel cifrado</strong> sobre uma rede pública.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Acesso remoto</strong> (<em>remote access</em>)</td>
+<td><strong>Usuário</strong> -&gt; rede da empresa</td>
+</tr>
+<tr>
+<td><strong>Site-to-site</strong></td>
+<td><strong>Filial</strong> &lt;-&gt; matriz</td>
+</tr>
+</tbody></table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tecnologia</th>
+<th>Característica</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>IPsec</strong></td>
+<td><strong>Camada 3</strong>. <strong>AH</strong> (integridade e autenticação) e <strong>ESP</strong> (<strong>confidencialidade</strong> + integridade). <strong>Modo transporte</strong> (protege só o <strong>payload</strong>) x <strong>modo túnel</strong> (<strong>encapsula o pacote inteiro</strong>; usado em site-to-site). <strong>IKE</strong> (troca de chaves)</td>
+</tr>
+<tr>
+<td><strong>SSL/TLS VPN</strong></td>
+<td><strong>Camada 4/7</strong>, por navegador ou cliente (OpenVPN)</td>
+</tr>
+<tr>
+<td><strong>WireGuard</strong></td>
+<td>Moderno, simples e rápido</td>
+</tr>
+<tr>
+<td><strong>L2TP/IPsec</strong>, <strong>PPTP</strong> (obsoleto e inseguro), <strong>GRE</strong> (túnel sem cifra)</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p><strong>Túnel dividido (<em>split tunneling</em>)</strong>: apenas o tráfego <strong>da empresa</strong> vai pela VPN; o resto sai direto.</p>
+<p><strong>Zero Trust (confiança zero)</strong>: <strong>&quot;nunca confie, sempre verifique&quot;</strong>; autenticação e autorização contínuas, <strong>mínimo privilégio</strong>, <strong>sem confiança implícita</strong> por estar na rede interna.</p>
+<h2 id="7-3-balanceamento-alta-disponibilidade-e-qos">7.3 Balanceamento, alta disponibilidade e QoS</h2>
+<ul>
+<li><strong>Balanceador de carga</strong>: distribui requisições entre servidores. <strong>Camada 4</strong> (por IP/porta) x <strong>camada 7</strong> (por conteúdo/URL/cabeçalho). Algoritmos: <strong>round-robin</strong>, <strong>menos conexões</strong>, <strong>IP hash</strong>, <strong>ponderado</strong>.</li>
+<li><strong>Alta disponibilidade</strong>: <strong>redundância</strong> (<strong>ativo-ativo</strong> x <strong>ativo-passivo</strong>), <strong>failover</strong>, <strong>VRRP/HSRP</strong>, <strong>clusters</strong>.</li>
+<li><strong>QoS (Qualidade de Serviço)</strong>: <strong>prioriza</strong> tráfego (voz &gt; e-mail). <strong>DSCP</strong> (marcação no cabeçalho IP), <strong>filas</strong>, <strong>policing/shaping</strong>.</li>
+<li><strong>SD-WAN</strong>: gerencia múltiplos links WAN por software.</li>
+</ul>
+<h2 id="7-4-monitoramento-e-diagnostico">7.4 Monitoramento e diagnóstico</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ferramenta</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>ping</strong></td>
+<td>Testa <strong>conectividade</strong> (ICMP) e <strong>latência</strong></td>
+</tr>
+<tr>
+<td><strong>traceroute / tracert</strong></td>
+<td><strong>Caminho</strong> (saltos) até o destino (usa TTL)</td>
+</tr>
+<tr>
+<td><strong>nslookup / dig</strong></td>
+<td>Consulta <strong>DNS</strong></td>
+</tr>
+<tr>
+<td><strong>ipconfig / ifconfig / ip addr</strong></td>
+<td>Configuração de IP</td>
+</tr>
+<tr>
+<td><strong>netstat / ss</strong></td>
+<td><strong>Conexões e portas</strong> abertas</td>
+</tr>
+<tr>
+<td><strong>arp -a</strong></td>
+<td>Tabela ARP</td>
+</tr>
+<tr>
+<td><strong>nmap</strong></td>
+<td><strong>Varredura de portas</strong></td>
+</tr>
+<tr>
+<td><strong>tcpdump / Wireshark</strong></td>
+<td><strong>Captura e análise de pacotes</strong></td>
+</tr>
+<tr>
+<td><strong>iperf</strong></td>
+<td>Medição de <strong>throughput</strong></td>
+</tr>
+<tr>
+<td><strong>curl / wget</strong></td>
+<td>Requisições HTTP</td>
+</tr>
+</tbody></table></div>
+<p><strong>Gerência de rede</strong>: <strong>SNMP</strong>, <strong>NetFlow/sFlow</strong> (fluxos de tráfego), <strong>syslog</strong>, <strong>Zabbix, Nagios, Prometheus + Grafana</strong>. <strong>Modelo FCAPS</strong> (Falhas, Configuração, Contabilização, Desempenho, Segurança).</p>
+<h2 id="7-5-como-isso-cai-em-prova">7.5 Como isso cai em prova</h2>
+<ul>
+<li>Firewall <strong>stateless x stateful</strong>, <strong>NGFW</strong>, <strong>WAF</strong>, <strong>DMZ</strong>. <strong>Regra padrão deny</strong>.</li>
+<li><strong>IDS detecta; IPS bloqueia</strong>.</li>
+<li><strong>IPsec</strong> (ESP cifra; modo túnel). <strong>VPN site-to-site x acesso remoto</strong>. <strong>Zero Trust</strong>.</li>
+<li><code>ping</code>, <code>traceroute</code>, <code>nslookup</code>, <code>netstat</code>, <code>nmap</code>, <code>Wireshark</code>.</li>
+</ul>
+<hr>
+<h1 id="8-sistemas-operacionais-conceitos">8. Sistemas operacionais: conceitos</h1>
+<h2 id="8-1-o-que-e-e-o-que-faz">8.1 O que é e o que faz</h2>
+<p>O <strong>sistema operacional (SO)</strong> é o software que <strong>gerencia o hardware</strong> e <strong>fornece serviços</strong> às aplicações. Funções:</p>
+<ol>
+<li><strong>Gerência de processos</strong> (criação, escalonamento, comunicação).</li>
+<li><strong>Gerência de memória</strong>.</li>
+<li><strong>Gerência de arquivos</strong> (sistema de arquivos).</li>
+<li><strong>Gerência de dispositivos (E/S)</strong>.</li>
+<li><strong>Proteção e segurança</strong>.</li>
+<li><strong>Interface</strong> com o usuário (shell/GUI).</li>
+</ol>
+<p><strong>Kernel (núcleo)</strong>: parte central que roda em <strong>modo privilegiado (modo kernel)</strong>. <strong>Aplicações</strong> rodam em <strong>modo usuário</strong> e acessam o kernel por <strong>chamadas de sistema (<em>system calls</em>)</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Arquitetura de kernel</th>
+<th>Característica</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Monolítico</strong></td>
+<td>Todo o SO em <strong>um bloco no modo kernel</strong> (Linux; <strong>módulos carregáveis</strong>). Rápido, menos isolado</td>
+</tr>
+<tr>
+<td><strong>Microkernel</strong></td>
+<td>Kernel <strong>mínimo</strong>; serviços em <strong>espaço de usuário</strong>. Mais <strong>estável/seguro</strong>, mais <strong>lento</strong> (comunicação) (Minix, QNX)</td>
+</tr>
+<tr>
+<td><strong>Híbrido</strong></td>
+<td>Mistura (Windows NT, macOS/XNU)</td>
+</tr>
+</tbody></table></div>
+<p><strong>Tipos de SO</strong>: <strong>batch (lote)</strong>, <strong>multiprogramado</strong>, <strong>tempo compartilhado (time-sharing)</strong>, <strong>tempo real</strong> (<strong>hard</strong>: prazos <strong>rígidos</strong>; <strong>soft</strong>), <strong>distribuído</strong>, <strong>embarcado</strong>, <strong>móvel</strong>.</p>
+<p><strong>Virtualização</strong>: <strong>hipervisor tipo 1</strong> (<em>bare-metal</em>, direto no hardware: <strong>VMware ESXi, Hyper-V, KVM, Xen</strong>) x <strong>tipo 2</strong> (<em>hosted</em>, sobre um SO: <strong>VirtualBox, VMware Workstation</strong>). <strong>Contêineres</strong> compartilham o <strong>kernel</strong> do host (mais leves que VMs).</p>
+<h2 id="8-2-processos-e-threads">8.2 Processos e threads</h2>
+<ul>
+<li><strong>Programa</strong>: arquivo executável (<strong>passivo</strong>). <strong>Processo</strong>: <strong>programa em execução</strong> (<strong>ativo</strong>), com <strong>espaço de endereçamento próprio</strong>, registradores, pilha, <strong>PCB (Bloco de Controle de Processo)</strong>.</li>
+<li><strong>Thread</strong>: <strong>fluxo de execução dentro de um processo</strong>. <strong>Threads do mesmo processo compartilham</strong> código, dados e heap, mas cada uma tem <strong>pilha e registradores próprios</strong>. <strong>Criar/trocar de contexto de thread é mais barato</strong> que de processo.</li>
+<li><strong>Troca de contexto (<em>context switch</em>)</strong>: salvar o estado de um processo e carregar o de outro. <strong>Custo</strong> (overhead).</li>
+</ul>
+<p><strong>Estados do processo</strong>:</p>
+<pre><code>          admitido            despachado
+  Novo ------------&gt; Pronto ------------&gt; Executando ------&gt; Terminado
+                      ^  ^                    |
+                      |  | interrupção /      | espera E/S ou evento
+                      |  +--- fim do quantum -+
+                      |                       v
+                      +--------------------Bloqueado
+                          E/S concluída
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Novo</strong></td>
+<td>Sendo criado</td>
+</tr>
+<tr>
+<td><strong>Pronto</strong></td>
+<td>Aguarda a CPU</td>
+</tr>
+<tr>
+<td><strong>Executando</strong></td>
+<td>Usando a CPU</td>
+</tr>
+<tr>
+<td><strong>Bloqueado (espera)</strong></td>
+<td>Aguarda E/S ou evento</td>
+</tr>
+<tr>
+<td><strong>Terminado</strong></td>
+<td>Finalizado</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Zumbi</strong> (Linux): processo <strong>terminado</strong>, cujo <strong>pai ainda não leu o status</strong> (<code>wait</code>). <strong>Órfão</strong>: o pai terminou; é adotado pelo <strong>init/systemd (PID 1)</strong>. <strong>Daemon</strong>: processo em <strong>segundo plano</strong>.</li>
+<li><strong><code>fork()</code></strong> (Unix): <strong>cria um processo filho</strong> (cópia). <strong><code>exec()</code></strong>: <strong>substitui</strong> o programa do processo.</li>
+</ul>
+<h2 id="8-3-escalonamento-de-cpu">8.3 Escalonamento de CPU</h2>
+<p>O <strong>escalonador</strong> decide <strong>qual processo pronto executa</strong>. <strong>Preemptivo</strong> (o SO <strong>pode tomar</strong> a CPU) x <strong>não preemptivo</strong> (o processo só libera ao terminar ou bloquear).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Algoritmo</th>
+<th>Ideia</th>
+<th>Preemptivo?</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>FCFS / FIFO</strong></td>
+<td>Primeiro a chegar, primeiro a ser atendido</td>
+<td>Não</td>
+<td>Simples. <strong>Efeito comboio</strong> (processo longo atrasa os curtos)</td>
+</tr>
+<tr>
+<td><strong>SJF</strong> (Shortest Job First)</td>
+<td><strong>Menor tempo de execução</strong> primeiro</td>
+<td>Não</td>
+<td><strong>Menor tempo médio de espera (ótimo)</strong>, mas <strong>exige conhecer o tempo</strong> e pode causar <strong>inanição</strong> dos longos</td>
+</tr>
+<tr>
+<td><strong>SRTF</strong></td>
+<td>SJF <strong>preemptivo</strong> (menor tempo <strong>restante</strong>)</td>
+<td><strong>Sim</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Round Robin</strong></td>
+<td><strong>Fatia de tempo (quantum)</strong> circular</td>
+<td><strong>Sim</strong></td>
+<td><strong>Justo</strong>, bom para <strong>tempo compartilhado</strong>. Quantum <strong>muito pequeno</strong>: muitas trocas de contexto. <strong>Muito grande</strong>: vira FCFS</td>
+</tr>
+<tr>
+<td><strong>Prioridades</strong></td>
+<td>Maior prioridade primeiro</td>
+<td>Pode</td>
+<td>Risco de <strong>inanição (starvation)</strong>. Solução: <strong>envelhecimento (aging)</strong></td>
+</tr>
+<tr>
+<td><strong>Múltiplas filas com realimentação</strong></td>
+<td>Várias filas, processos migram</td>
+<td>Sim</td>
+<td>Usado em SOs reais</td>
+</tr>
+</tbody></table></div>
+<h3 id="exemplo-fcfs-x-sjf">Exemplo: FCFS x SJF</h3>
+<p>Processos: <strong>P1 (24 ms), P2 (3 ms), P3 (3 ms)</strong>, chegando juntos nessa ordem.</p>
+<ul>
+<li><strong>FCFS</strong>: P1 espera 0, P2 espera 24, P3 espera 27. Média = (0 + 24 + 27) / 3 = <strong>17 ms</strong>.</li>
+<li><strong>SJF</strong>: ordem P2, P3, P1. Esperas: 0, 3, 6. Média = (0 + 3 + 6) / 3 = <strong>3 ms</strong>.</li>
+</ul>
+<h3 id="exemplo-round-robin-quantum-4-ms">Exemplo: Round Robin (quantum 4 ms)</h3>
+<p>P1 (10 ms), P2 (4 ms), P3 (6 ms), chegando juntos.</p>
+<ul>
+<li>0 a 4: P1 (resta 6). 4 a 8: P2 (termina em <strong>8</strong>). 8 a 12: P3 (resta 2). 12 a 16: P1 (resta 2). 16 a 18: P3 (termina em <strong>18</strong>). 18 a 20: P1 (termina em <strong>20</strong>).</li>
+<li>Tempos de término: P2 = 8, P3 = 18, P1 = 20.</li>
+</ul>
+<p><strong>Métricas</strong>: <strong>tempo de retorno (turnaround)</strong> = término - chegada. <strong>Tempo de espera</strong> = tempo na fila de prontos. <strong>Tempo de resposta</strong>. <strong>Vazão (throughput)</strong>. <strong>Utilização da CPU</strong>.</p>
+<h2 id="8-4-sincronizacao-deadlock">8.4 Sincronização, deadlock</h2>
+<ul>
+<li><strong>Condição de corrida</strong>: resultado depende da <strong>ordem</strong> das operações em dados compartilhados.</li>
+<li><strong>Seção crítica</strong>: trecho que acessa recurso compartilhado, deve ter <strong>exclusão mútua</strong>.</li>
+<li><strong>Mecanismos</strong>: <strong>mutex</strong> (<strong>um dono</strong>, trava/destrava), <strong>semáforo</strong> (contador; <strong>binário</strong> ou <strong>contador</strong>; operações <strong>P/wait</strong> e <strong>V/signal</strong>), <strong>monitor</strong>, <strong>spinlock</strong> (espera ocupada), <strong>variáveis de condição</strong>.</li>
+<li><strong>Problemas clássicos</strong>: <strong>produtor-consumidor</strong>, <strong>leitores-escritores</strong>, <strong>jantar dos filósofos</strong>.</li>
+<li><strong>Deadlock (impasse)</strong>: processos <strong>bloqueados esperando</strong> recursos uns dos outros. <strong>4 condições de Coffman</strong> (<strong>todas</strong> necessárias):<ol>
+<li><strong>Exclusão mútua</strong>.</li>
+<li><strong>Posse e espera</strong> (<em>hold and wait</em>).</li>
+<li><strong>Não preempção</strong>.</li>
+<li><strong>Espera circular</strong>.</li>
+</ol>
+</li>
+<li><strong>Tratamento</strong>: <strong>prevenção</strong> (quebrar uma das condições, ex.: <strong>ordenar os recursos</strong> para evitar espera circular), <strong>evitação</strong> (<strong>algoritmo do banqueiro</strong>), <strong>detecção e recuperação</strong> (matar processo, preempção), <strong>ignorar</strong> (<strong>&quot;algoritmo do avestruz&quot;</strong>, comum em SOs reais).</li>
+<li><strong>Inanição (starvation)</strong>: processo <strong>nunca</strong> é atendido (diferente de deadlock). <strong>Livelock</strong>: processos <strong>ativos</strong> mas sem progresso.</li>
+<li><strong>Comunicação entre processos (IPC)</strong>: <strong>pipes</strong>, <strong>filas de mensagens</strong>, <strong>memória compartilhada</strong> (mais rápida), <strong>sockets</strong>, <strong>sinais</strong>.</li>
+</ul>
+<h2 id="8-5-gerencia-de-memoria">8.5 Gerência de memória</h2>
+<ul>
+<li><strong>Endereço lógico (virtual)</strong> x <strong>físico</strong>. A <strong>MMU</strong> traduz.</li>
+<li><strong>Fragmentação</strong>: <strong>interna</strong> (espaço <strong>desperdiçado dentro</strong> do bloco alocado, comum em <strong>paginação</strong>) x <strong>externa</strong> (espaço livre <strong>dividido em pedaços</strong> pequenos, comum em <strong>segmentação</strong> e alocação contígua).</li>
+<li><strong>Paginação</strong>: memória física dividida em <strong>frames</strong> e a lógica em <strong>páginas</strong> de <strong>mesmo tamanho</strong>. <strong>Tabela de páginas</strong> mapeia página -&gt; frame. <strong>TLB</strong>: cache de traduções. <strong>Sem fragmentação externa</strong>, com <strong>fragmentação interna</strong> na última página.</li>
+<li><strong>Segmentação</strong>: divisão por <strong>partes lógicas</strong> (código, dados, pilha), de <strong>tamanhos diferentes</strong>. <strong>Fragmentação externa</strong>.</li>
+<li><strong>Memória virtual</strong>: permite executar programas <strong>maiores que a RAM</strong>, usando o <strong>disco (swap)</strong>. <strong>Paginação por demanda</strong>: a página só é carregada quando <strong>acessada</strong>.</li>
+<li><strong>Falta de página (<em>page fault</em>)</strong>: acesso a página <strong>não presente na RAM</strong>; o SO a traz do disco.</li>
+<li><strong>Algoritmos de substituição de página</strong>: <strong>FIFO</strong> (pode sofrer a <strong>anomalia de Belady</strong>: <strong>mais frames, mais faltas</strong>), <strong>Ótimo</strong> (substitui a que <strong>demorará mais a ser usada</strong>; <strong>teórico</strong>, serve de referência), <strong>LRU</strong> (menos recentemente usada; <strong>bom</strong>, mas custoso), <strong>Clock/segunda chance</strong>, <strong>NRU</strong>, <strong>LFU</strong>.</li>
+<li><strong>Thrashing</strong>: o sistema <strong>gasta mais tempo trocando páginas</strong> do que executando (memória insuficiente para os processos ativos). Solução: <strong>reduzir a multiprogramação</strong>, <strong>mais RAM</strong>.</li>
+<li><strong>Swapping</strong>: troca de <strong>processos inteiros</strong> entre RAM e disco.</li>
+<li><strong>Alocação contígua</strong>: <strong>first fit</strong> (primeiro que couber), <strong>best fit</strong> (menor que couber), <strong>worst fit</strong> (maior).</li>
+<li><strong>Localidade de referência</strong> (temporal e espacial): fundamento do <strong>cache</strong> e da memória virtual.</li>
+</ul>
+<h3 id="exemplo-fifo-x-lru">Exemplo: FIFO x LRU</h3>
+<p>Referências: <strong>1, 2, 3, 1, 4, 2</strong> com <strong>3 frames</strong>.</p>
+<p><strong>FIFO</strong> (sai a página que está há mais tempo na memória):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Referência</th>
+<th>Resultado</th>
+<th>Frames depois</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>falta</td>
+<td>[1]</td>
+</tr>
+<tr>
+<td>2</td>
+<td>falta</td>
+<td>[1, 2]</td>
+</tr>
+<tr>
+<td>3</td>
+<td>falta</td>
+<td>[1, 2, 3]</td>
+</tr>
+<tr>
+<td>1</td>
+<td>acerto</td>
+<td>[1, 2, 3]</td>
+</tr>
+<tr>
+<td>4</td>
+<td>falta (sai o <strong>1</strong>, o mais antigo)</td>
+<td>[2, 3, 4]</td>
+</tr>
+<tr>
+<td>2</td>
+<td>acerto</td>
+<td>[2, 3, 4]</td>
+</tr>
+</tbody></table></div>
+<p>Total FIFO: <strong>4 faltas</strong>.</p>
+<p><strong>LRU</strong> (sai a página usada <strong>há mais tempo sem ser acessada</strong>):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Referência</th>
+<th>Resultado</th>
+<th>Frames depois</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>falta</td>
+<td>[1]</td>
+</tr>
+<tr>
+<td>2</td>
+<td>falta</td>
+<td>[1, 2]</td>
+</tr>
+<tr>
+<td>3</td>
+<td>falta</td>
+<td>[1, 2, 3]</td>
+</tr>
+<tr>
+<td>1</td>
+<td>acerto (o 1 vira o mais recente)</td>
+<td>[1, 2, 3]</td>
+</tr>
+<tr>
+<td>4</td>
+<td>falta (sai o <strong>2</strong>, o menos recentemente usado)</td>
+<td>[1, 3, 4]</td>
+</tr>
+<tr>
+<td>2</td>
+<td>falta (sai o <strong>3</strong>, o menos recente agora)</td>
+<td>[1, 4, 2]</td>
+</tr>
+</tbody></table></div>
+<p>Total LRU: <strong>5 faltas</strong>.</p>
+<p>Neste exemplo específico o FIFO teve menos faltas. Isso mostra que <strong>nenhum algoritmo é melhor em todas as sequências</strong>, embora o LRU costume ser melhor na prática por causa da <strong>localidade de referência</strong>.</p>
+<h2 id="8-6-sistemas-de-arquivos-e-e-s">8.6 Sistemas de arquivos e E/S</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Sistema</th>
+<th>Característica</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>FAT32</strong></td>
+<td>Compatível, <strong>arquivo máx. 4 GB</strong>, sem permissões</td>
+</tr>
+<tr>
+<td><strong>exFAT</strong></td>
+<td>Pen drives/cartões, arquivos grandes</td>
+</tr>
+<tr>
+<td><strong>NTFS</strong></td>
+<td><strong>Windows</strong>: <strong>permissões (ACL)</strong>, <strong>journaling</strong>, <strong>criptografia (EFS)</strong>, <strong>compressão</strong>, <strong>cotas</strong>, <strong>links</strong>, arquivos grandes</td>
+</tr>
+<tr>
+<td><strong>ext4</strong></td>
+<td><strong>Linux</strong>: <strong>journaling</strong>, grandes volumes. Evoluções: <strong>Btrfs, XFS, ZFS</strong> (snapshots, checksums)</td>
+</tr>
+<tr>
+<td><strong>APFS</strong></td>
+<td>macOS</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Journaling</strong>: registra as operações em um <strong>diário</strong> antes de aplicá-las, para <strong>recuperar a consistência</strong> após falha.</li>
+<li><strong>Alocação de arquivos</strong>: <strong>contígua</strong>, <strong>encadeada</strong> (lista), <strong>indexada</strong> (<strong>inode</strong> no Unix).</li>
+<li><strong>Inode</strong> (Unix): estrutura com <strong>metadados</strong> (dono, permissões, tamanho, datas, ponteiros para blocos), <strong>não guarda o nome</strong> (o <strong>nome está no diretório</strong>).</li>
+<li><strong>Link físico (hard link)</strong>: <strong>outro nome</strong> para o <strong>mesmo inode</strong> (mesma partição; apagar um nome <strong>não apaga</strong> os dados enquanto houver outro). <strong>Link simbólico (symlink)</strong>: <strong>atalho</strong> para um <strong>caminho</strong> (pode apontar para outra partição e <strong>quebrar</strong> se o alvo sumir).</li>
+<li><strong>E/S</strong>: <strong>polling</strong> (consulta periódica), <strong>interrupções</strong> (o dispositivo avisa), <strong>DMA</strong> (<strong>Acesso Direto à Memória</strong>: o controlador <strong>transfere dados à memória sem ocupar a CPU</strong>). <strong>Driver</strong>. <strong>Buffer</strong>, <strong>cache</strong>, <strong>spooling</strong>.</li>
+<li><strong>Interrupção</strong>: sinal que <strong>desvia a CPU</strong> para tratar um evento. <strong>Interrupção</strong> (assíncrona, de hardware) x <strong>exceção/trap</strong> (síncrona, de software ou erro).</li>
+</ul>
+<h2 id="8-7-como-isso-cai-em-prova">8.7 Como isso cai em prova</h2>
+<ul>
+<li><strong>Processo x thread</strong> (threads compartilham memória). <strong>Estados do processo</strong>. <strong>Zumbi/órfão</strong>.</li>
+<li><strong>Escalonamento</strong>: SJF ótimo em espera média, <strong>Round Robin e quantum</strong>, <strong>inanição e aging</strong>.</li>
+<li><strong>4 condições de deadlock</strong> (Coffman). <strong>Mutex x semáforo</strong>.</li>
+<li><strong>Paginação</strong> (frag. interna) x <strong>segmentação</strong> (frag. externa). <strong>Memória virtual</strong>, <strong>page fault</strong>, <strong>thrashing</strong>, <strong>Belady no FIFO</strong>, <strong>LRU</strong>.</li>
+<li><strong>Inode</strong> não guarda o nome. <strong>Hard link x symlink</strong>. <strong>Journaling</strong>. <strong>DMA</strong>.</li>
+</ul>
+<hr>
+<h1 id="9-linux-na-pratica">9. Linux na prática</h1>
+<h2 id="9-1-estrutura-de-diretorios-fhs">9.1 Estrutura de diretórios (FHS)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Diretório</th>
+<th>Conteúdo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>/</strong></td>
+<td>Raiz</td>
+</tr>
+<tr>
+<td><strong>/bin, /sbin</strong></td>
+<td>Binários essenciais (usuário / administração)</td>
+</tr>
+<tr>
+<td><strong>/etc</strong></td>
+<td><strong>Arquivos de configuração</strong></td>
+</tr>
+<tr>
+<td><strong>/home</strong></td>
+<td><strong>Pastas dos usuários</strong></td>
+</tr>
+<tr>
+<td><strong>/root</strong></td>
+<td>Pasta do <strong>usuário root</strong></td>
+</tr>
+<tr>
+<td><strong>/var</strong></td>
+<td><strong>Dados variáveis</strong>: <strong>logs (<code>/var/log</code>)</strong>, filas, caches</td>
+</tr>
+<tr>
+<td><strong>/tmp</strong></td>
+<td>Temporários</td>
+</tr>
+<tr>
+<td><strong>/usr</strong></td>
+<td>Programas e bibliotecas de usuário</td>
+</tr>
+<tr>
+<td><strong>/dev</strong></td>
+<td><strong>Dispositivos</strong> (<strong>tudo é arquivo</strong>)</td>
+</tr>
+<tr>
+<td><strong>/proc</strong></td>
+<td><strong>Pseudo-sistema</strong> com informações de <strong>processos e kernel</strong></td>
+</tr>
+<tr>
+<td><strong>/sys</strong></td>
+<td>Informações do kernel/dispositivos</td>
+</tr>
+<tr>
+<td><strong>/boot</strong></td>
+<td><strong>Kernel e bootloader</strong> (GRUB)</td>
+</tr>
+<tr>
+<td><strong>/mnt, /media</strong></td>
+<td>Pontos de montagem</td>
+</tr>
+<tr>
+<td><strong>/opt</strong></td>
+<td>Software opcional de terceiros</td>
+</tr>
+<tr>
+<td><strong>/lib</strong></td>
+<td>Bibliotecas</td>
+</tr>
+</tbody></table></div>
+<p><strong>&quot;No Linux, tudo é um arquivo.&quot;</strong> Não há letras de unidade (C:): as partições são <strong>montadas</strong> em diretórios (<code>mount</code>). <strong>Sensível a maiúsculas</strong> (<code>Arquivo</code> ≠ <code>arquivo</code>). Separador de caminho: <strong><code>/</code></strong>.</p>
+<h2 id="9-2-comandos-essenciais">9.2 Comandos essenciais</h2>
+<p><strong>Navegação e arquivos</strong></p>
+<pre><code class="language-bash">pwd                      # diretório atual
+ls -la                   # lista (detalhado, inclui ocultos)
+cd /var/log              # entra no diretório;  cd ..  sobe;  cd ~  vai ao home
+mkdir -p a/b/c           # cria diretórios (com pais)
+cp origem destino        # copia (-r para diretórios)
+mv origem destino        # move/renomeia
+rm arquivo               # remove (rm -r diretório; rm -rf = forçado, PERIGOSO)
+touch arq.txt            # cria arquivo vazio / atualiza data
+cat arq.txt              # mostra o conteúdo
+less arq.txt             # paginação
+head -n 5 arq.txt        # primeiras linhas
+tail -n 20 arq.txt       # últimas linhas
+tail -f /var/log/syslog  # acompanha o log em tempo real
+</code></pre>
+<p><strong>Busca e texto</strong></p>
+<pre><code class="language-bash">find / -name &quot;*.log&quot; -mtime -1     # arquivos por nome e data
+grep -i &quot;erro&quot; arq.log             # procura texto (-i ignora caixa, -r recursivo, -v inverte, -n nº da linha)
+grep -rn &quot;TODO&quot; ./src
+wc -l arq.txt                      # conta linhas
+sort | uniq -c                     # ordena e conta repetidos
+cut -d&#39;,&#39; -f1 dados.csv            # extrai campo
+awk &#39;{print $1}&#39; arq.txt           # processa colunas
+sed &#39;s/velho/novo/g&#39; arq.txt       # substitui texto
+</code></pre>
+<p><strong>Redirecionamento e pipes</strong></p>
+<pre><code class="language-bash">comando &gt; saida.txt       # redireciona a saída (SOBRESCREVE)
+comando &gt;&gt; saida.txt      # ACRESCENTA ao final
+comando 2&gt; erros.txt      # redireciona o erro (stderr)
+comando &gt; tudo.txt 2&gt;&amp;1   # saída e erro no mesmo arquivo
+comando &lt; entrada.txt     # entrada de arquivo
+cmd1 | cmd2               # PIPE: a saída de cmd1 vira a entrada de cmd2
+ps aux | grep java
+</code></pre>
+<p><strong>Descritores</strong>: <strong>0 = stdin</strong>, <strong>1 = stdout</strong>, <strong>2 = stderr</strong>.</p>
+<p><strong>Processos</strong></p>
+<pre><code class="language-bash">ps aux                 # processos
+top / htop             # monitor em tempo real
+kill 1234              # envia SIGTERM (término educado)
+kill -9 1234           # SIGKILL (mata à força, não pode ser ignorado)
+comando &amp;              # executa em segundo plano
+jobs; fg; bg           # controle de jobs
+nohup comando &amp;        # continua após fechar o terminal
+</code></pre>
+<p><strong>Sinais</strong>: <strong>SIGTERM (15)</strong> término (pode ser tratado), <strong>SIGKILL (9)</strong> término forçado (<strong>não pode ser capturado</strong>), <strong>SIGINT (2)</strong> Ctrl+C, <strong>SIGHUP (1)</strong> terminal fechado/recarregar, <strong>SIGSTOP/SIGCONT</strong>.</p>
+<p><strong>Disco e sistema</strong></p>
+<pre><code class="language-bash">df -h                  # espaço dos sistemas de arquivos
+du -sh pasta           # tamanho de uma pasta
+free -h                # memória
+uptime                 # tempo ligado e carga
+uname -a               # informações do kernel
+mount / umount         # montar / desmontar
+lsblk                  # discos e partições
+</code></pre>
+<p><strong>Pacotes</strong>: <strong>Debian/Ubuntu</strong>: <code>apt install</code>, <code>apt update</code>, <code>dpkg</code>. <strong>Red Hat/Fedora/CentOS</strong>: <code>dnf</code>/<code>yum</code>, <code>rpm</code>. <strong>Arch</strong>: <code>pacman</code>.</p>
+<p><strong>Serviços (systemd)</strong>:</p>
+<pre><code class="language-bash">systemctl status nginx
+systemctl start|stop|restart nginx
+systemctl enable nginx      # inicia no boot
+journalctl -u nginx -f      # logs do serviço
+</code></pre>
+<p><strong>Rede</strong>: <code>ip addr</code>, <code>ip route</code>, <code>ping</code>, <code>ss -tulpn</code> (portas em escuta), <code>curl</code>, <code>wget</code>, <code>ssh usuario@host</code>, <code>scp</code>, <code>rsync</code>, <code>traceroute</code>, <code>dig</code>.</p>
+<p><strong>Agendamento</strong>: <strong>cron</strong> (<code>crontab -e</code>). Formato: <code>minuto hora dia-do-mês mês dia-da-semana comando</code>.</p>
+<pre><code> */5 * * * *   /scripts/backup.sh      # a cada 5 minutos
+ 0 3 * * 1     /scripts/limpa.sh       # toda segunda às 03:00
+</code></pre>
+<h2 id="9-3-permissoes">9.3 Permissões</h2>
+<pre><code> -rwxr-xr--  1  ana  devs  1024  jan 10  script.sh
+ |\_/\_/\_/
+ | |  |  |
+ | |  |  +-- outros (others):  r--  (4)
+ | |  +----- grupo (group):     r-x  (5)
+ | +-------- dono (user):       rwx  (7)
+ +---------- tipo: - arquivo, d diretório, l link
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Permissão</th>
+<th>Valor</th>
+<th><strong>Em arquivo</strong></th>
+<th><strong>Em diretório</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>r</strong> (read)</td>
+<td>4</td>
+<td>Ler o conteúdo</td>
+<td><strong>Listar</strong> o conteúdo</td>
+</tr>
+<tr>
+<td><strong>w</strong> (write)</td>
+<td>2</td>
+<td>Modificar</td>
+<td><strong>Criar/remover/renomear</strong> arquivos nele</td>
+</tr>
+<tr>
+<td><strong>x</strong> (execute)</td>
+<td>1</td>
+<td><strong>Executar</strong></td>
+<td><strong>Entrar (cd)</strong> e acessar</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Modo octal</strong>: soma por classe. <code>rwx</code> = 7, <code>r-x</code> = 5, <code>r--</code> = 4. <strong><code>chmod 754 arq</code></strong> = dono rwx, grupo r-x, outros r--.</li>
+<li><strong><code>chmod</code></strong> (altera permissões, também simbólico: <code>chmod u+x,g-w arq</code>), <strong><code>chown usuario:grupo arq</code></strong> (dono), <strong><code>chgrp</code></strong>.</li>
+<li><strong><code>umask</code></strong>: <strong>máscara que subtrai</strong> permissões padrão. Padrão comum <strong>022</strong>: arquivos novos <strong>644</strong> (666 - 022) e diretórios <strong>755</strong> (777 - 022).</li>
+<li><strong>Permissões especiais</strong>:</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Bit</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>SUID</strong> (4xxx)</td>
+<td>O arquivo executa com as permissões do <strong>dono</strong> (ex.: <code>passwd</code>). <strong>Risco de escalada de privilégio</strong></td>
+</tr>
+<tr>
+<td><strong>SGID</strong> (2xxx)</td>
+<td>Executa com o <strong>grupo</strong> do arquivo; em diretório, novos arquivos <strong>herdam o grupo</strong></td>
+</tr>
+<tr>
+<td><strong>Sticky bit</strong> (1xxx)</td>
+<td>Em diretório: <strong>só o dono do arquivo (ou root) pode removê-lo</strong> (ex.: <code>/tmp</code>)</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>root (UID 0)</strong>: superusuário. <strong><code>sudo</code></strong>: executa comando com privilégios elevados (<strong>mínimo privilégio</strong>). <strong>Arquivos</strong>: <code>/etc/passwd</code> (usuários), <strong><code>/etc/shadow</code></strong> (<strong>hashes das senhas</strong>, só root lê), <code>/etc/group</code>, <code>/etc/sudoers</code>.</li>
+<li><strong>ACLs</strong> (<code>getfacl</code>, <code>setfacl</code>): permissões <strong>mais finas</strong> que dono/grupo/outros. <strong>SELinux/AppArmor</strong>: <strong>controle de acesso obrigatório (MAC)</strong>.</li>
+</ul>
+<h2 id="9-4-boot-do-linux">9.4 Boot do Linux</h2>
+<pre><code> BIOS/UEFI -&gt; Bootloader (GRUB) -&gt; Kernel (+ initramfs) -&gt; systemd (PID 1) -&gt; serviços/targets
+</code></pre>
+<ul>
+<li><strong>BIOS</strong> (legado, <strong>MBR</strong>) x <strong>UEFI</strong> (moderno, <strong>GPT</strong>, <strong>Secure Boot</strong>). <strong>MBR</strong>: até <strong>2 TB</strong>, <strong>4 partições primárias</strong>. <strong>GPT</strong>: discos <strong>enormes</strong>, <strong>muitas partições</strong>.</li>
+<li><strong>systemd</strong> é o <strong>init</strong> (PID 1), usa <strong>units</strong> e <strong>targets</strong> (equivalentes aos antigos <em>runlevels</em>).</li>
+<li><strong>Distribuições</strong>: Debian, Ubuntu, Red Hat/CentOS/Rocky/Alma, Fedora, SUSE, Arch.</li>
+</ul>
+<h2 id="9-5-shell-script-basico">9.5 Shell script básico</h2>
+<pre><code class="language-bash">#!/bin/bash
+# Faz backup de uma pasta
+ORIGEM=&quot;/dados&quot;
+DESTINO=&quot;/backup/$(date +%F)&quot;      # $(...) = substituição de comando
+
+if [ -d &quot;$ORIGEM&quot; ]; then          # -d: é diretório
+    mkdir -p &quot;$DESTINO&quot;
+    cp -r &quot;$ORIGEM&quot; &quot;$DESTINO&quot;
+    echo &quot;Backup concluído&quot;
+else
+    echo &quot;Origem não existe&quot; &gt;&amp;2
+    exit 1                         # código de saída diferente de 0 = erro
+fi
+
+for arq in *.log; do
+    echo &quot;Processando $arq&quot;
+done
+</code></pre>
+<ul>
+<li><strong><code>#!</code> (shebang)</strong>: indica o interpretador. <strong><code>$?</code></strong>: código de saída do último comando (<strong>0 = sucesso</strong>). <strong><code>$1</code>, <code>$2</code></strong>: argumentos. <strong><code>$@</code></strong>: todos os argumentos. Dar <strong>permissão de execução</strong> (<code>chmod +x</code>).</li>
+<li><strong>Aspas</strong>: <strong>duplas</strong> expandem variáveis; <strong>simples</strong> não.</li>
+</ul>
+<hr>
+<h1 id="10-windows-visao-para-prova">10. Windows (visão para prova)</h1>
+<ul>
+<li><strong>Sistema de arquivos</strong>: <strong>NTFS</strong>. <strong>Letras de unidade</strong> (C:). <strong>Não diferencia maiúsculas</strong> (por padrão). Separador <strong><code>\</code></strong>.</li>
+<li><strong>Registro (Registry)</strong>: <strong>banco de dados hierárquico</strong> de configuração (<code>regedit</code>). Hives: <strong>HKEY_LOCAL_MACHINE (HKLM)</strong>, <strong>HKEY_CURRENT_USER (HKCU)</strong>...</li>
+<li><strong>Active Directory (AD DS)</strong>: <strong>serviço de diretório</strong> da Microsoft. <strong>Domínio</strong>, <strong>controlador de domínio (DC)</strong>, <strong>usuários, grupos, OUs (Unidades Organizacionais)</strong>, <strong>GPO (Group Policy Objects, políticas de grupo)</strong> aplicadas a usuários e computadores. Usa <strong>LDAP</strong>, <strong>Kerberos</strong>, <strong>DNS</strong>. <strong>Windows Server</strong>: <strong>DNS, DHCP, IIS (web), Hyper-V, Active Directory, WSUS</strong> (atualizações), <strong>File Server</strong>.</li>
+<li><strong>Grupos</strong>: <strong>Escopo</strong>: <strong>Local de domínio</strong>, <strong>Global</strong>, <strong>Universal</strong>. <strong>Estratégia AGDLP</strong> (Contas -&gt; Grupos Globais -&gt; Grupos Locais de Domínio -&gt; Permissões).</li>
+<li><strong>Permissões NTFS x compartilhamento</strong>: <strong>a mais restritiva prevalece</strong> quando se acessa pela rede. <strong>Negar prevalece sobre permitir</strong>.</li>
+<li><strong>UAC</strong> (Controle de Conta de Usuário): solicita confirmação para ações administrativas.</li>
+<li><strong>BitLocker</strong>: <strong>criptografia de disco</strong>. <strong>Windows Defender</strong>: antivírus. <strong>Windows Firewall</strong>. <strong>AppLocker</strong>.</li>
+<li><strong>Serviços</strong> (<code>services.msc</code>), <strong>Gerenciador de Tarefas</strong>, <strong>Visualizador de Eventos</strong> (logs: Aplicativo, Segurança, Sistema), <strong>Agendador de Tarefas</strong>, <strong>PowerShell</strong> (shell orientado a <strong>objetos</strong>, cmdlets <code>Verbo-Substantivo</code>: <code>Get-Process</code>, <code>Get-Service</code>, <code>Set-ExecutionPolicy</code>).</li>
+<li><strong>Comandos CMD</strong>: <code>ipconfig /all</code>, <code>ipconfig /flushdns</code>, <code>ping</code>, <code>tracert</code>, <code>netstat -ano</code>, <code>nslookup</code>, <code>tasklist</code>, <code>taskkill</code>, <code>sfc /scannow</code> (verifica arquivos do sistema), <code>chkdsk</code>, <code>gpupdate /force</code>, <code>whoami</code>.</li>
+<li><strong>Inicialização</strong>: BIOS/UEFI -&gt; <strong>Boot Manager</strong> -&gt; <strong>winload</strong> -&gt; kernel (<strong>ntoskrnl.exe</strong>) -&gt; <strong>smss.exe</strong> -&gt; <strong>winlogon</strong>.</li>
+<li><strong>Tipos de usuário</strong>: <strong>Administrador</strong>, <strong>Padrão</strong>.</li>
+<li><strong>Atualizações</strong>: <strong>Windows Update</strong>, <strong>WSUS</strong>, <strong>SCCM/Intune</strong> (gerenciamento).</li>
+<li><strong>WSL</strong> (Windows Subsystem for Linux).</li>
+</ul>
+<hr>
+<h1 id="11-armazenamento-e-virtualizacao-em-infraestrutura">11. Armazenamento e virtualização em infraestrutura</h1>
+<h2 id="11-1-armazenamento">11.1 Armazenamento</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Característica</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>DAS</strong></td>
+<td><strong>Direto</strong> ao servidor (discos internos ou USB/SAS)</td>
+</tr>
+<tr>
+<td><strong>NAS</strong></td>
+<td><strong>Rede</strong> de <strong>arquivos</strong> (acesso por <strong>NFS/SMB</strong>). Compartilhamento de pastas</td>
+</tr>
+<tr>
+<td><strong>SAN</strong></td>
+<td><strong>Rede de armazenamento em blocos</strong> (<strong>Fibre Channel, iSCSI</strong>). O servidor vê o disco como <strong>local</strong></td>
+</tr>
+<tr>
+<td><strong>Objeto</strong></td>
+<td><strong>Objetos</strong> com metadados e <strong>API</strong> (S3). Escala massiva</td>
+</tr>
+</tbody></table></div>
+<p><strong>NAS = arquivos</strong> (o armazenamento entrega <strong>pastas</strong>). <strong>SAN = blocos</strong> (entrega <strong>discos</strong>).</p>
+<p><strong>Tipos de disco</strong>: <strong>HDD</strong> (mecânico, barato, lento), <strong>SSD</strong> (flash, rápido), <strong>NVMe</strong> (SSD via <strong>PCIe</strong>, <strong>muito rápido</strong>). Interfaces: <strong>SATA, SAS, NVMe</strong>.</p>
+<p><strong>RAID</strong> (ver também a apostila de segurança):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>RAID</th>
+<th>Mínimo</th>
+<th>Característica</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>0</strong></td>
+<td>2</td>
+<td><strong>Striping</strong>, <strong>sem redundância</strong>, mais desempenho. <strong>Falha de 1 disco = perde tudo</strong></td>
+</tr>
+<tr>
+<td><strong>1</strong></td>
+<td>2</td>
+<td><strong>Espelhamento</strong>. Capacidade de <strong>1 disco</strong>. Tolera <strong>1 falha</strong></td>
+</tr>
+<tr>
+<td><strong>5</strong></td>
+<td>3</td>
+<td><strong>Striping + paridade distribuída</strong>. Capacidade <strong>(N-1)</strong>. Tolera <strong>1 falha</strong></td>
+</tr>
+<tr>
+<td><strong>6</strong></td>
+<td>4</td>
+<td><strong>Dupla paridade</strong>. Capacidade <strong>(N-2)</strong>. Tolera <strong>2 falhas</strong></td>
+</tr>
+<tr>
+<td><strong>10 (1+0)</strong></td>
+<td>4</td>
+<td><strong>Espelhamento + striping</strong>. Capacidade <strong>N/2</strong>. Bom desempenho e redundância</td>
+</tr>
+</tbody></table></div>
+<p>Exemplo: <strong>4 discos de 2 TB</strong> em RAID 5 = <strong>(4-1) x 2 = 6 TB</strong> úteis. Em RAID 10 = <strong>4 TB</strong>. Em RAID 6 = <strong>4 TB</strong>.</p>
+<p><strong>RAID não é backup</strong> (não protege contra exclusão acidental, ransomware, corrupção lógica, desastre).</p>
+<p><strong>Backup</strong>: <strong>completo</strong>, <strong>incremental</strong> (desde o <strong>último backup de qualquer tipo</strong>), <strong>diferencial</strong> (desde o <strong>último completo</strong>). <strong>Regra 3-2-1</strong> (3 cópias, 2 mídias, 1 fora do local). <strong>RPO</strong> (quanto de <strong>dado</strong> posso perder) e <strong>RTO</strong> (em quanto <strong>tempo</strong> preciso voltar).</p>
+<p><strong>Restauração</strong>: <strong>completo + todos os incrementais</strong> (em ordem) x <strong>completo + último diferencial</strong>.</p>
+<h2 id="11-2-virtualizacao-e-nuvem">11.2 Virtualização e nuvem</h2>
+<ul>
+<li><strong>VM</strong> (máquina virtual): SO convidado completo sobre um <strong>hipervisor</strong>. <strong>Contêiner</strong>: <strong>isolamento de processos</strong> compartilhando o <strong>kernel do host</strong> (mais leve e rápido).</li>
+<li><strong>Snapshot</strong>: <strong>ponto no tempo</strong> da VM (<strong>não é backup</strong> completo). <strong>Migração ao vivo</strong> (vMotion, live migration). <strong>Alta disponibilidade (HA)</strong>, <strong>DRS</strong>.</li>
+<li><strong>Nuvem</strong>: <strong>IaaS</strong> (infraestrutura: VMs, rede, disco), <strong>PaaS</strong> (plataforma de desenvolvimento), <strong>SaaS</strong> (software pronto). Modelos: <strong>pública, privada, híbrida, comunitária</strong>. Características (NIST): <strong>autoatendimento sob demanda, amplo acesso à rede, agrupamento de recursos, elasticidade rápida, serviço medido</strong>. <strong>Responsabilidade compartilhada</strong>.</li>
+<li><strong>Hiperconvergência (HCI)</strong>: computação, armazenamento e rede <strong>integrados</strong>.</li>
+<li><strong>Datacenter</strong>: <strong>TIER I a IV</strong> (Uptime Institute). <strong>Tier III</strong>: manutenção <strong>sem parada</strong> (concorrentemente mantenível). <strong>Tier IV</strong>: <strong>tolerante a falhas</strong>. <strong>PUE</strong> (eficiência energética).</li>
+</ul>
+<hr>
+<h1 id="12-resumao-de-pegadinhas-de-prova">12. Resumão de pegadinhas de prova</h1>
+<h2 id="redes">Redes</h2>
+<ol>
+<li><strong>Hub (camada 1)</strong>, <strong>switch (2)</strong>, <strong>roteador (3)</strong>. <strong>Switch separa domínios de colisão; roteador separa domínios de broadcast.</strong></li>
+<li><strong>PDU</strong>: bit, quadro, pacote, segmento. <strong>MAC = 48 bits</strong>. <strong>ARP resolve IP -&gt; MAC</strong>.</li>
+<li><strong>CSMA/CD</strong> (cabo, half-duplex) x <strong>CSMA/CA</strong> (Wi-Fi).</li>
+<li><strong>WEP</strong> inseguro, <strong>WPA2</strong> (AES), <strong>WPA3</strong> (SAE). <strong>Enterprise = 802.1X + RADIUS.</strong></li>
+<li><strong>Hosts úteis = 2^h - 2</strong>. <strong>/24 = 254</strong>, <strong>/26 = 62</strong>, <strong>/30 = 2</strong>. <strong>RFC 1918</strong>: 10/8, <strong>172.16/12</strong>, 192.168/16. <strong>APIPA: 169.254</strong>.</li>
+<li><strong>IPv6</strong>: 128 bits, sem broadcast, <code>::</code> <strong>uma única vez</strong>, usa <strong>NDP</strong> (não ARP).</li>
+<li><strong>NAT/PAT</strong>: IP privado -&gt; público. <strong>NAT não é firewall.</strong></li>
+<li><strong>TTL</strong> evita loops; <strong>traceroute</strong> usa TTL e ICMP. <strong>ping</strong> = ICMP.</li>
+<li><strong>RIP</strong> (saltos, máx. 15), <strong>OSPF</strong> (estado de enlace, Dijkstra, IGP), <strong>BGP</strong> (entre AS, EGP).</li>
+<li><strong>TCP</strong>: confiável, <strong>3-way handshake (SYN, SYN+ACK, ACK)</strong>. <strong>UDP</strong>: leve, sem garantia (DNS, VoIP, DHCP).</li>
+<li><strong>Controle de fluxo</strong> protege o <strong>receptor</strong>; <strong>de congestionamento</strong> protege a <strong>rede</strong>.</li>
+<li><strong>Portas</strong>: SSH 22, Telnet 23, SMTP 25, DNS 53, DHCP 67/68, HTTP 80, POP3 110, IMAP 143, HTTPS 443, RDP 3389.</li>
+<li><strong>DNS</strong>: A, AAAA, CNAME, MX, NS, PTR, TXT. <strong>DNSSEC assina, não cifra.</strong></li>
+<li><strong>DHCP DORA</strong>: Discover, Offer, Request, Ack.</li>
+<li><strong>HTTP é stateless.</strong> <strong>PUT e DELETE idempotentes</strong>, <strong>POST não</strong>. <strong>401</strong> (não autenticado) x <strong>403</strong> (sem permissão). <strong>HTTP/2 multiplexa</strong>; <strong>HTTP/3 usa QUIC/UDP.</strong></li>
+<li><strong>SMTP envia; POP3 baixa; IMAP sincroniza.</strong> <strong>SPF, DKIM, DMARC.</strong></li>
+<li><strong>Firewall stateful</strong> acompanha conexões. <strong>IDS detecta; IPS bloqueia.</strong> <strong>DMZ</strong> isola servidores expostos.</li>
+<li><strong>IPsec</strong>: ESP cifra, modo túnel encapsula o pacote inteiro. <strong>Zero Trust</strong>: nunca confie, sempre verifique.</li>
+</ol>
+<h2 id="sistemas-operacionais">Sistemas operacionais</h2>
+<ol start="19">
+<li><strong>Processo</strong> tem espaço próprio; <strong>threads</strong> do mesmo processo <strong>compartilham</strong> memória.</li>
+<li><strong>Zumbi</strong>: terminou, mas o pai não leu o status.</li>
+<li><strong>SJF</strong> minimiza espera média (exige saber o tempo). <strong>Round Robin</strong> usa <strong>quantum</strong>. <strong>Prioridades</strong> causam <strong>inanição</strong> (solução: <strong>aging</strong>).</li>
+<li><strong>Deadlock</strong>: 4 condições (<strong>exclusão mútua, posse e espera, não preempção, espera circular</strong>).</li>
+<li><strong>Paginação</strong>: fragmentação <strong>interna</strong>. <strong>Segmentação</strong>: fragmentação <strong>externa</strong>.</li>
+<li><strong>Thrashing</strong>: excesso de page faults. <strong>FIFO</strong> pode ter <strong>anomalia de Belady</strong>. <strong>LRU</strong> aproveita a localidade.</li>
+<li><strong>DMA</strong> transfere sem a CPU. <strong>Inode</strong> não guarda o nome. <strong>Hard link</strong> (mesmo inode) x <strong>symlink</strong> (atalho).</li>
+<li><strong>Kernel monolítico</strong> (Linux) x <strong>microkernel</strong> (mais isolado, mais lento).</li>
+<li><strong>Hipervisor tipo 1</strong> (bare-metal) x <strong>tipo 2</strong> (hospedado).</li>
+</ol>
+<h2 id="linux-e-windows">Linux e Windows</h2>
+<ol start="28">
+<li><strong><code>&gt;</code> sobrescreve, <code>&gt;&gt;</code> acrescenta.</strong> <strong>Pipe <code>|</code></strong>. <strong>stdin 0, stdout 1, stderr 2.</strong></li>
+<li><strong><code>kill -9</code></strong> (SIGKILL) não pode ser ignorado; <strong>SIGTERM</strong> é o padrão.</li>
+<li><strong><code>chmod 754</code></strong> = rwx r-x r--. <strong>umask 022</strong> -&gt; arquivos 644, diretórios 755. <strong>SUID</strong> executa como o dono. <strong>Sticky bit</strong> em <code>/tmp</code>.</li>
+<li><strong><code>/etc</code></strong> configuração, <strong><code>/var/log</code></strong> logs, <strong><code>/home</code></strong> usuários, <strong><code>/proc</code></strong> processos/kernel, <strong><code>/dev</code></strong> dispositivos.</li>
+<li><strong><code>/etc/shadow</code></strong> guarda os hashes das senhas.</li>
+<li><strong>Linux</strong> é sensível a maiúsculas; <strong>Windows</strong> (NTFS) normalmente não.</li>
+<li><strong>AD</strong>: domínio, DC, OU, <strong>GPO</strong>; usa <strong>LDAP, Kerberos, DNS</strong>. <strong>Permissão mais restritiva prevalece; negar vence.</strong></li>
+<li><strong>NAS = arquivos (NFS/SMB)</strong>; <strong>SAN = blocos (FC/iSCSI)</strong>.</li>
+<li><strong>RAID 5</strong>: N-1 de capacidade, tolera 1 falha. <strong>RAID 10</strong>: N/2. <strong>RAID 0</strong> não tem redundância. <strong>RAID não é backup.</strong></li>
+<li><strong>Incremental</strong> (desde o último backup) x <strong>diferencial</strong> (desde o último completo).</li>
+</ol>
+</article>
+<div class="pn"><a href="/docs/redacao.html"><span>Anterior</span>16. Redação e Prova Discursiva para Concurso</a><a href="/docs/seguranca-da-informacao.html" style="text-align:right"><span>Próximo</span>1. Fundamentos da segurança da informação</a></div></div>
+<script>
+(function(){var K='bib-fs',P='bib-pos:redes-e-so',fs=parseInt(localStorage.getItem(K)||'18',10),r=document.documentElement;
+function set(n){fs=Math.min(26,Math.max(14,n));r.style.setProperty('--fs',fs+'px');try{localStorage.setItem(K,fs)}catch(e){}}
+set(fs);document.getElementById('am').onclick=function(){set(fs-1)};document.getElementById('ap').onclick=function(){set(fs+1)};
+try{localStorage.setItem('bib-last',JSON.stringify({u:'/docs/redes-e-so.html',t:"1. Redes de computadores: fundamentos"}));var y=parseInt(localStorage.getItem(P)||'0',10);if(y&&!location.hash)setTimeout(function(){scrollTo(0,y)},50)}catch(e){}
+var tm;addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){try{localStorage.setItem(P,Math.round(scrollY))}catch(e){}},300)});
+document.querySelectorAll('details.toc a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('details.toc').open=false})});
+// busca dentro do documento (o app instalado na tela inicial não tem Ctrl+F)
+var art=document.getElementById('art'),bar=document.getElementById('sbar'),si=document.getElementById('si'),sn=document.getElementById('sn'),hits=[],cur=-1,t2;
+function nz(c){return c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function clear(){art.querySelectorAll('mark.f').forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()});hits=[];cur=-1}
+function show(i){if(!hits.length){sn.textContent='0/0';return}if(cur>=0)hits[cur].classList.remove('cur');cur=(i+hits.length)%hits.length;hits[cur].classList.add('cur');sn.textContent=(cur+1)+'/'+hits.length;var r=hits[cur].getBoundingClientRect();scrollTo(0,scrollY+r.top-window.innerHeight/3)}
+function find(){clear();var q=si.value.trim();if(q.length<2){sn.textContent='0/0';return}var nq=nz(q),w=document.createTreeWalker(art,NodeFilter.SHOW_TEXT),nodes=[],n;while(n=w.nextNode())nodes.push(n);
+nodes.forEach(function(node){var txt=node.nodeValue,map=[],ns='';for(var i=0;i<txt.length;i++){var c=nz(txt[i]);for(var j=0;j<c.length;j++){ns+=c[j];map.push(i)}}
+var pos=[],k=-1;while((k=ns.indexOf(nq,k+1))>=0)pos.push(k);if(!pos.length)return;
+var frag=document.createDocumentFragment(),last=0;pos.forEach(function(s){var a=map[s],b=map[s+nq.length-1]+1;if(a<last)return;frag.appendChild(document.createTextNode(txt.slice(last,a)));var m=document.createElement('mark');m.className='f';m.textContent=txt.slice(a,b);frag.appendChild(m);hits.push(m);last=b});
+frag.appendChild(document.createTextNode(txt.slice(last)));node.parentNode.replaceChild(frag,node)});show(0)}
+function open(){bar.classList.add('on');si.focus();si.select()}
+function close(){bar.classList.remove('on');clear();si.value='';sn.textContent='0/0'}
+document.getElementById('sb').onclick=function(){bar.classList.contains('on')?close():open()};
+document.getElementById('sc').onclick=close;
+document.getElementById('sx').onclick=function(){show(cur+1)};document.getElementById('sp').onclick=function(){show(cur-1)};
+si.addEventListener('input',function(){clearTimeout(t2);t2=setTimeout(find,250)});
+si.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();show(e.shiftKey?cur-1:cur+1)}else if(e.key==='Escape')close()});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('/sw.js').catch(function(){});})();
+</script></body></html>

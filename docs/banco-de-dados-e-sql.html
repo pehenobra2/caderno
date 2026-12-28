@@ -1,0 +1,4785 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0b6b82"><link rel="manifest" href="/manifest.webmanifest"><title>1. Fundamentos de banco de dados</title><style>
+:root{--bg:#f6f7f9;--surface:#fff;--ink:#1b2430;--muted:#5b6675;--line:#dfe3e9;--accent:#0b6b82;--soft:#e3f1f5;--code:#eef1f4;--fs:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#12161b;--surface:#1a2027;--ink:#e6eaf0;--muted:#9aa6b4;--line:#2b343e;--accent:#58b6cf;--soft:#173038;--code:#222a33}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;padding:8px 12px}
+.bar a.b,.bar button{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;text-decoration:none;cursor:pointer}
+.bar .sp{flex:1;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+h1.t{font-size:24px;margin:8px 0 4px}p.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+article{font-size:var(--fs);line-height:1.65;overflow-wrap:anywhere}
+article h1{font-size:1.5em;line-height:1.25;margin:1.2em 0 .5em}article h2{font-size:1.28em;margin:1.8em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}
+article h3{font-size:1.1em;margin:1.4em 0 .4em}article h4{font-size:1em;margin:1.2em 0 .3em}
+article p,article li{text-wrap:pretty}article img{max-width:100%}
+article code{font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:.1em .35em;border-radius:4px}
+article pre{background:var(--code);border-radius:8px;padding:12px 14px;overflow-x:auto;line-height:1.5}
+article pre code{background:none;padding:0;font-size:.82em;white-space:pre}
+article blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+.tw{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;font-size:.88em;min-width:100%}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--code)}
+details.toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0 6px}
+details.toc summary{cursor:pointer;font-weight:600;font-size:15px}details.toc ol{margin:8px 0 2px;padding-left:0;list-style:none;font-size:15px}
+details.toc li.l3{padding-left:16px;font-size:14px}details.toc li{padding:3px 0}
+.sbar{position:sticky;top:49px;z-index:4;display:none;gap:6px;align-items:center;background:var(--surface);border-bottom:1px solid var(--line);padding:8px 12px}
+.sbar.on{display:flex}.sbar input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.sbar button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}
+.sbar .n{font-size:13px;color:var(--muted);min-width:42px;text-align:center;white-space:nowrap}
+mark.f{background:#ffe38a;color:#000;border-radius:2px}mark.f.cur{background:#ff9f43;outline:2px solid #ff9f43}
+@media(max-width:480px){.bar .sp{font-size:0}}
+.pn{display:flex;gap:10px;justify-content:space-between;margin-top:34px;font-size:15px}.pn a{flex:1;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;text-decoration:none}
+.pn span{display:block;font-size:12px;color:var(--muted)}
+input[type=search]{width:100%;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.g{margin:22px 0 6px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.li{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:7px 0;text-decoration:none;color:var(--ink)}
+.li small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.li mark,.sn mark{background:#ffe38a;color:#000;border-radius:2px}
+.sn{font-size:14px;color:var(--muted);margin-top:4px}
+.cont{display:block;background:var(--soft);border:1px solid var(--accent);border-radius:10px;padding:11px 14px;margin:12px 0;text-decoration:none;color:var(--ink)}
+</style></head><body>
+<div class="bar"><a class="b" href="/docs/">Biblioteca</a><a class="b" href="/">Caderno</a><span class="sp">1. Fundamentos de banco de dados</span><button id="sb" aria-label="Buscar neste documento">Buscar</button><button id="am" aria-label="Diminuir letra">A-</button><button id="ap" aria-label="Aumentar letra">A+</button></div>
+<div class="sbar" id="sbar"><input id="si" type="search" placeholder="Buscar neste documento" autocomplete="off"><span class="n" id="sn">0/0</span><button id="sp" aria-label="Anterior">&#8249;</button><button id="sx" aria-label="Próximo">&#8250;</button><button id="sc" aria-label="Fechar">&#215;</button></div>
+<div class="wrap"><details class="toc"><summary>Sumário (179)</summary><ol><li class="l2"><a href="#1-1-conceitos-basicos">1.1 Conceitos básicos</a></li><li class="l2"><a href="#1-2-arquitetura-ansi-sparc-tres-niveis-e-independencia-de-dados">1.2 Arquitetura ANSI/SPARC (três níveis) e independência de dados</a></li><li class="l3"><a href="#1-2-1-nivel-conceitual-o-quot-mapa-geral-quot-do-banco">1.2.1 Nível conceitual (o &quot;mapa geral&quot; do banco):</a></li><li class="l3"><a href="#1-2-2-nivel-externo-o-que-cada-pessoa-ve">1.2.2 Nível externo (o que cada pessoa vê)</a></li><li class="l3"><a href="#1-2-3-nivel-interno-como-realmente-fica-gravado">1.2.3 Nível Interno (como realmente fica gravado)</a></li><li class="l3"><a href="#1-2-4-os-mapeamentos-entre-niveis">1.2.4 Os mapeamentos entre níveis</a></li><li class="l3"><a href="#1-2-5-independencia-fisica">1.2.5 Independência física</a></li><li class="l3"><a href="#1-2-6-resumo">1.2.6 Resumo</a></li><li class="l3"><a href="#1-2-7-como-isso-cai-em-prova">1.2.7 Como isso cai em prova</a></li><li class="l2"><a href="#2-1-o-exemplo">2.1 O exemplo</a></li><li class="l2"><a href="#2-2-o-vocabulario-apontando-no-exemplo">2.2 O vocabulário, apontando no exemplo</a></li><li class="l3"><a href="#2-2-1-esquema-x-instancia">2.2.1 Esquema x instância</a></li><li class="l3"><a href="#2-2-2-dominio-x-tipo-de-dado">2.2.2 Domínio x tipo de dado</a></li><li class="l3"><a href="#2-2-3-valores-atomicos">2.2.3 Valores atômicos</a></li><li class="l2"><a href="#2-3-tabela-x-relacao">2.3 Tabela x relação</a></li><li class="l3"><a href="#2-3-1-resumo-da-diferenca">2.3.1 Resumo da diferença</a></li><li class="l2"><a href="#2-4-valores-nulos-null-no-modelo">2.4 Valores nulos (NULL) no modelo</a></li><li class="l2"><a href="#2-5-chaves">2.5 Chaves</a></li><li class="l3"><a href="#2-5-1-superchave">2.5.1 Superchave</a></li><li class="l3"><a href="#2-5-2-chave-candidata">2.5.2 Chave candidata</a></li><li class="l3"><a href="#2-5-3-chave-primaria-pk">2.5.3 Chave primária (PK)</a></li><li class="l3"><a href="#2-5-4-chaves-alternativas">2.5.4 Chaves alternativas</a></li><li class="l3"><a href="#2-5-5-chaves-composta">2.5.5 Chaves composta</a></li><li class="l3"><a href="#2-5-6-chave-estrangeira-fk">2.5.6 Chave estrangeira (FK)</a></li><li class="l3"><a href="#2-5-7-chave-natural-x-artificial-surrogate">2.5.7 Chave natural x artificial (surrogate)</a></li><li class="l2"><a href="#2-6-restricoes-de-integridade">2.6 Restrições de integridade</a></li><li class="l3"><a href="#2-6-1-integridade-de-entidade-sobre-a-pk">2.6.1 Integridade de entidade (sobre a PK)</a></li><li class="l3"><a href="#2-6-2-integridade-referencial-sobre-a-fk">2.6.2 Integridade referencial (sobre a FK)</a></li><li class="l3"><a href="#2-6-3-integridade-de-dominio">2.6.3 Integridade de domínio</a></li><li class="l3"><a href="#2-6-4-integridade-semantica">2.6.4 Integridade semântica</a></li><li class="l2"><a href="#2-7-acoes-referenciais">2.7 Ações referenciais</a></li><li class="l2"><a href="#2-8-relacionamentos-no-modelo-relacional">2.8 Relacionamentos no modelo relacional</a></li><li class="l3"><a href="#2-8-1-relacionamento-1-n-um-curso-tem-muitos-alunos">2.8.1 Relacionamento 1:N (um curso tem muitos alunos)</a></li><li class="l3"><a href="#2-8-2-relacionamento-n-n-um-aluno-cursa-muitas-disciplinas-uma-disciplina-tem-muitos-alunos">2.8.2 Relacionamento N:N (um aluno cursa muitas disciplinas, uma disciplina tem muitos alunos)</a></li><li class="l3"><a href="#2-8-3-relacionamento-1-1">2.8.3 Relacionamento 1:1</a></li><li class="l3"><a href="#2-8-4-autorrelacionamento">2.8.4 Autorrelacionamento</a></li><li class="l2"><a href="#2-9-algebra-relacional">2.9 Álgebra relacional</a></li><li class="l2"><a href="#3-1-elementos">3.1 Elementos</a></li><li class="l2"><a href="#3-2-cardinalidade-e-participacao">3.2 Cardinalidade e participação</a></li><li class="l2"><a href="#3-3-generalizacao-e-especializacao">3.3 Generalização e especialização</a></li><li class="l2"><a href="#3-4-do-modelo-conceitual-ao-logico-mapeamento">3.4 Do modelo conceitual ao lógico (mapeamento)</a></li><li class="l2"><a href="#3-5-estrategias-para-especializacao">3.5 Estratégias para especialização</a></li><li class="l2"><a href="#3-6-exemplo-de-n-n-aluno-e-disciplina">3.6 Exemplo de N:N (Aluno e Disciplina)</a></li><li class="l2"><a href="#4-1-para-que-serve">4.1 Para que serve</a></li><li class="l2"><a href="#4-2-dependencia-funcional-df">4.2 Dependência funcional (DF)</a></li><li class="l2"><a href="#4-3-exemplo-completo-passo-a-passo">4.3 Exemplo completo passo a passo</a></li><li class="l3"><a href="#4-3-1-1fn">4.3.1 1FN</a></li><li class="l3"><a href="#4-3-2-2fn">4.3.2 2FN</a></li><li class="l3"><a href="#4-3-3-3fn">4.3.3 3FN</a></li><li class="l3"><a href="#4-3-4-bcnf-boyce-codd">4.3.4 BCNF (Boyce-Codd)</a></li><li class="l3"><a href="#4-3-5-4fn-e-5fn-resumo">4.3.5 4FN e 5FN (resumo)</a></li><li class="l3"><a href="#4-3-6-ordem-de-rigor">4.3.6 Ordem de rigor</a></li><li class="l3"><a href="#4-3-7-desnormalizacao">4.3.7 Desnormalização</a></li><li class="l2"><a href="#5-1-subconjuntos">5.1 Subconjuntos</a></li><li class="l2"><a href="#5-2-tipos-de-dados">5.2 Tipos de dados</a></li><li class="l2"><a href="#5-3-create-table-com-restricoes">5.3 CREATE TABLE com restrições</a></li><li class="l2"><a href="#5-4-alter-drop">5.4 ALTER, DROP</a></li><li class="l2"><a href="#5-5-delete-x-truncate-x-drop">5.5 DELETE x TRUNCATE x DROP</a></li><li class="l2"><a href="#7-1-dados-de-exemplo-usaremos-nas-proximas-partes">7.1 Dados de exemplo (usaremos nas próximas partes)</a></li><li class="l2"><a href="#7-2-ordem-logica-de-execucao">7.2 Ordem lógica de execução</a></li><li class="l2"><a href="#7-3-operadores-do-where">7.3 Operadores do WHERE</a></li><li class="l2"><a href="#7-4-null-e-logica-de-tres-valores">7.4 NULL e lógica de três valores</a></li><li class="l2"><a href="#7-5-case">7.5 Case</a></li><li class="l2"><a href="#7-6-funcoes-uteis">7.6 Funções úteis</a></li><li class="l2"><a href="#7-7-agregacao-group-by-e-having">7.7 Agregação, GROUP BY e HAVING</a></li><li class="l2"><a href="#7-8-distinct-order-by-paginacao">7.8 DISTINCT, ORDER BY, paginação</a></li><li class="l2"><a href="#8-1-para-que-serve">8.1 Para que serve</a></li><li class="l2"><a href="#8-2-como-o-join-quot-pensa-quot">8.2 Como o JOIN &quot;pensa&quot;</a></li><li class="l2"><a href="#8-3-inner-join">8.3 INNER JOIN</a></li><li class="l2"><a href="#8-4-left-join-left-outer-join">8.4 LEFT JOIN (LEFT OUTER JOIN)</a></li><li class="l2"><a href="#8-5-right-join-right-outer-join">8.5 RIGHT JOIN (RIGHT OUTER JOIN)</a></li><li class="l2"><a href="#8-6-full-join-full-outer-join">8.6 FULL JOIN (FULL OUTER JOIN)</a></li><li class="l2"><a href="#8-7-cross-join-produto-cartesiano">8.7 CROSS JOIN (produto cartesiano)</a></li><li class="l2"><a href="#8-8-outras-formas-de-escrever-a-condicao">8.8 Outras formas de escrever a condição</a></li><li class="l3"><a href="#using">USING</a></li><li class="l3"><a href="#natural-join">NATURAL JOIN</a></li><li class="l3"><a href="#juncao-nao-equivalente-non-equi-join">Junção não equivalente (non-equi join)</a></li><li class="l3"><a href="#juncao-de-varias-tabelas">Junção de várias tabelas</a></li><li class="l2"><a href="#8-9-self-join-autojuncao">8.9 Self join (autojunção)</a></li><li class="l2"><a href="#8-10-semi-join-e-anti-join-quem-tem-quem-nao-tem">8.10 Semi-join e anti-join (quem tem, quem não tem)</a></li><li class="l3"><a href="#semi-join-com-exists">Semi-join (com EXISTS)</a></li><li class="l3"><a href="#anti-join-forma-1-left-join-com-is-null">Anti-join, forma 1 (LEFT JOIN com IS NULL)</a></li><li class="l3"><a href="#anti-join-forma-2-not-exists-a-mais-segura">Anti-join, forma 2 (NOT EXISTS), a mais segura</a></li><li class="l2"><a href="#8-11-a-armadilha-mais-cobrada-on-x-where-em-outer-join">8.11 A armadilha mais cobrada: ON x WHERE em OUTER JOIN</a></li><li class="l2"><a href="#8-12-multiplicacao-de-linhas-fan-out-e-contagem-errada">8.12 Multiplicação de linhas (fan-out) e contagem errada</a></li><li class="l2"><a href="#8-13-como-o-sgbd-executa-o-join">8.13 Como o SGBD executa o JOIN</a></li><li class="l2"><a href="#8-14-como-isso-cai-em-prova">8.14 Como isso cai em prova</a></li><li class="l2"><a href="#9-1-o-que-e-uma-subconsulta">9.1 O que é uma subconsulta</a></li><li class="l2"><a href="#9-2-subconsulta-escalar-devolve-um-valor">9.2 Subconsulta escalar (devolve UM valor)</a></li><li class="l2"><a href="#9-3-subconsulta-de-lista-varias-linhas-uma-coluna-in-any-all">9.3 Subconsulta de lista (várias linhas, uma coluna): IN, ANY, ALL</a></li><li class="l3"><a href="#in">IN</a></li><li class="l3"><a href="#any-ou-some-e-all">ANY (ou SOME) e ALL</a></li><li class="l2"><a href="#9-4-subconsulta-correlacionada">9.4 Subconsulta correlacionada</a></li><li class="l2"><a href="#9-5-tabela-derivada-subconsulta-no-from">9.5 Tabela derivada (subconsulta no FROM)</a></li><li class="l2"><a href="#9-6-subconsulta-no-select-escalar">9.6 Subconsulta no SELECT (escalar)</a></li><li class="l2"><a href="#9-7-exists-e-not-exists">9.7 EXISTS e NOT EXISTS</a></li><li class="l3"><a href="#a-pegadinha-mais-famosa-not-in-com-null">A pegadinha mais famosa: NOT IN com NULL</a></li><li class="l2"><a href="#9-8-cte-with">9.8 CTE (WITH)</a></li><li class="l3"><a href="#cte-recursiva">CTE recursiva</a></li><li class="l2"><a href="#9-9-operadores-de-conjunto">9.9 Operadores de conjunto</a></li><li class="l2"><a href="#9-10-como-isso-cai-em-prova">9.10 Como isso cai em prova</a></li><li class="l2"><a href="#10-1-a-ideia">10.1 A ideia</a></li><li class="l2"><a href="#10-2-agregacao-em-janela">10.2 Agregação em janela</a></li><li class="l2"><a href="#10-3-funcoes-de-ranking">10.3 Funções de ranking</a></li><li class="l2"><a href="#10-4-top-n-por-grupo-classico">10.4 Top N por grupo (clássico)</a></li><li class="l2"><a href="#10-5-remover-duplicatas-mantendo-uma-linha">10.5 Remover duplicatas mantendo uma linha</a></li><li class="l2"><a href="#10-6-lag-e-lead-olhar-vizinhos">10.6 LAG e LEAD (olhar vizinhos)</a></li><li class="l2"><a href="#10-7-o-quadro-frame-rows-x-range">10.7 O quadro (frame): ROWS x RANGE</a></li><li class="l2"><a href="#10-8-quadro-comparativo-group-by-x-janela">10.8 Quadro comparativo GROUP BY x janela</a></li><li class="l2"><a href="#10-9-como-isso-cai-em-prova">10.9 Como isso cai em prova</a></li><li class="l2"><a href="#11-1-view">11.1 View</a></li><li class="l3"><a href="#o-que-e">O que é</a></li><li class="l3"><a href="#para-que-serve">Para que serve</a></li><li class="l3"><a href="#atualizando-por-uma-view">Atualizando por uma view</a></li><li class="l3"><a href="#view-materializada">View materializada</a></li><li class="l2"><a href="#11-2-stored-procedure">11.2 Stored procedure</a></li><li class="l2"><a href="#11-3-function-funcao">11.3 Function (função)</a></li><li class="l2"><a href="#11-4-trigger-gatilho">11.4 Trigger (gatilho)</a></li><li class="l3"><a href="#classificacao">Classificação</a></li><li class="l3"><a href="#exemplo-auditoria-de-salario">Exemplo: auditoria de salário</a></li><li class="l3"><a href="#exemplo-regra-de-negocio-before">Exemplo: regra de negócio (BEFORE)</a></li><li class="l3"><a href="#cuidados">Cuidados</a></li><li class="l2"><a href="#11-5-cursor">11.5 Cursor</a></li><li class="l2"><a href="#11-6-resumo">11.6 Resumo</a></li><li class="l2"><a href="#12-1-o-que-e-uma-transacao">12.1 O que é uma transação</a></li><li class="l2"><a href="#12-2-acid-propriedade-por-propriedade">12.2 ACID, propriedade por propriedade</a></li><li class="l2"><a href="#12-3-problemas-de-concorrencia-anomalias">12.3 Problemas de concorrência (anomalias)</a></li><li class="l3"><a href="#leitura-suja-dirty-read">Leitura suja (dirty read)</a></li><li class="l3"><a href="#leitura-nao-repetivel-non-repeatable-read">Leitura não repetível (non-repeatable read)</a></li><li class="l3"><a href="#leitura-fantasma-phantom-read">Leitura fantasma (phantom read)</a></li><li class="l3"><a href="#atualizacao-perdida-lost-update">Atualização perdida (lost update)</a></li><li class="l3"><a href="#write-skew-vies-de-escrita">Write skew (viés de escrita)</a></li><li class="l2"><a href="#12-4-niveis-de-isolamento-padrao-sql">12.4 Níveis de isolamento (padrão SQL)</a></li><li class="l2"><a href="#12-5-como-o-isolamento-e-implementado">12.5 Como o isolamento é implementado</a></li><li class="l3"><a href="#bloqueios-locks">Bloqueios (locks)</a></li><li class="l3"><a href="#mvcc-controle-de-concorrencia-multiversao">MVCC (controle de concorrência multiversão)</a></li><li class="l3"><a href="#pessimista-x-otimista">Pessimista x otimista</a></li><li class="l2"><a href="#12-6-deadlock-impasse">12.6 Deadlock (impasse)</a></li><li class="l2"><a href="#12-7-serializabilidade">12.7 Serializabilidade</a></li><li class="l2"><a href="#12-8-recuperacao-de-falhas">12.8 Recuperação de falhas</a></li><li class="l2"><a href="#12-9-como-isso-cai-em-prova">12.9 Como isso cai em prova</a></li><li class="l2"><a href="#13-1-a-analogia-do-livro">13.1 A analogia do livro</a></li><li class="l2"><a href="#13-2-b-tree-b-tree-o-indice-padrao">13.2 B-tree (B+ tree), o índice padrão</a></li><li class="l2"><a href="#13-3-outros-tipos-de-indice">13.3 Outros tipos de índice</a></li><li class="l2"><a href="#13-4-clustered-x-nao-clustered">13.4 Clustered x não clustered</a></li><li class="l2"><a href="#13-5-indice-composto-e-a-regra-do-prefixo-a-esquerda">13.5 Índice composto e a regra do prefixo à esquerda</a></li><li class="l2"><a href="#13-6-indice-de-cobertura-covering-index">13.6 Índice de cobertura (covering index)</a></li><li class="l2"><a href="#13-7-consultas-sargable-que-conseguem-usar-indice">13.7 Consultas sargable (que conseguem usar índice)</a></li><li class="l2"><a href="#13-8-plano-de-execucao">13.8 Plano de execução</a></li><li class="l2"><a href="#13-9-outras-tecnicas-de-desempenho">13.9 Outras técnicas de desempenho</a></li><li class="l2"><a href="#13-10-como-isso-cai-em-prova">13.10 Como isso cai em prova</a></li><li class="l2"><a href="#14-1-por-que-existe">14.1 Por que existe</a></li><li class="l2"><a href="#14-2-teorema-cap">14.2 Teorema CAP</a></li><li class="l2"><a href="#14-3-acid-x-base">14.3 ACID x BASE</a></li><li class="l2"><a href="#14-4-as-familias-de-nosql">14.4 As famílias de NoSQL</a></li><li class="l3"><a href="#chave-valor">Chave-valor</a></li><li class="l3"><a href="#documento">Documento</a></li><li class="l3"><a href="#colunar-wide-column">Colunar (wide-column)</a></li><li class="l3"><a href="#grafo">Grafo</a></li><li class="l3"><a href="#vetorial">Vetorial</a></li><li class="l3"><a href="#comparativo">Comparativo</a></li><li class="l2"><a href="#14-5-replicacao-e-particionamento-em-nosql">14.5 Replicação e particionamento em NoSQL</a></li><li class="l2"><a href="#14-6-como-isso-cai-em-prova">14.6 Como isso cai em prova</a></li><li class="l2"><a href="#15-1-o-problema-que-o-dw-resolve">15.1 O problema que o DW resolve</a></li><li class="l2"><a href="#15-2-oltp-x-olap">15.2 OLTP x OLAP</a></li><li class="l2"><a href="#15-3-definicao-de-data-warehouse-inmon">15.3 Definição de Data Warehouse (Inmon)</a></li><li class="l2"><a href="#15-4-modelagem-dimensional">15.4 Modelagem dimensional</a></li><li class="l3"><a href="#tabela-fato">Tabela fato</a></li><li class="l3"><a href="#tabela-dimensao">Tabela dimensão</a></li><li class="l3"><a href="#granularidade-grao">Granularidade (grão)</a></li><li class="l3"><a href="#esquema-estrela">Esquema estrela</a></li><li class="l3"><a href="#esquema-floco-de-neve-snowflake">Esquema floco de neve (snowflake)</a></li><li class="l3"><a href="#constelacao-de-fatos">Constelação de fatos</a></li><li class="l3"><a href="#tipos-de-metrica">Tipos de métrica</a></li><li class="l2"><a href="#15-5-scd-slowly-changing-dimensions">15.5 SCD (Slowly Changing Dimensions)</a></li><li class="l2"><a href="#15-6-operacoes-olap-o-cubo">15.6 Operações OLAP (o cubo)</a></li><li class="l2"><a href="#15-7-etl-x-elt">15.7 ETL x ELT</a></li><li class="l2"><a href="#15-8-data-lake-lakehouse-e-arquiteturas-modernas">15.8 Data lake, lakehouse e arquiteturas modernas</a></li><li class="l2"><a href="#15-9-como-isso-cai-em-prova">15.9 Como isso cai em prova</a></li></ol></details><article id="art"><h1 id="1-fundamentos-de-banco-de-dados">1. Fundamentos de banco de dados</h1>
+<h2 id="1-1-conceitos-basicos">1.1 Conceitos básicos</h2>
+<ul>
+<li>Dado: fato bruto. Informação: dado com contexto e significado.</li>
+<li>Banco de dados: coleção organizada e persistente de dados relacionados.</li>
+<li>SGBD: o software que gerencia o banco (PostgreSQL, Oracle, SQL Server, MySQL). Ele cuida de armazenamento, consulta, segurança, concorrência e recuperação.</li>
+<li>Metadados: dados sobre os dados (nomes de tabelas, tipos, restrições). Ficam no dicionário de dados (catálogo).</li>
+<li>Vantagens do SGBD sobre arquivos soltos: menos redundância, integridade, controle de acesso, controle de concorrência, backup e recuperação, independência de dados.</li>
+</ul>
+<h2 id="1-2-arquitetura-ansi-sparc-tres-niveis-e-independencia-de-dados">1.2 Arquitetura ANSI/SPARC (três níveis) e independência de dados</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Nível</th>
+<th>O que descreve</th>
+<th>Quem enxerga</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Externo (Visões)</td>
+<td>O que cada grupo de usuários vê</td>
+<td>Usuários e aplicações</td>
+</tr>
+<tr>
+<td>Conceitual (Lógico)</td>
+<td>Estrutura global: tabelas, relacionamentos, restrições</td>
+<td>Projetistas, DBA</td>
+</tr>
+<tr>
+<td>Interno (físico)</td>
+<td>Como é gravado: arquivos, índices, páginas</td>
+<td>DBA e o SGBD</td>
+</tr>
+</tbody></table></div>
+<p>Exemplo:</p>
+<p>Imagine a loja da Dona Maria. Ela vende produtos e registra pedidos de clientes.</p>
+<h3 id="1-2-1-nivel-conceitual-o-quot-mapa-geral-quot-do-banco">1.2.1 Nível conceitual (o &quot;mapa geral&quot; do banco):</h3>
+<ul>
+<li>Aqui está toda a estrutura do negócio, sem se preocpar com telas nem com discos</li>
+<li>É o que o projetista e o DBA enxergam.</li>
+</ul>
+<pre><code class="language-sql">CREATE TABLE cliente (
+  id        INT PRIMARY KEY,
+  nome      VARCHAR(100) NOT NULL,
+  cpf       CHAR(11) NOT NULL UNIQUE,
+  cidade    VARCHAR(60),
+  telefone  VARCHAR(20)
+);
+
+CREATE TABLE produto (
+  id     INT PRIMARY KEY,
+  nome   VARCHAR(100) NOT NULL,
+  preco  NUMERIC(10,2) NOT NULL CHECK (preco &gt; 0),
+  custo  NUMERIC(10,2) NOT NULL
+);
+
+CREATE TABLE pedido (
+  id          INT PRIMARY KEY,
+  cliente_id  INT NOT NULL REFERENCES cliente(id),
+  produto_id  INT NOT NULL REFERENCES produto(id),
+  quantidade  INT NOT NULL,
+  data_pedido DATE NOT NULL
+);
+</code></pre>
+<ul>
+<li>Aqui se decide: quais tabelas existem, quais colunas, quais são chaves, quais regras valem.</li>
+<li>NInguém fala de disco, arquivo ou tela.</li>
+</ul>
+<h3 id="1-2-2-nivel-externo-o-que-cada-pessoa-ve">1.2.2 Nível externo (o que cada pessoa vê)</h3>
+<ul>
+<li>Cada tipo de usuários enxerga só a parte que lhe interessa, muitas vezes por meio de views.</li>
+</ul>
+<ol>
+<li>Atendente do balcão precisa só de nome e telefone do cliente, sem CPF:</li>
+</ol>
+<pre><code class="language-sql">CREATE VIEW v_atendimento AS
+SELECT id, nome, telefone FROM cliente;
+</code></pre>
+<ol start="2">
+<li>Financeiro precisa do total vendido por produto, mas não do custo nem do CPF de ninguém:</li>
+</ol>
+<pre><code class="language-sql">CREATE VIEW v_financeiro AS
+SELECT pr.nome AS produto, SUM(pe.quantidade * pr.preco) AS faturamento
+FROM pedido pe
+JOIN produto pr ON pr.id = pe.produto_id
+GROUP BY pr.nome;
+</code></pre>
+<ol start="3">
+<li>O próprio cliente, no aplicativo, vê &quot;Meus pedidos&quot; (só os dele, nunca os dos outros):</li>
+</ol>
+<pre><code class="language-sql">CREATE VIEW v_meus_pedidos AS
+SELECT pe.id, pr.nome AS produto, pe.quantidade, pe.data_pedido
+FROM pedido pe
+JOIN produto pr ON pr.id = pe.produto_id
+WHERE pe.cliente_id = 42;     -- id do cliente logado (na prática vem da sessão)
+</code></pre>
+<p>Pontos importantes:</p>
+<ul>
+<li>Cada um acredita estar usando &quot;o banco&quot;, mas vê um pedaço diferente.</li>
+<li>Isso também dá segurança: o atendente nunca vê o custo dos produtos porque a view dele nem contém essa coluna.</li>
+<li>Os dados continuam existindo em um lugar só (as tabelas do nível conceitual). A view é só uma &quot;janela&quot;.</li>
+</ul>
+<h3 id="1-2-3-nivel-interno-como-realmente-fica-gravado">1.2.3 Nível Interno (como realmente fica gravado)</h3>
+<ul>
+<li>Aqui estão os detalhes que o usuário nem sabe que existem, e que o DBA e o SGBD controlam:<ul>
+<li>Em que arquivo e em que disco a tabela <code>pedido</code> está (SSD rápido ou HD barato).</li>
+<li>Como os dados ficam divididos em páginas (blocos de 8 KB, por exemplo), cada página contendo várias linhas.</li>
+<li>Quais índices existem para achar linhas rápido.</li>
+<li>Se a tabela está particionada (pedidos de 2024 em um arquivo, 2025 em outro).</li>
+<li>Se os dados estão comprimidos e como os dados ficam ordenados fisicamente.</li>
+</ul>
+</li>
+</ul>
+<pre><code class="language-sql">-- Índice: atalho para achar um cliente pelo CPF sem ler a tabela toda
+CREATE INDEX idx_cliente_cpf ON cliente (cpf);
+
+-- Partição: pedidos separados fisicamente por ano
+CREATE TABLE pedido_2025 PARTITION OF pedido
+  FOR VALUES FROM (&#39;2025-01-01&#39;) TO (&#39;2026-01-01&#39;);
+</code></pre>
+<p>Esses comandos mudam como o banco guarda e busca, mas não mudam o que exite.</p>
+<h3 id="1-2-4-os-mapeamentos-entre-niveis">1.2.4 Os mapeamentos entre níveis</h3>
+<pre><code>Visão do atendente  &lt;---&gt;  Tabelas (conceitual)  &lt;---&gt;  Arquivos e índices (interno)
+   mapeamento externo/conceitual         mapeamento conceitual/interno
+</code></pre>
+<p>QUando o atendente faz <code>SELECT * FROM v_atendimento</code>, o SGBD traduz para uma consulta <code>cliente</code> (conceitual) e depois decide como ler isso no disco (interno), talvez usando um índice.</p>
+<h3 id="1-2-5-independencia-fisica">1.2.5 Independência física</h3>
+<p>Definição: mudar o nível interno (armazenamento) sem precisar mexer no conceitual nem nos externos.</p>
+<p>Situação: a loja cresceu, e as consultas de pedidos ficaram lentas. O DBA faz:</p>
+<pre><code class="language-sql">CREATE INDEX idx_pedido_data ON pedido (data_pedido);
+</code></pre>
+<p>E depois move a tabela <code>pedido</code> para um disco SSD novo e particiona por ano.</p>
+<p>O que acontece com o app, as views e o <code>SELECT</code> de qualquer pessoa?? Nada muda no código. Só ficou mais rápido. Ninguém precisou saber que existe índice, partição ou SSD.</p>
+<h3 id="1-2-6-resumo">1.2.6 Resumo</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Nível</th>
+<th>Pergunta que responde</th>
+<th>Exemplo na loja</th>
+<th>Quem mexe</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Externo</td>
+<td>O que eu vejo??</td>
+<td><code>v_atendimento</code>, <code>v_financeiro</code>, <code>v_meus_pedidos</code></td>
+<td>Desenvolvedor, usuário</td>
+</tr>
+<tr>
+<td>Conceitual</td>
+<td>Qual é a estrutura de tudo?</td>
+<td>Tabelas <code>cliente</code>, <code>produto</code>, <code>pedido</code> e suas regras</td>
+<td>Projetista, DBA</td>
+</tr>
+<tr>
+<td>Interno</td>
+<td>Como isso fica gravado?</td>
+<td>Índice no CPF, partição por ano, SSD, páginas de 8 KB</td>
+<td>DBA e SGBD</td>
+</tr>
+</tbody></table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Independência</th>
+<th>Muda</th>
+<th>Não precisa mudar</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Lógica</td>
+<td>Conceitual</td>
+<td>Externo</td>
+<td>Adicionar coluna <code>instagram</code> sem quebrar as views</td>
+</tr>
+<tr>
+<td>Física</td>
+<td>Interno</td>
+<td>Conceitual (e externo)</td>
+<td>Criar índice ou mover para SSD sem mexer nas tabelas nem nas telas</td>
+</tr>
+</tbody></table></div>
+<h3 id="1-2-7-como-isso-cai-em-prova">1.2.7 Como isso cai em prova</h3>
+<ul>
+<li>A independência de dados que permite alterar o esquema conceitual sem alterar os esquemas externos é a lógica.</li>
+<li>A independência que permite alterar a organização física (índices, arquivos) sem alterar o esquema conceitual é a física.</li>
+<li>As visões pertencem ao nível externo.</li>
+<li>O nível conceitual descreve o banco inteiro de forma única, independente de como será armazenado.</li>
+</ul>
+<hr>
+<h1 id="2-modelo-relacional">2. Modelo relacional</h1>
+<h2 id="2-1-o-exemplo">2.1 O exemplo</h2>
+<p>Uma universidade com cursos, alunos, disciplinas e inscrições.</p>
+<pre><code class="language-sql">CREATE TABLE curso (
+  id    INT PRIMARY KEY,
+  nome  VARCHAR(60) NOT NULL UNIQUE
+);
+
+CREATE TABLE aluno (
+  id        INT PRIMARY KEY,
+  cpf       CHAR(11) NOT NULL UNIQUE,
+  nome      VARCHAR(100) NOT NULL,
+  email     VARCHAR(100) UNIQUE,
+  curso_id  INT,
+  CONSTRAINT fk_aluno_curso FOREIGN KEY (curso_id) REFERENCES curso(id)
+);
+
+CREATE TABLE disciplina (
+  cod       CHAR(4) PRIMARY KEY,
+  nome      VARCHAR(60) NOT NULL,
+  creditos  INT NOT NULL CHECK (creditos &gt; 0)
+);
+
+CREATE TABLE inscricao (
+  aluno_id        INT NOT NULL REFERENCES aluno(id),
+  disciplina_cod  CHAR(4) NOT NULL REFERENCES disciplina(cod),
+  semestre        CHAR(6) NOT NULL,
+  nota            NUMERIC(3,1) CHECK (nota BETWEEN 0 AND 10),
+  PRIMARY KEY (aluno_id, disciplina_cod, semestre)
+);
+</code></pre>
+<p>Dados (a &quot;foto&quot; do banco neste momento):</p>
+<p>Curso:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>id</th>
+<th>nome</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>10</td>
+<td>Engenharia de Software</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Direito</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Medicina</td>
+</tr>
+<tr>
+<td>ALuno:</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>id</th>
+<th>cpf</th>
+<th>nome</th>
+<th>email</th>
+<th>curso_id</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>11111111111</td>
+<td>Ana Souza</td>
+<td><a href="mailto:ana@mail.com">ana@mail.com</a></td>
+<td>10</td>
+</tr>
+<tr>
+<td>2</td>
+<td>22222222222</td>
+<td>Bruno Lima</td>
+<td><a href="mailto:bruno@mail.com">bruno@mail.com</a></td>
+<td>10</td>
+</tr>
+<tr>
+<td>3</td>
+<td>33333333333</td>
+<td>Carla Dias</td>
+<td><a href="mailto:carla@mail.com">carla@mail.com</a></td>
+<td>20</td>
+</tr>
+<tr>
+<td>4</td>
+<td>44444444444</td>
+<td>Diego Melo</td>
+<td><a href="mailto:diego@mail.com">diego@mail.com</a></td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>Disciplina:</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>cod</th>
+<th>nome</th>
+<th>creditos</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>BD01</td>
+<td>Banco de Dados</td>
+<td>4</td>
+</tr>
+<tr>
+<td>PR01</td>
+<td>Programação</td>
+<td>6</td>
+</tr>
+<tr>
+<td>DI01</td>
+<td>Direito Civil</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Incrição:</td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>aluno_id</th>
+<th>disciplina_cod</th>
+<th>semestre</th>
+<th>nota</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>BD01</td>
+<td>2026.1</td>
+<td>8.5</td>
+</tr>
+<tr>
+<td>1</td>
+<td>PR01</td>
+<td>2026.1</td>
+<td>9.0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>BD01</td>
+<td>2026.1</td>
+<td>6.0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>PR01</td>
+<td>2026.1</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>3</td>
+<td>PR01</td>
+<td>2026.1</td>
+<td>8.0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>DI01</td>
+<td>2026.1</td>
+<td>7.5</td>
+</tr>
+</tbody></table></div>
+<p>Observe de propósito: Medicina não tem alunos, Diego não tem curso (NULL), e a nota do Bruno em programação ainda não saiu (NULL).</p>
+<p>Mapa das ligações:</p>
+<pre><code>CURSO 1 ----&lt; ALUNO 1 ----&lt; INSCRICAO &gt;---- 1 DISCIPLINA
+        (1:N)          (1:N)           (1:N)
+                 ALUNO &gt;----&lt; DISCIPLINA  (N:N, resolvido por INSCRICAO)
+</code></pre>
+<h2 id="2-2-o-vocabulario-apontando-no-exemplo">2.2 O vocabulário, apontando no exemplo</h2>
+<p>Veja a tabela ALUNO:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Na teoria</th>
+<th>Neste exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tabela</td>
+<td>Relação</td>
+<td><code>ALUNO</code> inteira</td>
+</tr>
+<tr>
+<td>Linha</td>
+<td>Tupla</td>
+<td>(1, 11111111111, Ana Souza, <a href="mailto:ana@mail.com">ana@mail.com</a>, 10)</td>
+</tr>
+<tr>
+<td>Coluna</td>
+<td>Atributo</td>
+<td><code>nome</code>, <code>email</code>, <code>curso_id</code>...</td>
+</tr>
+<tr>
+<td>Valor permitido de uma coluna</td>
+<td>Domínio</td>
+<td><code>nome</code>: texto até 100 caracteres. <code>nota</code>: número de 0 a 10</td>
+</tr>
+<tr>
+<td>Número de colunas</td>
+<td>Grau</td>
+<td>ALUNO tem grau <strong>5</strong></td>
+</tr>
+<tr>
+<td>Número de linhas</td>
+<td>Cardinalidade</td>
+<td>ALUNO tem cardinalidade <strong>4</strong></td>
+</tr>
+<tr>
+<td>Estrutura (nome, colunas, restrições)</td>
+<td><strong>Esquema</strong> (intensão)</td>
+<td>ALUNO(id, cpf, nome, email, curso_id)</td>
+</tr>
+<tr>
+<td>Conteúdo naquele momento</td>
+<td><strong>Instância</strong> (extensão)</td>
+<td>As 4 linhas acima</td>
+</tr>
+</tbody></table></div>
+<p>Outras contas para treinar:</p>
+<ul>
+<li>CURSO: grau 2, cardinalidade 3</li>
+<li>INSCRICAO: grau 4, cardinalidade 6</li>
+</ul>
+<h3 id="2-2-1-esquema-x-instancia">2.2.1 Esquema x instância</h3>
+<ul>
+<li>O esquema muda raramente (quando você faz <code>ALTER TABLE</code>).</li>
+<li>A instância muda o tempo todo (a cada INSERT, UPDATE, DELETE).</li>
+<li>Notação de esquema:<ul>
+<li>Sublinha-se a PK e indica-se a FK.</li>
+<li>Em texto:</li>
+</ul>
+</li>
+</ul>
+<pre><code>CURSO(id, nome)
+ALUNO(id, cpf, nome, email, curso_id)          curso_id referencia CURSO(id)
+DISCIPLINA(cod, nome, creditos)
+INSCRICAO(aluno_id, disciplina_cod, semestre, nota)
+          aluno_id referencia ALUNO(id)
+          disciplina_cod referencia DISCIPLINA(cod)
+          PK composta: (aluno_id, disciplina_cod, semestre)
+</code></pre>
+<h3 id="2-2-2-dominio-x-tipo-de-dado">2.2.2 Domínio x tipo de dado</h3>
+<ul>
+<li>Domínio responde: Quais valores específicos são aceitos nessa coluna, de acordo com o negócio?</li>
+<li>TIpo de dado responde: Que espécie de coisa essa coluna guarda?&quot; (número, texto, data...)</li>
+<li>Exemplo:<ul>
+<li><code>nota</code> é <code>NUMERIC(3,1)</code> (tipo), mas o domínio é &quot;decimais entre 0 e 10&quot; (tipo mais <code> CHECK</code>).</li>
+<li><code>cpf</code> é <code>CHAR(11)</code> e o domínio é &quot;11 dígitos&quot;.</li>
+<li><code>nota NUMERIC(3,1) CHECK (nota BETWEEN 0 AND 10)</code></li>
+</ul>
+</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>O que é</th>
+<th>O que ela garante</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>NUMERIC(3,1)</td>
+<td>Tipo de dado</td>
+<td>É um número decimal com até 3 dígitos no total, 1 depois da vírgula</td>
+</tr>
+<tr>
+<td>CHECK (nota BETWEEN 0 AND 10)</td>
+<td>Restrição</td>
+<td>O valor fica entre 0 e 10</td>
+</tr>
+<tr>
+<td>As duas juntas</td>
+<td>Domínio</td>
+<td>&quot;Número decimal com 1 casa, de 0,0 a 10,0&quot;</td>
+</tr>
+</tbody></table></div>
+<pre><code>┌──────────────────────────────────────────┐
+│   TIPO DE DADO: todos os números         │
+│   que cabem em NUMERIC(3,1)              │
+│   (de -99,9 até 99,9)                    │
+│                                          │
+│      ┌────────────────────────┐          │
+│      │ DOMÍNIO da nota:       │          │
+│      │ de 0,0 até 10,0        │          │
+│      └────────────────────────┘          │
+└──────────────────────────────────────────┘
+</code></pre>
+<h3 id="2-2-3-valores-atomicos">2.2.3 Valores atômicos</h3>
+<p>Cada célula guarda um único valor indivisível do domínio. Isto seria inválido no modelo relacional (viola a 1FN):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>id</th>
+<th>nome</th>
+<th>telefones</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Ana</td>
+<td>9999-1111, 8888-2222</td>
+</tr>
+</tbody></table></div>
+<p>A solução é uma tabela <code>telefone(aluno_id, numero)</code> com uma linha por número.</p>
+<h2 id="2-3-tabela-x-relacao">2.3 Tabela x relação</h2>
+<ul>
+<li><p>Uma relação (teoria) é um conjunto</p>
+<ul>
+<li>Não pode ter itens repetidos</li>
+</ul>
+</li>
+<li><p>Uma tabela SQL é mais parecida com uma lista</p>
+<ul>
+<li>Se você não impedir, ela aceita itens repetidos</li>
+</ul>
+</li>
+<li><p>Conjunto: <code>{1, 2, 3}</code>.</p>
+<ul>
+<li>Se você tentar colocar o <code>2</code> de novo, continua <code>{1, 2, 3}</code>.</li>
+<li>Repetição não existe.</li>
+</ul>
+</li>
+<li><p>Lista: <code>[1, 2, 2, 3]</code>. </p>
+<ul>
+<li>O <code>2</code> aparece duas vezes e tudo bem.</li>
+</ul>
+</li>
+</ul>
+<p>Propriedades de uma relação na teoria:</p>
+<ol>
+<li>Não existem tuplas duplicadas (é um conjunto).</li>
+<li>A ordem das linhas não importa.</li>
+<li>A ordem das colunas não importa (cada uma é identificada pelo nome).</li>
+<li>Cada atributo tem nome único e seu próprio domínio.</li>
+<li>Os valores são atômicos.</li>
+</ol>
+<ul>
+<li>Uma tabela SQL não é exatemente uma relação.</li>
+<li>Se você criar uma tabela sem chave primária, o SQL aceita linhas repetidas (é um multiconjunto, ou bag).</li>
+<li>E o <code>SELECT</code> sem <code>DISTINCT</code> também devolve duplicatas.</li>
+<li>Na álgebra relacional pura, duplicatas não existem.</li>
+<li>Essa diferença é uma clássico de prova</li>
+</ul>
+<h3 id="2-3-1-resumo-da-diferenca">2.3.1 Resumo da diferença</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Relação</th>
+<th>Tabela SQL</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Linhas repetidas</td>
+<td>Nunca</td>
+<td>Podem existir</td>
+</tr>
+<tr>
+<td>Precisa de PK?</td>
+<td>Não é o ponto, mas por ser conjunto, nunca repete</td>
+<td>Pode ter ou não</td>
+</tr>
+<tr>
+<td>O que garante &quot;sem repetidas&quot;</td>
+<td>A própria definição</td>
+<td>PK, <code>UNIQUE</code> (na tabela) ou <code>DISTINCT</code> (no resultado)</td>
+</tr>
+</tbody></table></div>
+<p>Frase para decorar:</p>
+<blockquote>
+<p>Relação não aceita linhas repetidas.
+Tabelas SQL aceita, a menos que você use PK, UNIQUE ou DISTINCT para impedir.</p>
+</blockquote>
+<h2 id="2-4-valores-nulos-null-no-modelo">2.4 Valores nulos (NULL) no modelo</h2>
+<ul>
+<li>NULL não é zero nem texto vazio</li>
+<li>É a ausência de valor, e pode ter vários significados:</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Significado</th>
+<th>Exemplo nos dados</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Valor desconhecido</td>
+<td>Nota do Bruno em programação ainda não saiu</td>
+</tr>
+<tr>
+<td>Valor não se aplica</td>
+<td>Diego sem curso (ainda não escolheu)</td>
+</tr>
+<tr>
+<td>Valor não informado</td>
+<td>Email opcional não preenchido</td>
+</tr>
+</tbody></table></div>
+<p>Efeitos práticos:</p>
+<pre><code class="language-sql">SELECT AVG(nota) FROM inscricao;          -- (8.5+9.0+6.0+8.0+7.5)/5 = 7.8, ignora o NULL
+SELECT COUNT(*), COUNT(nota) FROM inscricao;   -- 6 e 5
+SELECT * FROM inscricao WHERE nota = NULL;     -- nenhuma linha! (use IS NULL)
+SELECT * FROM inscricao WHERE nota IS NULL;    -- a do Bruno em PR01
+</code></pre>
+<p>Nas chaves:</p>
+<ul>
+<li>PK nunca é nula (integridade de entidade).</li>
+<li>FK pode ser nula quando a relação é opcional (Diego).</li>
+</ul>
+<h2 id="2-5-chaves">2.5 Chaves</h2>
+<h3 id="2-5-1-superchave">2.5.1 Superchave</h3>
+<p>QUalquer conjunto de atributos que identifica unicamente cada tupla. Em ALUNO, são superchaves, entre muitas outras:</p>
+<ul>
+<li>{id}</li>
+<li>{cpf}</li>
+<li>{email}</li>
+<li>{id, nome} (tem coisa a mais)</li>
+<li>{cpf, email}</li>
+<li>{id, cpf, nome, email, curso_id} (o conjunto de todos os atributos sempre é superchave)</li>
+</ul>
+<h3 id="2-5-2-chave-candidata">2.5.2 Chave candidata</h3>
+<p>Superchave mínima: se você tirar qualquer atributo, ela deixa de identificar.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conjunto</th>
+<th>Superchave?</th>
+<th>Candidata?</th>
+<th>Por quê</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>{id}</td>
+<td>sim</td>
+<td>sim</td>
+<td>Um atributo só, único</td>
+</tr>
+<tr>
+<td>{cpf}</td>
+<td>sim</td>
+<td>sim</td>
+<td>único</td>
+</tr>
+<tr>
+<td>{email}</td>
+<td>sim</td>
+<td>sim</td>
+<td>único (declaramos <code>UNIQUE</code>)</td>
+</tr>
+<tr>
+<td>{id, nome}</td>
+<td>sim</td>
+<td>Não</td>
+<td><code>nome</code> sobra, {id} já basta</td>
+</tr>
+<tr>
+<td>{nome}</td>
+<td>não</td>
+<td>Não</td>
+<td>Pode haver duas &quot;Ana Souza&quot;</td>
+</tr>
+<tr>
+<td>{curso_id}</td>
+<td>não</td>
+<td>Não</td>
+<td>Vários alunos no mesmo curso</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>Chave é uma propriedade do esquema (da regra do negócio), não da instância.</li>
+<li>Na tabela de hoje, <code>nome</code> não se repete, mas isso é coincidência.</li>
+<li>Ninguém pode afirmar que <code>nome</code> é chave só olhando as linhas.</li>
+<li>A pergunta correta é:<ul>
+<li>pelas regras do negócio, essa combinação pode se repetir??</li>
+</ul>
+</li>
+</ul>
+<h3 id="2-5-3-chave-primaria-pk">2.5.3 Chave primária (PK)</h3>
+<ul>
+<li>A candidata escolhida para identificar as linhas.</li>
+<li>Aqui, <code>id</code>.</li>
+<li>REgras:<ul>
+<li>única e não nula.</li>
+<li>Só uma por tabela</li>
+</ul>
+</li>
+</ul>
+<h3 id="2-5-4-chaves-alternativas">2.5.4 Chaves alternativas</h3>
+<ul>
+<li>As candidatas que sobraram:<ul>
+<li>cpf</li>
+<li>email</li>
+<li>No SQL ficam como <code>UNIQUE</code></li>
+</ul>
+</li>
+</ul>
+<h3 id="2-5-5-chaves-composta">2.5.5 Chaves composta</h3>
+<ul>
+<li>PK com mais de um atributo</li>
+<li>Em INSCRICAO:<ul>
+<li>aluno_id</li>
+<li>disciplina_id</li>
+<li>semestre</li>
+</ul>
+</li>
+<li>Por que as três colunas?<ul>
+<li>aluno_id sozinho: Ana tem várias inscrições. Não identifica</li>
+<li>(aluno_id, disciplina_id): se Bruno reprovar e refizer BD01 no semestre seguinte, haberia duas linhas iguais na chave.</li>
+<li>(aluno_id, disciplina_id, semestre): agora cada tentativa é única</li>
+</ul>
+</li>
+<li>Cada parte da PK composta aqui também é uma FK (aluno_id e disciplina_id)</li>
+</ul>
+<h3 id="2-5-6-chave-estrangeira-fk">2.5.6 Chave estrangeira (FK)</h3>
+<p>Atributo (ou conjunto) de uma tabela que referencia a chave de outra, criando o relacionamento.</p>
+<p><code>ALUNO.curso_id</code> referencia <code>CURSO.id</code>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ALUNO.curso_id</th>
+<th>Aponta para</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>10 (Ana)</td>
+<td>CURSO 10, Engenharia de Software</td>
+<td>Válido</td>
+</tr>
+<tr>
+<td>10 (Bruno)</td>
+<td>CURSO 10</td>
+<td>Válido (<strong>vários alunos para o mesmo curso</strong>, é o lado N)</td>
+</tr>
+<tr>
+<td>20 (Carla)</td>
+<td>CURSO 20, Direito</td>
+<td>Válido</td>
+</tr>
+<tr>
+<td>NULL (Diego)</td>
+<td>Nenhum</td>
+<td>Válido (sem curso ainda)</td>
+</tr>
+<tr>
+<td>99</td>
+<td>Não existe</td>
+<td>Inválido</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>FK não precisa ter o mesmo nome da chave referenciada (curso_id x id), mas deve ter o mesmo domínio.</li>
+<li>FK pode repetir valores (a PK que ela referencia não).</li>
+<li>FK pode refenciar a própria tabela (autorrelacionamento, como <code>gerente_id</code> em funcionário).</li>
+<li>Em SQL, a FK deve referenciar uma coluna PK ou UNIQUE.</li>
+</ul>
+<h3 id="2-5-7-chave-natural-x-artificial-surrogate">2.5.7 Chave natural x artificial (surrogate)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Natural</th>
+<th>Artificial (surrogate)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Origem</td>
+<td>Do mundo real</td>
+<td>Gerada pelo sistema</td>
+</tr>
+<tr>
+<td>Exemplo</td>
+<td>cpf, ISBN, placa</td>
+<td><code>id</code> sequencial, UUID</td>
+</tr>
+<tr>
+<td>Vantegem</td>
+<td>Tem significado</td>
+<td>Estável, curta, nunca muda</td>
+</tr>
+<tr>
+<td>Problema</td>
+<td>Pode mudar ou ter erro (CPF digitado errado, placa trocada)</td>
+<td>Não tem significado de negócio</td>
+</tr>
+<tr>
+<td>Em <code>disciplina</code>, <code>cod</code> (<code>BD01</code>) é uma chave natural. Em <code>aluno</code>, <code>id</code> é artificial.</td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table></div>
+<h2 id="2-6-restricoes-de-integridade">2.6 Restrições de integridade</h2>
+<h3 id="2-6-1-integridade-de-entidade-sobre-a-pk">2.6.1 Integridade de entidade (sobre a PK)</h3>
+<pre><code class="language-sql">INSERT INTO aluno (id, cpf, nome, curso_id) VALUES (NULL, &#39;55555555555&#39;, &#39;Eva&#39;, 10);
+-- ERRO: null value in column &quot;id&quot; violates not-null constraint
+
+INSERT INTO aluno (id, cpf, nome, curso_id) VALUES (1, &#39;55555555555&#39;, &#39;Eva&#39;, 10);
+-- ERRO: duplicate key value violates unique constraint &quot;aluno_pkey&quot; (id=1 já existe)
+</code></pre>
+<h3 id="2-6-2-integridade-referencial-sobre-a-fk">2.6.2 Integridade referencial (sobre a FK)</h3>
+<pre><code class="language-sql">INSERT INTO aluno (id, cpf, nome, curso_id) VALUES (5, &#39;55555555555&#39;, &#39;Eva&#39;, 99);
+-- ERRO: violates foreign key constraint &quot;fk_aluno_curso&quot;
+--       Key (curso_id)=(99) is not present in table &quot;curso&quot;
+</code></pre>
+<h3 id="2-6-3-integridade-de-dominio">2.6.3 Integridade de domínio</h3>
+<pre><code class="language-sql">INSERT INTO inscricao VALUES (1, &#39;DI01&#39;, &#39;2026.1&#39;, 11);
+-- ERRO: violates check constraint (nota deve estar entre 0 e 10)
+
+INSERT INTO disciplina VALUES (&#39;XX99&#39;, &#39;Teste&#39;, -2);
+-- ERRO: creditos precisa ser &gt; 0
+</code></pre>
+<h3 id="2-6-4-integridade-semantica">2.6.4 Integridade semântica</h3>
+<p>Regras que o modelo básico não expressa sozinho, como &quot;um aluno não pode se inscrever em mais de 8 disciplinas por semestre.&quot;. Implementa-se com triggers, procedures ou na própria aplicação.</p>
+<h2 id="2-7-acoes-referenciais">2.7 Ações referenciais</h2>
+<p>Cenário: <code>DELETE FROM curso WHERE id = 10;</code></p>
+<p>Os alunos Ana e Bruno apontam para o curso 10.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Opção na FK</th>
+<th>O que acontece</th>
+<th>ALUNO depois</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>NO ACTION</code>/<code>RESTRICT</code></td>
+<td>Erro, a exclusão é negada, nada muda</td>
+<td>As 4 linhas originais</td>
+</tr>
+<tr>
+<td><code>ON DELETE CASCADE</code></td>
+<td>Apaga o curso e também Ana e Bruno</td>
+<td>Sobram Carla e Diego</td>
+</tr>
+<tr>
+<td><code>ON DELETE SET NULL</code></td>
+<td>Apaga o curso e põe <code>curso_id = NULL</code> em Ana e Bruno</td>
+<td>Ana e Bruno em <code>curso_id</code> NULL</td>
+</tr>
+<tr>
+<td><code>ON DELETE SET DEFAULT</code></td>
+<td>Apaga o curso e põe o valor padrão da coluna (precisa existir como curso válido)</td>
+<td>Ana e Bruno com o curso padrão</td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-sql">CONSTRAINT fk_aluno_curso FOREIGN KEY (curso_id) REFERENCES curso(id)
+  ON DELETE SET NULL
+  ON UPDATE CASCADE
+</code></pre>
+<p><code>ON UPDATE CASCADE</code>: se você mudar <code>curso.id</code> de 10 para 11, todas as FKs são atualizadas junto, automaticamente.</p>
+<p>Observações:</p>
+<ul>
+<li>Apagar o curso 30 (medicina) funciona em qualquer opção, pois ninguém o referencia.</li>
+<li><code>CASCADE</code> pode ser perigoso. Se <code>incricao.aluno_id</code> também tiver <code>ON DELETE CASCADE</code>, apagar o curso apagaria os alunos e depois as inscrições deles (efeito em cadeia).</li>
+<li>Diferença <code>RESTRICT</code>X <code>NO ACTION</code>:<ul>
+<li>ambas negam.</li>
+<li>A <code>RESTRICT</code> verifica na hora</li>
+<li>O <code>NO ACTION</code> pode adiar a verificação até o fim do comando ou da transação (com restições <code>DEFERRABLE</code>).</li>
+</ul>
+</li>
+</ul>
+<h2 id="2-8-relacionamentos-no-modelo-relacional">2.8 Relacionamentos no modelo relacional</h2>
+<h3 id="2-8-1-relacionamento-1-n-um-curso-tem-muitos-alunos">2.8.1 Relacionamento 1:N (um curso tem muitos alunos)</h3>
+<p>A FK fica do lado N: <code>ALUNO.curso_id</code>.
+Não precisa de tabela extra.</p>
+<h3 id="2-8-2-relacionamento-n-n-um-aluno-cursa-muitas-disciplinas-uma-disciplina-tem-muitos-alunos">2.8.2 Relacionamento N:N (um aluno cursa muitas disciplinas, uma disciplina tem muitos alunos)</h3>
+<ul>
+<li>Não dá para representar com uma FK só</li>
+<li>Cria-se a tabela associativa <code>INCRICAO</code>, com as FKs das duas tabelas na PK composta.</li>
+<li>Ela ainda pode ter atributos próprios do relacionamento (<code>semestre</code>, <code>nota</code>), que não pertencem nem ao aluno nem à disciplina isoladamente.</li>
+</ul>
+<h3 id="2-8-3-relacionamento-1-1">2.8.3 Relacionamento 1:1</h3>
+<p>Exemplo: <code>aluno</code> e <code>carteirinha</code>. Coloca-se uma FK com <code>UNIQUE</code> em um dos lados:</p>
+<pre><code class="language-sql">CREATE TABLE carteirinha (
+  numero    INT PRIMARY KEY,
+  aluno_id  INT NOT NULL UNIQUE REFERENCES aluno(id),
+  validade  DATE NOT NULL
+);
+</code></pre>
+<p>O <code>UNIQUE</code> na FK garante que cada aluno tenha no máximo uma carteirinha.
+Sem ele, seria 1:N.</p>
+<h3 id="2-8-4-autorrelacionamento">2.8.4 Autorrelacionamento</h3>
+<pre><code class="language-sql">CREATE TABLE funcionario (
+  id          INT PRIMARY KEY,
+  nome        VARCHAR(100),
+  gerente_id  INT REFERENCES funcionario(id)    -- aponta para a mesma tabela
+);
+</code></pre>
+<h2 id="2-9-algebra-relacional">2.9 Álgebra relacional</h2>
+<p>A álgebra é uma linguagem procedural:</p>
+<ul>
+<li>você escreve passos que transformam relações.</li>
+<li>Toda operação recebe relações e devolve uma relação, então dá para encadear.</li>
+<li>Na álgebra pura, o resultado é sempre um conjunto (sem duplicatas).</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Operador</th>
+<th>Símbolo</th>
+<th>Equivale em SQL</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Seleção</td>
+<td>σ</td>
+<td><code>WHERE</code> (filtra <strong>linhas</strong>)</td>
+<td>σ salario &gt; 4000 (Funcionario)</td>
+</tr>
+<tr>
+<td>Projeção</td>
+<td>π</td>
+<td>colunas do <code>SELECT</code> (filtra <strong>colunas</strong>, elimina duplicatas)</td>
+<td>π nome (Funcionario)</td>
+</tr>
+<tr>
+<td>Produto cartesiano</td>
+<td>×</td>
+<td><code>CROSS JOIN</code></td>
+<td>A × B</td>
+</tr>
+<tr>
+<td>União</td>
+<td>∪</td>
+<td><code>UNION</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Diferença</td>
+<td>(A menos B)</td>
+<td><code>EXCEPT/MINUS</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Interseção</td>
+<td>∩</td>
+<td><code>INTERSECT</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Junção</td>
+<td>⋈</td>
+<td><code>JOIN</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Renomeação</td>
+<td>ρ</td>
+<td><code>AS</code>(alias)</td>
+<td></td>
+</tr>
+<tr>
+<td>Divisão</td>
+<td>÷</td>
+<td>&quot;para todo&quot; (SQL não tem operador, usa <code>NOT EXISTS</code> duplo)</td>
+<td>Alunos que cursaram <strong>todas</strong> as disciplinas</td>
+</tr>
+</tbody></table></div>
+<p>União, interseção e diferença exigem relações união-compatíveis (mesmo número de colunas e tipos compatíveis).</p>
+<h1 id="3-modelagem-mer">3. Modelagem (MER)</h1>
+<h2 id="3-1-elementos">3.1 Elementos</h2>
+<ul>
+<li>Entidade:<ul>
+<li>algo do mundo real sobre o qual guardarmos dados (Cliente).</li>
+<li>Entidade fraca:<ul>
+<li>não existe sem outra (Dependente de funcionário)</li>
+<li>e sua chave inclui a cahve da entidade forte</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Atributo:<ul>
+<li>simples</li>
+<li>composto (endereço = rua + cidade)</li>
+<li>multivalorado (telefones)</li>
+<li>derivado (idade, calculada a partir da data de nascimento)</li>
+<li>chave</li>
+</ul>
+</li>
+<li>Relacionamento:<ul>
+<li>associação entre entidades (Funcionário trabalha em departamento)</li>
+<li>Pode ter atributos (data_inicio)</li>
+</ul>
+</li>
+<li>Grau do relacionamento:<ul>
+<li>binário (2 entidades)</li>
+<li>ternário (3)</li>
+<li>autorrelacionamento (a mesma entidade, como Funcionário gerencia Funcionário)</li>
+</ul>
+</li>
+</ul>
+<h2 id="3-2-cardinalidade-e-participacao">3.2 Cardinalidade e participação</h2>
+<p>Notação (mín, máx):</p>
+<ul>
+<li>(0,1): opcional, no máximo um</li>
+<li>(1,1): obrigatório, exatamente um</li>
+<li>(0,N): opcional, vários</li>
+<li>(1,N): obrigatório, vários</li>
+</ul>
+<p>Tipos:</p>
+<ul>
+<li>1:1</li>
+<li>1:N</li>
+<li>N:N</li>
+</ul>
+<p>Participação total (obrigatória, mínimo 1) e parcial (opcional, mínimo 0).</p>
+<h2 id="3-3-generalizacao-e-especializacao">3.3 Generalização e especialização</h2>
+<p>Ex: <code>PESSOA</code> (supertipo) especializada em <code>Aluno</code> e <code>Professor</code>.</p>
+<p>Restrições: total ou parcial, disjunta ou sobreposta</p>
+<ul>
+<li>TOtal:<ul>
+<li>toda ocorrência do supertipo pertence a pelo menos uma subclasse.</li>
+<li>Não existe &quot;pessoa genérica&quot;</li>
+<li>Exemplo:<ul>
+<li>Se o sistema só cadastra pessoas que são aluno ou professor, é total</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Parcial:<ul>
+<li>Pode existir ocorrência do supertipo que não pertence a nenhuma subclasse</li>
+<li>Exemplo:<ul>
+<li>Se também exitem pessoas que são só &quot;contato&quot;, sem papel nenhum, é parcial</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p>Notação: no diagrama, a especialização total usa linha dupla entre o supertipo e o círculo. A parcial usa linhas simples</p>
+<ul>
+<li>Disjunta (letra d):<ul>
+<li>uma ocorrência pertence a no máximo uma subclasse.</li>
+<li>É uma coisa ou outra</li>
+<li>Exemplo:<ul>
+<li>Se uma pessoa nunca pode ser aluno e professor ao mesmo tempo, é disjunta</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Sobreposta (letra o, de overlapping):<ul>
+<li>uma ocorrência pode pertencer a várias subclasses ao mesmo tempo</li>
+<li>Exemplo:<ul>
+<li>Se uma pessoa pode ser aluno e professor (um professor que faz mestrado), é sobreposta</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p>As 4 combinações</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Combinação</th>
+<th>Significa</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Total e disjunta</td>
+<td>Todo mundo é de <strong>exatamente uma</strong> subclasse</td>
+<td><code>Veículo</code> é <code>Carro</code> <strong>ou</strong> <code>Moto</code> (nunca os dois, nunca nenhum)</td>
+</tr>
+<tr>
+<td>Total e sobreposta</td>
+<td>Todo mundo é de <strong>uma ou mais</strong> subclasses</td>
+<td><code>Pessoa</code> é <code>Aluno</code> e/ou <code>Professor</code>, mas nunca nenhum</td>
+</tr>
+<tr>
+<td>Parcial e disjunta</td>
+<td>De <strong>zero ou uma</strong> subclasse</td>
+<td><code>Funcionário</code> pode ser <code>Motorista</code> ou <code>Gerente</code>, mas a maioria não é nenhum dos dois</td>
+</tr>
+<tr>
+<td>Parcial e sobreposta</td>
+<td>De <strong>zero, uma ou várias</strong> subclasses</td>
+<td><code>Pessoa</code> pode ser <code>Aluno</code>, <code>Professor</code>, ambos ou nenhum</td>
+</tr>
+</tbody></table></div>
+<h2 id="3-4-do-modelo-conceitual-ao-logico-mapeamento">3.4 Do modelo conceitual ao lógico (mapeamento)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Situação</th>
+<th>Como vira tabela</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Entidade</td>
+<td>Uma tabela, PK escolhida</td>
+</tr>
+<tr>
+<td>1:N</td>
+<td>A FK vai para o lado N</td>
+</tr>
+<tr>
+<td>N:N</td>
+<td>Tabela associativa com FKs das duas, PK composta, mais os atributos do relacionamento</td>
+</tr>
+<tr>
+<td>1:1</td>
+<td>FK em um dos lados (de preferência no de participação total) com <code>UNIQUE</code>, ou fundir as tabelas</td>
+</tr>
+<tr>
+<td>Atributo multivalorado</td>
+<td>Tabela separada com FK</td>
+</tr>
+<tr>
+<td>Atributo composto</td>
+<td>Colunas separadas</td>
+</tr>
+<tr>
+<td>Atributo derivado</td>
+<td>NOrmalmente não vira coluna (calcula-se). Se guardar, é desnormalização</td>
+</tr>
+<tr>
+<td>Entidade fraca</td>
+<td>Tabela com PK composta (chave da forte mais discriminador)</td>
+</tr>
+<tr>
+<td>Autorrelacionamento</td>
+<td>FK para a própria tabela (<code>gerente_id</code>)</td>
+</tr>
+</tbody></table></div>
+<h2 id="3-5-estrategias-para-especializacao">3.5 Estratégias para especialização</h2>
+<ol>
+<li>Tabela única:<ol>
+<li>tudo numa tabela com coluna <code>tipo</code></li>
+<li>colunas nulas para o que não se aplica</li>
+<li>Simples e rápida, mas gera muitos NULL</li>
+</ol>
+</li>
+<li>Tabela por subclasse (só as especializadas):<ol>
+<li>cada subclasse tem todas as colunas, inclusive as do pai</li>
+<li>sem junção, mas repete colunas</li>
+</ol>
+</li>
+<li>Tabela por classe (hierarquia):<ol>
+<li>uma tabela para o pai e uma para cada filho</li>
+<li>ligadas por PK=FK</li>
+<li>mais normalizada, exige junção</li>
+</ol>
+</li>
+</ol>
+<h2 id="3-6-exemplo-de-n-n-aluno-e-disciplina">3.6 Exemplo de N:N (Aluno e Disciplina)</h2>
+<pre><code class="language-sql">CREATE TABLE matricula (
+  aluno_id      INT  NOT NULL REFERENCES aluno(id),
+  disciplina_id INT  NOT NULL REFERENCES disciplina(id),
+  semestre      CHAR(6) NOT NULL,
+  nota          NUMERIC(4,2),
+  PRIMARY KEY (aluno_id, disciplina_id, semestre)
+);
+</code></pre>
+<ul>
+<li>Um aluno cursa várias disciplinas, e uma disciplina tem vários alunos</li>
+<li>Isso é uma relação de muitos para muitos (N:N)</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Trecho</th>
+<th>Para que serve</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>aluno_id INT NOT NULL REFERENCES aluno(id)</code></td>
+<td>É uma <strong>chave estrangeira</strong>. O <code>REFERENCES</code> obriga que o aluno <strong>exista</strong> na tabela <code>aluno</code>. Não dá para matricular um aluno que não existe.</td>
+</tr>
+<tr>
+<td><code>disciplina_id INT NOT NULL REFERENCES disciplina(id)</code></td>
+<td>Mesma ideia para a disciplina.</td>
+</tr>
+<tr>
+<td><code>NOT NULL</code> nas duas</td>
+<td>Uma matrícula sem aluno ou sem disciplina não faz sentido. Além disso, coluna de chave primária não pode ser nula.</td>
+</tr>
+<tr>
+<td><code>semestre CHAR(6)</code></td>
+<td>Guarda o período (como <code>2026.1</code>). <code>CHAR(6)</code> porque o tamanho é sempre o mesmo.</td>
+</tr>
+<tr>
+<td><code>nota NUMERIC(4,2)</code></td>
+<td>Atributo <strong>do relacionamento</strong>, não do aluno nem da disciplina. A nota só existe para aquele aluno naquela disciplina. <code>(4,2)</code> permite até 99,99, com 2 casas decimais. Fica <strong>sem</strong> <code>NOT NULL</code> porque no começo do semestre ainda não há nota.</td>
+</tr>
+<tr>
+<td><code>PRIMARY KEY (aluno_id, disciplina_id, semestre)</code></td>
+<td><strong>Chave primária composta</strong>: a combinação dos três campos identifica cada linha de forma única.</td>
+</tr>
+</tbody></table></div>
+<p>Ideia para guardar:</p>
+<p>QUando a relação é N:N, crie uma terceira tabela com:</p>
+<ol>
+<li>Uma FK para cada lado</li>
+<li>Uma PK composta com essas FKs (mais algo que diferencie repetições, se precisar)</li>
+<li>Os dados que pertencem ao vínculo (como nota)</li>
+</ol>
+<hr>
+<h1 id="4-normalizacao">4. Normalização</h1>
+<h2 id="4-1-para-que-serve">4.1 Para que serve</h2>
+<p>Eliminar redundância e as anomalias que ela causa:</p>
+<ul>
+<li>Inserção: não da para cadastrar um produto sem um pedido</li>
+<li>Atualização: o nome do cliente aparece em 50 linhas, e mudar em 49 deixa o dado inconsistente</li>
+<li>Exclusão: apagar o único pedido de um cliente apaga também os dados do cliente</li>
+</ul>
+<h2 id="4-2-dependencia-funcional-df">4.2 Dependência funcional (DF)</h2>
+<ul>
+<li><code>A -&gt; B</code> significa: o valor de A determina um único valor de B.</li>
+<li>Exemplo:<ul>
+<li><code>cod_produto -&gt; nome_produto</code></li>
+</ul>
+</li>
+<li>Tipos DF:<ul>
+<li>DF total: B depende de toa a chave</li>
+<li>DF parcial: depende de parte da chave composta</li>
+<li>DF transitiva: <code>A -&gt; B</code> e <code>B -&gt; C</code>, então <code>A -&gt; C</code> passando por B (e B não é chave)</li>
+</ul>
+</li>
+<li>Axiomas de Armstrong:<ul>
+<li>reflexidade (se Y está contido em X, então X -&gt; Y)</li>
+<li>aumento (X -&gt; Y implica XZ -&gt; YZ)</li>
+<li>transitividade (X -&gt; Y e Y -&gt; Z implicam X -&gt; Z)</li>
+</ul>
+</li>
+<li>Atributo primo: pertence a alguma chave candidata</li>
+<li>Não primo: não pertence a nenhuma.</li>
+</ul>
+<h2 id="4-3-exemplo-completo-passo-a-passo">4.3 Exemplo completo passo a passo</h2>
+<p>Tabela incial, tudo junto, com PK <code>(num_pedido, cod_produto)</code>:</p>
+<ul>
+<li><code>pedido_item(num_pedido, data, cod_cliente, nome_cliente, cidade_cliente, cod_produto, nome_produto, qtd, preco_unit)</code></li>
+</ul>
+<h3 id="4-3-1-1fn">4.3.1 1FN</h3>
+<ul>
+<li>Só valores atômicos, sem atributos multivalorados nem grupos repetidos</li>
+<li>Exemplo:<ul>
+<li>uma coluna <code>telefones</code></li>
+<li>com &quot;9999, 8888&quot; viola</li>
+<li>Corrige criando uma tabela <code>telefone</code></li>
+<li>uma linha por número</li>
+<li>a tabela acima já está em 1FN</li>
+</ul>
+</li>
+</ul>
+<h3 id="4-3-2-2fn">4.3.2 2FN</h3>
+<ul>
+<li>Está em 1FN</li>
+<li>Nenhum atributo não primo depende só de parte da chave</li>
+<li>Só importa quando a chave é composta (com chave simples, 1FN já implica 2FN)</li>
+<li>Exemplo:<ul>
+<li><code>data</code>, <code>cod_cliente</code> dependem só de <code>num_pedido</code></li>
+<li><code>nome_produto</code> depende só de <code>cod_produto</code></li>
+<li><code>qtd</code> e <code>preco_unit</code> (preço praticado do pedido) dependem da chave inteira</li>
+</ul>
+</li>
+<li>Resultado:</li>
+</ul>
+<pre><code>pedido(num_pedido PK, data, cod_cliente, nome_cliente, cidade_cliente)
+produto(cod_produto PK, nome_produto)
+pedido_item(num_pedido, cod_produto, qtd, preco_unit)   PK composta
+</code></pre>
+<h3 id="4-3-3-3fn">4.3.3 3FN</h3>
+<ul>
+<li>Está em 2FN</li>
+<li>Não há dependência transitiva de atributo não primo</li>
+<li>Exemplo em <code>pedido</code>:<ul>
+<li><code>num_pedido -&gt; cod_cliente -&gt; nome_cliente</code>. </li>
+<li>Resultado final:</li>
+</ul>
+</li>
+</ul>
+<pre><code>cliente(cod_cliente PK, nome_cliente, cidade_cliente)
+pedido(num_pedido PK, data, cod_cliente FK)
+produto(cod_produto PK, nome_produto)
+pedido_item(num_pedido FK, cod_produto FK, qtd, preco_unit)
+</code></pre>
+<p>Frase para decorar:</p>
+<ul>
+<li>Cada atributo depende da chave (1FN)</li>
+<li>E de toda a chave (2FN)</li>
+<li>E nada além da chave (3FN)</li>
+</ul>
+<h3 id="4-3-4-bcnf-boyce-codd">4.3.4 BCNF (Boyce-Codd)</h3>
+<ul>
+<li>Para toda DF <code>X -&gt; Y</code> não trivial, X precisa ser superchave</li>
+<li>É um 3FN mais rigoroso (3FN permite que o determinante seja não chave se o dependente for atributo primo)</li>
+<li>Exemplo:<ul>
+<li><code>turma(aluno, disciplina, professor)</code></li>
+<li>Com regras:<ul>
+<li>um professor leciona uma só disciplina</li>
+<li>cada aluno tem um professor por disciplina</li>
+</ul>
+</li>
+<li>Chaves candidadtas:<ul>
+<li><code>(aluno, disciplina)</code></li>
+<li><code>(aluno, professor)</code></li>
+</ul>
+</li>
+<li>A DF <code>professor -&gt; disciplina</code> <ul>
+<li>tem determinante que não é superchave, logo viola BCNF (mas está em 3FN, pois <code>disciplina</code> é primo)</li>
+</ul>
+</li>
+<li>Corrige decompondo em <code>(professor, disciplina)</code> e <code>(aluno, professor)</code></li>
+</ul>
+</li>
+</ul>
+<h3 id="4-3-5-4fn-e-5fn-resumo">4.3.5 4FN e 5FN (resumo)</h3>
+<ul>
+<li>4FN:<ul>
+<li>sem dependências multivaloradas independentes na mesma tabela</li>
+<li>exemplo:<ul>
+<li><code>(funcionario, habilidade, idioma)</code></li>
+<li>onde habilidades e idiomas são independentes gera combinações artificiais</li>
+<li>Separa em :<ul>
+<li><code>(funcionario, habilidade)</code></li>
+<li><code>(funcionario, idioma)</code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>5FN:<ul>
+<li>sem dependência de junção que não decorra das chaves (a tabela só pode ser decomposta em projeções sem perda por causa das chaves candidatas)</li>
+</ul>
+</li>
+</ul>
+<h3 id="4-3-6-ordem-de-rigor">4.3.6 Ordem de rigor</h3>
+<ol>
+<li>1FN</li>
+<li>2FN</li>
+<li>3FN</li>
+<li>BCNF</li>
+<li>4FN</li>
+<li>5FN</li>
+</ol>
+<p>Cada uma inclui a anterior.</p>
+<h3 id="4-3-7-desnormalizacao">4.3.7 Desnormalização</h3>
+<p>Voltar atrás de propósito para ganhar leitura:</p>
+<ul>
+<li>colunas calculadas (<code>total_pedido</code>)</li>
+<li>tabelas de resumo</li>
+<li>cópia de colunas para evitar JOIN
+Custo:</li>
+<li>redundância</li>
+<li>risco de inconsistência</li>
+<li>escrita mais cara
+É comum em DW e em sistemas mais lidos</li>
+</ul>
+<hr>
+<h1 id="5-sql-categorias-e-ddl">5. SQL: categorias e DDL</h1>
+<h2 id="5-1-subconjuntos">5.1 Subconjuntos</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Sigla</th>
+<th>Comandos</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DDL</td>
+<td><code>CREATE, ALTER, DROP, TRUNCATE, RENAME</code></td>
+<td>Definir estrutura</td>
+</tr>
+<tr>
+<td>DML</td>
+<td><code>INSERT, UPDATE, DELETE, MERGE</code></td>
+<td>Manipular dados</td>
+</tr>
+<tr>
+<td>DQL</td>
+<td><code>SELECT</code></td>
+<td>Consultar</td>
+</tr>
+<tr>
+<td>DCL</td>
+<td><code>GRANT, REVOKE (DENY no SQL Server)</code></td>
+<td>Permissões</td>
+</tr>
+<tr>
+<td>TCL</td>
+<td><code>COMMIT, ROLLBACK, SAVEPOINT, SET TRANSACTION</code></td>
+<td>Transações</td>
+</tr>
+<tr>
+<td>ALgumas bancas colocam <code>select</code> dentro de DML. Leia o enunciado</td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table></div>
+<h2 id="5-2-tipos-de-dados">5.2 Tipos de dados</h2>
+<ul>
+<li>Texto:<ul>
+<li><code>CHAR(n)</code>: tamanho fixo, completa com espaços</li>
+<li><code>VARCHAR(n)</code>: tamanho variável até n</li>
+<li><code>TEXT/CLOB</code>: muito grande</li>
+</ul>
+</li>
+<li>Números<ul>
+<li><code>SMALLINT</code></li>
+<li><code>INT</code></li>
+<li><code>BIGINT</code></li>
+<li><code>NUMERIC(p, s)/DECIMAL(p,s)</code>: exato, use para dinheiro<ul>
+<li><code>NUMERIC(10,2)</code>: até 10 dígitos no total, 2 depois da vírgula</li>
+</ul>
+</li>
+<li><code>FLOAT/REAL/DOUBLE</code>: aproximado, evite para dinheiro</li>
+</ul>
+</li>
+<li>Data e hora<ul>
+<li><code>DATE</code></li>
+<li><code>TIME</code></li>
+<li><code>TIMESTAMP</code></li>
+</ul>
+</li>
+<li>Outros<ul>
+<li><code>BOOLEAN</code></li>
+<li><code>BLOB/BYTEA</code>: binário</li>
+<li><code>JSON/JSONB</code></li>
+<li><code>UUID</code></li>
+</ul>
+</li>
+</ul>
+<h2 id="5-3-create-table-com-restricoes">5.3 CREATE TABLE com restrições</h2>
+<pre><code class="language-sql">CREATE TABLE departamento (
+  id    INT PRIMARY KEY,
+  nome  VARCHAR(60) NOT NULL UNIQUE
+);
+
+CREATE TABLE funcionario (
+  id          INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  nome        VARCHAR(100) NOT NULL,
+  cpf         CHAR(11)     NOT NULL UNIQUE,
+  salario     NUMERIC(10,2) CHECK (salario &gt;= 0),
+  depto_id    INT,
+  gerente_id  INT,
+  admissao    DATE DEFAULT CURRENT_DATE,
+  CONSTRAINT fk_func_depto
+    FOREIGN KEY (depto_id) REFERENCES departamento(id)
+    ON DELETE SET NULL ON UPDATE CASCADE,
+  CONSTRAINT fk_func_gerente
+    FOREIGN KEY (gerente_id) REFERENCES funcionario(id)
+);
+</code></pre>
+<ul>
+<li><code>PRIMARY KEY</code> = <code>UNIQUE</code> + <code>NOT NULL</code>, e só pode haver uma por tabela</li>
+<li><code>UNIQUE</code> pode aparecer várias vezes</li>
+<li><code>UNIQUE</code> e NULL:<ul>
+<li>a maioria dos SGBDs aceita vários NULL (já que NULL não é igual a NULL)</li>
+<li>O SQL Server aceita só um</li>
+</ul>
+</li>
+<li><code>CHECK</code> aceita o valor quando a condição dá TRUE ou UNKNOWN (NULL passa no CHECK)</li>
+<li>Auto-incremento:<ul>
+<li><code>IDENTITY</code>: padrão, SQL Server, Oracle 12c+, PostgreSQL 10+</li>
+<li><code>SERIAL</code>: PostgreSQL antigo</li>
+<li><code>AUTO_INCREMENT</code>: MySQL</li>
+<li><code>SEQUENCE</code>: Oracle clássico</li>
+</ul>
+</li>
+</ul>
+<h2 id="5-4-alter-drop">5.4 ALTER, DROP</h2>
+<pre><code class="language-sql">ALTER TABLE funcionario ADD COLUMN email VARCHAR(120);
+ALTER TABLE funcionario ALTER COLUMN salario TYPE NUMERIC(12,2);   -- PostgreSQL
+ALTER TABLE funcionario DROP COLUMN email;
+ALTER TABLE funcionario ADD CONSTRAINT uq_email UNIQUE (email);
+ALTER TABLE funcionario DROP CONSTRAINT uq_email;
+
+DROP TABLE funcionario;                    -- apaga estrutura e dados
+DROP TABLE funcionario CASCADE;            -- apaga também objetos dependentes (PostgreSQL)
+</code></pre>
+<h2 id="5-5-delete-x-truncate-x-drop">5.5 DELETE x TRUNCATE x DROP</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>DELETE</th>
+<th>TRUNCATE</th>
+<th>DROP</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Categoria</td>
+<td>DML</td>
+<td>DDL</td>
+<td>DDL</td>
+</tr>
+<tr>
+<td>Usa <code>WHERE</code></td>
+<td>Sim</td>
+<td>não</td>
+<td>não</td>
+</tr>
+<tr>
+<td>Remove</td>
+<td>Linhas</td>
+<td>todas as linhas</td>
+<td>Tabela interia (estrutura)</td>
+</tr>
+<tr>
+<td>Dispara triggers de linha</td>
+<td>Sim</td>
+<td>não</td>
+<td>não</td>
+</tr>
+<tr>
+<td>Log</td>
+<td>linha a linha (mais lento)</td>
+<td>mínimo (rápido)</td>
+<td></td>
+</tr>
+<tr>
+<td>Reinicia identidade</td>
+<td>não</td>
+<td>em geral sim</td>
+<td></td>
+</tr>
+<tr>
+<td>Rollback</td>
+<td>sim</td>
+<td>Depende do SGBD (Oracle e MySQL fazem commit implícito. PostgreSQL e SQL Server permitem em trasação)</td>
+<td></td>
+</tr>
+<tr>
+<td>Na prova, a resposta esperada costuma ser &quot;TRUNCATE é DDL, não aceita WHERE e não pode ser desfeito como o DELETE&quot;. Mas saiba que a regra de rollback varia.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table></div>
+<hr>
+<h1 id="6-dml">6. DML</h1>
+<pre><code class="language-sql">-- Inserção
+INSERT INTO departamento (id, nome) VALUES (1, &#39;TI&#39;);
+INSERT INTO departamento (id, nome) VALUES (2, &#39;RH&#39;), (3, &#39;Financeiro&#39;);
+
+-- Inserir o resultado de uma consulta
+INSERT INTO funcionario_historico (id, nome, salario)
+SELECT id, nome, salario FROM funcionario WHERE depto_id = 2;
+
+-- Atualização (sempre com WHERE!)
+UPDATE funcionario SET salario = salario * 1.10 WHERE depto_id = 1;
+
+-- Atualização com subconsulta
+UPDATE funcionario
+SET salario = salario * 1.05
+WHERE depto_id = (SELECT id FROM departamento WHERE nome = &#39;TI&#39;);
+
+-- Exclusão
+DELETE FROM funcionario WHERE admissao &lt; DATE &#39;2010-01-01&#39;;
+</code></pre>
+<p>Esquecer o <code>WHERE</code> em <code>UPDATE</code> ou <code>DELETE</code> afeta todas as linhas.</p>
+<p>MERGE (upsert padrão SQL: atualiza se existe, insere se não existe):</p>
+<pre><code class="language-sql">MERGE INTO produto p
+USING produto_novo n ON (p.id = n.id)
+WHEN MATCHED THEN
+  UPDATE SET preco = n.preco
+WHEN NOT MATCHED THEN
+  INSERT (id, nome, preco) VALUES (n.id, n.nome, n.preco);
+</code></pre>
+<p>Equivalentes:</p>
+<ul>
+<li><code>INSERT ... ON CONFLICT DO UPDATE</code> (PostgreSQL), <code>INSERT ... ON DUPLICATE KEY UPDATE</code> (MySQL).</li>
+</ul>
+<hr>
+<h1 id="7-select-em-profundidade">7. Select em profundidade</h1>
+<h2 id="7-1-dados-de-exemplo-usaremos-nas-proximas-partes">7.1 Dados de exemplo (usaremos nas próximas partes)</h2>
+<p><code>departamento</code></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>id</th>
+<th>nome</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>TI</td>
+</tr>
+<tr>
+<td>2</td>
+<td>RH</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Financeiro</td>
+</tr>
+</tbody></table></div>
+<p><code>funcionario</code></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>id</th>
+<th>nome</th>
+<th>salario</th>
+<th>depto_id</th>
+<th>gerente_id</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Ana</td>
+<td>8000</td>
+<td>1</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Bruno</td>
+<td>5000</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Carla</td>
+<td>5000</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Diego</td>
+<td>3000</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Elisa</td>
+<td>4000</td>
+<td>NULL</td>
+<td>4</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>Financeiro não tem funcionários, e Elisa não tem departamento</li>
+<li>Isso é de propósito, para testar os JOINs</li>
+</ul>
+<h2 id="7-2-ordem-logica-de-execucao">7.2 Ordem lógica de execução</h2>
+<p>Você escreve <code>SELECT ... FROM ... WHERE ...</code>, mas o SGBD pensa nesta ordem:</p>
+<ol>
+<li><code>FROM</code> (e <code>JOIN ... ON</code>): monta o conjunto de linhas de origem.</li>
+<li><code>WHERE</code>: filtra linhas.</li>
+<li><code>GROUP BY</code>: agrupa.</li>
+<li><code>HAVING</code>: filtra grupos.</li>
+<li>Funções de janela (calculadas aqui).</li>
+<li><code>SELECT</code>: calcula as expressões e <strong>aliases</strong>.</li>
+<li>DISTINCT</li>
+<li><code>ORDER BY</code>.</li>
+<li><code>LIMIT</code> / <code>OFFSET</code> / <code>FETCH FIRST</code>.</li>
+</ol>
+<p>Consequências cobradas:</p>
+<ul>
+<li>ALias criado no <code>SELECT</code> não por ser usado no <code>WHERE</code> (ainda não existe), mas pode no <code>ORDER BY</code></li>
+<li>Função agregada não pode ir no <code>where</code> (agrupamento ainda não ocorreu). Use <code>HAVING</code>.</li>
+<li>Função de janela não pode ir no <code>WHERE</code> nem no <code>HAVING</code>. Use subconsulta ou CTE.</li>
+</ul>
+<h2 id="7-3-operadores-do-where">7.3 Operadores do WHERE</h2>
+<pre><code class="language-sql">SELECT * FROM funcionario WHERE salario BETWEEN 4000 AND 5000;   -- inclusivo nos dois extremos
+SELECT * FROM funcionario WHERE depto_id IN (1, 2);
+SELECT * FROM funcionario WHERE nome LIKE &#39;A%&#39;;    -- começa com A
+SELECT * FROM funcionario WHERE nome LIKE &#39;_ru%&#39;;  -- 2o e 3o caracteres &quot;ru&quot;
+SELECT * FROM funcionario WHERE depto_id IS NULL;
+SELECT * FROM funcionario WHERE NOT (salario &gt; 4000 OR depto_id = 2);
+</code></pre>
+<ul>
+<li><code>%</code> = zero ou mais caracteres</li>
+<li><code>_</code> = exatamente um caracter</li>
+<li>Precedência:<ul>
+<li><code>NOT</code>, depois <code>AND</code>, depois <code>OR</code>.</li>
+<li>Use parênteses</li>
+</ul>
+</li>
+<li><code>&lt;&gt;</code>e <code>!=</code> significam diferente.</li>
+</ul>
+<h2 id="7-4-null-e-logica-de-tres-valores">7.4 NULL e lógica de três valores</h2>
+<p>NULL significa &quot;valor desconhecido ou ausente&quot;, não zero nem texto vazio.
+Qualquer comparação com NULL resulta em UNKNOWN:</p>
+<ul>
+<li><code>NULL = NULL</code> é UNKNOWN. <code>NULL &lt;&gt; 1</code> é UNKNOWN. Por isso <code>WHERE coluna = NULL</code> nunca retorna linha. Use <code>IS NULL</code> e <code>IS NOT NULL</code>.</li>
+<li>O <code>WHERE</code> só mantém linhas em que a condição é TRUE (UNKNOWN  e FALSE saem).</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>A</th>
+<th>B</th>
+<th>A AND B</th>
+<th>A OR B</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>TRUE</td>
+<td>UNKNOWN</td>
+<td>UNKNOWN</td>
+<td>TRUE</td>
+</tr>
+<tr>
+<td>FALSE</td>
+<td>UNKNOWN</td>
+<td>FALSE</td>
+<td>UNKNOWN</td>
+</tr>
+<tr>
+<td>UNKNOWN</td>
+<td>UNKNOWN</td>
+<td>UNKNOWN</td>
+<td>UNKNOWN</td>
+</tr>
+<tr>
+<td><code>NOT UNKNOWN</code>continua <code>UNKNOWN</code>.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p>Pegadinha: <code>SELECT * FROM funcionario WHERE depto_id &lt;&gt; 1</code> não retorna Elisa (depto_id NULL), pois <code>NULL &lt;&gt; 1</code>  é UNKNOWN.</p>
+<p>Funções para tratar NULL:</p>
+<pre><code class="language-sql">SELECT COALESCE(depto_id, 0) FROM funcionario;        -- primeiro valor não nulo
+SELECT NULLIF(salario, 0) FROM funcionario;           -- devolve NULL se forem iguais (evita divisão por zero)
+SELECT 100 / NULLIF(qtd, 0) FROM venda;
+</code></pre>
+<p><code>NVL</code>(Oracle), <code>ISNULL</code>(SQL Server), <code>IFNULL</code>(MySQL) fazem algo parecido com <code>COALESCE</code> para dois valores.</p>
+<h2 id="7-5-case">7.5 Case</h2>
+<pre><code class="language-sql">SELECT nome,
+       CASE
+         WHEN salario &gt;= 7000 THEN &#39;Alto&#39;
+         WHEN salario &gt;= 4000 THEN &#39;Médio&#39;
+         ELSE &#39;Baixo&#39;
+       END AS faixa
+FROM funcionario;
+</code></pre>
+<p>Os <code>WHEN</code> são avaliados em ordem, e o primeiro verdadeiro vence.</p>
+<h2 id="7-6-funcoes-uteis">7.6 Funções úteis</h2>
+<pre><code class="language-sql">SELECT UPPER(nome), LOWER(nome), LENGTH(nome), TRIM(&#39;  x  &#39;),
+       SUBSTRING(nome FROM 1 FOR 3),         -- padrão SQL; SUBSTR em Oracle/MySQL
+       nome || &#39; &#39; || cpf,                   -- concatenação padrão; CONCAT() também
+       ROUND(salario / 3, 2),
+       EXTRACT(YEAR FROM admissao),
+       CAST(salario AS INT),
+       CURRENT_DATE, CURRENT_TIMESTAMP
+FROM funcionario;
+</code></pre>
+<h2 id="7-7-agregacao-group-by-e-having">7.7 Agregação, GROUP BY e HAVING</h2>
+<p>Funções: <code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code>.</p>
+<ul>
+<li><code>COUNT(*)</code>: conta linhas (inclui NULL). <code>COUNT(coluna)</code>: conta valores não nulos. <code>COUNT (DISTINCT coluna)</code>: valores distintos não nulos.</li>
+<li><code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code> <strong>ignoram NULL</strong>. <code>AVG</code> é soma dos não nulos dividida pela quantidade de não nulos.</li>
+<li>Se não há linhas, <code>COUNT</code> devolve 0, mas <code>SUM</code>/<code>AVG</code> devolvem <strong>NULL</strong>.</li>
+</ul>
+<pre><code class="language-sql">SELECT COUNT(*), COUNT(depto_id) FROM funcionario;     -- 5 e 4
+
+SELECT depto_id, COUNT(*) AS qtd, AVG(salario) AS media
+FROM funcionario
+GROUP BY depto_id;
+</code></pre>
+<p>Resultado:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>depto_id</th>
+<th>qtd</th>
+<th>media</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>3</td>
+<td>6000</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td>3000</td>
+</tr>
+<tr>
+<td>NULL</td>
+<td>1</td>
+<td>4000</td>
+</tr>
+<tr>
+<td>Os NULL formam um grupo próprio no <code>GROUP BY</code>.</td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p>Regra do GROUP BY: toda coluna do <code>SELECT</code> que não está dentro de função agregada precisa estar no <code>GROUP BY</code>.</p>
+<pre><code class="language-sql">SELECT depto_id, COUNT(*) AS qtd
+FROM funcionario
+WHERE salario &gt;= 4000          -- filtra LINHAS antes de agrupar
+GROUP BY depto_id
+HAVING COUNT(*) &gt;= 2           -- filtra GRUPOS depois de agregar
+ORDER BY qtd DESC;
+</code></pre>
+<p>Extensões OLAP:</p>
+<pre><code class="language-sql">SELECT depto_id, gerente_id, SUM(salario)
+FROM funcionario
+GROUP BY ROLLUP (depto_id, gerente_id);   -- subtotais hierárquicos e total geral
+-- CUBE: todas as combinações de subtotais. GROUPING SETS: você escolhe quais agrupamentos.
+</code></pre>
+<h2 id="7-8-distinct-order-by-paginacao">7.8 DISTINCT, ORDER BY, paginação</h2>
+<pre><code class="language-sql">SELECT DISTINCT depto_id FROM funcionario;
+SELECT nome, salario FROM funcionario ORDER BY salario DESC, nome ASC;   -- desempate por nome
+SELECT nome FROM funcionario ORDER BY salario DESC
+LIMIT 3 OFFSET 0;                    -- MySQL/PostgreSQL
+-- Padrão SQL: FETCH FIRST 3 ROWS ONLY. SQL Server: TOP 3 ou OFFSET/FETCH. Oracle clássico: ROWNUM.
+</code></pre>
+<ul>
+<li><code>ORDER BY</code> padrão é <code>ASC</code>. Posição dos NULL varia entre SGBDs.</li>
+<li>Paginação com <code>OFFSET</code> grande é lenta ( o banco lê e descarta as linhas). Alternativa: paginação por chave (<code>WHERE id &gt; ultimo_id ORDER BY id LIMIT 20</code>).</li>
+</ul>
+<hr>
+<h1 id="8-join">8. JOIN</h1>
+<h2 id="8-1-para-que-serve">8.1 Para que serve</h2>
+<p>Em um banco bem modelado (normalizado), a informação fica <strong>espalhada</strong> em várias tabelas. O nome do departamento está em <code>departamento</code>, o salário está em <code>funcionario</code>. Para ver &quot;nome do funcionário e nome do departamento dele&quot; na mesma linha, é preciso <strong>juntar</strong> as tabelas. Isso é o JOIN.</p>
+<p>A ideia: o SGBD olha as duas tabelas e <strong>combina linhas</strong> que satisfazem uma condição (a condição do <code>ON</code>), quase sempre &quot;FK = PK&quot;.</p>
+<p>Dados que usaremos (os mesmos da seção 7.1):</p>
+<p><code>departamento</code></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>id</th>
+<th>nome</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>TI</td>
+</tr>
+<tr>
+<td>2</td>
+<td>RH</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Financeiro</td>
+</tr>
+</tbody></table></div>
+<p><code>funcionario</code></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>id</th>
+<th>nome</th>
+<th>salario</th>
+<th>depto_id</th>
+<th>gerente_id</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Ana</td>
+<td>8000</td>
+<td>1</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Bruno</td>
+<td>5000</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Carla</td>
+<td>5000</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Diego</td>
+<td>3000</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Elisa</td>
+<td>4000</td>
+<td>NULL</td>
+<td>4</td>
+</tr>
+</tbody></table></div>
+<p>Lembrete do que existe de propósito:</p>
+<ul>
+<li><strong>Financeiro</strong> não tem nenhum funcionário.</li>
+<li><strong>Elisa</strong> não tem departamento (<code>depto_id</code> NULL).</li>
+</ul>
+<h2 id="8-2-como-o-join-quot-pensa-quot">8.2 Como o JOIN &quot;pensa&quot;</h2>
+<p>Imagine o JOIN em dois passos mentais:</p>
+<ol>
+<li>Pegue <strong>todas</strong> as combinações possíveis de uma linha da tabela A com uma linha da tabela B (isso é o produto cartesiano: 5 x 3 = 15 combinações).</li>
+<li><strong>Mantenha só as combinações</strong> em que a condição do <code>ON</code> é verdadeira.</li>
+</ol>
+<p>Na prática o SGBD não gera as 15 linhas, ele usa algoritmos inteligentes (seção 8.10). Mas o resultado lógico é esse.</p>
+<p>Combinações em que <code>f.depto_id = d.id</code> é verdadeira:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>funcionário</th>
+<th>depto_id</th>
+<th>departamento</th>
+<th>resultado do ON</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ana</td>
+<td>1</td>
+<td>TI (id 1)</td>
+<td>verdadeiro, mantém</td>
+</tr>
+<tr>
+<td>Ana</td>
+<td>1</td>
+<td>RH (id 2)</td>
+<td>falso</td>
+</tr>
+<tr>
+<td>Bruno</td>
+<td>1</td>
+<td>TI</td>
+<td>verdadeiro, mantém</td>
+</tr>
+<tr>
+<td>Carla</td>
+<td>1</td>
+<td>TI</td>
+<td>verdadeiro, mantém</td>
+</tr>
+<tr>
+<td>Diego</td>
+<td>2</td>
+<td>RH</td>
+<td>verdadeiro, mantém</td>
+</tr>
+<tr>
+<td>Elisa</td>
+<td>NULL</td>
+<td>qualquer</td>
+<td><code>NULL = 1</code> é UNKNOWN, descarta</td>
+</tr>
+</tbody></table></div>
+<p>Por isso Elisa some no <code>INNER JOIN</code>: <code>NULL = qualquer coisa</code> nunca é verdadeiro.</p>
+<h2 id="8-3-inner-join">8.3 INNER JOIN</h2>
+<p>Só entram os <strong>pares que têm correspondência dos dois lados</strong>.</p>
+<pre><code class="language-sql">SELECT f.nome, d.nome AS depto
+FROM funcionario f
+INNER JOIN departamento d ON d.id = f.depto_id;
+</code></pre>
+<p>Resultado:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>nome</th>
+<th>depto</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ana</td>
+<td>TI</td>
+</tr>
+<tr>
+<td>Bruno</td>
+<td>TI</td>
+</tr>
+<tr>
+<td>Carla</td>
+<td>TI</td>
+</tr>
+<tr>
+<td>Diego</td>
+<td>RH</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Elisa</strong> sumiu (não tem departamento).</li>
+<li><strong>Financeiro</strong> sumiu (não tem funcionário).</li>
+<li><code>INNER</code> é opcional: <code>JOIN</code> sozinho significa <code>INNER JOIN</code>.</li>
+<li><code>f</code> e <code>d</code> são <strong>apelidos (aliases)</strong> das tabelas. Ajudam a escrever menos e são <strong>obrigatórios</strong> quando você junta a mesma tabela com ela mesma (self join).</li>
+<li>Sem prefixo, a coluna <code>nome</code> seria ambígua (existe nas duas tabelas). Por isso <code>f.nome</code> e <code>d.nome</code>.</li>
+</ul>
+<h2 id="8-4-left-join-left-outer-join">8.4 LEFT JOIN (LEFT OUTER JOIN)</h2>
+<p>Mantém <strong>todas as linhas da tabela da esquerda</strong> (a que vem antes do <code>JOIN</code>). Quando não há par na direita, as colunas da direita vêm <strong>NULL</strong>.</p>
+<pre><code class="language-sql">SELECT f.nome, d.nome AS depto
+FROM funcionario f
+LEFT JOIN departamento d ON d.id = f.depto_id;
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>nome</th>
+<th>depto</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ana</td>
+<td>TI</td>
+</tr>
+<tr>
+<td>Bruno</td>
+<td>TI</td>
+</tr>
+<tr>
+<td>Carla</td>
+<td>TI</td>
+</tr>
+<tr>
+<td>Diego</td>
+<td>RH</td>
+</tr>
+<tr>
+<td>Elisa</td>
+<td>NULL</td>
+</tr>
+</tbody></table></div>
+<p>Elisa voltou, com departamento NULL. Financeiro continua fora (ele é da tabela da direita e não tem par).</p>
+<h2 id="8-5-right-join-right-outer-join">8.5 RIGHT JOIN (RIGHT OUTER JOIN)</h2>
+<p>É o espelho do LEFT: mantém <strong>todas as linhas da direita</strong>.</p>
+<pre><code class="language-sql">SELECT f.nome, d.nome AS depto
+FROM funcionario f
+RIGHT JOIN departamento d ON d.id = f.depto_id;
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>nome</th>
+<th>depto</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ana</td>
+<td>TI</td>
+</tr>
+<tr>
+<td>Bruno</td>
+<td>TI</td>
+</tr>
+<tr>
+<td>Carla</td>
+<td>TI</td>
+</tr>
+<tr>
+<td>Diego</td>
+<td>RH</td>
+</tr>
+<tr>
+<td>NULL</td>
+<td>Financeiro</td>
+</tr>
+</tbody></table></div>
+<p>Agora Financeiro aparece, com funcionário NULL. Elisa some.</p>
+<p>Todo RIGHT JOIN pode ser reescrito como LEFT JOIN trocando a ordem das tabelas. Na prática quase todo mundo usa só LEFT.</p>
+<h2 id="8-6-full-join-full-outer-join">8.6 FULL JOIN (FULL OUTER JOIN)</h2>
+<p>Mantém <strong>tudo dos dois lados</strong>.</p>
+<pre><code class="language-sql">SELECT f.nome, d.nome AS depto
+FROM funcionario f
+FULL JOIN departamento d ON d.id = f.depto_id;
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>nome</th>
+<th>depto</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ana</td>
+<td>TI</td>
+</tr>
+<tr>
+<td>Bruno</td>
+<td>TI</td>
+</tr>
+<tr>
+<td>Carla</td>
+<td>TI</td>
+</tr>
+<tr>
+<td>Diego</td>
+<td>RH</td>
+</tr>
+<tr>
+<td>Elisa</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>NULL</td>
+<td>Financeiro</td>
+</tr>
+</tbody></table></div>
+<p>Resumo visual (pense em dois conjuntos):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>O que devolve</th>
+<th>Linhas no exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>INNER</td>
+<td>Só a interseção (pares com correspondência)</td>
+<td>4</td>
+</tr>
+<tr>
+<td>LEFT</td>
+<td>Interseção mais as sobras da esquerda</td>
+<td>5</td>
+</tr>
+<tr>
+<td>RIGHT</td>
+<td>Interseção mais as sobras da direita</td>
+<td>5</td>
+</tr>
+<tr>
+<td>FULL</td>
+<td>Interseção mais as sobras dos dois lados</td>
+<td>6</td>
+</tr>
+<tr>
+<td>CROSS</td>
+<td>Todas as combinações (sem condição)</td>
+<td>15</td>
+</tr>
+</tbody></table></div>
+<p>MySQL <strong>não</strong> tem <code>FULL JOIN</code>. Simula-se com <code>LEFT JOIN UNION RIGHT JOIN</code>.</p>
+<p>A ordem das linhas do resultado <strong>não é garantida</strong> sem <code>ORDER BY</code>.</p>
+<h2 id="8-7-cross-join-produto-cartesiano">8.7 CROSS JOIN (produto cartesiano)</h2>
+<p>Combina <strong>cada linha de A com cada linha de B</strong>. Sem <code>ON</code>.</p>
+<pre><code class="language-sql">SELECT d.nome AS depto, f.nome AS func
+FROM departamento d
+CROSS JOIN funcionario f;      -- 3 x 5 = 15 linhas
+</code></pre>
+<ul>
+<li>O número de linhas é <code>|A| x |B|</code>.</li>
+<li>Uso legítimo: gerar combinações (todos os tamanhos x todas as cores), tabela de datas x produtos.</li>
+<li>Acidente clássico: escrever <code>FROM a, b</code> (vírgula) e <strong>esquecer o WHERE</strong> que liga as duas. O resultado explode.</li>
+</ul>
+<p>Sintaxe antiga (estilo SQL-89), ainda aparece em prova:</p>
+<pre><code class="language-sql">SELECT f.nome, d.nome
+FROM funcionario f, departamento d
+WHERE f.depto_id = d.id;       -- equivale ao INNER JOIN
+</code></pre>
+<p>A sintaxe moderna (<code>JOIN ... ON</code>) separa a <strong>condição de junção</strong> (no <code>ON</code>) dos <strong>filtros</strong> (no <code>WHERE</code>), e por isso é mais clara.</p>
+<h2 id="8-8-outras-formas-de-escrever-a-condicao">8.8 Outras formas de escrever a condição</h2>
+<h3 id="using">USING</h3>
+<p>Quando a coluna tem <strong>o mesmo nome</strong> nas duas tabelas:</p>
+<pre><code class="language-sql">-- Supondo que funcionario tenha a coluna depto_id e departamento também se chame depto_id
+SELECT nome, depto_nome
+FROM funcionario JOIN departamento USING (depto_id);
+</code></pre>
+<p>A coluna do <code>USING</code> aparece <strong>uma vez só</strong> no resultado.</p>
+<h3 id="natural-join">NATURAL JOIN</h3>
+<p>Junta automaticamente por <strong>todas as colunas de mesmo nome</strong>. É perigoso: se alguém adicionar uma coluna com nome repetido (como <code>nome</code> ou <code>criado_em</code>), a junção muda sozinha. <strong>Evite</strong>.</p>
+<h3 id="juncao-nao-equivalente-non-equi-join">Junção não equivalente (non-equi join)</h3>
+<p>O <code>ON</code> não precisa ser igualdade:</p>
+<pre><code class="language-sql">SELECT f.nome, f.salario, fx.faixa
+FROM funcionario f
+JOIN faixa_salarial fx
+  ON f.salario BETWEEN fx.minimo AND fx.maximo;
+</code></pre>
+<h3 id="juncao-de-varias-tabelas">Junção de várias tabelas</h3>
+<p>Encadeie <code>JOIN</code>s. Cada <code>ON</code> liga a tabela nova a alguma que já está no <code>FROM</code>.</p>
+<pre><code class="language-sql">SELECT p.nome AS projeto, f.nome AS funcionario, d.nome AS depto
+FROM projeto p
+JOIN alocacao a      ON a.projeto_id = p.id
+JOIN funcionario f   ON f.id = a.funcionario_id
+JOIN departamento d  ON d.id = f.depto_id;
+</code></pre>
+<h2 id="8-9-self-join-autojuncao">8.9 Self join (autojunção)</h2>
+<p>A tabela se junta com <strong>ela mesma</strong>. Necessário quando a tabela tem autorrelacionamento. Exige <strong>alias diferentes</strong> para as &quot;duas cópias&quot;.</p>
+<p>Quem é o gerente de quem?</p>
+<pre><code class="language-sql">SELECT f.nome AS funcionario, g.nome AS gerente
+FROM funcionario f
+LEFT JOIN funcionario g ON g.id = f.gerente_id;
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>funcionario</th>
+<th>gerente</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ana</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>Bruno</td>
+<td>Ana</td>
+</tr>
+<tr>
+<td>Carla</td>
+<td>Ana</td>
+</tr>
+<tr>
+<td>Diego</td>
+<td>Ana</td>
+</tr>
+<tr>
+<td>Elisa</td>
+<td>Diego</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><code>f</code> é &quot;o funcionário&quot;, <code>g</code> é &quot;o gerente dele&quot; (outra linha da mesma tabela).</li>
+<li>LEFT para manter Ana, que não tem gerente.</li>
+</ul>
+<h2 id="8-10-semi-join-e-anti-join-quem-tem-quem-nao-tem">8.10 Semi-join e anti-join (quem tem, quem não tem)</h2>
+<p>Perguntas comuns:</p>
+<ul>
+<li>&quot;Quais departamentos <strong>têm</strong> funcionário?&quot; (semi-join)</li>
+<li>&quot;Quais departamentos <strong>não têm</strong> funcionário?&quot; (anti-join)</li>
+</ul>
+<h3 id="semi-join-com-exists">Semi-join (com EXISTS)</h3>
+<pre><code class="language-sql">SELECT d.nome
+FROM departamento d
+WHERE EXISTS (SELECT 1 FROM funcionario f WHERE f.depto_id = d.id);
+</code></pre>
+<p>Resultado: TI, RH. Cada departamento aparece <strong>uma vez</strong>, mesmo que tenha 3 funcionários (isso é diferença do <code>JOIN</code>, que repetiria o departamento).</p>
+<h3 id="anti-join-forma-1-left-join-com-is-null">Anti-join, forma 1 (LEFT JOIN com IS NULL)</h3>
+<pre><code class="language-sql">SELECT d.nome
+FROM departamento d
+LEFT JOIN funcionario f ON f.depto_id = d.id
+WHERE f.id IS NULL;
+</code></pre>
+<p>Resultado: Financeiro. Funciona assim: o LEFT JOIN mantém o Financeiro com <code>f.*</code> NULL, e o <code>WHERE f.id IS NULL</code> fica só com as linhas &quot;sem par&quot;.</p>
+<h3 id="anti-join-forma-2-not-exists-a-mais-segura">Anti-join, forma 2 (NOT EXISTS), a mais segura</h3>
+<pre><code class="language-sql">SELECT d.nome
+FROM departamento d
+WHERE NOT EXISTS (SELECT 1 FROM funcionario f WHERE f.depto_id = d.id);
+</code></pre>
+<p>Resultado: Financeiro. (Veja a pegadinha do <code>NOT IN</code> na seção 9.)</p>
+<h2 id="8-11-a-armadilha-mais-cobrada-on-x-where-em-outer-join">8.11 A armadilha mais cobrada: ON x WHERE em OUTER JOIN</h2>
+<p>Pergunta: &quot;liste todos os departamentos e, quando houver, os funcionários que ganham mais de 4000&quot;.</p>
+<p><strong>Versão A</strong>: filtro no <code>ON</code>.</p>
+<pre><code class="language-sql">SELECT d.nome AS depto, f.nome AS func
+FROM departamento d
+LEFT JOIN funcionario f
+  ON f.depto_id = d.id AND f.salario &gt; 4000;
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>depto</th>
+<th>func</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>TI</td>
+<td>Ana</td>
+</tr>
+<tr>
+<td>TI</td>
+<td>Bruno</td>
+</tr>
+<tr>
+<td>TI</td>
+<td>Carla</td>
+</tr>
+<tr>
+<td>RH</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>Financeiro</td>
+<td>NULL</td>
+</tr>
+</tbody></table></div>
+<p>Todos os departamentos <strong>continuam</strong>. Diego (3000) não passa no <code>ON</code>, então o RH fica com NULL.</p>
+<p><strong>Versão B</strong>: filtro no <code>WHERE</code>.</p>
+<pre><code class="language-sql">SELECT d.nome AS depto, f.nome AS func
+FROM departamento d
+LEFT JOIN funcionario f ON f.depto_id = d.id
+WHERE f.salario &gt; 4000;
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>depto</th>
+<th>func</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>TI</td>
+<td>Ana</td>
+</tr>
+<tr>
+<td>TI</td>
+<td>Bruno</td>
+</tr>
+<tr>
+<td>TI</td>
+<td>Carla</td>
+</tr>
+</tbody></table></div>
+<p>RH e Financeiro <strong>sumiram</strong>. Motivo: o LEFT JOIN criou linhas com <code>f.salario</code> NULL, e o <code>WHERE NULL &gt; 4000</code> é UNKNOWN, então elas são descartadas depois. Na prática virou um INNER JOIN.</p>
+<p>Regra:</p>
+<ul>
+<li>Condição sobre a tabela do <strong>lado opcional</strong> (a que pode vir NULL) que <strong>não deve eliminar linhas</strong> do outro lado: vai no <code>ON</code>.</li>
+<li>Condição sobre a tabela do lado que você quer <strong>sempre mostrar</strong>: pode ir no <code>WHERE</code>.</li>
+</ul>
+<h2 id="8-12-multiplicacao-de-linhas-fan-out-e-contagem-errada">8.12 Multiplicação de linhas (fan-out) e contagem errada</h2>
+<p>Em relação 1:N, o JOIN repete a linha do lado &quot;1&quot; para cada filho. Isso quebra contagens se você não prestar atenção.</p>
+<p>Quantos funcionários tem cada departamento?</p>
+<pre><code class="language-sql">-- ERRADO para Financeiro
+SELECT d.nome, COUNT(*) AS qtd
+FROM departamento d
+LEFT JOIN funcionario f ON f.depto_id = d.id
+GROUP BY d.nome;
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>nome</th>
+<th>qtd</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>TI</td>
+<td>3</td>
+</tr>
+<tr>
+<td>RH</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Financeiro</td>
+<td>1</td>
+</tr>
+</tbody></table></div>
+<p>Financeiro apareceu com 1, mas não tem funcionário. O <code>COUNT(*)</code> contou a <strong>linha com NULL</strong> criada pelo LEFT JOIN.</p>
+<pre><code class="language-sql">-- CERTO
+SELECT d.nome, COUNT(f.id) AS qtd      -- COUNT(coluna) ignora NULL
+FROM departamento d
+LEFT JOIN funcionario f ON f.depto_id = d.id
+GROUP BY d.nome;
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>nome</th>
+<th>qtd</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>TI</td>
+<td>3</td>
+</tr>
+<tr>
+<td>RH</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Financeiro</td>
+<td>0</td>
+</tr>
+</tbody></table></div>
+<p>Regra: depois de LEFT JOIN, conte com <code>COUNT(coluna_da_tabela_da_direita)</code>, nunca com <code>COUNT(*)</code>.</p>
+<p>Outro perigo: juntar duas tabelas 1:N ao mesmo tempo (por exemplo, <code>departamento</code> com <code>funcionario</code> e com <code>projeto</code>) multiplica as linhas (3 funcionários x 2 projetos = 6 linhas por departamento), e uma soma fica errada. A solução é agregar cada lado <strong>antes</strong> em subconsultas ou CTEs, e só depois juntar.</p>
+<h2 id="8-13-como-o-sgbd-executa-o-join">8.13 Como o SGBD executa o JOIN</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Algoritmo</th>
+<th>Como funciona</th>
+<th>Quando é bom</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Nested loop</strong></td>
+<td>Para cada linha da tabela externa, procura as correspondentes na interna</td>
+<td>Poucas linhas na externa, ou índice na coluna da interna</td>
+</tr>
+<tr>
+<td><strong>Hash join</strong></td>
+<td>Monta uma tabela hash com a menor tabela e &quot;sonda&quot; com cada linha da maior</td>
+<td>Tabelas grandes, sem índice, só para <code>=</code></td>
+</tr>
+<tr>
+<td><strong>Merge join (sort-merge)</strong></td>
+<td>Ordena as duas e percorre as duas juntas, como um zíper</td>
+<td>Duas entradas já ordenadas (por índice, por exemplo), serve para <code>=</code> e faixas</td>
+</tr>
+</tbody></table></div>
+<p>O otimizador escolhe sozinho, com base em estatísticas. Você enxerga a escolha no plano de execução (<code>EXPLAIN</code>).</p>
+<h2 id="8-14-como-isso-cai-em-prova">8.14 Como isso cai em prova</h2>
+<ul>
+<li>O LEFT JOIN mantém <strong>todas</strong> as linhas da tabela da esquerda.</li>
+<li><code>INNER JOIN</code> só devolve linhas com correspondência nas duas.</li>
+<li>O produto cartesiano tem <code>m x n</code> linhas.</li>
+<li>Filtro no <code>WHERE</code> sobre a tabela da direita em um LEFT JOIN anula o efeito do LEFT.</li>
+<li>Para achar &quot;quem não tem&quot;: <code>LEFT JOIN ... WHERE coluna_da_direita IS NULL</code> ou <code>NOT EXISTS</code>.</li>
+<li>Self join precisa de aliases.</li>
+<li><code>JOIN</code> e <code>INNER JOIN</code> são a mesma coisa.</li>
+</ul>
+<hr>
+<h1 id="9-subconsultas-cte-e-operadores-de-conjunto">9. Subconsultas, CTE e operadores de conjunto</h1>
+<h2 id="9-1-o-que-e-uma-subconsulta">9.1 O que é uma subconsulta</h2>
+<p>É um <code>SELECT</code> <strong>dentro</strong> de outro comando SQL, entre parênteses. A consulta interna produz um resultado que a externa usa.</p>
+<p>Pode aparecer em quatro lugares:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Onde</th>
+<th>Para quê</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>No <code>WHERE</code> / <code>HAVING</code></td>
+<td>Filtrar com base em outro resultado</td>
+</tr>
+<tr>
+<td>No <code>FROM</code></td>
+<td>Tratar um resultado como se fosse tabela (tabela derivada)</td>
+</tr>
+<tr>
+<td>No <code>SELECT</code></td>
+<td>Calcular uma coluna (subconsulta escalar)</td>
+</tr>
+<tr>
+<td>Em <code>INSERT/UPDATE/DELETE</code></td>
+<td>Definir quais linhas ou valores usar</td>
+</tr>
+</tbody></table></div>
+<h2 id="9-2-subconsulta-escalar-devolve-um-valor">9.2 Subconsulta escalar (devolve UM valor)</h2>
+<p>&quot;Quem ganha mais do que a média geral?&quot;</p>
+<pre><code class="language-sql">SELECT nome, salario
+FROM funcionario
+WHERE salario &gt; (SELECT AVG(salario) FROM funcionario);
+</code></pre>
+<p>Passo a passo:</p>
+<ol>
+<li>O SGBD calcula o interior: <code>AVG(salario)</code> = (8000+5000+5000+3000+4000)/5 = <strong>5000</strong>.</li>
+<li>A consulta externa vira <code>WHERE salario &gt; 5000</code>.</li>
+<li>Resultado: <strong>Ana</strong> (8000). Bruno e Carla ganham exatamente 5000 e <strong>não</strong> entram (é <code>&gt;</code>, não <code>&gt;=</code>).</li>
+</ol>
+<p>Se a subconsulta devolver <strong>mais de uma linha</strong> onde se espera um valor só, dá erro (&quot;subquery returns more than one row&quot;).</p>
+<h2 id="9-3-subconsulta-de-lista-varias-linhas-uma-coluna-in-any-all">9.3 Subconsulta de lista (várias linhas, uma coluna): IN, ANY, ALL</h2>
+<h3 id="in">IN</h3>
+<pre><code class="language-sql">SELECT nome
+FROM funcionario
+WHERE depto_id IN (SELECT id FROM departamento WHERE nome &lt;&gt; &#39;RH&#39;);
+</code></pre>
+<p>A interna devolve {1, 3} (TI e Financeiro). A externa vira <code>depto_id IN (1, 3)</code>. Resultado: Ana, Bruno, Carla.</p>
+<h3 id="any-ou-some-e-all">ANY (ou SOME) e ALL</h3>
+<pre><code class="language-sql">-- maior que ALGUM salário do RH
+SELECT nome FROM funcionario
+WHERE salario &gt; ANY (SELECT salario FROM funcionario WHERE depto_id = 2);
+
+-- maior que TODOS os salários do RH
+SELECT nome FROM funcionario
+WHERE salario &gt; ALL (SELECT salario FROM funcionario WHERE depto_id = 2);
+</code></pre>
+<p>O RH tem só o Diego (3000).</p>
+<ul>
+<li><code>&gt; ANY (3000)</code> e <code>&gt; ALL (3000)</code> dão o mesmo aqui: Ana, Bruno, Carla, Elisa (todos acima de 3000).</li>
+<li>Com mais salários no RH, <code>ANY</code> ficaria mais &quot;fácil&quot; (basta superar <strong>um</strong>), e <code>ALL</code> mais &quot;difícil&quot; (superar <strong>todos</strong>).</li>
+<li><code>= ANY</code> equivale a <code>IN</code>. <code>&lt;&gt; ALL</code> equivale a <code>NOT IN</code>.</li>
+</ul>
+<h2 id="9-4-subconsulta-correlacionada">9.4 Subconsulta correlacionada</h2>
+<p>A interna <strong>usa uma coluna da externa</strong>. Logicamente, ela é reavaliada <strong>para cada linha</strong> da externa.</p>
+<p>&quot;Quem ganha mais que a média do <strong>próprio</strong> departamento?&quot;</p>
+<pre><code class="language-sql">SELECT f.nome, f.salario
+FROM funcionario f
+WHERE f.salario &gt; (SELECT AVG(salario)
+                   FROM funcionario
+                   WHERE depto_id = f.depto_id);
+</code></pre>
+<p>Para cada <code>f</code>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>f</th>
+<th>depto</th>
+<th>média do depto</th>
+<th>salario &gt; média?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ana</td>
+<td>1</td>
+<td>6000</td>
+<td>8000 &gt; 6000, sim</td>
+</tr>
+<tr>
+<td>Bruno</td>
+<td>1</td>
+<td>6000</td>
+<td>5000 &gt; 6000, não</td>
+</tr>
+<tr>
+<td>Carla</td>
+<td>1</td>
+<td>6000</td>
+<td>não</td>
+</tr>
+<tr>
+<td>Diego</td>
+<td>2</td>
+<td>3000</td>
+<td>3000 &gt; 3000, não</td>
+</tr>
+<tr>
+<td>Elisa</td>
+<td>NULL</td>
+<td><code>depto_id = NULL</code> não acha ninguém, AVG vira NULL</td>
+<td><code>4000 &gt; NULL</code> é UNKNOWN, não</td>
+</tr>
+</tbody></table></div>
+<p>Resultado: <strong>Ana</strong>. Note o detalhe de Elisa: por ter depto NULL, a comparação nunca é verdadeira.</p>
+<p>Os otimizadores modernos frequentemente reescrevem correlacionadas como joins, então &quot;uma vez por linha&quot; é o modelo mental, não necessariamente o que ocorre.</p>
+<h2 id="9-5-tabela-derivada-subconsulta-no-from">9.5 Tabela derivada (subconsulta no FROM)</h2>
+<pre><code class="language-sql">SELECT t.depto_id, t.media
+FROM (SELECT depto_id, AVG(salario) AS media
+      FROM funcionario
+      GROUP BY depto_id) t
+WHERE t.media &gt; 3500;
+</code></pre>
+<ul>
+<li>A subconsulta no <code>FROM</code> <strong>precisa de alias</strong> (<code>t</code>) em muitos SGBDs.</li>
+<li>Resultado: depto 1 (6000) e o grupo NULL (4000). O RH (3000) fica de fora.</li>
+<li>Serve para fazer &quot;agregação sobre agregação&quot; e para filtrar o resultado de função de janela.</li>
+</ul>
+<h2 id="9-6-subconsulta-no-select-escalar">9.6 Subconsulta no SELECT (escalar)</h2>
+<pre><code class="language-sql">SELECT d.nome,
+       (SELECT COUNT(*) FROM funcionario f WHERE f.depto_id = d.id) AS qtd
+FROM departamento d;
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>nome</th>
+<th>qtd</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>TI</td>
+<td>3</td>
+</tr>
+<tr>
+<td>RH</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Financeiro</td>
+<td>0</td>
+</tr>
+</tbody></table></div>
+<p>Aqui o <code>COUNT(*)</code> dá 0 para o Financeiro, porque a subconsulta não gera linha extra de NULL como o LEFT JOIN gerava.</p>
+<h2 id="9-7-exists-e-not-exists">9.7 EXISTS e NOT EXISTS</h2>
+<p><code>EXISTS</code> devolve verdadeiro se a subconsulta devolve <strong>pelo menos uma linha</strong>. O que está no <code>SELECT</code> interno <strong>não importa</strong> (<code>SELECT 1</code>, <code>SELECT *</code>, tanto faz). Pode parar na primeira linha encontrada.</p>
+<pre><code class="language-sql">SELECT d.nome
+FROM departamento d
+WHERE EXISTS (SELECT 1 FROM funcionario f WHERE f.depto_id = d.id);   -- TI, RH
+</code></pre>
+<h3 id="a-pegadinha-mais-famosa-not-in-com-null">A pegadinha mais famosa: NOT IN com NULL</h3>
+<pre><code class="language-sql">SELECT nome
+FROM departamento
+WHERE id NOT IN (SELECT depto_id FROM funcionario);
+</code></pre>
+<p>Esperado: Financeiro. <strong>Resultado real: nenhuma linha.</strong></p>
+<p>Por quê? A subconsulta devolve {1, 1, 1, 2, <strong>NULL</strong>}. Para cada departamento, <code>id NOT IN (1,1,1,2,NULL)</code> equivale a:</p>
+<pre><code>id &lt;&gt; 1 AND id &lt;&gt; 1 AND id &lt;&gt; 1 AND id &lt;&gt; 2 AND id &lt;&gt; NULL
+</code></pre>
+<p>Para o Financeiro (id 3): <code>TRUE AND TRUE AND TRUE AND TRUE AND UNKNOWN</code> = <strong>UNKNOWN</strong>. O <code>WHERE</code> só aceita TRUE, então nada passa.</p>
+<p>Soluções:</p>
+<pre><code class="language-sql">-- 1) NOT EXISTS (mais segura)
+SELECT d.nome FROM departamento d
+WHERE NOT EXISTS (SELECT 1 FROM funcionario f WHERE f.depto_id = d.id);
+
+-- 2) filtrar o NULL na subconsulta
+SELECT nome FROM departamento
+WHERE id NOT IN (SELECT depto_id FROM funcionario WHERE depto_id IS NOT NULL);
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Situação</th>
+<th><code>IN</code></th>
+<th><code>NOT IN</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Subconsulta sem NULL</td>
+<td>Funciona</td>
+<td>Funciona</td>
+</tr>
+<tr>
+<td>Subconsulta com algum NULL</td>
+<td>Funciona (ignora o NULL)</td>
+<td><strong>Devolve vazio</strong> (cuidado!)</td>
+</tr>
+</tbody></table></div>
+<h2 id="9-8-cte-with">9.8 CTE (WITH)</h2>
+<p>CTE (<em>Common Table Expression</em>) dá <strong>nome</strong> a uma subconsulta, que depois é usada como tabela. Melhora a <strong>leitura</strong> e permite reaproveitar.</p>
+<pre><code class="language-sql">WITH media_depto AS (
+  SELECT depto_id, AVG(salario) AS media
+  FROM funcionario
+  WHERE depto_id IS NOT NULL
+  GROUP BY depto_id
+)
+SELECT f.nome, f.salario, m.media
+FROM funcionario f
+JOIN media_depto m ON m.depto_id = f.depto_id
+WHERE f.salario &gt; m.media;
+</code></pre>
+<p>Resultado: Ana (8000, média 6000).</p>
+<ul>
+<li>Dá para encadear várias CTEs: <code>WITH a AS (...), b AS (...) SELECT ...</code>.</li>
+<li>A CTE existe só durante aquele comando.</li>
+<li>Em geral é uma questão de organização; não é automaticamente mais rápida que uma subconsulta.</li>
+</ul>
+<h3 id="cte-recursiva">CTE recursiva</h3>
+<p>Usada para <strong>hierarquias</strong> (organograma, categorias, árvore de pastas).</p>
+<pre><code class="language-sql">WITH RECURSIVE subordinados AS (
+  -- 1) ÂNCORA: ponto de partida
+  SELECT id, nome, gerente_id, 1 AS nivel
+  FROM funcionario
+  WHERE id = 1
+
+  UNION ALL
+
+  -- 2) PASSO RECURSIVO: junta com o que já foi encontrado
+  SELECT f.id, f.nome, f.gerente_id, s.nivel + 1
+  FROM funcionario f
+  JOIN subordinados s ON f.gerente_id = s.id
+)
+SELECT * FROM subordinados;
+</code></pre>
+<p>Como roda:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Rodada</th>
+<th>O que encontra</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Âncora</td>
+<td>Ana (nível 1)</td>
+</tr>
+<tr>
+<td>1ª recursão</td>
+<td>Quem tem gerente = Ana: Bruno, Carla, Diego (nível 2)</td>
+</tr>
+<tr>
+<td>2ª recursão</td>
+<td>Quem tem gerente em {Bruno, Carla, Diego}: Elisa (nível 3)</td>
+</tr>
+<tr>
+<td>3ª recursão</td>
+<td>Ninguém. <strong>Para.</strong></td>
+</tr>
+</tbody></table></div>
+<p>(No SQL Server e no Oracle, escreve-se só <code>WITH</code>, sem <code>RECURSIVE</code>.)</p>
+<p>Cuidado com ciclos (A gerencia B e B gerencia A): sem proteção, a recursão não termina.</p>
+<h2 id="9-9-operadores-de-conjunto">9.9 Operadores de conjunto</h2>
+<p>Combinam os resultados de <strong>duas consultas</strong> (uma embaixo da outra, não lado a lado como o JOIN).</p>
+<p>Duas consultas de exemplo:</p>
+<ul>
+<li>A = funcionários com salário &gt;= 4000: {Ana, Bruno, Carla, Elisa}</li>
+<li>B = funcionários do depto 1: {Ana, Bruno, Carla}</li>
+</ul>
+<pre><code class="language-sql">SELECT nome FROM funcionario WHERE salario &gt;= 4000
+UNION
+SELECT nome FROM funcionario WHERE depto_id = 1;
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Operador</th>
+<th>Resultado no exemplo</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>UNION</code></td>
+<td>Ana, Bruno, Carla, Elisa (4)</td>
+<td>Une e <strong>remove duplicatas</strong></td>
+</tr>
+<tr>
+<td><code>UNION ALL</code></td>
+<td>7 linhas (Ana, Bruno e Carla duas vezes)</td>
+<td>Une e <strong>mantém</strong> duplicatas, mais rápido</td>
+</tr>
+<tr>
+<td><code>INTERSECT</code></td>
+<td>Ana, Bruno, Carla</td>
+<td>Só o que está nos dois</td>
+</tr>
+<tr>
+<td><code>EXCEPT</code> / <code>MINUS</code> (A menos B)</td>
+<td>Elisa</td>
+<td>Está em A e não está em B</td>
+</tr>
+<tr>
+<td><code>EXCEPT</code> (B menos A)</td>
+<td>Nenhuma linha</td>
+<td>A ordem <strong>importa</strong> no EXCEPT</td>
+</tr>
+</tbody></table></div>
+<p>Regras:</p>
+<ul>
+<li>Mesmo <strong>número de colunas</strong> e tipos <strong>compatíveis</strong> nas duas consultas.</li>
+<li>Os nomes das colunas vêm da <strong>primeira</strong> consulta.</li>
+<li><code>ORDER BY</code> só vale no <strong>final</strong>, para o resultado combinado.</li>
+<li><code>UNION</code> precisa eliminar duplicatas (ordenar ou fazer hash), por isso <code>UNION ALL</code> é mais rápido quando você sabe que não há repetição.</li>
+</ul>
+<h2 id="9-10-como-isso-cai-em-prova">9.10 Como isso cai em prova</h2>
+<ul>
+<li><code>NOT IN</code> com NULL na lista devolve vazio.</li>
+<li><code>EXISTS</code> só testa existência.</li>
+<li>Subconsulta <strong>correlacionada</strong> referencia a consulta externa.</li>
+<li>Subconsulta escalar deve devolver uma linha e uma coluna.</li>
+<li><code>UNION</code> remove duplicatas, <code>UNION ALL</code> não.</li>
+<li>CTE recursiva tem âncora, <code>UNION ALL</code> e membro recursivo.</li>
+</ul>
+<hr>
+<h1 id="10-funcoes-de-janela-window-functions">10. Funções de janela (window functions)</h1>
+<h2 id="10-1-a-ideia">10.1 A ideia</h2>
+<p>O <code>GROUP BY</code> <strong>colapsa</strong> as linhas: 3 funcionários do TI viram 1 linha. A função de janela faz o cálculo <strong>sem colapsar</strong>: cada linha continua existindo e ganha uma coluna extra com o resultado.</p>
+<p>Analogia: você tem a lista de alunos com notas e quer, <strong>em cada linha</strong>, a média da turma. Com <code>GROUP BY</code> você perderia a lista. Com janela, mantém.</p>
+<p>Sintaxe:</p>
+<pre><code class="language-sql">função(...) OVER (
+  PARTITION BY coluna     -- (opcional) divide em grupos, sem colapsar
+  ORDER BY coluna         -- (opcional) ordena dentro de cada grupo
+  ROWS|RANGE BETWEEN ...  -- (opcional) define o &quot;quadro&quot; (quais linhas entram)
+)
+</code></pre>
+<ul>
+<li><code>OVER ()</code> vazio: a janela é a tabela inteira.</li>
+<li><code>PARTITION BY</code>: reinicia o cálculo a cada grupo (como <code>GROUP BY</code> sem colapsar).</li>
+<li>Pode usar funções agregadas (<code>SUM</code>, <code>AVG</code>, <code>COUNT</code>...) com <code>OVER</code>, ou funções específicas (<code>ROW_NUMBER</code>, <code>RANK</code>...).</li>
+</ul>
+<h2 id="10-2-agregacao-em-janela">10.2 Agregação em janela</h2>
+<pre><code class="language-sql">SELECT nome, depto_id, salario,
+       SUM(salario) OVER ()                       AS total_geral,
+       SUM(salario) OVER (PARTITION BY depto_id)  AS total_depto
+FROM funcionario;
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>nome</th>
+<th>depto_id</th>
+<th>salario</th>
+<th>total_geral</th>
+<th>total_depto</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ana</td>
+<td>1</td>
+<td>8000</td>
+<td>25000</td>
+<td>18000</td>
+</tr>
+<tr>
+<td>Bruno</td>
+<td>1</td>
+<td>5000</td>
+<td>25000</td>
+<td>18000</td>
+</tr>
+<tr>
+<td>Carla</td>
+<td>1</td>
+<td>5000</td>
+<td>25000</td>
+<td>18000</td>
+</tr>
+<tr>
+<td>Diego</td>
+<td>2</td>
+<td>3000</td>
+<td>25000</td>
+<td>3000</td>
+</tr>
+<tr>
+<td>Elisa</td>
+<td>NULL</td>
+<td>4000</td>
+<td>25000</td>
+<td>4000</td>
+</tr>
+</tbody></table></div>
+<p>Usos práticos:</p>
+<ul>
+<li>Percentual do total: <code>salario * 100.0 / SUM(salario) OVER ()</code>.</li>
+<li>Diferença para a média do depto: <code>salario - AVG(salario) OVER (PARTITION BY depto_id)</code>.</li>
+</ul>
+<h2 id="10-3-funcoes-de-ranking">10.3 Funções de ranking</h2>
+<pre><code class="language-sql">SELECT nome, salario,
+       ROW_NUMBER() OVER (ORDER BY salario DESC) AS rn,
+       RANK()       OVER (ORDER BY salario DESC) AS rk,
+       DENSE_RANK() OVER (ORDER BY salario DESC) AS dr
+FROM funcionario;
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>nome</th>
+<th>salario</th>
+<th>rn</th>
+<th>rk</th>
+<th>dr</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ana</td>
+<td>8000</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Bruno</td>
+<td>5000</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Carla</td>
+<td>5000</td>
+<td>3</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Elisa</td>
+<td>4000</td>
+<td>4</td>
+<td>4</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Diego</td>
+<td>3000</td>
+<td>5</td>
+<td>5</td>
+<td>4</td>
+</tr>
+</tbody></table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Função</th>
+<th>Empates</th>
+<th>Sequência</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ROW_NUMBER()</code></td>
+<td>Não existe empate (desempata arbitrariamente)</td>
+<td>1, 2, 3, 4, 5</td>
+</tr>
+<tr>
+<td><code>RANK()</code></td>
+<td>Mesma posição, depois <strong>pula</strong></td>
+<td>1, 2, 2, <strong>4</strong>, 5</td>
+</tr>
+<tr>
+<td><code>DENSE_RANK()</code></td>
+<td>Mesma posição, <strong>sem pular</strong></td>
+<td>1, 2, 2, <strong>3</strong>, 4</td>
+</tr>
+<tr>
+<td><code>NTILE(n)</code></td>
+<td>Divide em n faixas de tamanho parecido</td>
+<td>Com <code>NTILE(2)</code> em 5 linhas: 3 na faixa 1 e 2 na faixa 2</td>
+</tr>
+</tbody></table></div>
+<p>Para o desempate de <code>ROW_NUMBER</code> não ser arbitrário, acrescente uma coluna única: <code>ORDER BY salario DESC, id</code>.</p>
+<h2 id="10-4-top-n-por-grupo-classico">10.4 Top N por grupo (clássico)</h2>
+<p>&quot;Os 2 maiores salários de cada departamento.&quot;</p>
+<pre><code class="language-sql">SELECT * FROM (
+  SELECT nome, depto_id, salario,
+         ROW_NUMBER() OVER (PARTITION BY depto_id ORDER BY salario DESC, id) AS rn
+  FROM funcionario
+) t
+WHERE rn &lt;= 2;
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>depto</th>
+<th>quem tem rn</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Ana 1, Bruno 2, Carla 3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Diego 1</td>
+</tr>
+<tr>
+<td>NULL</td>
+<td>Elisa 1</td>
+</tr>
+</tbody></table></div>
+<p>Resultado final (<code>rn &lt;= 2</code>): Ana, Bruno, Diego, Elisa.</p>
+<p>Por que a subconsulta? Porque função de janela <strong>não pode</strong> ficar no <code>WHERE</code> (ela é calculada depois dele, na ordem lógica do SELECT).</p>
+<h2 id="10-5-remover-duplicatas-mantendo-uma-linha">10.5 Remover duplicatas mantendo uma linha</h2>
+<pre><code class="language-sql">DELETE FROM cliente
+WHERE id IN (
+  SELECT id FROM (
+    SELECT id,
+           ROW_NUMBER() OVER (PARTITION BY cpf ORDER BY id) AS rn
+    FROM cliente
+  ) t
+  WHERE rn &gt; 1
+);
+</code></pre>
+<p>Cada grupo de mesmo <code>cpf</code> é numerado. A linha 1 fica, as outras (<code>rn &gt; 1</code>) são apagadas.</p>
+<h2 id="10-6-lag-e-lead-olhar-vizinhos">10.6 LAG e LEAD (olhar vizinhos)</h2>
+<pre><code class="language-sql">SELECT id, nome, salario,
+       LAG(salario)  OVER (ORDER BY id) AS anterior,
+       LEAD(salario) OVER (ORDER BY id) AS proximo
+FROM funcionario;
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>id</th>
+<th>nome</th>
+<th>salario</th>
+<th>anterior</th>
+<th>proximo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Ana</td>
+<td>8000</td>
+<td>NULL</td>
+<td>5000</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Bruno</td>
+<td>5000</td>
+<td>8000</td>
+<td>5000</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Carla</td>
+<td>5000</td>
+<td>5000</td>
+<td>3000</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Diego</td>
+<td>3000</td>
+<td>5000</td>
+<td>4000</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Elisa</td>
+<td>4000</td>
+<td>3000</td>
+<td>NULL</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><code>LAG</code>: valor da linha <strong>anterior</strong>. <code>LEAD</code>: valor da <strong>seguinte</strong>.</li>
+<li>Aceitam deslocamento e valor padrão: <code>LAG(salario, 2, 0)</code>.</li>
+<li>Uso típico: variação mês a mês (<code>vendas - LAG(vendas) OVER (ORDER BY mes)</code>).</li>
+<li><code>FIRST_VALUE</code> e <code>LAST_VALUE</code> pegam o primeiro e o último do quadro.</li>
+</ul>
+<h2 id="10-7-o-quadro-frame-rows-x-range">10.7 O quadro (frame): ROWS x RANGE</h2>
+<p>Com <code>ORDER BY</code> dentro do <code>OVER</code>, a agregação vira <strong>acumulada</strong>. O quadro define quais linhas entram.</p>
+<pre><code class="language-sql">SELECT id, salario,
+       SUM(salario) OVER (ORDER BY id) AS acumulado
+FROM funcionario;
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>id</th>
+<th>salario</th>
+<th>acumulado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>8000</td>
+<td>8000</td>
+</tr>
+<tr>
+<td>2</td>
+<td>5000</td>
+<td>13000</td>
+</tr>
+<tr>
+<td>3</td>
+<td>5000</td>
+<td>18000</td>
+</tr>
+<tr>
+<td>4</td>
+<td>3000</td>
+<td>21000</td>
+</tr>
+<tr>
+<td>5</td>
+<td>4000</td>
+<td>25000</td>
+</tr>
+</tbody></table></div>
+<p>Quadros comuns:</p>
+<pre><code class="language-sql">ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW   -- do início até a linha atual
+ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING           -- linha anterior, atual e seguinte
+ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING  -- tudo
+</code></pre>
+<p>Média móvel de 3 linhas:</p>
+<pre><code class="language-sql">AVG(salario) OVER (ORDER BY id ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING)
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>id</th>
+<th>média móvel</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>(8000+5000)/2 = 6500</td>
+</tr>
+<tr>
+<td>2</td>
+<td>(8000+5000+5000)/3 = 6000</td>
+</tr>
+<tr>
+<td>3</td>
+<td>(5000+5000+3000)/3 = 4333,33</td>
+</tr>
+<tr>
+<td>4</td>
+<td>(5000+3000+4000)/3 = 4000</td>
+</tr>
+<tr>
+<td>5</td>
+<td>(3000+4000)/2 = 3500</td>
+</tr>
+</tbody></table></div>
+<p><strong>ROWS x RANGE</strong>: o padrão quando há <code>ORDER BY</code> é <code>RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</code>. <code>RANGE</code> trata linhas com o <strong>mesmo valor de ordenação</strong> como &quot;pares&quot; e as soma juntas.</p>
+<pre><code class="language-sql">SUM(salario) OVER (ORDER BY salario)                      -- RANGE (padrão)
+SUM(salario) OVER (ORDER BY salario ROWS UNBOUNDED PRECEDING)  -- ROWS
+</code></pre>
+<p>Salários ordenados: 3000, 4000, 5000, 5000, 8000.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>salario</th>
+<th>RANGE (padrão)</th>
+<th>ROWS</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>3000</td>
+<td>3000</td>
+<td>3000</td>
+</tr>
+<tr>
+<td>4000</td>
+<td>7000</td>
+<td>7000</td>
+</tr>
+<tr>
+<td>5000</td>
+<td><strong>17000</strong></td>
+<td>12000</td>
+</tr>
+<tr>
+<td>5000</td>
+<td><strong>17000</strong></td>
+<td>17000</td>
+</tr>
+<tr>
+<td>8000</td>
+<td>25000</td>
+<td>25000</td>
+</tr>
+</tbody></table></div>
+<p>Com <code>RANGE</code>, os dois 5000 são &quot;pares&quot;, e ambos recebem a soma que já inclui o segundo. Com <code>ROWS</code>, conta linha a linha.</p>
+<h2 id="10-8-quadro-comparativo-group-by-x-janela">10.8 Quadro comparativo GROUP BY x janela</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Característica</th>
+<th><code>GROUP BY</code></th>
+<th>Função de janela</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Número de linhas do resultado</td>
+<td>Uma por grupo</td>
+<td><strong>Igual</strong> ao de entrada</td>
+</tr>
+<tr>
+<td>Dá para mostrar colunas individuais junto ao agregado?</td>
+<td>Não (só as do GROUP BY)</td>
+<td>Sim</td>
+</tr>
+<tr>
+<td>Filtro sobre o resultado</td>
+<td><code>HAVING</code></td>
+<td>Subconsulta ou CTE</td>
+</tr>
+<tr>
+<td>Posição na ordem lógica</td>
+<td>Antes do SELECT</td>
+<td>Dentro do SELECT (após HAVING)</td>
+</tr>
+</tbody></table></div>
+<h2 id="10-9-como-isso-cai-em-prova">10.9 Como isso cai em prova</h2>
+<ul>
+<li><code>RANK</code> pula posições nos empates, <code>DENSE_RANK</code> não.</li>
+<li><code>ROW_NUMBER</code> nunca repete número.</li>
+<li>Janela <strong>não colapsa</strong> linhas.</li>
+<li>Função de janela <strong>não pode</strong> ir em <code>WHERE</code> nem <code>HAVING</code>.</li>
+<li><code>PARTITION BY</code> divide em grupos. <code>ORDER BY</code> dentro do <code>OVER</code> ordena dentro do grupo e torna acumulado.</li>
+<li><code>LAG</code> olha a anterior, <code>LEAD</code> a seguinte.</li>
+</ul>
+<hr>
+<h1 id="11-objetos-programaveis">11. Objetos programáveis</h1>
+<h2 id="11-1-view">11.1 View</h2>
+<h3 id="o-que-e">O que é</h3>
+<p>Uma <strong>consulta salva com nome</strong>. Parece uma tabela, mas <strong>não guarda dados</strong>: a cada uso, o SGBD executa a consulta de novo.</p>
+<pre><code class="language-sql">CREATE VIEW v_func_ti AS
+SELECT id, nome, salario
+FROM funcionario
+WHERE depto_id = 1;
+
+SELECT * FROM v_func_ti WHERE salario &gt; 5000;   -- usa como tabela
+</code></pre>
+<p>Quando você faz <code>SELECT * FROM v_func_ti</code>, o SGBD &quot;expande&quot; a view e roda <code>SELECT ... FROM funcionario WHERE depto_id = 1</code>.</p>
+<h3 id="para-que-serve">Para que serve</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Uso</th>
+<th>Explicação</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Simplificar</td>
+<td>Esconde JOINs complicados atrás de um nome</td>
+</tr>
+<tr>
+<td>Segurança</td>
+<td>Mostra só algumas colunas ou linhas (o atendente não vê o custo)</td>
+</tr>
+<tr>
+<td>Independência lógica</td>
+<td>Se a tabela mudar, ajusta-se a view e os usuários nem notam</td>
+</tr>
+<tr>
+<td>Padronizar regras</td>
+<td>Todo mundo usa a mesma definição de &quot;faturamento&quot;</td>
+</tr>
+</tbody></table></div>
+<h3 id="atualizando-por-uma-view">Atualizando por uma view</h3>
+<ul>
+<li>View <strong>simples</strong> (uma tabela, sem agregação, sem <code>DISTINCT</code>) geralmente aceita <code>INSERT/UPDATE/DELETE</code>, que são repassados à tabela.</li>
+<li>View com <code>JOIN</code> múltiplo, <code>GROUP BY</code>, <code>DISTINCT</code>, agregação, <code>UNION</code>: em geral <strong>não</strong> é atualizável (o SGBD não sabe para qual linha de qual tabela repassar).</li>
+<li><code>WITH CHECK OPTION</code>: impede alterações que <strong>façam a linha sair da view</strong>.</li>
+</ul>
+<pre><code class="language-sql">CREATE VIEW v_func_ti AS
+SELECT id, nome, salario, depto_id FROM funcionario WHERE depto_id = 1
+WITH CHECK OPTION;
+
+UPDATE v_func_ti SET depto_id = 2 WHERE id = 1;   -- ERRO: a linha sairia da view
+</code></pre>
+<h3 id="view-materializada">View materializada</h3>
+<p>Guarda o <strong>resultado</strong> fisicamente. Ganha <strong>velocidade de leitura</strong>, perde <strong>atualidade</strong> (precisa de <code>REFRESH</code>).</p>
+<pre><code class="language-sql">CREATE MATERIALIZED VIEW mv_faturamento AS
+SELECT pr.nome, SUM(pe.quantidade * pr.preco) AS total
+FROM pedido pe JOIN produto pr ON pr.id = pe.produto_id
+GROUP BY pr.nome;
+
+REFRESH MATERIALIZED VIEW mv_faturamento;
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>View comum</th>
+<th>View materializada</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Guarda dados?</td>
+<td>Não</td>
+<td>Sim</td>
+</tr>
+<tr>
+<td>Sempre atualizada?</td>
+<td>Sim</td>
+<td>Só após refresh</td>
+</tr>
+<tr>
+<td>Desempenho de leitura</td>
+<td>Igual ao da consulta</td>
+<td>Muito mais rápido</td>
+</tr>
+<tr>
+<td>Pode ter índice?</td>
+<td>Não</td>
+<td>Sim</td>
+</tr>
+<tr>
+<td>Uso típico</td>
+<td>Segurança, simplificação</td>
+<td>Relatórios pesados, DW</td>
+</tr>
+</tbody></table></div>
+<h2 id="11-2-stored-procedure">11.2 Stored procedure</h2>
+<p>Um <strong>programa guardado no banco</strong>, com nome, parâmetros e lógica (condições, laços, várias instruções). Você chama quando precisar.</p>
+<pre><code class="language-sql">CREATE PROCEDURE reajusta(p_depto INT, p_perc NUMERIC)
+LANGUAGE sql
+AS $$
+  UPDATE funcionario
+  SET salario = salario * (1 + p_perc / 100)
+  WHERE depto_id = p_depto;
+$$;
+
+CALL reajusta(1, 10);       -- reajusta 10% o pessoal do TI (Oracle: EXEC; SQL Server: EXEC)
+</code></pre>
+<p>Vantagens:</p>
+<ul>
+<li>Menos <strong>tráfego de rede</strong> (uma chamada executa várias instruções).</li>
+<li>Reaproveitamento da lógica por várias aplicações.</li>
+<li><strong>Segurança</strong>: dá-se permissão para executar a procedure sem dar acesso direto às tabelas.</li>
+<li>Plano de execução pode ser reaproveitado.</li>
+</ul>
+<p>Desvantagens:</p>
+<ul>
+<li>Lógica de negócio dentro do banco é mais difícil de versionar e testar.</li>
+<li><strong>Acopla</strong> a um SGBD específico (PL/SQL, T-SQL, PL/pgSQL).</li>
+</ul>
+<p>Linguagens procedurais: <strong>PL/SQL</strong> (Oracle), <strong>T-SQL</strong> (SQL Server), <strong>PL/pgSQL</strong> (PostgreSQL).</p>
+<h2 id="11-3-function-funcao">11.3 Function (função)</h2>
+<p>Parecida com a procedure, mas <strong>retorna um valor</strong> e normalmente é usada <strong>dentro de um SELECT</strong>.</p>
+<pre><code class="language-sql">CREATE FUNCTION bonus(p_salario NUMERIC) RETURNS NUMERIC
+LANGUAGE sql
+AS $$ SELECT p_salario * 0.10 $$;
+
+SELECT nome, bonus(salario) FROM funcionario;
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Procedure</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Retorno</td>
+<td>Opcional (pode usar parâmetros OUT)</td>
+<td><strong>Obrigatório</strong></td>
+</tr>
+<tr>
+<td>Usada em <code>SELECT</code></td>
+<td>Não (chama com <code>CALL</code>/<code>EXEC</code>)</td>
+<td>Sim</td>
+</tr>
+<tr>
+<td>Alterar dados (DML)</td>
+<td>Sim, é normal</td>
+<td>Limitado em muitos SGBDs</td>
+</tr>
+<tr>
+<td>Controle de transação (COMMIT/ROLLBACK)</td>
+<td>Pode, em geral</td>
+<td>Em geral não</td>
+</tr>
+</tbody></table></div>
+<h2 id="11-4-trigger-gatilho">11.4 Trigger (gatilho)</h2>
+<p>Código que o SGBD <strong>dispara automaticamente</strong> quando acontece um evento (<code>INSERT</code>, <code>UPDATE</code> ou <code>DELETE</code>) em uma tabela. Ninguém &quot;chama&quot; o trigger.</p>
+<h3 id="classificacao">Classificação</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Critério</th>
+<th>Opções</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Momento</td>
+<td><code>BEFORE</code> (antes, pode alterar o dado ou cancelar), <code>AFTER</code> (depois), <code>INSTEAD OF</code> (no lugar, típico em views)</td>
+</tr>
+<tr>
+<td>Granularidade</td>
+<td><code>FOR EACH ROW</code> (uma vez por linha afetada) ou por comando (uma vez por comando)</td>
+</tr>
+<tr>
+<td>Evento</td>
+<td><code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code> (e <code>TRUNCATE</code> em alguns SGBDs)</td>
+</tr>
+</tbody></table></div>
+<p>Variáveis especiais em trigger de linha:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Evento</th>
+<th><code>OLD</code> (valor antigo)</th>
+<th><code>NEW</code> (valor novo)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>INSERT</td>
+<td>Não existe</td>
+<td>Existe</td>
+</tr>
+<tr>
+<td>UPDATE</td>
+<td>Existe</td>
+<td>Existe</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td>Existe</td>
+<td>Não existe</td>
+</tr>
+</tbody></table></div>
+<h3 id="exemplo-auditoria-de-salario">Exemplo: auditoria de salário</h3>
+<pre><code class="language-sql">-- 1) Função que o trigger executa
+CREATE FUNCTION audita_salario() RETURNS trigger AS $$
+BEGIN
+  IF NEW.salario &lt;&gt; OLD.salario THEN
+    INSERT INTO log_salario (func_id, antigo, novo, quando)
+    VALUES (OLD.id, OLD.salario, NEW.salario, now());
+  END IF;
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+-- 2) O trigger: quando disparar e o que chamar
+CREATE TRIGGER trg_audita
+AFTER UPDATE OF salario ON funcionario
+FOR EACH ROW
+EXECUTE FUNCTION audita_salario();
+</code></pre>
+<p>Agora, ao executar <code>UPDATE funcionario SET salario = 9000 WHERE id = 1</code>, uma linha vai sozinha para <code>log_salario</code> com 8000 (antigo) e 9000 (novo).</p>
+<h3 id="exemplo-regra-de-negocio-before">Exemplo: regra de negócio (BEFORE)</h3>
+<pre><code class="language-sql">CREATE FUNCTION valida_salario() RETURNS trigger AS $$
+BEGIN
+  IF NEW.salario &lt; 0 THEN
+    RAISE EXCEPTION &#39;Salário não pode ser negativo&#39;;   -- cancela a operação
+  END IF;
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_valida
+BEFORE INSERT OR UPDATE ON funcionario
+FOR EACH ROW EXECUTE FUNCTION valida_salario();
+</code></pre>
+<h3 id="cuidados">Cuidados</h3>
+<ul>
+<li>Efeito &quot;escondido&quot;: quem lê o código da aplicação não vê o que o banco faz por baixo.</li>
+<li>Triggers podem disparar outros triggers (cascata) e atrapalhar o desempenho.</li>
+<li>Para regras simples de validação, prefira <code>CHECK</code> constraint.</li>
+</ul>
+<h2 id="11-5-cursor">11.5 Cursor</h2>
+<p>Permite percorrer o resultado de uma consulta <strong>linha por linha</strong>, dentro de um programa procedural.</p>
+<p>Ciclo: <code>DECLARE</code> (define), <code>OPEN</code> (executa a consulta), <code>FETCH</code> (lê a próxima linha), <code>CLOSE</code> (libera).</p>
+<p>Regra de ouro: SQL funciona melhor em <strong>conjunto</strong> (<code>UPDATE ... WHERE</code> afeta milhares de linhas de uma vez). Cursor é <strong>lento</strong> (linha a linha). Use só quando a lógica realmente exigir tratamento individual.</p>
+<h2 id="11-6-resumo">11.6 Resumo</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Objeto</th>
+<th>Guarda dados?</th>
+<th>Retorna valor?</th>
+<th>Disparo</th>
+<th>Uso principal</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>View</td>
+<td>Não</td>
+<td>Tabela virtual</td>
+<td>Quando consultada</td>
+<td>Segurança, simplificação</td>
+</tr>
+<tr>
+<td>View materializada</td>
+<td>Sim</td>
+<td>Tabela</td>
+<td>Quando consultada (dados do último refresh)</td>
+<td>Desempenho em relatórios</td>
+</tr>
+<tr>
+<td>Procedure</td>
+<td>Não</td>
+<td>Opcional</td>
+<td><code>CALL</code>/<code>EXEC</code></td>
+<td>Rotinas de negócio</td>
+</tr>
+<tr>
+<td>Function</td>
+<td>Não</td>
+<td>Sim</td>
+<td>Dentro de <code>SELECT</code></td>
+<td>Cálculos reutilizáveis</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>Não</td>
+<td>Não</td>
+<td>Automático por evento</td>
+<td>Auditoria, regras</td>
+</tr>
+<tr>
+<td>Cursor</td>
+<td>Não</td>
+<td>Linha a linha</td>
+<td>Programa</td>
+<td>Processamento individual</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h1 id="12-transacoes-concorrencia-e-recuperacao">12. Transações, concorrência e recuperação</h1>
+<h2 id="12-1-o-que-e-uma-transacao">12.1 O que é uma transação</h2>
+<p>Uma <strong>unidade lógica de trabalho</strong>: um grupo de comandos que precisa valer <strong>como um só</strong>. Ou todos acontecem, ou nenhum.</p>
+<p>Exemplo clássico, transferência de R$ 100 da conta 1 para a conta 2:</p>
+<pre><code class="language-sql">BEGIN;                                            -- (START TRANSACTION)
+UPDATE conta SET saldo = saldo - 100 WHERE id = 1;   -- passo 1: tira
+-- (e se o sistema cair AQUI?)
+UPDATE conta SET saldo = saldo + 100 WHERE id = 2;   -- passo 2: põe
+COMMIT;                                           -- confirma tudo
+</code></pre>
+<p>Se a queda acontecer entre os dois <code>UPDATE</code>, sem transação o dinheiro <strong>sumiria</strong>. Com transação, o SGBD desfaz o passo 1 ao reiniciar.</p>
+<p>Comandos:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>BEGIN</code> / <code>START TRANSACTION</code></td>
+<td>Abre a transação</td>
+</tr>
+<tr>
+<td><code>COMMIT</code></td>
+<td>Confirma: mudanças viram permanentes e visíveis para os outros</td>
+</tr>
+<tr>
+<td><code>ROLLBACK</code></td>
+<td>Desfaz tudo desde o início</td>
+</tr>
+<tr>
+<td><code>SAVEPOINT nome</code></td>
+<td>Marca um ponto intermediário</td>
+</tr>
+<tr>
+<td><code>ROLLBACK TO nome</code></td>
+<td>Desfaz só até o savepoint</td>
+</tr>
+</tbody></table></div>
+<p>Modo <strong>autocommit</strong>: cada comando vira uma transação própria e é confirmado automaticamente. Para agrupar comandos, é preciso abrir a transação explicitamente.</p>
+<h2 id="12-2-acid-propriedade-por-propriedade">12.2 ACID, propriedade por propriedade</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Letra</th>
+<th>Propriedade</th>
+<th>Significa</th>
+<th>Exemplo da transferência</th>
+<th>Quem garante</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>A</strong></td>
+<td>Atomicidade</td>
+<td>Tudo ou nada</td>
+<td>Ou os dois <code>UPDATE</code> valem, ou nenhum</td>
+<td>Log (undo)</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>Consistência</td>
+<td>Leva de um estado válido a outro válido</td>
+<td>A soma dos saldos continua igual. Respeita <code>CHECK (saldo &gt;= 0)</code></td>
+<td>Restrições, triggers, aplicação</td>
+</tr>
+<tr>
+<td><strong>I</strong></td>
+<td>Isolamento</td>
+<td>Transações simultâneas não se atrapalham</td>
+<td>Outra pessoa consultando o saldo no meio da transferência não vê um estado &quot;pela metade&quot;</td>
+<td>Locks ou MVCC</td>
+</tr>
+<tr>
+<td><strong>D</strong></td>
+<td>Durabilidade</td>
+<td>Depois do COMMIT, nunca se perde, mesmo com queda de energia</td>
+<td>Confirmou a transferência, ela fica gravada</td>
+<td>Log em disco (WAL), redo</td>
+</tr>
+</tbody></table></div>
+<h2 id="12-3-problemas-de-concorrencia-anomalias">12.3 Problemas de concorrência (anomalias)</h2>
+<p>Quando duas transações (T1 e T2) rodam ao mesmo tempo sobre os mesmos dados, podem ocorrer problemas. Os exemplos abaixo usam a conta 1 com saldo 100.</p>
+<h3 id="leitura-suja-dirty-read">Leitura suja (dirty read)</h3>
+<p>Ler dado <strong>não confirmado</strong> de outra transação.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tempo</th>
+<th>T1</th>
+<th>T2</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><code>UPDATE saldo = 50</code> (sem commit)</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td></td>
+<td><code>SELECT saldo</code> devolve <strong>50</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>ROLLBACK</code> (volta a 100)</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p>T2 usou o valor 50, que <strong>nunca existiu</strong> de fato.</p>
+<h3 id="leitura-nao-repetivel-non-repeatable-read">Leitura não repetível (non-repeatable read)</h3>
+<p>Ler a <strong>mesma linha</strong> duas vezes e obter <strong>valores diferentes</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tempo</th>
+<th>T1</th>
+<th>T2</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><code>SELECT saldo</code> devolve 100</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td></td>
+<td><code>UPDATE saldo = 50</code> e <code>COMMIT</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>SELECT saldo</code> devolve <strong>50</strong></td>
+<td></td>
+</tr>
+</tbody></table></div>
+<h3 id="leitura-fantasma-phantom-read">Leitura fantasma (phantom read)</h3>
+<p>Repetir uma consulta com filtro e ver <strong>linhas novas ou sumidas</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tempo</th>
+<th>T1</th>
+<th>T2</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><code>SELECT ... WHERE saldo &gt; 0</code> devolve <strong>3 linhas</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td></td>
+<td><code>INSERT</code> de uma conta com saldo &gt; 0 e <code>COMMIT</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>A mesma consulta devolve <strong>4 linhas</strong></td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p>Diferença: na não repetível, <strong>uma linha</strong> mudou de valor. No fantasma, <strong>o conjunto de linhas</strong> mudou.</p>
+<h3 id="atualizacao-perdida-lost-update">Atualização perdida (lost update)</h3>
+<p>Duas transações leem o mesmo valor e uma sobrescreve a outra.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tempo</th>
+<th>T1</th>
+<th>T2</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Lê saldo 100</td>
+<td>Lê saldo 100</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Grava 150 (100 + 50)</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td></td>
+<td>Grava 120 (100 + 20)</td>
+</tr>
+</tbody></table></div>
+<p>Resultado: 120. Os 50 de T1 <strong>se perderam</strong> (o correto seria 170).</p>
+<h3 id="write-skew-vies-de-escrita">Write skew (viés de escrita)</h3>
+<p>Duas transações leem dados <strong>que se sobrepõem</strong>, atualizam linhas <strong>diferentes</strong>, e juntas violam uma regra global. Exemplo: regra &quot;pelo menos 1 médico de plantão&quot;. Dois médicos de plantão pedem para sair ao mesmo tempo. Cada transação vê &quot;ainda há outro médico&quot; e libera o seu. Resultado: zero médicos.</p>
+<h2 id="12-4-niveis-de-isolamento-padrao-sql">12.4 Níveis de isolamento (padrão SQL)</h2>
+<p>Quanto mais alto o nível, <strong>mais proteção</strong> e <strong>menos concorrência</strong> (mais espera e mais custo).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Nível</th>
+<th>Leitura suja</th>
+<th>Não repetível</th>
+<th>Fantasma</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>READ UNCOMMITTED</code></td>
+<td>Possível</td>
+<td>Possível</td>
+<td>Possível</td>
+</tr>
+<tr>
+<td><code>READ COMMITTED</code></td>
+<td><strong>Evita</strong></td>
+<td>Possível</td>
+<td>Possível</td>
+</tr>
+<tr>
+<td><code>REPEATABLE READ</code></td>
+<td>Evita</td>
+<td><strong>Evita</strong></td>
+<td>Possível (pelo padrão)</td>
+</tr>
+<tr>
+<td><code>SERIALIZABLE</code></td>
+<td>Evita</td>
+<td>Evita</td>
+<td><strong>Evita</strong></td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-sql">SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+BEGIN;
+-- ...
+COMMIT;
+</code></pre>
+<p>Padrões de cada SGBD (para conhecer): PostgreSQL, Oracle e SQL Server usam <code>READ COMMITTED</code>. MySQL (InnoDB) usa <code>REPEATABLE READ</code>. No PostgreSQL, <code>READ UNCOMMITTED</code> na prática se comporta como <code>READ COMMITTED</code>, e o <code>REPEATABLE READ</code> já evita fantasmas (usa isolamento por snapshot). <strong>Em prova, responda pela tabela do padrão SQL.</strong></p>
+<p>Frase para decorar: &quot;Cada nível acima elimina mais uma anomalia: suja, não repetível, fantasma.&quot;</p>
+<h2 id="12-5-como-o-isolamento-e-implementado">12.5 Como o isolamento é implementado</h2>
+<h3 id="bloqueios-locks">Bloqueios (locks)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Quem pode ao mesmo tempo</th>
+<th>Quando usa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Compartilhado (S, &quot;shared&quot;)</td>
+<td>Vários leitores juntos</td>
+<td>Leitura</td>
+</tr>
+<tr>
+<td>Exclusivo (X)</td>
+<td><strong>Só um</strong>, ninguém mais lê nem escreve (na forma pessimista)</td>
+<td>Escrita</td>
+</tr>
+</tbody></table></div>
+<p>Compatibilidade: S com S é permitido. S com X e X com X são conflitos (um espera o outro).</p>
+<p>Granularidade: linha, página, tabela. Bloqueio mais fino permite mais concorrência, mas custa mais gerenciamento. Existem <strong>bloqueios de intenção</strong> (IS, IX) que sinalizam, no nível da tabela, que há bloqueios em linhas dentro dela.</p>
+<p><strong>Two-Phase Locking (2PL)</strong>: regra de duas fases.</p>
+<ul>
+<li>Fase de <strong>crescimento</strong>: a transação só <strong>adquire</strong> locks.</li>
+<li>Fase de <strong>encolhimento</strong>: só <strong>libera</strong>. Depois de liberar o primeiro, não pode adquirir mais.</li>
+<li>Garante <strong>serializabilidade</strong>.</li>
+<li><strong>2PL estrito</strong>: só libera os locks de escrita no <code>COMMIT</code> ou <code>ROLLBACK</code>. Evita leitura suja e rollback em cascata.</li>
+</ul>
+<h3 id="mvcc-controle-de-concorrencia-multiversao">MVCC (controle de concorrência multiversão)</h3>
+<p>Cada escrita cria uma <strong>nova versão</strong> da linha, em vez de sobrescrever. Cada transação enxerga um <strong>snapshot</strong> (uma &quot;foto&quot; do banco em um instante).</p>
+<ul>
+<li><strong>Leitores não bloqueiam escritores, e escritores não bloqueiam leitores.</strong></li>
+<li>Usado em PostgreSQL, Oracle, MySQL/InnoDB.</li>
+<li>Custo: versões antigas ocupam espaço e precisam ser limpas (<code>VACUUM</code> no PostgreSQL).</li>
+</ul>
+<h3 id="pessimista-x-otimista">Pessimista x otimista</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Abordagem</th>
+<th>Ideia</th>
+<th>Quando usar</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Pessimista</td>
+<td>&quot;Vai dar conflito&quot;: <strong>bloqueia antes</strong> de usar</td>
+<td>Muita disputa pelos mesmos dados</td>
+</tr>
+<tr>
+<td>Otimista</td>
+<td>&quot;Provavelmente não vai&quot;: não bloqueia, <strong>valida no fim</strong></td>
+<td>Pouca disputa</td>
+</tr>
+</tbody></table></div>
+<p>Pessimista na prática (resolve a atualização perdida):</p>
+<pre><code class="language-sql">BEGIN;
+SELECT saldo FROM conta WHERE id = 1 FOR UPDATE;   -- trava a linha até o fim da transação
+UPDATE conta SET saldo = saldo - 100 WHERE id = 1;
+COMMIT;
+</code></pre>
+<p>Otimista na prática (coluna de versão):</p>
+<pre><code class="language-sql">UPDATE conta
+SET saldo = saldo - 100, versao = versao + 1
+WHERE id = 1 AND versao = 7;     -- 7 é a versão que EU li
+-- Se afetou 0 linhas, alguém mudou antes: refaça a leitura e tente de novo.
+</code></pre>
+<h2 id="12-6-deadlock-impasse">12.6 Deadlock (impasse)</h2>
+<p>Duas transações esperando uma pela outra, para sempre.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tempo</th>
+<th>T1</th>
+<th>T2</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Trava a conta 1</td>
+<td>Trava a conta 2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Quer a conta 2, <strong>espera</strong> T2</td>
+<td>Quer a conta 1, <strong>espera</strong> T1</td>
+</tr>
+</tbody></table></div>
+<p>Nenhuma avança.</p>
+<ul>
+<li><strong>Detecção</strong>: o SGBD monta o <strong>grafo de espera (wait-for graph)</strong>. Se há <strong>ciclo</strong>, há deadlock. Ele escolhe uma <strong>vítima</strong> e faz <code>ROLLBACK</code> nela.</li>
+<li><strong>Prevenção</strong>: acessar os recursos <strong>sempre na mesma ordem</strong> (se todos travam primeiro a conta de menor id, o ciclo não se forma), manter transações curtas, usar timeout.</li>
+<li>Quatro condições para deadlock (as mesmas dos sistemas operacionais): exclusão mútua, posse e espera, não preempção, espera circular.</li>
+</ul>
+<h2 id="12-7-serializabilidade">12.7 Serializabilidade</h2>
+<p>Um <strong>escalonamento</strong> (a intercalação das operações de várias transações) é <strong>serializável</strong> se o resultado é equivalente a executar as transações <strong>uma após a outra</strong>, em alguma ordem.</p>
+<p>Como verificar a serializabilidade por conflito:</p>
+<ol>
+<li>Duas operações <strong>conflitam</strong> se são de transações diferentes, acessam o mesmo item e <strong>pelo menos uma é escrita</strong>.</li>
+<li>Monte o <strong>grafo de precedência</strong> (um nó por transação, uma aresta Ti para Tj se uma operação de Ti conflita com uma posterior de Tj).</li>
+<li><strong>Sem ciclo = serializável.</strong> Com ciclo = não serializável.</li>
+</ol>
+<h2 id="12-8-recuperacao-de-falhas">12.8 Recuperação de falhas</h2>
+<p>O SGBD precisa sobreviver a quedas sem perder dados confirmados nem manter dados não confirmados.</p>
+<ul>
+<li><strong>Log de transações (WAL, write-ahead logging)</strong>: antes de gravar a mudança nos dados, grava no log (em disco). É o que sustenta <strong>atomicidade</strong> e <strong>durabilidade</strong>.</li>
+<li><strong>Undo (desfazer)</strong>: reverte o que <strong>não</strong> foi confirmado. <strong>Redo (refazer)</strong>: reaplica o que foi confirmado e ainda não chegou aos arquivos de dados.</li>
+<li><strong>Checkpoint</strong>: ponto em que o SGBD grava em disco os dados pendentes. Limita quanto do log precisa ser reprocessado depois de uma queda.</li>
+</ul>
+<p>Tipos de falha:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Exemplo</th>
+<th>Como se recupera</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Da transação</td>
+<td>Erro lógico, violação de restrição</td>
+<td>Rollback daquela transação</td>
+</tr>
+<tr>
+<td>Do sistema</td>
+<td>Queda de energia, travamento (perde a memória)</td>
+<td>Reinício com redo e undo pelo log</td>
+</tr>
+<tr>
+<td>Da mídia</td>
+<td>Disco queimou</td>
+<td><strong>Backup mais log</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>Commit em duas fases (2PC)</strong>, em bancos distribuídos:</p>
+<ul>
+<li>Fase 1, <strong>preparar</strong>: o coordenador pergunta a todos os participantes se podem confirmar. Todos votam.</li>
+<li>Fase 2, <strong>confirmar ou abortar</strong>: se todos disseram sim, manda <code>COMMIT</code>. Se algum disse não, manda <code>ABORT</code>.</li>
+<li>Fraqueza: se o coordenador cair entre as fases, os participantes ficam <strong>bloqueados</strong> esperando.</li>
+</ul>
+<h2 id="12-9-como-isso-cai-em-prova">12.9 Como isso cai em prova</h2>
+<ul>
+<li>Atomicidade e durabilidade vêm do <strong>log</strong>. Isolamento vem de <strong>locks ou MVCC</strong>.</li>
+<li>Fantasma só é evitado pelo <code>SERIALIZABLE</code> (pelo padrão SQL).</li>
+<li>Leitura não repetível: <strong>mesma linha</strong>, valor diferente. Fantasma: <strong>conjunto</strong>, linhas diferentes.</li>
+<li>Deadlock: detecta com grafo de espera e escolhe vítima.</li>
+<li>2PL garante serializabilidade. 2PL estrito evita rollback em cascata.</li>
+<li>MVCC: leitor não bloqueia escritor.</li>
+</ul>
+<hr>
+<h1 id="13-indices-e-desempenho">13. Índices e desempenho</h1>
+<h2 id="13-1-a-analogia-do-livro">13.1 A analogia do livro</h2>
+<p>Sem índice, para achar a palavra &quot;transação&quot; em um livro de 500 páginas você teria de <strong>ler todas as páginas</strong> (isso é o <em>full table scan</em>). Com o <strong>índice remissivo</strong> no final do livro, vai direto à página certa (isso é o <em>index seek</em>).</p>
+<p>Um índice de banco é uma <strong>estrutura auxiliar</strong> ordenada que guarda &quot;valor da coluna, onde a linha está&quot;. O custo: ocupa espaço e <strong>cada INSERT, UPDATE e DELETE precisa atualizar o índice também</strong>.</p>
+<pre><code class="language-sql">CREATE INDEX idx_func_depto ON funcionario (depto_id);
+CREATE UNIQUE INDEX idx_func_cpf ON funcionario (cpf);
+DROP INDEX idx_func_depto;
+</code></pre>
+<p>O SGBD cria índice automaticamente para <code>PRIMARY KEY</code> e <code>UNIQUE</code>. Nem toda FK ganha índice automático (o PostgreSQL, por exemplo, não cria). Colunas de FK muito usadas em JOIN merecem índice.</p>
+<h2 id="13-2-b-tree-b-tree-o-indice-padrao">13.2 B-tree (B+ tree), o índice padrão</h2>
+<p>Uma árvore <strong>balanceada</strong>: todas as folhas estão na mesma profundidade. As folhas guardam os valores <strong>ordenados</strong> e encadeados entre si.</p>
+<pre><code>                [ 50 | 100 ]                 &lt;- raiz
+               /     |      \
+        [20|35]   [70|85]   [120|150]        &lt;- nós intermediários
+        /  |  \    ...        ...
+   folhas ordenadas e ligadas: 5,12,20 -&gt; 21,30,35 -&gt; 36,40,50 -&gt; ...
+</code></pre>
+<ul>
+<li>Busca em tempo <strong>O(log n)</strong>: com 1 milhão de linhas, são poucos níveis (cerca de 3 ou 4). Em vez de ler 1.000.000 de linhas, lê-se 3 ou 4 páginas.</li>
+<li>Como as folhas são ordenadas e encadeadas, serve para:<ul>
+<li>igualdade (<code>=</code>),</li>
+<li>faixas (<code>&lt;</code>, <code>&gt;</code>, <code>BETWEEN</code>),</li>
+<li><code>ORDER BY</code> (já está ordenado),</li>
+<li><code>LIKE &#39;abc%&#39;</code> (prefixo).</li>
+</ul>
+</li>
+<li><strong>Não</strong> serve bem para <code>LIKE &#39;%abc&#39;</code> (não dá para ordenar por &quot;final do texto&quot;).</li>
+</ul>
+<h2 id="13-3-outros-tipos-de-indice">13.3 Outros tipos de índice</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Como funciona</th>
+<th>Bom para</th>
+<th>Ruim para</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>B-tree</strong></td>
+<td>Árvore balanceada ordenada</td>
+<td><code>=</code>, faixas, ordenação, prefixo</td>
+<td>Colunas de poucos valores distintos</td>
+</tr>
+<tr>
+<td><strong>Hash</strong></td>
+<td>Função hash leva direto ao &quot;balde&quot;</td>
+<td><strong>Só igualdade</strong> (<code>=</code>)</td>
+<td>Faixas, ordenação</td>
+</tr>
+<tr>
+<td><strong>Bitmap</strong></td>
+<td>Um mapa de bits por valor distinto</td>
+<td><strong>Baixa cardinalidade</strong> (status, sexo), muitas combinações com AND/OR, DW</td>
+<td>Tabelas com muita escrita concorrente</td>
+</tr>
+<tr>
+<td><strong>Full-text / GIN</strong></td>
+<td>Índice invertido (palavra, lista de documentos)</td>
+<td>Busca textual, JSON, arrays</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>GiST / R-tree</strong></td>
+<td>Árvore espacial</td>
+<td>Dados geográficos</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p><strong>Cardinalidade e seletividade</strong> (aqui, cardinalidade = quantidade de valores distintos):</p>
+<ul>
+<li>Coluna com <strong>muitos valores distintos</strong> (CPF): seletividade <strong>alta</strong>, ótima para B-tree.</li>
+<li>Coluna com <strong>poucos valores</strong> (booleano): seletividade <strong>baixa</strong>, B-tree traz pouco ganho (o índice devolveria metade da tabela). Bitmap pode ajudar em DW.</li>
+</ul>
+<h2 id="13-4-clustered-x-nao-clustered">13.4 Clustered x não clustered</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Clustered (agrupado)</th>
+<th>Não clustered (secundário)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Estrutura</td>
+<td>As folhas do índice <strong>são as próprias linhas</strong> da tabela, em ordem física</td>
+<td>Estrutura separada; as folhas apontam para a linha</td>
+</tr>
+<tr>
+<td>Quantidade por tabela</td>
+<td><strong>Apenas um</strong> (só há uma ordem física)</td>
+<td>Vários</td>
+</tr>
+<tr>
+<td>Em geral</td>
+<td>A PK (SQL Server, InnoDB)</td>
+<td>Os demais índices</td>
+</tr>
+<tr>
+<td>Leitura</td>
+<td>Muito boa para faixas na chave do cluster</td>
+<td>Precisa do passo extra de ir buscar a linha</td>
+</tr>
+</tbody></table></div>
+<p>No PostgreSQL, as tabelas são <em>heap</em> (sem ordem física garantida), e todos os índices são &quot;secundários&quot;.</p>
+<h2 id="13-5-indice-composto-e-a-regra-do-prefixo-a-esquerda">13.5 Índice composto e a regra do prefixo à esquerda</h2>
+<pre><code class="language-sql">CREATE INDEX idx_a ON funcionario (depto_id, salario, nome);
+</code></pre>
+<p>Pense em uma lista telefônica ordenada por <strong>sobrenome, depois nome</strong>. Dá para procurar por sobrenome. Dá para procurar por sobrenome e nome. Mas <strong>só pelo nome</strong> não ajuda (está espalhado).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>A consulta filtra por</th>
+<th>Usa o índice?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>depto_id</code></td>
+<td>Sim</td>
+</tr>
+<tr>
+<td><code>depto_id</code> e <code>salario</code></td>
+<td>Sim</td>
+</tr>
+<tr>
+<td><code>depto_id</code>, <code>salario</code> e <code>nome</code></td>
+<td>Sim, por completo</td>
+</tr>
+<tr>
+<td><code>salario</code> sozinho</td>
+<td>Em geral <strong>não</strong> (não começa pelo prefixo)</td>
+</tr>
+<tr>
+<td><code>depto_id</code> e <code>nome</code> (pulando <code>salario</code>)</td>
+<td>Só usa a parte <code>depto_id</code></td>
+</tr>
+</tbody></table></div>
+<p>Dicas de ordem das colunas:</p>
+<ul>
+<li>Coloque primeiro as colunas filtradas por <strong>igualdade</strong>.</li>
+<li>Uma coluna com filtro de <strong>faixa</strong> (<code>&gt;</code>, <code>BETWEEN</code>) interrompe o uso das colunas seguintes para busca direta.</li>
+<li>Em geral, a mais seletiva vem primeiro.</li>
+</ul>
+<h2 id="13-6-indice-de-cobertura-covering-index">13.6 Índice de cobertura (covering index)</h2>
+<p>É o índice que <strong>contém todas as colunas que a consulta precisa</strong>. O SGBD responde só lendo o índice, <strong>sem tocar na tabela</strong> (<em>index-only scan</em>).</p>
+<pre><code class="language-sql">-- A consulta
+SELECT nome, salario FROM funcionario WHERE depto_id = 1;
+
+-- Índice que cobre (depto_id para filtrar, nome e salario para devolver)
+CREATE INDEX idx_cobre ON funcionario (depto_id, nome, salario);
+-- No SQL Server: CREATE INDEX ... (depto_id) INCLUDE (nome, salario);
+</code></pre>
+<h2 id="13-7-consultas-sargable-que-conseguem-usar-indice">13.7 Consultas sargable (que conseguem usar índice)</h2>
+<p><em>SARG</em> = <em>search argument</em>. Se você aplica <strong>função ou conta na coluna</strong> do <code>WHERE</code>, o SGBD não consegue usar o índice comum, porque o índice está ordenado pelo valor puro da coluna.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Não sargable (ruim)</th>
+<th>Sargable (bom)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>WHERE YEAR(admissao) = 2024</code></td>
+<td><code>WHERE admissao &gt;= &#39;2024-01-01&#39; AND admissao &lt; &#39;2025-01-01&#39;</code></td>
+</tr>
+<tr>
+<td><code>WHERE salario * 1.1 &gt; 5000</code></td>
+<td><code>WHERE salario &gt; 5000 / 1.1</code></td>
+</tr>
+<tr>
+<td><code>WHERE UPPER(nome) = &#39;ANA&#39;</code></td>
+<td>Crie um <strong>índice funcional</strong> em <code>UPPER(nome)</code>, ou normalize o dado ao gravar</td>
+</tr>
+<tr>
+<td><code>WHERE nome LIKE &#39;%ana&#39;</code></td>
+<td><code>LIKE &#39;ana%&#39;</code> (prefixo) ou índice de texto</td>
+</tr>
+<tr>
+<td><code>WHERE cpf = 12345678901</code> (coluna é texto, valor é número, conversão implícita)</td>
+<td><code>WHERE cpf = &#39;12345678901&#39;</code></td>
+</tr>
+<tr>
+<td><code>WHERE COALESCE(depto_id, 0) = 1</code></td>
+<td><code>WHERE depto_id = 1</code></td>
+</tr>
+</tbody></table></div>
+<p>Outros motivos para o índice <strong>não</strong> ser usado:</p>
+<ul>
+<li>Tabela muito pequena (ler tudo é mais barato).</li>
+<li>A consulta devolve <strong>grande parte</strong> da tabela (mais barato fazer scan).</li>
+<li><code>OR</code> entre colunas diferentes sem índice para cada uma.</li>
+<li>Estatísticas desatualizadas (o otimizador estima errado).</li>
+</ul>
+<h2 id="13-8-plano-de-execucao">13.8 Plano de execução</h2>
+<p>O otimizador escolhe <strong>como</strong> executar sua consulta (qual índice, qual algoritmo de junção) comparando <strong>custos estimados</strong>, com base em <strong>estatísticas</strong> (número de linhas, distribuição dos valores).</p>
+<pre><code class="language-sql">EXPLAIN SELECT * FROM funcionario WHERE depto_id = 1;
+EXPLAIN ANALYZE SELECT ...;     -- PostgreSQL: executa de verdade e mostra os tempos reais
+</code></pre>
+<p>Termos que aparecem:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Seq Scan / Table Scan</td>
+<td>Leu a tabela inteira</td>
+</tr>
+<tr>
+<td>Index Scan / Index Seek</td>
+<td>Usou o índice para achar as linhas</td>
+</tr>
+<tr>
+<td>Index Only Scan</td>
+<td>Respondeu só com o índice (covering)</td>
+</tr>
+<tr>
+<td>Nested Loop / Hash Join / Merge Join</td>
+<td>Algoritmo de junção</td>
+</tr>
+<tr>
+<td>Sort</td>
+<td>Precisou ordenar (talvez falte um índice)</td>
+</tr>
+</tbody></table></div>
+<p>Atualizar estatísticas: <code>ANALYZE</code> (PostgreSQL), <code>UPDATE STATISTICS</code> (SQL Server).</p>
+<h2 id="13-9-outras-tecnicas-de-desempenho">13.9 Outras técnicas de desempenho</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Técnica</th>
+<th>Ideia</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Particionamento</strong></td>
+<td>Divide uma tabela grande em partes (por faixa de data, por lista, por hash). O SGBD ignora as partições irrelevantes (<em>partition pruning</em>)</td>
+</tr>
+<tr>
+<td><strong>Sharding</strong></td>
+<td>Divide os dados entre <strong>servidores diferentes</strong> (escala horizontal)</td>
+</tr>
+<tr>
+<td><strong>Replicação</strong></td>
+<td>Cópias em outros servidores. <em>Primary-replica</em>: escreve no primário, lê nas réplicas. Assíncrona pode ter atraso (consistência eventual)</td>
+</tr>
+<tr>
+<td><strong>Cache</strong></td>
+<td>Guarda resultados em memória (Redis, por exemplo)</td>
+</tr>
+<tr>
+<td><strong>Pool de conexões</strong></td>
+<td>Reaproveita conexões, evitando o custo de abrir uma nova a cada requisição</td>
+</tr>
+<tr>
+<td><strong>Views materializadas</strong></td>
+<td>Resultado pré-calculado</td>
+</tr>
+<tr>
+<td><strong>Boas práticas SQL</strong></td>
+<td>Evitar <code>SELECT *</code>, filtrar cedo, evitar o problema N+1 na aplicação, paginar por chave</td>
+</tr>
+</tbody></table></div>
+<h2 id="13-10-como-isso-cai-em-prova">13.10 Como isso cai em prova</h2>
+<ul>
+<li>Índice acelera <strong>leitura</strong> e atrasa <strong>escrita</strong>.</li>
+<li>Função aplicada à coluna no <code>WHERE</code> impede o uso do índice comum.</li>
+<li>Hash: só igualdade. B-tree: igualdade e faixas. Bitmap: baixa cardinalidade.</li>
+<li>Composto: prefixo à esquerda.</li>
+<li>Clustered: ordem física, <strong>só um</strong> por tabela.</li>
+<li>Covering index evita ir à tabela.</li>
+</ul>
+<hr>
+<h1 id="14-nosql">14. NoSQL</h1>
+<h2 id="14-1-por-que-existe">14.1 Por que existe</h2>
+<p>Os bancos relacionais são ótimos para dados estruturados e consistência forte, mas têm dificuldades quando se precisa de:</p>
+<ul>
+<li><strong>Escala horizontal</strong> enorme (milhões de acessos, dezenas de servidores).</li>
+<li><strong>Esquema flexível</strong> (cada registro com campos diferentes).</li>
+<li>Grande <strong>volume</strong> de escrita e baixa <strong>latência</strong>.</li>
+</ul>
+<p>NoSQL (&quot;not only SQL&quot;) reúne várias tecnologias que abrem mão de parte das garantias relacionais em troca dessas vantagens. <strong>Não substitui</strong> o relacional, são ferramentas diferentes.</p>
+<h2 id="14-2-teorema-cap">14.2 Teorema CAP</h2>
+<p>Em um sistema <strong>distribuído</strong>, é impossível garantir os três ao mesmo tempo:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Letra</th>
+<th>Propriedade</th>
+<th>Significa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>C</strong></td>
+<td>Consistency (consistência)</td>
+<td>Todos os nós veem o mesmo dado mais recente</td>
+</tr>
+<tr>
+<td><strong>A</strong></td>
+<td>Availability (disponibilidade)</td>
+<td>Toda requisição recebe uma resposta (sem erro)</td>
+</tr>
+<tr>
+<td><strong>P</strong></td>
+<td>Partition tolerance (tolerância a partição)</td>
+<td>O sistema continua funcionando mesmo quando a rede entre os nós falha</td>
+</tr>
+</tbody></table></div>
+<p>Como <strong>falhas de rede acontecem</strong>, a partição precisa ser tolerada. A escolha real, <strong>durante uma partição</strong>, é:</p>
+<ul>
+<li><strong>CP</strong>: prefere <strong>consistência</strong>. Pode recusar requisições (indisponível) para não devolver dado errado. Exemplos: MongoDB (configuração padrão), HBase.</li>
+<li><strong>AP</strong>: prefere <strong>disponibilidade</strong>. Responde sempre, mesmo que com dado ligeiramente desatualizado. Exemplos: Cassandra, DynamoDB, CouchDB.</li>
+</ul>
+<p>Exemplo do dia a dia: dois servidores do banco perdem a comunicação. Um cliente tenta ler o saldo.</p>
+<ul>
+<li>Sistema <strong>CP</strong>: responde &quot;erro, tente depois&quot; (não arrisca mostrar saldo desatualizado).</li>
+<li>Sistema <strong>AP</strong>: responde com o saldo que <strong>ele</strong> tem (que pode estar atrasado).</li>
+</ul>
+<p>Um banco relacional em <strong>um único nó</strong> não tem partição de rede, então entrega C e A.</p>
+<h2 id="14-3-acid-x-base">14.3 ACID x BASE</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ACID (relacional)</th>
+<th>BASE (muito NoSQL)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Atomicidade, Consistência, Isolamento, Durabilidade</td>
+<td><strong>B</strong>asically <strong>A</strong>vailable, <strong>S</strong>oft state, <strong>E</strong>ventual consistency</td>
+</tr>
+<tr>
+<td>Consistência <strong>forte</strong></td>
+<td>Consistência <strong>eventual</strong></td>
+</tr>
+<tr>
+<td>Prioriza correção</td>
+<td>Prioriza disponibilidade e escala</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Basically Available</strong>: o sistema responde na maior parte do tempo.</li>
+<li><strong>Soft state</strong>: o estado pode mudar com o tempo, mesmo sem novas entradas, enquanto as réplicas convergem.</li>
+<li><strong>Eventual consistency</strong>: se parar de escrever, <strong>eventualmente</strong> todas as réplicas terão o mesmo valor.</li>
+</ul>
+<p>Exemplo: você muda sua foto de perfil. Alguns amigos veem a nova por alguns segundos antes de outros. Tudo bem, e eventualmente todos veem.</p>
+<h2 id="14-4-as-familias-de-nosql">14.4 As famílias de NoSQL</h2>
+<h3 id="chave-valor">Chave-valor</h3>
+<p>Um grande &quot;dicionário&quot;: <code>chave -&gt; valor</code>. O valor é opaco (o banco não olha dentro).</p>
+<pre><code>&quot;sessao:abc123&quot;  -&gt;  {&quot;usuario&quot;: 42, &quot;carrinho&quot;: [7, 9]}
+&quot;contador:visitas&quot; -&gt; 1583921
+</code></pre>
+<ul>
+<li>Exemplos: <strong>Redis</strong> (em memória, muito rápido), DynamoDB, Memcached.</li>
+<li>Usos: <strong>cache</strong>, sessão de usuário, carrinho, contadores, filas simples.</li>
+<li>Limitação: só busca pela chave (não pergunta &quot;todos com valor tal&quot;).</li>
+</ul>
+<h3 id="documento">Documento</h3>
+<p>Guarda <strong>documentos</strong> (JSON ou BSON) com estrutura própria. Cada documento pode ter campos diferentes.</p>
+<pre><code class="language-json">{
+  &quot;_id&quot;: 1,
+  &quot;nome&quot;: &quot;Ana&quot;,
+  &quot;enderecos&quot;: [{&quot;cidade&quot;: &quot;Brasília&quot;, &quot;uf&quot;: &quot;DF&quot;}],
+  &quot;telefones&quot;: [&quot;9999-1111&quot;, &quot;8888-2222&quot;]
+}
+</code></pre>
+<ul>
+<li>Exemplos: <strong>MongoDB</strong>, CouchDB.</li>
+<li>Atributos multivalorados e aninhados ficam <strong>dentro</strong> do documento (sem tabela extra, sem JOIN).</li>
+<li>Modelagem: <strong>embutir</strong> (dados juntos, uma leitura só, mas duplica) ou <strong>referenciar</strong> (como uma FK, exige outra consulta).</li>
+<li>Usos: catálogos, perfis, conteúdo, dados semiestruturados.</li>
+</ul>
+<h3 id="colunar-wide-column">Colunar (wide-column)</h3>
+<p>Agrupa dados por <strong>famílias de colunas</strong>; cada linha pode ter colunas diferentes. Escala a escrita para muitos servidores.</p>
+<ul>
+<li>Exemplos: <strong>Cassandra</strong>, HBase.</li>
+<li>Usos: séries temporais, logs, IoT, grande volume de escrita.</li>
+<li><strong>Não confunda</strong> com banco <strong>column-store analítico</strong> (Parquet, ClickHouse, Redshift), que guarda cada coluna separada para acelerar agregações em DW.</li>
+</ul>
+<h3 id="grafo">Grafo</h3>
+<p>Modela <strong>nós</strong> (entidades) e <strong>arestas</strong> (relacionamentos), ambos com propriedades.</p>
+<pre><code>(Ana)-[:AMIGA_DE]-&gt;(Bruno)-[:TRABALHA_EM]-&gt;(Empresa X)
+</code></pre>
+<ul>
+<li>Exemplo: <strong>Neo4j</strong> (linguagem <strong>Cypher</strong>).</li>
+<li>Usos: redes sociais, recomendação, detecção de fraude, rotas.</li>
+<li>Vantagem: consultas do tipo &quot;amigos de amigos até 3 níveis&quot; são naturais e rápidas (em SQL exigiria vários JOINs ou CTE recursiva).</li>
+</ul>
+<h3 id="vetorial">Vetorial</h3>
+<p>Guarda <strong>vetores</strong> (listas de números chamadas <em>embeddings</em>) que representam o <strong>significado</strong> de textos, imagens, áudios. Busca por <strong>similaridade</strong>, não por igualdade.</p>
+<ul>
+<li>Exemplos: pgvector (extensão do PostgreSQL), Pinecone, Milvus.</li>
+<li>Funcionamento: converte-se &quot;carro esportivo vermelho&quot; em um vetor. Perguntas parecidas geram vetores <strong>próximos</strong>. A busca devolve os <strong>vizinhos mais próximos</strong> (similaridade do cosseno, distância euclidiana).</li>
+<li>Para volumes grandes, usa busca <strong>aproximada (ANN)</strong> com índices como <strong>HNSW</strong>, trocando um pouco de precisão por muita velocidade.</li>
+<li>Uso central hoje: <strong>RAG</strong> (dar contexto a um LLM) e busca semântica.</li>
+</ul>
+<h3 id="comparativo">Comparativo</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Família</th>
+<th>Modelo</th>
+<th>Consulta forte</th>
+<th>Exemplo</th>
+<th>Uso típico</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Chave-valor</td>
+<td>chave e valor</td>
+<td>Busca por chave</td>
+<td>Redis</td>
+<td>Cache, sessão</td>
+</tr>
+<tr>
+<td>Documento</td>
+<td>JSON</td>
+<td>Por campos do documento</td>
+<td>MongoDB</td>
+<td>Catálogo, perfil</td>
+</tr>
+<tr>
+<td>Colunar</td>
+<td>famílias de colunas</td>
+<td>Leitura e escrita por chave de linha</td>
+<td>Cassandra</td>
+<td>Séries temporais, logs</td>
+</tr>
+<tr>
+<td>Grafo</td>
+<td>nós e arestas</td>
+<td>Relacionamentos</td>
+<td>Neo4j</td>
+<td>Redes, fraude, recomendação</td>
+</tr>
+<tr>
+<td>Vetorial</td>
+<td>embeddings</td>
+<td>Similaridade</td>
+<td>pgvector</td>
+<td>Busca semântica, IA</td>
+</tr>
+</tbody></table></div>
+<h2 id="14-5-replicacao-e-particionamento-em-nosql">14.5 Replicação e particionamento em NoSQL</h2>
+<ul>
+<li><strong>Replicação</strong>: cópias dos dados em vários nós, para <strong>disponibilidade</strong> e <strong>leitura</strong>. Pode ser mestre-escravo (primário e réplicas) ou <strong>multimestre</strong>.</li>
+<li><strong>Sharding (particionamento horizontal)</strong>: divide os dados entre nós usando uma <strong>chave de shard</strong> (por hash ou por faixa). Escolher mal a chave causa <strong>hot spot</strong> (um nó sobrecarregado).</li>
+<li><strong>Consistência ajustável (tunable consistency)</strong>: em Cassandra, por exemplo, escolhe-se por consulta quantas réplicas precisam confirmar (um, quórum, todas).</li>
+</ul>
+<h2 id="14-6-como-isso-cai-em-prova">14.6 Como isso cai em prova</h2>
+<ul>
+<li>CAP: com partição, escolhe-se C <strong>ou</strong> A.</li>
+<li>Cassandra e DynamoDB: AP. MongoDB padrão: CP.</li>
+<li>BASE tem <strong>consistência eventual</strong>.</li>
+<li>Redis: chave-valor em memória, cache. MongoDB: documento. Neo4j: grafo.</li>
+<li>Banco <strong>vetorial</strong> faz busca por similaridade de embeddings.</li>
+</ul>
+<hr>
+<h1 id="15-data-warehouse-e-bi">15. Data Warehouse e BI</h1>
+<h2 id="15-1-o-problema-que-o-dw-resolve">15.1 O problema que o DW resolve</h2>
+<p>O banco do dia a dia (<strong>OLTP</strong>) é feito para registrar vendas, pedidos, cadastros: muitas operações pequenas e rápidas. Quando o diretor pergunta &quot;quanto vendemos por região, por produto, nos últimos 5 anos?&quot;, rodar isso no banco operacional <strong>derruba o sistema</strong>, e os dados vêm de <strong>vários sistemas</strong> diferentes.</p>
+<p>Solução: criar um banco <strong>separado</strong>, organizado para <strong>análise</strong>, alimentado periodicamente pelos sistemas operacionais. É o <strong>Data Warehouse (DW)</strong>.</p>
+<h2 id="15-2-oltp-x-olap">15.2 OLTP x OLAP</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>OLTP</th>
+<th>OLAP</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sigla</td>
+<td>Online Transaction Processing</td>
+<td>Online Analytical Processing</td>
+</tr>
+<tr>
+<td>Objetivo</td>
+<td>Operação do dia a dia</td>
+<td>Análise e tomada de decisão</td>
+</tr>
+<tr>
+<td>Operações</td>
+<td>Muitas transações curtas (INSERT, UPDATE)</td>
+<td>Consultas pesadas, agregações, leitura</td>
+</tr>
+<tr>
+<td>Modelo</td>
+<td><strong>Normalizado</strong> (3FN)</td>
+<td><strong>Desnormalizado</strong> (estrela)</td>
+</tr>
+<tr>
+<td>Dados</td>
+<td>Atuais</td>
+<td><strong>Históricos</strong></td>
+</tr>
+<tr>
+<td>Usuários</td>
+<td>Muitos, operacionais</td>
+<td>Poucos, analistas e gestão</td>
+</tr>
+<tr>
+<td>Exemplo de pergunta</td>
+<td>&quot;Qual o saldo da conta 123?&quot;</td>
+<td>&quot;Qual a evolução do faturamento por região em 5 anos?&quot;</td>
+</tr>
+</tbody></table></div>
+<h2 id="15-3-definicao-de-data-warehouse-inmon">15.3 Definição de Data Warehouse (Inmon)</h2>
+<p>Repositório <strong>integrado</strong>, <strong>orientado a assunto</strong>, <strong>não volátil</strong> e <strong>variante no tempo</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Característica</th>
+<th>Significa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Integrado</td>
+<td>Une dados de várias fontes, padronizados (um só formato para &quot;sexo&quot;, &quot;data&quot;)</td>
+</tr>
+<tr>
+<td>Orientado a assunto</td>
+<td>Organizado por tema do negócio (vendas, clientes), não por sistema</td>
+</tr>
+<tr>
+<td>Não volátil</td>
+<td>Dados carregados <strong>não são alterados nem apagados</strong> no uso normal</td>
+</tr>
+<tr>
+<td>Variante no tempo</td>
+<td>Guarda <strong>histórico</strong> (fotografias ao longo do tempo)</td>
+</tr>
+</tbody></table></div>
+<p><strong>Data mart</strong>: um DW menor, focado em <strong>uma área</strong> (vendas, RH).</p>
+<p>Duas abordagens:</p>
+<ul>
+<li><strong>Inmon (top-down)</strong>: primeiro o DW corporativo, normalizado; dos dele saem os data marts.</li>
+<li><strong>Kimball (bottom-up)</strong>: primeiro os data marts <strong>dimensionais</strong>, integrados pelas <strong>dimensões conformadas</strong> (dimensões compartilhadas). A &quot;estrela&quot; vem de Kimball.</li>
+</ul>
+<h2 id="15-4-modelagem-dimensional">15.4 Modelagem dimensional</h2>
+<h3 id="tabela-fato">Tabela fato</h3>
+<p>Guarda os <strong>eventos</strong> do negócio que se quer medir (cada venda). Contém:</p>
+<ul>
+<li><strong>Métricas</strong> numéricas (valor, quantidade).</li>
+<li><strong>Chaves estrangeiras</strong> para as dimensões.</li>
+</ul>
+<p>É a tabela <strong>maior</strong> do DW.</p>
+<h3 id="tabela-dimensao">Tabela dimensão</h3>
+<p>Guarda o <strong>contexto descritivo</strong> dos eventos (quem, o que, onde, quando). Poucas linhas, muitas colunas descritivas, <strong>desnormalizada</strong>. Normalmente usa chave <strong>surrogate</strong> (artificial).</p>
+<h3 id="granularidade-grao">Granularidade (grão)</h3>
+<p>O <strong>nível de detalhe</strong> de uma linha da tabela fato. Exemplo: &quot;uma linha por item de nota fiscal&quot;. <strong>Definir o grão é o primeiro passo</strong> da modelagem. Um grão mais fino permite mais análises, mas ocupa mais espaço.</p>
+<h3 id="esquema-estrela">Esquema estrela</h3>
+<p>Fato no centro, dimensões ao redor, cada uma ligada <strong>diretamente</strong> à fato, <strong>desnormalizadas</strong>.</p>
+<pre><code>        dim_tempo
+            |
+dim_cliente - fato_venda - dim_produto
+            |
+        dim_loja
+</code></pre>
+<pre><code class="language-sql">CREATE TABLE dim_produto (
+  produto_sk  INT PRIMARY KEY,     -- chave surrogate
+  cod_origem  VARCHAR(20),         -- chave do sistema de origem
+  nome        VARCHAR(100),
+  categoria   VARCHAR(50),         -- já &quot;achatado&quot; na própria dimensão
+  departamento VARCHAR(50)
+);
+
+CREATE TABLE fato_venda (
+  tempo_sk    INT REFERENCES dim_tempo(tempo_sk),
+  produto_sk  INT REFERENCES dim_produto(produto_sk),
+  cliente_sk  INT REFERENCES dim_cliente(cliente_sk),
+  loja_sk     INT REFERENCES dim_loja(loja_sk),
+  quantidade  INT,
+  valor       NUMERIC(12,2)
+);
+</code></pre>
+<p>Consulta típica:</p>
+<pre><code class="language-sql">SELECT t.ano, p.categoria, SUM(f.valor) AS total
+FROM fato_venda f
+JOIN dim_tempo   t ON t.tempo_sk   = f.tempo_sk
+JOIN dim_produto p ON p.produto_sk = f.produto_sk
+GROUP BY t.ano, p.categoria;
+</code></pre>
+<p>Poucos JOINs (só entre fato e cada dimensão), consultas rápidas.</p>
+<h3 id="esquema-floco-de-neve-snowflake">Esquema floco de neve (snowflake)</h3>
+<p>As dimensões são <strong>normalizadas</strong> em subtabelas: <code>produto</code> liga a <code>categoria</code>, que liga a <code>departamento</code>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Estrela</th>
+<th>Floco de neve</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Dimensões</td>
+<td>Desnormalizadas</td>
+<td><strong>Normalizadas</strong></td>
+</tr>
+<tr>
+<td>Quantidade de JOINs</td>
+<td>Menos</td>
+<td>Mais</td>
+</tr>
+<tr>
+<td>Espaço</td>
+<td>Mais (redundância)</td>
+<td>Menos</td>
+</tr>
+<tr>
+<td>Desempenho de consulta</td>
+<td>Melhor</td>
+<td>Pior</td>
+</tr>
+<tr>
+<td>Simplicidade</td>
+<td>Maior</td>
+<td>Menor</td>
+</tr>
+</tbody></table></div>
+<h3 id="constelacao-de-fatos">Constelação de fatos</h3>
+<p><strong>Várias tabelas fato</strong> que <strong>compartilham</strong> dimensões (por exemplo, <code>fato_venda</code> e <code>fato_estoque</code> usando as mesmas <code>dim_produto</code> e <code>dim_tempo</code>).</p>
+<h3 id="tipos-de-metrica">Tipos de métrica</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Pode somar em...</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Aditiva</td>
+<td><strong>Todas</strong> as dimensões</td>
+<td>Valor vendido</td>
+</tr>
+<tr>
+<td>Semiaditiva</td>
+<td><strong>Algumas</strong> (não no tempo)</td>
+<td>Saldo de conta (soma entre contas pode, entre dias não)</td>
+</tr>
+<tr>
+<td>Não aditiva</td>
+<td><strong>Nenhuma</strong></td>
+<td>Percentual de margem, preço unitário (usa-se média ou recalcula-se)</td>
+</tr>
+</tbody></table></div>
+<h2 id="15-5-scd-slowly-changing-dimensions">15.5 SCD (Slowly Changing Dimensions)</h2>
+<p>Como tratar um atributo da dimensão que <strong>muda com o tempo</strong>. Exemplo: a cliente Maria mudou de Brasília para Goiânia.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Estratégia</th>
+<th>Resultado para Maria</th>
+<th>Histórico</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>Nunca muda</td>
+<td>Mantém Brasília sempre (atributo fixo)</td>
+<td>Fixo</td>
+</tr>
+<tr>
+<td>1</td>
+<td><strong>Sobrescreve</strong> o valor</td>
+<td>Passa a constar Goiânia, e <strong>perde</strong> que já foi de Brasília</td>
+<td>Nenhum</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Nova linha</strong> com vigência</td>
+<td>Duas linhas: Brasília (até a data X) e Goiânia (a partir de X)</td>
+<td><strong>Completo</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Nova coluna</strong></td>
+<td>Colunas <code>cidade_atual</code> e <code>cidade_anterior</code></td>
+<td>Só o anterior</td>
+</tr>
+</tbody></table></div>
+<p>Exemplo de SCD tipo 2:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>cliente_sk</th>
+<th>cliente_id (origem)</th>
+<th>nome</th>
+<th>cidade</th>
+<th>inicio</th>
+<th>fim</th>
+<th>atual</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>101</td>
+<td>7</td>
+<td>Maria</td>
+<td>Brasília</td>
+<td>2020-01-01</td>
+<td>2026-05-31</td>
+<td>N</td>
+</tr>
+<tr>
+<td>245</td>
+<td>7</td>
+<td>Maria</td>
+<td>Goiânia</td>
+<td>2026-06-01</td>
+<td>9999-12-31</td>
+<td>S</td>
+</tr>
+</tbody></table></div>
+<p>As vendas antigas continuam ligadas à <code>cliente_sk</code> 101 (Brasília), e as novas à 245 (Goiânia). Por isso o relatório &quot;vendas por cidade em 2022&quot; fica correto. É por isso que a chave <strong>surrogate</strong> é necessária (o mesmo <code>cliente_id</code> aparece em duas linhas).</p>
+<h2 id="15-6-operacoes-olap-o-cubo">15.6 Operações OLAP (o cubo)</h2>
+<p>Pense em um <strong>cubo</strong> com eixos: Tempo, Produto, Região, e a métrica &quot;valor&quot; dentro.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Operação</th>
+<th>O que faz</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Roll-up</strong></td>
+<td><strong>Sobe</strong> na hierarquia (agrega mais)</td>
+<td>De vendas por mês para vendas por ano</td>
+</tr>
+<tr>
+<td><strong>Drill-down</strong></td>
+<td><strong>Desce</strong> na hierarquia (detalha)</td>
+<td>De vendas por ano para por mês, e para por dia</td>
+</tr>
+<tr>
+<td><strong>Slice</strong></td>
+<td><strong>Fixa um valor</strong> em <strong>uma</strong> dimensão</td>
+<td>Só o ano 2025</td>
+</tr>
+<tr>
+<td><strong>Dice</strong></td>
+<td><strong>Fixa valores em várias</strong> dimensões (sub-cubo)</td>
+<td>2025, região Sudeste, categoria eletrônicos</td>
+</tr>
+<tr>
+<td><strong>Pivot</strong> (rotação)</td>
+<td>Troca os eixos de visualização</td>
+<td>Produtos nas linhas e meses nas colunas, depois o inverso</td>
+</tr>
+</tbody></table></div>
+<p>Armazenamento:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Onde ficam os dados</th>
+<th>Característica</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ROLAP</td>
+<td>Banco <strong>relacional</strong> (estrela)</td>
+<td>Flexível, mais lento</td>
+</tr>
+<tr>
+<td>MOLAP</td>
+<td>Cubo <strong>multidimensional</strong> pré-calculado</td>
+<td>Muito rápido, ocupa mais espaço</td>
+</tr>
+<tr>
+<td>HOLAP</td>
+<td><strong>Híbrido</strong> (resumos em cubo, detalhe em relacional)</td>
+<td>Equilíbrio</td>
+</tr>
+</tbody></table></div>
+<h2 id="15-7-etl-x-elt">15.7 ETL x ELT</h2>
+<p>Como os dados chegam ao DW.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>ETL</th>
+<th>ELT</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ordem</td>
+<td><strong>E</strong>xtrair, <strong>T</strong>ransformar, <strong>L</strong>oad (carregar)</td>
+<td><strong>E</strong>xtrair, <strong>L</strong>oad, <strong>T</strong>ransformar</td>
+</tr>
+<tr>
+<td>Onde transforma</td>
+<td>Em uma <strong>área intermediária (staging)</strong>, antes do destino</td>
+<td><strong>No destino</strong> (DW na nuvem, data lake)</td>
+</tr>
+<tr>
+<td>Quando é comum</td>
+<td>DW tradicional</td>
+<td>Nuvem moderna, grandes volumes, poder de processamento no destino</td>
+</tr>
+</tbody></table></div>
+<p>Tarefas típicas de transformação: limpeza (nulos, erros de digitação), <strong>deduplicação</strong>, padronização (formatos), enriquecimento, conversão de tipos, cálculo de métricas, validação.</p>
+<p>Tipos de carga:</p>
+<ul>
+<li><strong>Completa (full)</strong>: recarrega tudo.</li>
+<li><strong>Incremental</strong>: só o que <strong>mudou</strong> desde a última carga, muitas vezes usando <strong>CDC (Change Data Capture)</strong>, que captura as alterações pelo log do banco de origem.</li>
+</ul>
+<h2 id="15-8-data-lake-lakehouse-e-arquiteturas-modernas">15.8 Data lake, lakehouse e arquiteturas modernas</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>O que é</th>
+<th>Esquema aplicado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Data warehouse</td>
+<td>Dados <strong>tratados e estruturados</strong>, para BI</td>
+<td>Na <strong>escrita</strong> (<em>schema-on-write</em>)</td>
+</tr>
+<tr>
+<td>Data lake</td>
+<td>Dados <strong>brutos</strong> de <strong>qualquer formato</strong> (tabelas, JSON, imagens, logs)</td>
+<td>Na <strong>leitura</strong> (<em>schema-on-read</em>)</td>
+</tr>
+<tr>
+<td>Lakehouse</td>
+<td><strong>Une</strong> os dois: armazenamento barato de lake com <strong>transações ACID</strong> e consultas de DW (Delta Lake, Apache Iceberg, Hudi)</td>
+<td>Misto</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Risco do data lake</strong>: virar &quot;pântano de dados&quot; (<em>data swamp</em>) sem catálogo, qualidade e governança.</li>
+<li><strong>Arquitetura medallion</strong> (em camadas):<ul>
+<li><strong>Bronze</strong>: dado bruto, como chegou.</li>
+<li><strong>Silver</strong>: limpo, deduplicado, conformado.</li>
+<li><strong>Gold</strong>: agregado e pronto para o negócio (BI, relatórios).</li>
+</ul>
+</li>
+<li><strong>Data mesh</strong>: arquitetura <strong>descentralizada por domínio</strong>, em que cada área é dona do seu dado e o entrega como <strong>produto de dados</strong>.</li>
+</ul>
+<h2 id="15-9-como-isso-cai-em-prova">15.9 Como isso cai em prova</h2>
+<ul>
+<li>DW: integrado, orientado a assunto, não volátil, variante no tempo.</li>
+<li>Estrela: dimensões <strong>desnormalizadas</strong>. Floco de neve: dimensões <strong>normalizadas</strong>.</li>
+<li>SCD tipo 2 preserva o histórico criando <strong>nova linha</strong>.</li>
+<li>Slice fixa <strong>uma</strong> dimensão. Dice, <strong>várias</strong>.</li>
+<li>Roll-up agrega para cima. Drill-down detalha.</li>
+<li>ETL transforma <strong>antes</strong> de carregar. ELT, <strong>depois</strong>.</li>
+<li>Data lake: schema-on-read.</li>
+</ul>
+<hr>
+<h1 id="16-resumao-de-pegadinhas-de-prova">16. Resumão de pegadinhas de prova</h1>
+<ol>
+<li><code>WHERE coluna = NULL</code> não funciona. Use <code>IS NULL</code>.</li>
+<li><code>NOT IN</code> com NULL na subconsulta devolve vazio. Prefira <code>NOT EXISTS</code>.</li>
+<li><code>COUNT(*)</code> conta linhas. <code>COUNT(coluna)</code> ignora NULL. Depois de LEFT JOIN, conte a coluna da direita.</li>
+<li><code>WHERE</code> filtra linhas. <code>HAVING</code> filtra grupos. Agregação não vai no <code>WHERE</code>.</li>
+<li>Alias do <code>SELECT</code> não vale no <code>WHERE</code>, mas vale no <code>ORDER BY</code>.</li>
+<li><code>UNION</code> remove duplicatas. <code>UNION ALL</code> mantém e é mais rápido.</li>
+<li>Filtro no <code>WHERE</code> sobre a tabela da direita em um <code>LEFT JOIN</code> o transforma em <code>INNER</code>.</li>
+<li><code>RANK</code> pula posição no empate. <code>DENSE_RANK</code> não. <code>ROW_NUMBER</code> nunca repete.</li>
+<li><code>TRUNCATE</code> é DDL e não aceita <code>WHERE</code>. <code>DELETE</code> é DML e aceita.</li>
+<li><code>CHAR</code> é tamanho fixo, <code>VARCHAR</code> é variável. Dinheiro em <code>DECIMAL</code>, não em <code>FLOAT</code>.</li>
+<li>2FN só interessa com chave <strong>composta</strong>. 3FN elimina dependência <strong>transitiva</strong>. BCNF exige que todo determinante seja superchave.</li>
+<li>Grau = número de colunas. Cardinalidade (na relação) = número de linhas.</li>
+<li>Isolamento sobe: READ UNCOMMITTED, READ COMMITTED, REPEATABLE READ, SERIALIZABLE. O fantasma, pelo padrão, só é evitado no SERIALIZABLE.</li>
+<li>Atomicidade e durabilidade vêm do <strong>log</strong>. Isolamento vem de <strong>locks ou MVCC</strong>.</li>
+<li>Índice acelera leitura e atrasa escrita. Função na coluna do <code>WHERE</code> mata o índice comum. Composto obedece ao prefixo à esquerda.</li>
+<li>Hash serve só para igualdade. Bitmap serve para baixa cardinalidade (DW).</li>
+<li>CAP: com partição, escolhe-se C ou A. BASE: consistência <strong>eventual</strong>.</li>
+<li>Estrela: dimensões desnormalizadas. Floco de neve: normalizadas. SCD tipo 2: nova linha e preserva histórico.</li>
+<li>Slice fixa uma dimensão. Dice fixa várias. Roll-up sobe, drill-down desce.</li>
+<li>ETL transforma antes de carregar. ELT carrega e transforma no destino.</li>
+<li>View comum não guarda dados. View materializada guarda e precisa de refresh.</li>
+<li>Trigger dispara sozinho, com <code>OLD</code> e <code>NEW</code>. Procedure é chamada (<code>CALL</code>). Function retorna valor e pode ser usada em <code>SELECT</code>.</li>
+<li>Dirty read: dado não confirmado. Não repetível: mesma linha, valor muda. Fantasma: conjunto de linhas muda.</li>
+<li>Deadlock se detecta com grafo de espera, e o SGBD aborta uma vítima.</li>
+</ol>
+</article>
+<div class="pn"><a href="/docs/arquitetura-e-integracao.html"><span>Anterior</span>1. Arquitetura de software: conceitos</a><a href="/docs/devops.html" style="text-align:right"><span>Próximo</span>1. DevOps: cultura e práticas</a></div></div>
+<script>
+(function(){var K='bib-fs',P='bib-pos:banco-de-dados-e-sql',fs=parseInt(localStorage.getItem(K)||'18',10),r=document.documentElement;
+function set(n){fs=Math.min(26,Math.max(14,n));r.style.setProperty('--fs',fs+'px');try{localStorage.setItem(K,fs)}catch(e){}}
+set(fs);document.getElementById('am').onclick=function(){set(fs-1)};document.getElementById('ap').onclick=function(){set(fs+1)};
+try{localStorage.setItem('bib-last',JSON.stringify({u:'/docs/banco-de-dados-e-sql.html',t:"1. Fundamentos de banco de dados"}));var y=parseInt(localStorage.getItem(P)||'0',10);if(y&&!location.hash)setTimeout(function(){scrollTo(0,y)},50)}catch(e){}
+var tm;addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){try{localStorage.setItem(P,Math.round(scrollY))}catch(e){}},300)});
+document.querySelectorAll('details.toc a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('details.toc').open=false})});
+// busca dentro do documento (o app instalado na tela inicial não tem Ctrl+F)
+var art=document.getElementById('art'),bar=document.getElementById('sbar'),si=document.getElementById('si'),sn=document.getElementById('sn'),hits=[],cur=-1,t2;
+function nz(c){return c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function clear(){art.querySelectorAll('mark.f').forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()});hits=[];cur=-1}
+function show(i){if(!hits.length){sn.textContent='0/0';return}if(cur>=0)hits[cur].classList.remove('cur');cur=(i+hits.length)%hits.length;hits[cur].classList.add('cur');sn.textContent=(cur+1)+'/'+hits.length;var r=hits[cur].getBoundingClientRect();scrollTo(0,scrollY+r.top-window.innerHeight/3)}
+function find(){clear();var q=si.value.trim();if(q.length<2){sn.textContent='0/0';return}var nq=nz(q),w=document.createTreeWalker(art,NodeFilter.SHOW_TEXT),nodes=[],n;while(n=w.nextNode())nodes.push(n);
+nodes.forEach(function(node){var txt=node.nodeValue,map=[],ns='';for(var i=0;i<txt.length;i++){var c=nz(txt[i]);for(var j=0;j<c.length;j++){ns+=c[j];map.push(i)}}
+var pos=[],k=-1;while((k=ns.indexOf(nq,k+1))>=0)pos.push(k);if(!pos.length)return;
+var frag=document.createDocumentFragment(),last=0;pos.forEach(function(s){var a=map[s],b=map[s+nq.length-1]+1;if(a<last)return;frag.appendChild(document.createTextNode(txt.slice(last,a)));var m=document.createElement('mark');m.className='f';m.textContent=txt.slice(a,b);frag.appendChild(m);hits.push(m);last=b});
+frag.appendChild(document.createTextNode(txt.slice(last)));node.parentNode.replaceChild(frag,node)});show(0)}
+function open(){bar.classList.add('on');si.focus();si.select()}
+function close(){bar.classList.remove('on');clear();si.value='';sn.textContent='0/0'}
+document.getElementById('sb').onclick=function(){bar.classList.contains('on')?close():open()};
+document.getElementById('sc').onclick=close;
+document.getElementById('sx').onclick=function(){show(cur+1)};document.getElementById('sp').onclick=function(){show(cur-1)};
+si.addEventListener('input',function(){clearTimeout(t2);t2=setTimeout(find,250)});
+si.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();show(e.shiftKey?cur-1:cur+1)}else if(e.key==='Escape')close()});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('/sw.js').catch(function(){});})();
+</script></body></html>

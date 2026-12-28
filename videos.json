@@ -1,0 +1,1487 @@
+{
+ "groups": [
+  {
+   "id": 1,
+   "title": "Canais para seguir",
+   "desc": "",
+   "items": [
+    {
+     "k": "channel",
+     "id": "",
+     "u": "https://www.youtube.com/@ArnaldoJunior",
+     "t": "Arnaldo Junior",
+     "tag": "ok",
+     "ch": "",
+     "note": "Auditor de TI, aprovado em vários concursos de TI. Playlists de Banco de Dados e Engenharia de Software."
+    },
+    {
+     "k": "channel",
+     "id": "",
+     "u": "https://www.youtube.com/@ProfessorGabrielPacheco",
+     "t": "Professor Gabriel Pacheco",
+     "tag": "ok",
+     "ch": "",
+     "note": "TI e informática para concursos desde 2009."
+    },
+    {
+     "k": "channel",
+     "id": "",
+     "u": "https://www.youtube.com/@mtvalente/videos",
+     "t": "Marco Tulio Valente (UFMG)",
+     "tag": "conf",
+     "ch": "",
+     "note": "Série do livro Engenharia de Software Moderna."
+    },
+    {
+     "k": "channel",
+     "id": "",
+     "u": "https://www.youtube.com/cursoemvideo",
+     "t": "Curso em Vídeo",
+     "tag": "conf",
+     "ch": "",
+     "note": "(Gustavo Guanabara) Aulas básicas e bem explicadas."
+    },
+    {
+     "k": "channel",
+     "id": "",
+     "u": "https://www.youtube.com/c/ProfThiagoCavalcanti",
+     "t": "Prof. Thiago Cavalcanti",
+     "tag": "conf",
+     "ch": "",
+     "note": "TI para concursos, incluindo BB."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "title": "02. Banco de dados e SQL",
+   "desc": "Cobre fundamentos, modelagem (MER), normalização, DDL e DML, SELECT, JOIN, subconsultas, CTE, window functions, objetos programáveis, transações, índices, NoSQL e DW/BI.",
+   "items": [
+    {
+     "k": "video",
+     "id": "NkDcU4jQrTU",
+     "u": "https://www.youtube.com/watch?v=NkDcU4jQrTU",
+     "t": "Aula de SQL para concursos de TI (foco BB 2026, Agente de TI)",
+     "tag": "ok",
+     "ch": "Arnaldo Junior",
+     "note": "SQL no estilo que a banca cobra. Comece por aqui."
+    },
+    {
+     "k": "playlist",
+     "id": "PLBKXa8XfK1igbUKZgh8w7sdJaoIYVcg8W",
+     "u": "https://www.youtube.com/playlist?list=PLBKXa8XfK1igbUKZgh8w7sdJaoIYVcg8W",
+     "t": "Playlist Banco de Dados do Arnaldo Junior",
+     "tag": "ok",
+     "ch": "Arnaldo Junior",
+     "note": "Série de aulas de banco de dados para concursos. Use para modelagem, normalização, transações e índices. Veja a lista de vídeos e escolha os do assunto que você errou."
+    },
+    {
+     "k": "playlist",
+     "id": "PLHz_AreHm4dkBs-795Dsgvau_ekxg8g1r",
+     "u": "https://www.youtube.com/playlist?list=PLHz_AreHm4dkBs-795Dsgvau_ekxg8g1r",
+     "t": "Curso de MySQL (Curso em Vídeo)",
+     "tag": "conf",
+     "ch": "Curso em Vídeo",
+     "note": "SQL do zero, passo a passo. Bom para fixar DDL, DML e JOIN com prática."
+    },
+    {
+     "k": "video",
+     "id": "Kd1yqYjylCg",
+     "u": "https://www.youtube.com/watch?v=Kd1yqYjylCg",
+     "t": "Curso de modelagem de dados (cerca de 9 horas)",
+     "tag": "conf",
+     "ch": "",
+     "note": "Longo. Use os capítulos para MER e normalização."
+    },
+    {
+     "k": "search",
+     "t": "Window functions",
+     "u": "https://www.youtube.com/results?search_query=sql+window+functions+row_number+rank+aula",
+     "note": ""
+    },
+    {
+     "k": "search",
+     "t": "Transações e propriedades ACID",
+     "u": "https://www.youtube.com/results?search_query=transa%C3%A7%C3%B5es+banco+de+dados+ACID+concurso",
+     "note": ""
+    },
+    {
+     "k": "search",
+     "t": "Índices em banco de dados",
+     "u": "https://www.youtube.com/results?search_query=%C3%ADndices+banco+de+dados+b-tree+aula",
+     "note": ""
+    },
+    {
+     "k": "search",
+     "t": "NoSQL",
+     "u": "https://www.youtube.com/results?search_query=nosql+tipos+documento+chave-valor+grafo+concurso+ti",
+     "note": ""
+    },
+    {
+     "k": "search",
+     "t": "Data Warehouse e BI",
+     "u": "https://www.youtube.com/results?search_query=data+warehouse+modelo+dimensional+star+schema+concurso",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "title": "03. Engenharia de software",
+   "desc": "Cobre processos, ágil (Scrum, Kanban, XP), requisitos, UML, testes, gerência de configuração, refatoração, qualidade, estimativas e gestão de projetos. Os capítulos 3 (requisitos), 5 (princípios de projeto), 6 (padrões de projeto), 9 (refactoring) e 10 (DevOps) da mesma série existem no canal do Marco Tulio, mas eu não capturei o link de cada um. Abra https://www.youtube.com/@mtvalente/videos e procure pelo número do capítulo.",
+   "items": [
+    {
+     "k": "playlist",
+     "id": "PLBKXa8XfK1ijRv9IJbMSpsYBJIw4xo8NC",
+     "u": "https://www.youtube.com/playlist?list=PLBKXa8XfK1ijRv9IJbMSpsYBJIw4xo8NC",
+     "t": "Playlist de Engenharia de Software do Arnaldo Junior",
+     "tag": "ok",
+     "ch": "Arnaldo Junior",
+     "note": "É a lista principal para este bloco. Escolha pelo assunto."
+    },
+    {
+     "k": "video",
+     "id": "zDt6FZvKDpQ",
+     "u": "https://www.youtube.com/watch?v=zDt6FZvKDpQ",
+     "t": "Aula de Scrum para concurso",
+     "tag": "ok",
+     "ch": "Arnaldo Junior",
+     "note": "Feita para o concurso da DATAPREV, perfil Desenvolvimento."
+    },
+    {
+     "k": "video",
+     "id": "gxgGjkJDUSY",
+     "u": "https://www.youtube.com/watch?v=gxgGjkJDUSY",
+     "t": "Aula de XP (Extreme Programming)",
+     "tag": "ok",
+     "ch": "Arnaldo Junior",
+     "note": ""
+    },
+    {
+     "k": "video",
+     "id": "UggpE6Y_ig0",
+     "u": "https://www.youtube.com/watch?v=UggpE6Y_ig0",
+     "t": "Metodologias ágeis: Scrum, XP, Kanban e Lean (Vunesp)",
+     "tag": "ok",
+     "ch": "Gabriel Pacheco",
+     "note": "Compara os métodos, que é como a banca costuma perguntar."
+    },
+    {
+     "k": "video",
+     "id": "DtFXaok0ocs",
+     "u": "https://www.youtube.com/watch?v=DtFXaok0ocs",
+     "t": "UML: diagrama de classes",
+     "tag": "ok",
+     "ch": "Gabriel Pacheco",
+     "note": ""
+    },
+    {
+     "k": "video",
+     "id": "8qSvDepujTo",
+     "u": "https://www.youtube.com/watch?v=8qSvDepujTo",
+     "t": "Engenharia de Software Moderna, capítulo 1 (introdução)",
+     "tag": "conf",
+     "ch": "",
+     "note": "Canal do Marco Tulio Valente."
+    },
+    {
+     "k": "video",
+     "id": "kZImAXvRjH8",
+     "u": "https://www.youtube.com/watch?v=kZImAXvRjH8",
+     "t": "Engenharia de Software Moderna, capítulo 2 (processos)",
+     "tag": "conf",
+     "ch": "",
+     "note": "Versão mais antiga da série."
+    },
+    {
+     "k": "video",
+     "id": "YCsXtEG51tA",
+     "u": "https://www.youtube.com/watch?v=YCsXtEG51tA",
+     "t": "Engenharia de Software Moderna, capítulo 8 (testes)",
+     "tag": "conf",
+     "ch": "",
+     "note": "Teste de unidade, FIRST, cobertura, mocks e TDD."
+    },
+    {
+     "k": "video",
+     "id": "4dWX9gMYC68",
+     "u": "https://www.youtube.com/watch?v=4dWX9gMYC68",
+     "t": "UML e modelagem",
+     "tag": "conf",
+     "ch": "",
+     "note": "Série do Marco Tulio Valente."
+    },
+    {
+     "k": "search",
+     "t": "Kanban",
+     "u": "https://www.youtube.com/results?search_query=kanban+aula+concurso+ti",
+     "note": ""
+    },
+    {
+     "k": "search",
+     "t": "Estimativas de software (pontos de função, planning poker)",
+     "u": "https://www.youtube.com/results?search_query=estimativas+software+pontos+de+fun%C3%A7%C3%A3o+concurso",
+     "note": ""
+    },
+    {
+     "k": "search",
+     "t": "Gerência de configuração",
+     "u": "https://www.youtube.com/results?search_query=ger%C3%AAncia+de+configura%C3%A7%C3%A3o+software+concurso",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "title": "04. POO, SOLID, padrões de projeto, estruturas de dados e algoritmos",
+   "desc": "",
+   "items": [
+    {
+     "k": "playlist",
+     "id": "PLHz_AreHm4dkqe2aR0tQK74m8SFe-aGsY",
+     "u": "https://www.youtube.com/playlist?list=PLHz_AreHm4dkqe2aR0tQK74m8SFe-aGsY",
+     "t": "Curso de POO com Java",
+     "tag": "conf",
+     "ch": "",
+     "note": "O código da lista é o mesmo do Curso em Vídeo. Classes, objetos, abstração, herança, polimorfismo. Playlist de cerca de 2018: o conceito não muda."
+    },
+    {
+     "k": "video",
+     "id": "BYydHGA86kQ",
+     "u": "https://www.youtube.com/watch?v=BYydHGA86kQ",
+     "t": "SOLID explicado de forma simples e com exemplos",
+     "tag": "ok",
+     "ch": "Diego Links",
+     "note": ""
+    },
+    {
+     "k": "video",
+     "id": "OcYhXicBCW0",
+     "u": "https://www.youtube.com/watch?v=OcYhXicBCW0",
+     "t": "Padrões de projeto (playlist)",
+     "tag": "conf",
+     "ch": "",
+     "note": "Escolhi pelo título. Veja se o canal explica criacionais, estruturais e comportamentais."
+    },
+    {
+     "k": "playlist",
+     "id": "PLbIBj8vQhvm0VY5YrMrafWaQY2EnJ3j8H",
+     "u": "https://www.youtube.com/playlist?list=PLbIBj8vQhvm0VY5YrMrafWaQY2EnJ3j8H",
+     "t": "Padrões GoF em TypeScript",
+     "tag": "conf",
+     "ch": "",
+     "note": "Alternativa se preferir ver o código em TypeScript."
+    },
+    {
+     "k": "playlist",
+     "id": "PLucm8g_ezqNpHdoSlPrLMB1Ga8dBrNRsz",
+     "u": "https://www.youtube.com/playlist?list=PLucm8g_ezqNpHdoSlPrLMB1Ga8dBrNRsz",
+     "t": "Estruturas de dados (playlist)",
+     "tag": "conf",
+     "ch": "",
+     "note": ""
+    },
+    {
+     "k": "playlist",
+     "id": "PLHz_AreHm4dmSj0MHol_aoNYCSGFqvfXV",
+     "u": "https://www.youtube.com/playlist?list=PLHz_AreHm4dmSj0MHol_aoNYCSGFqvfXV",
+     "t": "Algoritmos (Curso em Vídeo)",
+     "tag": "conf",
+     "ch": "",
+     "note": "Lógica de programação básica."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "title": "05. Arquitetura de software",
+   "desc": "Cobre camadas, MVC, microsserviços, SOA, EDA, DDD, REST, SOAP, GraphQL, gRPC, Kafka e RabbitMQ, padrões de integração, resiliência e cache.",
+   "items": [
+    {
+     "k": "video",
+     "id": "VPmG3E_2LIE",
+     "u": "https://www.youtube.com/watch?v=VPmG3E_2LIE",
+     "t": "Engenharia de Software Moderna, capítulo 7 (arquitetura)",
+     "tag": "conf",
+     "ch": "",
+     "note": "Camadas, MVC, microsserviços, mensageria e pub/sub."
+    },
+    {
+     "k": "video",
+     "id": "EREo4UMu32U",
+     "u": "https://www.youtube.com/watch?v=EREo4UMu32U",
+     "t": "Microsserviços, opção 1",
+     "tag": "conf",
+     "ch": "",
+     "note": "Escolhi pelo título."
+    },
+    {
+     "k": "video",
+     "id": "suZfVAk7hco",
+     "u": "https://www.youtube.com/watch?v=suZfVAk7hco",
+     "t": "Microsserviços, opção 2",
+     "tag": "conf",
+     "ch": "",
+     "note": ""
+    },
+    {
+     "k": "search",
+     "t": "REST, SOAP, GraphQL e gRPC",
+     "u": "https://www.youtube.com/results?search_query=rest+soap+graphql+grpc+diferen%C3%A7as+aula",
+     "note": ""
+    },
+    {
+     "k": "search",
+     "t": "DDD (domain driven design)",
+     "u": "https://www.youtube.com/results?search_query=domain+driven+design+ddd+conceitos+portugu%C3%AAs",
+     "note": ""
+    },
+    {
+     "k": "search",
+     "t": "Kafka e RabbitMQ",
+     "u": "https://www.youtube.com/results?search_query=kafka+rabbitmq+mensageria+explicado",
+     "note": ""
+    },
+    {
+     "k": "search",
+     "t": "Resiliência (circuit breaker) e cache",
+     "u": "https://www.youtube.com/results?search_query=circuit+breaker+cache+resili%C3%AAncia+microsservi%C3%A7os",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "title": "06. DevOps, CI/CD, Git, Docker, Kubernetes, nuvem e Linux",
+   "desc": "",
+   "items": [
+    {
+     "k": "video",
+     "id": "lJ8cEoIZFls",
+     "u": "https://www.youtube.com/watch?v=lJ8cEoIZFls",
+     "t": "Integração e Entrega Contínua (CI/CD)",
+     "tag": "ok",
+     "ch": "Otavio Lemos",
+     "note": ""
+    },
+    {
+     "k": "video",
+     "id": "5BYm7UdCrX0",
+     "u": "https://www.youtube.com/watch?v=5BYm7UdCrX0",
+     "t": "Git e GitHub (Curso em Vídeo), aula 1",
+     "tag": "conf",
+     "ch": "",
+     "note": "Você já usa Git no trabalho, então use só para ver o jeito que a banca fala (commit, branch, merge, rebase)."
+    },
+    {
+     "k": "video",
+     "id": "mUZOySyVcuQ",
+     "u": "https://www.youtube.com/watch?v=mUZOySyVcuQ",
+     "t": "Git e GitHub (Curso em Vídeo), aula 2",
+     "tag": "conf",
+     "ch": "",
+     "note": ""
+    },
+    {
+     "k": "video",
+     "id": "zEOeukcJl6E",
+     "u": "https://www.youtube.com/watch?v=zEOeukcJl6E",
+     "t": "Tutorial completo de Kubernetes para iniciantes (cerca de 100 minutos)",
+     "tag": "ok",
+     "ch": "LINUXtips",
+     "note": ""
+    },
+    {
+     "k": "playlist",
+     "id": "PLnOICPAPShyTwuLit7vP6In9kETQ0BSnQ",
+     "u": "https://www.youtube.com/playlist?list=PLnOICPAPShyTwuLit7vP6In9kETQ0BSnQ",
+     "t": "Kubernetes para devs (playlist)",
+     "tag": "conf",
+     "ch": "",
+     "note": "Alternativa mais prática."
+    },
+    {
+     "k": "playlist",
+     "id": "PLNCSWIsR6ADKRq-XBvAcRd4XtqLj3f_mf",
+     "u": "https://www.youtube.com/playlist?list=PLNCSWIsR6ADKRq-XBvAcRd4XtqLj3f_mf",
+     "t": "Docker, opção 1",
+     "tag": "conf",
+     "ch": "",
+     "note": "Três opções de playlist. Como você já usa Docker no trabalho, escolha uma só e assista só a parte de conceitos (imagem, container, volume, rede, compose)."
+    },
+    {
+     "k": "playlist",
+     "id": "PL18bbNo7xuh84zAeNjNejyzd1GASt8Q9x",
+     "u": "https://www.youtube.com/playlist?list=PL18bbNo7xuh84zAeNjNejyzd1GASt8Q9x",
+     "t": "Docker, opção 2",
+     "tag": "conf",
+     "ch": "",
+     "note": ""
+    },
+    {
+     "k": "playlist",
+     "id": "PLViOsriojeLrdw5VByn96gphHFxqH3O_N",
+     "u": "https://www.youtube.com/playlist?list=PLViOsriojeLrdw5VByn96gphHFxqH3O_N",
+     "t": "Docker, opção 3",
+     "tag": "conf",
+     "ch": "",
+     "note": ""
+    },
+    {
+     "k": "search",
+     "t": "Infraestrutura como código (Terraform, Ansible)",
+     "u": "https://www.youtube.com/results?search_query=infraestrutura+como+c%C3%B3digo+terraform+ansible+concurso",
+     "note": ""
+    },
+    {
+     "k": "search",
+     "t": "Nuvem (IaaS, PaaS, SaaS)",
+     "u": "https://www.youtube.com/results?search_query=computa%C3%A7%C3%A3o+em+nuvem+iaas+paas+saas+concurso",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "title": "07. Segurança da informação",
+   "desc": "Cobre CID, ameaças, OWASP, criptografia, IAM, redes e perímetro, ISO 27001 e 27002, continuidade.",
+   "items": [
+    {
+     "k": "playlist",
+     "id": "PLBKXa8XfK1igZTVnJJCcJmg1saOVmr5S1",
+     "u": "https://www.youtube.com/playlist?list=PLBKXa8XfK1igZTVnJJCcJmg1saOVmr5S1",
+     "t": "Playlist Segurança da Informação para concursos",
+     "tag": "conf",
+     "ch": "",
+     "note": "O código da lista é igual ao das listas do Arnaldo Junior, então provavelmente é dele. Aulas e questões comentadas de segurança para concursos."
+    },
+    {
+     "k": "video",
+     "id": "Gfh2bxe3hGU",
+     "u": "https://www.youtube.com/watch?v=Gfh2bxe3hGU",
+     "t": "Aula de segurança da informação em 35 minutos",
+     "tag": "conf",
+     "ch": "",
+     "note": "Conceitos, fundamentos e mecanismos. Boa visão geral antes das aulas longas."
+    },
+    {
+     "k": "video",
+     "id": "uL92aKf-Osk",
+     "u": "https://www.youtube.com/watch?v=uL92aKf-Osk",
+     "t": "Princípios: confidencialidade, integridade, disponibilidade e autenticidade",
+     "tag": "conf",
+     "ch": "",
+     "note": "Faz parte de uma playlist de concurso MPU 2025."
+    },
+    {
+     "k": "search",
+     "t": "OWASP Top 10",
+     "u": "https://www.youtube.com/results?search_query=owasp+top+10+explicado+portugu%C3%AAs",
+     "note": ""
+    },
+    {
+     "k": "search",
+     "t": "ISO 27001 e 27002",
+     "u": "https://www.youtube.com/results?search_query=iso+27001+27002+concurso+ti+aula",
+     "note": ""
+    },
+    {
+     "k": "search",
+     "t": "Criptografia (simétrica, assimétrica, hash, assinatura digital)",
+     "u": "https://www.youtube.com/results?search_query=criptografia+sim%C3%A9trica+assim%C3%A9trica+hash+assinatura+digital+concurso",
+     "note": ""
+    },
+    {
+     "k": "search",
+     "t": "IAM, autenticação e autorização (OAuth, JWT)",
+     "u": "https://www.youtube.com/results?search_query=oauth2+jwt+autentica%C3%A7%C3%A3o+autoriza%C3%A7%C3%A3o+explicado",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "title": "08. Governança de TI",
+   "desc": "Cobre COBIT 2019, ITIL 4, PMBOK, BPM e BPMN, estratégia, riscos e ISO 31000, PETI e PDTI.",
+   "items": [
+    {
+     "k": "video",
+     "id": "sAYrajGEM6A",
+     "u": "https://www.youtube.com/watch?v=sAYrajGEM6A",
+     "t": "COBIT 2019: Parte 1, governança corporativa e histórico",
+     "tag": "ok",
+     "ch": "TecConcursos",
+     "note": ""
+    },
+    {
+     "k": "video",
+     "id": "ixrMfyWBzgk",
+     "u": "https://www.youtube.com/watch?v=ixrMfyWBzgk",
+     "t": "COBIT 2019: Parte 2, princípios",
+     "tag": "serie",
+     "ch": "TecConcursos",
+     "note": ""
+    },
+    {
+     "k": "video",
+     "id": "30VQm9sEOdA",
+     "u": "https://www.youtube.com/watch?v=30VQm9sEOdA",
+     "t": "COBIT 2019: Parte 3, objetivos de governança",
+     "tag": "serie",
+     "ch": "TecConcursos",
+     "note": ""
+    },
+    {
+     "k": "video",
+     "id": "Mp1osHFluDo",
+     "u": "https://www.youtube.com/watch?v=Mp1osHFluDo",
+     "t": "COBIT 2019: Parte 4, EDM e APO",
+     "tag": "serie",
+     "ch": "TecConcursos",
+     "note": ""
+    },
+    {
+     "k": "video",
+     "id": "Nzfgf6pqTCk",
+     "u": "https://www.youtube.com/watch?v=Nzfgf6pqTCk",
+     "t": "COBIT 2019: Parte 6, componentes de um sistema de governança",
+     "tag": "serie",
+     "ch": "TecConcursos",
+     "note": ""
+    },
+    {
+     "k": "video",
+     "id": "xmF3W6GqIOs",
+     "u": "https://www.youtube.com/watch?v=xmF3W6GqIOs",
+     "t": "COBIT 2019: Parte 7, áreas de foco",
+     "tag": "serie",
+     "ch": "TecConcursos",
+     "note": ""
+    },
+    {
+     "k": "video",
+     "id": "WhmrrwpwdwQ",
+     "u": "https://www.youtube.com/watch?v=WhmrrwpwdwQ",
+     "t": "COBIT 2019: Parte 9, desenho do sistema e fatores de design",
+     "tag": "serie",
+     "ch": "TecConcursos",
+     "note": ""
+    },
+    {
+     "k": "video",
+     "id": "i0eh02syK0M",
+     "u": "https://www.youtube.com/watch?v=i0eh02syK0M",
+     "t": "COBIT 2019: Parte 10, implementação",
+     "tag": "serie",
+     "ch": "TecConcursos",
+     "note": ""
+    },
+    {
+     "k": "video",
+     "id": "72cfBfdoGKM",
+     "u": "https://www.youtube.com/watch?v=72cfBfdoGKM",
+     "t": "ITIL 4 completo, aula 1 de 4 (conceitos básicos)",
+     "tag": "conf",
+     "ch": "",
+     "note": "Série de 4 aulas gratuitas, ≈2022."
+    },
+    {
+     "k": "video",
+     "id": "aF64s-Tw0HU",
+     "u": "https://www.youtube.com/watch?v=aF64s-Tw0HU",
+     "t": "ITIL 4 completo, aula 4 de 4 (práticas)",
+     "tag": "conf",
+     "ch": "",
+     "note": "Última aula da mesma série."
+    },
+    {
+     "k": "video",
+     "id": "giKE80sLkIQ",
+     "u": "https://www.youtube.com/watch?v=giKE80sLkIQ",
+     "t": "Curso livre de preparação completa para ITIL 4",
+     "tag": "conf",
+     "ch": "",
+     "note": "Mais recente (2026). Escolhi pelo título, então veja se vale."
+    },
+    {
+     "k": "search",
+     "t": "PMBOK (grupos de processos e áreas de conhecimento)",
+     "u": "https://www.youtube.com/results?search_query=pmbok+7+aula+concurso+grupos+de+processos",
+     "note": ""
+    },
+    {
+     "k": "search",
+     "t": "BPM e BPMN",
+     "u": "https://www.youtube.com/results?search_query=bpmn+2.0+aula+concurso+ti",
+     "note": ""
+    },
+    {
+     "k": "search",
+     "t": "Gestão de riscos e ISO 31000",
+     "u": "https://www.youtube.com/results?search_query=iso+31000+gest%C3%A3o+de+riscos+concurso",
+     "note": ""
+    },
+    {
+     "k": "search",
+     "t": "PETI e PDTI",
+     "u": "https://www.youtube.com/results?search_query=pdti+peti+planejamento+de+ti+setor+p%C3%BAblico+concurso",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "title": "09. LGPD, LAI, Marco Civil, Lei 14.133, IN SGD 94 e fiscalização de contratos",
+   "desc": "",
+   "items": [
+    {
+     "k": "video",
+     "id": "GUEem2ittCA",
+     "u": "https://www.youtube.com/watch?v=GUEem2ittCA",
+     "t": "LGPD, aula completa (Prof. Erik Pontes, ≈2025)",
+     "tag": "prof",
+     "ch": "",
+     "note": "Aula completa sobre a Lei 13.709, feita para banca AOCP, mas a lei é a mesma."
+    },
+    {
+     "k": "video",
+     "id": "XbuniaIh_Tc",
+     "u": "https://www.youtube.com/watch?v=XbuniaIh_Tc",
+     "t": "LGPD, conceitos e características (Prof. Raphael Pinho, ≈2023)",
+     "tag": "prof",
+     "ch": "",
+     "note": ""
+    },
+    {
+     "k": "video",
+     "id": "xCZmQQydPiU",
+     "u": "https://www.youtube.com/watch?v=xCZmQQydPiU",
+     "t": "LGPD, aula completa e resumida",
+     "tag": "conf",
+     "ch": "",
+     "note": "Boa para revisão rápida."
+    },
+    {
+     "k": "video",
+     "id": "C-K1Dd82PeE",
+     "u": "https://www.youtube.com/watch?v=C-K1Dd82PeE",
+     "t": "Contratação de bens e serviços de TI sob a Lei 14.133 (Prof. Silvio Lima, ≈2022)",
+     "tag": "prof",
+     "ch": "",
+     "note": "É o vídeo mais próximo do tema de contratações de TI que achei."
+    },
+    {
+     "k": "video",
+     "id": "CAqM3hJkJEk",
+     "u": "https://www.youtube.com/watch?v=CAqM3hJkJEk",
+     "t": "Gestão e fiscalização de contratos pela Lei 14.133 (≈2024)",
+     "tag": "conf",
+     "ch": "",
+     "note": "Curso sobre fiscalização de contratos e o macroprocesso de contratações."
+    },
+    {
+     "k": "video",
+     "id": "DjswzTk3XHc",
+     "u": "https://www.youtube.com/watch?v=DjswzTk3XHc",
+     "t": "Minicurso gestor e fiscal de contratos públicos (≈2026)",
+     "tag": "conf",
+     "ch": "",
+     "note": "Diferença entre gestão e fiscalização na Lei 14.133."
+    },
+    {
+     "k": "video",
+     "id": "_uUk2X0kEOk",
+     "u": "https://www.youtube.com/watch?v=_uUk2X0kEOk",
+     "t": "Lei 14.133, revisão em questões (Prof. Franco, ≈2026)",
+     "tag": "prof",
+     "ch": "",
+     "note": "Para revisar no fim."
+    },
+    {
+     "k": "search",
+     "t": "LAI (Lei de Acesso à Informação)",
+     "u": "https://www.youtube.com/results?search_query=lei+12527+lai+acesso+%C3%A0+informa%C3%A7%C3%A3o+aula+concurso",
+     "note": ""
+    },
+    {
+     "k": "search",
+     "t": "Marco Civil da Internet",
+     "u": "https://www.youtube.com/results?search_query=marco+civil+da+internet+lei+12965+aula+concurso",
+     "note": ""
+    },
+    {
+     "k": "search",
+     "t": "IN SGD 94/2022 (contratação de soluções de TIC)",
+     "u": "https://www.youtube.com/results?search_query=IN+SGD+94+2022+contrata%C3%A7%C3%A3o+solu%C3%A7%C3%B5es+TIC",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "title": "10. IA, aprendizado de máquina e ciência de dados",
+   "desc": "",
+   "items": [
+    {
+     "k": "playlist",
+     "id": "PL-t7zzWJWPtzhZtI-bWWHFtCfxtjmBdIW",
+     "u": "https://www.youtube.com/playlist?list=PL-t7zzWJWPtzhZtI-bWWHFtCfxtjmBdIW",
+     "t": "Curso completo de Machine Learning (playlist)",
+     "tag": "conf",
+     "ch": "",
+     "note": "O autor diz apresentar os principais métodos e algoritmos. Use para aprendizado supervisionado e não supervisionado."
+    },
+    {
+     "k": "video",
+     "id": "ozerc6eoDd0",
+     "u": "https://www.youtube.com/watch?v=ozerc6eoDd0",
+     "t": "Aprendizado de máquina para concurso (Câmara dos Deputados, ≈2023)",
+     "tag": "conf",
+     "ch": "",
+     "note": "Aula com noções de algoritmos supervisionados e não supervisionados, feita para concurso de informática."
+    },
+    {
+     "k": "playlist",
+     "id": "PLFE-LjWAAP9QEC8KhIBWxM_tquU8UmuYW",
+     "u": "https://www.youtube.com/playlist?list=PLFE-LjWAAP9QEC8KhIBWxM_tquU8UmuYW",
+     "t": "Curso de Machine Learning com Python (playlist)",
+     "tag": "conf",
+     "ch": "",
+     "note": "Regressão, classificação e redes neurais, com aulas práticas."
+    },
+    {
+     "k": "search",
+     "t": "Python e pandas",
+     "u": "https://www.youtube.com/results?search_query=python+pandas+curso+completo+portugu%C3%AAs",
+     "note": ""
+    },
+    {
+     "k": "search",
+     "t": "Avaliação de modelos (acurácia, precisão, recall, matriz de confusão)",
+     "u": "https://www.youtube.com/results?search_query=matriz+de+confus%C3%A3o+precis%C3%A3o+recall+f1+explicado",
+     "note": ""
+    },
+    {
+     "k": "search",
+     "t": "PLN e LLMs",
+     "u": "https://www.youtube.com/results?search_query=llm+transformers+como+funciona+explicado+portugu%C3%AAs",
+     "note": ""
+    },
+    {
+     "k": "search",
+     "t": "Big Data e MLOps",
+     "u": "https://www.youtube.com/results?search_query=mlops+big+data+hadoop+spark+concurso+ti",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "title": "11a. Java, Spring e JPA",
+   "desc": "Você já trabalha com isso. Use os vídeos só para ver o jeito que a banca cobra e para preencher o que você não usa no dia a dia.",
+   "items": [
+    {
+     "k": "playlist",
+     "id": "PLLaQioUGFzGNKP6QlZ5viFc9n1bvlqTTM",
+     "u": "https://www.youtube.com/playlist?list=PLLaQioUGFzGNKP6QlZ5viFc9n1bvlqTTM",
+     "t": "Curso de Java para iniciantes (≈2024)",
+     "tag": "conf",
+     "ch": "",
+     "note": "Java com orientação a objetos."
+    },
+    {
+     "k": "playlist",
+     "id": "PLNCSWIsR6ADI_wMAx9F-Iu8Hs9HHxj4sb",
+     "u": "https://www.youtube.com/playlist?list=PLNCSWIsR6ADI_wMAx9F-Iu8Hs9HHxj4sb",
+     "t": "Curso de Java + Spring",
+     "tag": "conf",
+     "ch": "",
+     "note": "Do básico do Java até Spring."
+    },
+    {
+     "k": "playlist",
+     "id": "PLiXotHlANc8ptwP6wajo73OZo9Nh5i597",
+     "u": "https://www.youtube.com/playlist?list=PLiXotHlANc8ptwP6wajo73OZo9Nh5i597",
+     "t": "API RESTful com Spring Boot (PUC Minas, Lucas Ângelo, ≈2022)",
+     "tag": "prof",
+     "ch": "",
+     "note": "Cria uma API e a consome pelo Postman."
+    },
+    {
+     "k": "playlist",
+     "id": "PLj8jbyWxdQ-n1uO0rp9W-j6rZg-wb-LXx",
+     "u": "https://www.youtube.com/playlist?list=PLj8jbyWxdQ-n1uO0rp9W-j6rZg-wb-LXx",
+     "t": "CRUD API com Spring Boot e Spring Data JPA",
+     "tag": "conf",
+     "ch": "",
+     "note": "Foco em JPA e camadas."
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "title": "11b. JavaScript, TypeScript, HTML e CSS, React, Angular, Vue e C# com .NET",
+   "desc": "Confira no edital e no Guia do concurso o peso desse bloco antes de gastar muito tempo.",
+   "items": [
+    {
+     "k": "playlist",
+     "id": "PLx4x_zx8csUhtPMrkiGvFJVE5LX8Qat5s",
+     "u": "https://www.youtube.com/playlist?list=PLx4x_zx8csUhtPMrkiGvFJVE5LX8Qat5s",
+     "t": "Curso de TypeScript (playlist)",
+     "tag": "conf",
+     "ch": "",
+     "note": ""
+    },
+    {
+     "k": "playlist",
+     "id": "PL29TaWXah3iYzP5FGywXezXm4ZvBibGSk",
+     "u": "https://www.youtube.com/playlist?list=PL29TaWXah3iYzP5FGywXezXm4ZvBibGSk",
+     "t": "Curso base de React",
+     "tag": "conf",
+     "ch": "",
+     "note": "Playlist oficial, na ordem certa."
+    },
+    {
+     "k": "playlist",
+     "id": "PL29TaWXah3iZktD5o1IHbc7JDqG_80iOm",
+     "u": "https://www.youtube.com/playlist?list=PL29TaWXah3iZktD5o1IHbc7JDqG_80iOm",
+     "t": "React com TypeScript",
+     "tag": "conf",
+     "ch": "",
+     "note": "Hooks, chamadas de API, API de contexto."
+    },
+    {
+     "k": "video",
+     "id": "oTivhgjbhIg",
+     "u": "https://www.youtube.com/watch?v=oTivhgjbhIg",
+     "t": "Curso de C# e .NET para iniciantes",
+     "tag": "conf",
+     "ch": "",
+     "note": "Projeto em .NET 6 no VS Code. Versão do .NET mais antiga, mas o C# é o mesmo."
+    },
+    {
+     "k": "video",
+     "id": "QzCSN9wN4JA",
+     "u": "https://www.youtube.com/watch?v=QzCSN9wN4JA",
+     "t": "API com ASP.NET, EF Core e SQLite",
+     "tag": "conf",
+     "ch": "",
+     "note": "Para a parte de ASP.NET e Entity Framework."
+    },
+    {
+     "k": "search",
+     "t": "Angular",
+     "u": "https://www.youtube.com/results?search_query=angular+curso+completo+portugu%C3%AAs",
+     "note": ""
+    },
+    {
+     "k": "search",
+     "t": "Vue",
+     "u": "https://www.youtube.com/results?search_query=vue+3+curso+completo+portugu%C3%AAs",
+     "note": ""
+    },
+    {
+     "k": "search",
+     "t": "HTML e CSS",
+     "u": "https://www.youtube.com/results?search_query=html+css+curso+completo+iniciantes+portugu%C3%AAs",
+     "note": ""
+    },
+    {
+     "k": "search",
+     "t": "JavaScript (closures, promises, async/await)",
+     "u": "https://www.youtube.com/results?search_query=javascript+closures+promises+async+await+explicado",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "title": "12. Redes de computadores e sistemas operacionais",
+   "desc": "",
+   "items": [
+    {
+     "k": "video",
+     "id": "W2MylmESvME",
+     "u": "https://www.youtube.com/watch?v=W2MylmESvME",
+     "t": "Curso de redes para concursos, gratuito (aula 1, modelo OSI, ≈2020)",
+     "tag": "conf",
+     "ch": "",
+     "note": "Feito para concursos. Siga a playlist a partir desta aula."
+    },
+    {
+     "k": "video",
+     "id": "bJ8DQjmbuqs",
+     "u": "https://www.youtube.com/watch?v=bJ8DQjmbuqs",
+     "t": "Informática para concursos, redes II (OSI e TCP/IP, ≈2023)",
+     "tag": "conf",
+     "ch": "",
+     "note": ""
+    },
+    {
+     "k": "video",
+     "id": "ClcyLA_dciw",
+     "u": "https://www.youtube.com/watch?v=ClcyLA_dciw",
+     "t": "Curso completo de redes de computadores (4 horas, 2026)",
+     "tag": "conf",
+     "ch": "",
+     "note": "Mais prático, com redes cabeadas e Wi-Fi."
+    },
+    {
+     "k": "playlist",
+     "id": "PLM2kqWhoolXFA7hFytx_7dwiKquwJiSKT",
+     "u": "https://www.youtube.com/playlist?list=PLM2kqWhoolXFA7hFytx_7dwiKquwJiSKT",
+     "t": "Linux para concursos 2026",
+     "tag": "conf",
+     "ch": "",
+     "note": "Distribuições, comandos, diretórios."
+    },
+    {
+     "k": "playlist",
+     "id": "PLZsjaJhVZaxX9xCXhZDJnhFcIL4ncLjVj",
+     "u": "https://www.youtube.com/playlist?list=PLZsjaJhVZaxX9xCXhZDJnhFcIL4ncLjVj",
+     "t": "Aprenda Linux, conteúdo para iniciantes",
+     "tag": "conf",
+     "ch": "",
+     "note": ""
+    },
+    {
+     "k": "playlist",
+     "id": "PLjcmNukBom69P1Is-jIjrs9gUlhBPmnZN",
+     "u": "https://www.youtube.com/playlist?list=PLjcmNukBom69P1Is-jIjrs9gUlhBPmnZN",
+     "t": "Sistemas operacionais, curso completo",
+     "tag": "conf",
+     "ch": "",
+     "note": "Para processos, memória, escalonamento."
+    },
+    {
+     "k": "search",
+     "t": "Sub-redes e máscara (CIDR)",
+     "u": "https://www.youtube.com/results?search_query=sub-redes+m%C3%A1scara+cidr+como+calcular+concurso",
+     "note": ""
+    },
+    {
+     "k": "search",
+     "t": "DNS, DHCP e HTTP",
+     "u": "https://www.youtube.com/results?search_query=dns+dhcp+http+https+aula+concurso+redes",
+     "note": ""
+    },
+    {
+     "k": "search",
+     "t": "TLS e VPN",
+     "u": "https://www.youtube.com/results?search_query=tls+ssl+vpn+ipsec+aula+concurso",
+     "note": ""
+    },
+    {
+     "k": "search",
+     "t": "Virtualização",
+     "u": "https://www.youtube.com/results?search_query=virtualiza%C3%A7%C3%A3o+hypervisor+tipo+1+tipo+2+concurso",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "title": "13. Língua portuguesa",
+   "desc": "",
+   "items": [
+    {
+     "k": "playlist",
+     "id": "PLwcxUorx9HPD6IHFHC_aPL0ZrR1JUXRh5",
+     "u": "https://www.youtube.com/playlist?list=PLwcxUorx9HPD6IHFHC_aPL0ZrR1JUXRh5",
+     "t": "Português para concurso (playlist do Prof. Noslen)",
+     "tag": "prof",
+     "ch": "",
+     "note": "Playlist chamada \"Português para concurso\"."
+    },
+    {
+     "k": "video",
+     "id": "E5FEjALAsxc",
+     "u": "https://www.youtube.com/watch?v=E5FEjALAsxc",
+     "t": "Curso de português básico, aula 5 (noções sobre texto, ≈2025)",
+     "tag": "prof",
+     "ch": "",
+     "note": "Prof. Noslen."
+    },
+    {
+     "k": "playlist",
+     "id": "PL2PrBeiapz79n7AGdZLnS_rVIhhGR4-pE",
+     "u": "https://www.youtube.com/playlist?list=PL2PrBeiapz79n7AGdZLnS_rVIhhGR4-pE",
+     "t": "Compreensão e interpretação de textos (playlist do Prof. Sidney Martins)",
+     "tag": "prof",
+     "ch": "",
+     "note": "Curso de interpretação de texto para concursos."
+    },
+    {
+     "k": "search",
+     "t": "Buscar no YouTube",
+     "u": "https://www.youtube.com/results?search_query=crase+regra+completa+concurso+portugu%C3%AAs",
+     "note": ""
+    },
+    {
+     "k": "search",
+     "t": "Buscar no YouTube",
+     "u": "https://www.youtube.com/results?search_query=concord%C3%A2ncia+verbal+nominal+concurso+aula",
+     "note": ""
+    },
+    {
+     "k": "search",
+     "t": "Buscar no YouTube",
+     "u": "https://www.youtube.com/results?search_query=pontua%C3%A7%C3%A3o+v%C3%ADrgula+regras+concurso+aula",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "title": "14a. Direito do DF e Defensoria (DPDF)",
+   "desc": "Cobre LODF, a Defensoria (CF art. 134, LC 80/1994, LC distrital 828/2010), LC 840/2011 e conhecimentos do DF.",
+   "items": [
+    {
+     "k": "video",
+     "id": "iJc4j19k6VM",
+     "u": "https://www.youtube.com/watch?v=iJc4j19k6VM",
+     "t": "LODF, revisão objetiva em 40 minutos (≈2026)",
+     "tag": "conf",
+     "ch": "",
+     "note": "Os pontos mais cobrados."
+    },
+    {
+     "k": "video",
+     "id": "K9OJK4NbkaE",
+     "u": "https://www.youtube.com/watch?v=K9OJK4NbkaE",
+     "t": "LODF, 5 pegadinhas que mais caem (≈2026)",
+     "tag": "conf",
+     "ch": "",
+     "note": "Questões comentadas."
+    },
+    {
+     "k": "channel",
+     "id": "",
+     "u": "https://www.youtube.com/@joseanehelena4696",
+     "t": "Canal da professora Joseane Helena, só de LODF",
+     "tag": "prof",
+     "ch": "",
+     "note": "Canal criado para a Lei Orgânica do DF. Boa fonte se precisar de mais aulas."
+    },
+    {
+     "k": "video",
+     "id": "kC5g2SAMd6Y",
+     "u": "https://www.youtube.com/watch?v=kC5g2SAMd6Y",
+     "t": "LC 840/2011, aula completa e atualizada (≈2026)",
+     "tag": "conf",
+     "ch": "",
+     "note": "Estatuto dos servidores civis do DF."
+    },
+    {
+     "k": "video",
+     "id": "v4zMptnnUfo",
+     "u": "https://www.youtube.com/watch?v=v4zMptnnUfo",
+     "t": "LC 840/2011, dicas dos tópicos recorrentes (Prof. Paiva, ≈2023)",
+     "tag": "prof",
+     "ch": "",
+     "note": ""
+    },
+    {
+     "k": "video",
+     "id": "JxpamscieBU",
+     "u": "https://www.youtube.com/watch?v=JxpamscieBU",
+     "t": "LC 828/2010 para a DPDF, dicas de prova (≈2020)",
+     "tag": "conf",
+     "ch": "",
+     "note": "É de 2020. Confira na lei atual se algum artigo mudou."
+    },
+    {
+     "k": "video",
+     "id": "WFtu81e--G8",
+     "u": "https://www.youtube.com/watch?v=WFtu81e--G8",
+     "t": "LC 828/2010, pontos importantes (≈2020)",
+     "tag": "conf",
+     "ch": "",
+     "note": "Mesma observação."
+    },
+    {
+     "k": "video",
+     "id": "SMLvnTBwP5o",
+     "u": "https://www.youtube.com/watch?v=SMLvnTBwP5o",
+     "t": "LC 80/1994, disposições gerais da Defensoria (≈2026)",
+     "tag": "conf",
+     "ch": "",
+     "note": "Leitura dos arts. 1º ao 4º-A."
+    },
+    {
+     "k": "video",
+     "id": "c-Q_b0VPWmo",
+     "u": "https://www.youtube.com/watch?v=c-Q_b0VPWmo",
+     "t": "LC 80/1994, o que é a Defensoria e o acesso à justiça (≈2026)",
+     "tag": "conf",
+     "ch": "",
+     "note": ""
+    },
+    {
+     "k": "search",
+     "t": "CF art. 134 e Defensoria",
+     "u": "https://www.youtube.com/results?search_query=art+134+constitui%C3%A7%C3%A3o+defensoria+p%C3%BAblica+aula+concurso",
+     "note": ""
+    },
+    {
+     "k": "search",
+     "t": "Conhecimentos do DF (história, geografia, administração)",
+     "u": "https://www.youtube.com/results?search_query=conhecimentos+sobre+o+distrito+federal+concurso+aula",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "title": "14b. Maria da Penha, política para mulheres do DF, informática básica e primeiros socorros",
+   "desc": "",
+   "items": [
+    {
+     "k": "video",
+     "id": "2kKfq68qVXo",
+     "u": "https://www.youtube.com/watch?v=2kKfq68qVXo",
+     "t": "Lei Maria da Penha, aula completa e atualizada (≈2026)",
+     "tag": "conf",
+     "ch": "",
+     "note": "Lei 11.340/2006."
+    },
+    {
+     "k": "video",
+     "id": "xw2ig9iHLiA",
+     "u": "https://www.youtube.com/watch?v=xw2ig9iHLiA",
+     "t": "Lei Maria da Penha, revisão completa com questões comentadas (≈2026)",
+     "tag": "conf",
+     "ch": "",
+     "note": ""
+    },
+    {
+     "k": "playlist",
+     "id": "PLzMN3jVT58xo_JFbE7h4l9-mbgFhBg_Nr",
+     "u": "https://www.youtube.com/playlist?list=PLzMN3jVT58xo_JFbE7h4l9-mbgFhBg_Nr",
+     "t": "Curso básico de informática para concursos (Excel, Word, internet, Windows e segurança, ≈2019)",
+     "tag": "conf",
+     "ch": "",
+     "note": "Antigo. Use só para o que a sua apostila de informática básica não explicou bem."
+    },
+    {
+     "k": "video",
+     "id": "ghzd1oqWRWI",
+     "u": "https://www.youtube.com/watch?v=ghzd1oqWRWI",
+     "t": "Primeiros socorros para leigos (engasgo, desmaio, parada cardiorrespiratória, ≈2020)",
+     "tag": "conf",
+     "ch": "",
+     "note": ""
+    },
+    {
+     "k": "video",
+     "id": "1VaSsyWUTrk",
+     "u": "https://www.youtube.com/watch?v=1VaSsyWUTrk",
+     "t": "Reanimação cardiopulmonar (RCP, ≈2022)",
+     "tag": "conf",
+     "ch": "",
+     "note": "Veja a data do vídeo: o protocolo de RCP muda com o tempo."
+    },
+    {
+     "k": "video",
+     "id": "XIH8v579xDo",
+     "u": "https://www.youtube.com/watch?v=XIH8v579xDo",
+     "t": "Controle de hemorragia (primeiros socorros)",
+     "tag": "conf",
+     "ch": "",
+     "note": ""
+    },
+    {
+     "k": "search",
+     "t": "Política para as mulheres do DF",
+     "u": "https://www.youtube.com/results?search_query=pol%C3%ADtica+para+as+mulheres+distrito+federal+concurso+aula",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "title": "16. Redação e prova discursiva",
+   "desc": "",
+   "items": [
+    {
+     "k": "video",
+     "id": "jN1PzHGxom0",
+     "u": "https://www.youtube.com/watch?v=jN1PzHGxom0",
+     "t": "Dissertação argumentativa, como fazer (Prof. Noslen, ≈2021)",
+     "tag": "prof",
+     "ch": "",
+     "note": "Fala do gênero mais cobrado em concursos."
+    },
+    {
+     "k": "video",
+     "id": "YHpez1xhzDs",
+     "u": "https://www.youtube.com/watch?v=YHpez1xhzDs",
+     "t": "Concurso público para iniciantes, estruturar uma dissertação (≈2021)",
+     "tag": "conf",
+     "ch": "",
+     "note": "Aula gratuita sobre estrutura."
+    },
+    {
+     "k": "video",
+     "id": "8ezNML5T92Q",
+     "u": "https://www.youtube.com/watch?v=8ezNML5T92Q",
+     "t": "Redação dissertativo-argumentativa passo a passo (foco ENEM, ≈2025)",
+     "tag": "conf",
+     "ch": "",
+     "note": "É de ENEM, mas a estrutura (introdução, desenvolvimento, conclusão) serve de base."
+    },
+    {
+     "k": "search",
+     "t": "Buscar no YouTube",
+     "u": "https://www.youtube.com/results?search_query=prova+discursiva+ti+concurso+como+responder+quest%C3%A3o+discursiva+tecnologia+da+informa%C3%A7%C3%A3o",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "title": "17. Economia, SFN e Banco Central (BACEN)",
+   "desc": "",
+   "items": [
+    {
+     "k": "video",
+     "id": "a0QpuEevl0g",
+     "u": "https://www.youtube.com/watch?v=a0QpuEevl0g",
+     "t": "Macroeconomia, microeconomia e finanças no concurso do Banco Central (live, ≈2024)",
+     "tag": "conf",
+     "ch": "",
+     "note": ""
+    },
+    {
+     "k": "video",
+     "id": "pXsz4sIGwfU",
+     "u": "https://www.youtube.com/watch?v=pXsz4sIGwfU",
+     "t": "Funções do BACEN (Prof. Luiz Rezende, ≈2023)",
+     "tag": "prof",
+     "ch": "",
+     "note": ""
+    },
+    {
+     "k": "playlist",
+     "id": "PLpDoIofcp9Y7LcXccMOWqshNTWD8NMin0",
+     "u": "https://www.youtube.com/playlist?list=PLpDoIofcp9Y7LcXccMOWqshNTWD8NMin0",
+     "t": "Política monetária (playlist de aulas)",
+     "tag": "conf",
+     "ch": "",
+     "note": "O que é política monetária e a função do banco central."
+    },
+    {
+     "k": "video",
+     "id": "bnNn6fyBP_I",
+     "u": "https://www.youtube.com/watch?v=bnNn6fyBP_I",
+     "t": "Política monetária expansiva e restritiva",
+     "tag": "conf",
+     "ch": "",
+     "note": "Faz parte de um curso gratuito de conhecimentos bancários."
+    },
+    {
+     "k": "search",
+     "t": "Direito administrativo para concurso",
+     "u": "https://www.youtube.com/results?search_query=direito+administrativo+aula+completa+concurso",
+     "note": ""
+    },
+    {
+     "k": "search",
+     "t": "Estrutura do Sistema Financeiro Nacional",
+     "u": "https://www.youtube.com/results?search_query=estrutura+do+sistema+financeiro+nacional+CMN+bacen+CVM+aula",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "title": "17. Banco do Brasil",
+   "desc": "",
+   "items": [
+    {
+     "k": "playlist",
+     "id": "PLSkeYJRHX0YnON8kfiAwowkISGltf4KE2",
+     "u": "https://www.youtube.com/playlist?list=PLSkeYJRHX0YnON8kfiAwowkISGltf4KE2",
+     "t": "Conhecimentos bancários BB 2026, curso completo (Prof. Renan Duarte)",
+     "tag": "prof",
+     "ch": "",
+     "note": "É a lista mais atual que achei."
+    },
+    {
+     "k": "playlist",
+     "id": "PLlEeFe9_z5K3ExGDxpouQ051de08ZvERe",
+     "u": "https://www.youtube.com/playlist?list=PLlEeFe9_z5K3ExGDxpouQ051de08ZvERe",
+     "t": "Conhecimentos bancários, curso (Prof. Willian Capriata, ≈2024)",
+     "tag": "prof",
+     "ch": "",
+     "note": "Alternativa, com questões comentadas."
+    },
+    {
+     "k": "playlist",
+     "id": "PL4oK5VSJ4BHP7nh2f3NxZ5Br1ewKoWRtX",
+     "u": "https://www.youtube.com/playlist?list=PL4oK5VSJ4BHP7nh2f3NxZ5Br1ewKoWRtX",
+     "t": "Conhecimentos bancários, curso gratuito (Prof. Brayan Souza)",
+     "tag": "prof",
+     "ch": "",
+     "note": "Terceira opção."
+    },
+    {
+     "k": "playlist",
+     "id": "PLe82WKsecrpwObJe3UuZuo98I6tcUDFcs",
+     "u": "https://www.youtube.com/playlist?list=PLe82WKsecrpwObJe3UuZuo98I6tcUDFcs",
+     "t": "Matemática financeira, juros simples e compostos (Cesgranrio, ≈2024)",
+     "tag": "conf",
+     "ch": "",
+     "note": "Curso gratuito preparado para a banca Cesgranrio."
+    },
+    {
+     "k": "video",
+     "id": "s4xLD5g5zEk",
+     "u": "https://www.youtube.com/watch?v=s4xLD5g5zEk",
+     "t": "Juros compostos sem fórmula (≈2024)",
+     "tag": "conf",
+     "ch": "",
+     "note": "Atalho para resolver na prova."
+    },
+    {
+     "k": "playlist",
+     "id": "PLe82WKsecrpxCkmWVZiTUuZYoWNHBpNVI",
+     "u": "https://www.youtube.com/playlist?list=PLe82WKsecrpxCkmWVZiTUuZYoWNHBpNVI",
+     "t": "Probabilidade e estatística, medidas de tendência central e dispersão (≈2024)",
+     "tag": "conf",
+     "ch": "",
+     "note": "Mesma série da matemática financeira."
+    },
+    {
+     "k": "video",
+     "id": "xAaWah873Mc",
+     "u": "https://www.youtube.com/watch?v=xAaWah873Mc",
+     "t": "Inglês, interpretação de textos (Prof. Roberto Witte, BB 2023)",
+     "tag": "prof",
+     "ch": "",
+     "note": "Live gratuita."
+    },
+    {
+     "k": "search",
+     "t": "Atualidades do mercado financeiro (Pix, Open Finance, cartões)",
+     "u": "https://www.youtube.com/results?search_query=atualidades+do+mercado+financeiro+concurso+banco+do+brasil+pix+open+finance",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "title": "SES-DF: Saúde digital: HL7, FHIR, RNDS e prontuário eletrônico",
+   "desc": "",
+   "items": [
+    {
+     "k": "video",
+     "id": "Q_7w4OTvKBs",
+     "u": "https://www.youtube.com/watch?v=Q_7w4OTvKBs",
+     "t": "HL7 FHIR para RNDS, abertura do curso (Guilherme Zwicker, HL7 Brasil, ≈2021)",
+     "tag": "prof",
+     "ch": "",
+     "note": "Princípios do FHIR e guias de implementação."
+    },
+    {
+     "k": "video",
+     "id": "8qBOXWSCKpA",
+     "u": "https://www.youtube.com/watch?v=8qBOXWSCKpA",
+     "t": "Introdução à RNDS e modelo de dados de exames laboratoriais (Gabriel Norde, ≈2024)",
+     "tag": "prof",
+     "ch": "",
+     "note": "Quarto vídeo de uma série sobre FHIR."
+    },
+    {
+     "k": "video",
+     "id": "TkIrpjnM0bw",
+     "u": "https://www.youtube.com/watch?v=TkIrpjnM0bw",
+     "t": "Conceitos iniciais do FHIR, recursos Patient e Practitioner (Gabriel Norde, ≈2024)",
+     "tag": "prof",
+     "ch": "",
+     "note": "Primeiro da série."
+    },
+    {
+     "k": "video",
+     "id": "UK4kiFquRX8",
+     "u": "https://www.youtube.com/watch?v=UK4kiFquRX8",
+     "t": "Padrões de interoperabilidade em saúde: openEHR e HL7 FHIR (Dra. Gabrielle Leandro, ≈2024)",
+     "tag": "prof",
+     "ch": "",
+     "note": ""
+    },
+    {
+     "k": "search",
+     "t": "e-SUS APS e prontuário eletrônico",
+     "u": "https://www.youtube.com/results?search_query=e-SUS+APS+prontu%C3%A1rio+eletr%C3%B4nico+do+cidad%C3%A3o+explicado",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "title": "SES-DF: SUS e saúde pública",
+   "desc": "",
+   "items": [
+    {
+     "k": "video",
+     "id": "pT-Vz2sxdDc",
+     "u": "https://www.youtube.com/watch?v=pT-Vz2sxdDc",
+     "t": "Lei 8.080/1990, aula completa e atualizada (≈2025)",
+     "tag": "conf",
+     "ch": "",
+     "note": ""
+    },
+    {
+     "k": "video",
+     "id": "vxJoUxZIbnU",
+     "u": "https://www.youtube.com/watch?v=vxJoUxZIbnU",
+     "t": "Revisão geral do SUS: história, Leis 8.080 e 8.142, CF/88, Decreto 7.508, Resolução 453 e LC 141/12 (≈2025)",
+     "tag": "conf",
+     "ch": "",
+     "note": "A mais completa para revisão."
+    },
+    {
+     "k": "video",
+     "id": "_0fK4sD93MQ",
+     "u": "https://www.youtube.com/watch?v=_0fK4sD93MQ",
+     "t": "Legislação do SUS, curso gratuito (Lei 8.080, Lei 8.142 e CF/88)",
+     "tag": "conf",
+     "ch": "",
+     "note": "Estuda artigo por artigo. Esse vídeo é a aula 9 de uma série."
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "title": "SES-DF: Segurança do paciente, biossegurança e ética",
+   "desc": "Os vídeos que achei são para enfermagem. Assista só a parte de conceitos gerais (o que é, protocolos, princípios), porque o cargo é de analista de sistemas.",
+   "items": [
+    {
+     "k": "video",
+     "id": "HttPzmSU1tg",
+     "u": "https://www.youtube.com/watch?v=HttPzmSU1tg",
+     "t": "Protocolos de segurança do paciente, aula completa (≈2023)",
+     "tag": "conf",
+     "ch": "",
+     "note": ""
+    },
+    {
+     "k": "video",
+     "id": "3KuMdkvZ6rg",
+     "u": "https://www.youtube.com/watch?v=3KuMdkvZ6rg",
+     "t": "Biossegurança, conceitos básicos com questões (≈2024)",
+     "tag": "conf",
+     "ch": "",
+     "note": ""
+    },
+    {
+     "k": "search",
+     "t": "Ética no serviço público",
+     "u": "https://www.youtube.com/results?search_query=%C3%A9tica+no+servi%C3%A7o+p%C3%BAblico+decreto+1171+aula+concurso",
+     "note": ""
+    }
+   ]
+  }
+ ]
+}

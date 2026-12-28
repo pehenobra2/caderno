@@ -1,0 +1,1542 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0b6b82"><link rel="manifest" href="/manifest.webmanifest"><title>1. Arquitetura de software: conceitos</title><style>
+:root{--bg:#f6f7f9;--surface:#fff;--ink:#1b2430;--muted:#5b6675;--line:#dfe3e9;--accent:#0b6b82;--soft:#e3f1f5;--code:#eef1f4;--fs:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#12161b;--surface:#1a2027;--ink:#e6eaf0;--muted:#9aa6b4;--line:#2b343e;--accent:#58b6cf;--soft:#173038;--code:#222a33}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;padding:8px 12px}
+.bar a.b,.bar button{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;text-decoration:none;cursor:pointer}
+.bar .sp{flex:1;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+h1.t{font-size:24px;margin:8px 0 4px}p.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+article{font-size:var(--fs);line-height:1.65;overflow-wrap:anywhere}
+article h1{font-size:1.5em;line-height:1.25;margin:1.2em 0 .5em}article h2{font-size:1.28em;margin:1.8em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}
+article h3{font-size:1.1em;margin:1.4em 0 .4em}article h4{font-size:1em;margin:1.2em 0 .3em}
+article p,article li{text-wrap:pretty}article img{max-width:100%}
+article code{font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:.1em .35em;border-radius:4px}
+article pre{background:var(--code);border-radius:8px;padding:12px 14px;overflow-x:auto;line-height:1.5}
+article pre code{background:none;padding:0;font-size:.82em;white-space:pre}
+article blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+.tw{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;font-size:.88em;min-width:100%}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--code)}
+details.toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0 6px}
+details.toc summary{cursor:pointer;font-weight:600;font-size:15px}details.toc ol{margin:8px 0 2px;padding-left:0;list-style:none;font-size:15px}
+details.toc li.l3{padding-left:16px;font-size:14px}details.toc li{padding:3px 0}
+.sbar{position:sticky;top:49px;z-index:4;display:none;gap:6px;align-items:center;background:var(--surface);border-bottom:1px solid var(--line);padding:8px 12px}
+.sbar.on{display:flex}.sbar input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.sbar button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}
+.sbar .n{font-size:13px;color:var(--muted);min-width:42px;text-align:center;white-space:nowrap}
+mark.f{background:#ffe38a;color:#000;border-radius:2px}mark.f.cur{background:#ff9f43;outline:2px solid #ff9f43}
+@media(max-width:480px){.bar .sp{font-size:0}}
+.pn{display:flex;gap:10px;justify-content:space-between;margin-top:34px;font-size:15px}.pn a{flex:1;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;text-decoration:none}
+.pn span{display:block;font-size:12px;color:var(--muted)}
+input[type=search]{width:100%;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.g{margin:22px 0 6px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.li{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:7px 0;text-decoration:none;color:var(--ink)}
+.li small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.li mark,.sn mark{background:#ffe38a;color:#000;border-radius:2px}
+.sn{font-size:14px;color:var(--muted);margin-top:4px}
+.cont{display:block;background:var(--soft);border:1px solid var(--accent);border-radius:10px;padding:11px 14px;margin:12px 0;text-decoration:none;color:var(--ink)}
+</style></head><body>
+<div class="bar"><a class="b" href="/docs/">Biblioteca</a><a class="b" href="/">Caderno</a><span class="sp">1. Arquitetura de software: conceitos</span><button id="sb" aria-label="Buscar neste documento">Buscar</button><button id="am" aria-label="Diminuir letra">A-</button><button id="ap" aria-label="Aumentar letra">A+</button></div>
+<div class="sbar" id="sbar"><input id="si" type="search" placeholder="Buscar neste documento" autocomplete="off"><span class="n" id="sn">0/0</span><button id="sp" aria-label="Anterior">&#8249;</button><button id="sx" aria-label="Próximo">&#8250;</button><button id="sc" aria-label="Fechar">&#215;</button></div>
+<div class="wrap"><details class="toc"><summary>Sumário (55)</summary><ol><li class="l2"><a href="#1-1-o-que-e-arquitetura">1.1 O que é arquitetura</a></li><li class="l2"><a href="#1-2-atributos-de-qualidade-requisitos-nao-funcionais-que-guiam-a-arquitetura">1.2 Atributos de qualidade (requisitos não funcionais que guiam a arquitetura)</a></li><li class="l3"><a href="#disponibilidade-em-quot-noves-quot">Disponibilidade em &quot;noves&quot;</a></li><li class="l2"><a href="#1-3-escalabilidade">1.3 Escalabilidade</a></li><li class="l2"><a href="#1-4-visoes-e-documentacao">1.4 Visões e documentação</a></li><li class="l2"><a href="#1-5-como-isso-cai-em-prova">1.5 Como isso cai em prova</a></li><li class="l2"><a href="#2-1-arquitetura-em-camadas-layered">2.1 Arquitetura em camadas (layered)</a></li><li class="l2"><a href="#2-2-mvc-e-variacoes">2.2 MVC e variações</a></li><li class="l2"><a href="#2-3-monolito">2.3 Monolito</a></li><li class="l2"><a href="#2-4-microsservicos">2.4 Microsserviços</a></li><li class="l3"><a href="#padroes-tipicos-de-microsservicos">Padrões típicos de microsserviços</a></li><li class="l2"><a href="#2-5-soa-arquitetura-orientada-a-servicos">2.5 SOA (Arquitetura Orientada a Serviços)</a></li><li class="l2"><a href="#2-6-arquitetura-orientada-a-eventos-eda">2.6 Arquitetura orientada a eventos (EDA)</a></li><li class="l2"><a href="#2-7-serverless-e-faas">2.7 Serverless e FaaS</a></li><li class="l2"><a href="#2-8-arquitetura-hexagonal-ports-and-adapters-e-clean-architecture">2.8 Arquitetura hexagonal (Ports and Adapters) e Clean Architecture</a></li><li class="l2"><a href="#2-9-domain-driven-design-ddd">2.9 Domain-Driven Design (DDD)</a></li><li class="l3"><a href="#estrategico">Estratégico</a></li><li class="l3"><a href="#tatico">Tático</a></li><li class="l2"><a href="#2-10-outros-estilos-e-conceitos">2.10 Outros estilos e conceitos</a></li><li class="l2"><a href="#2-11-como-isso-cai-em-prova">2.11 Como isso cai em prova</a></li><li class="l2"><a href="#3-1-http-o-basico">3.1 HTTP: o básico</a></li><li class="l3"><a href="#metodos-verbos">Métodos (verbos)</a></li><li class="l3"><a href="#codigos-de-status-por-familia">Códigos de status (por família)</a></li><li class="l3"><a href="#cabecalhos-importantes">Cabeçalhos importantes</a></li><li class="l3"><a href="#versoes-do-http">Versões do HTTP</a></li><li class="l2"><a href="#3-2-rest">3.2 REST</a></li><li class="l3"><a href="#as-6-restricoes-do-rest">As 6 restrições do REST</a></li><li class="l3"><a href="#modelando-uma-api-rest">Modelando uma API REST</a></li><li class="l3"><a href="#modelo-de-maturidade-de-richardson">Modelo de maturidade de Richardson</a></li><li class="l3"><a href="#hateoas">HATEOAS</a></li><li class="l3"><a href="#boas-praticas">Boas práticas</a></li><li class="l2"><a href="#3-3-soap-e-wsdl">3.3 SOAP e WSDL</a></li><li class="l2"><a href="#3-4-json-e-xml">3.4 JSON e XML</a></li><li class="l2"><a href="#3-5-graphql">3.5 GraphQL</a></li><li class="l2"><a href="#3-6-grpc">3.6 gRPC</a></li><li class="l2"><a href="#3-7-comparativo">3.7 Comparativo</a></li><li class="l2"><a href="#3-8-comunicacao-sincrona-x-assincrona">3.8 Comunicação síncrona x assíncrona</a></li><li class="l2"><a href="#3-9-webhooks-websocket-sse-polling">3.9 Webhooks, WebSocket, SSE, polling</a></li><li class="l2"><a href="#3-10-como-isso-cai-em-prova">3.10 Como isso cai em prova</a></li><li class="l2"><a href="#4-1-por-que-usar-mensageria">4.1 Por que usar mensageria</a></li><li class="l2"><a href="#4-2-modelos">4.2 Modelos</a></li><li class="l2"><a href="#4-3-conceitos-de-mensageria">4.3 Conceitos de mensageria</a></li><li class="l3"><a href="#pegadinha-at-least-once-exige-idempotencia">Pegadinha: at-least-once exige idempotência</a></li><li class="l2"><a href="#4-4-rabbitmq-x-kafka">4.4 RabbitMQ x Kafka</a></li><li class="l2"><a href="#4-5-padroes-de-integracao-eip-enterprise-integration-patterns">4.5 Padrões de integração (EIP, Enterprise Integration Patterns)</a></li><li class="l2"><a href="#4-6-formas-de-integracao-de-sistemas">4.6 Formas de integração de sistemas</a></li><li class="l2"><a href="#4-7-interoperabilidade-no-governo">4.7 Interoperabilidade no governo</a></li><li class="l2"><a href="#4-8-como-isso-cai-em-prova">4.8 Como isso cai em prova</a></li><li class="l2"><a href="#5-1-cache">5.1 Cache</a></li><li class="l2"><a href="#5-2-balanceamento-de-carga">5.2 Balanceamento de carga</a></li><li class="l2"><a href="#5-3-alta-disponibilidade-e-recuperacao">5.3 Alta disponibilidade e recuperação</a></li><li class="l2"><a href="#5-4-padroes-de-resiliencia-resumo">5.4 Padrões de resiliência (resumo)</a></li><li class="l2"><a href="#5-5-observabilidade">5.5 Observabilidade</a></li><li class="l2"><a href="#5-6-os-12-fatores-12-factor-app">5.6 Os 12 fatores (12-factor app)</a></li><li class="l2"><a href="#5-7-como-isso-cai-em-prova">5.7 Como isso cai em prova</a></li></ol></details><article id="art"><h1 id="1-arquitetura-de-software-conceitos">1. Arquitetura de software: conceitos</h1>
+<h2 id="1-1-o-que-e-arquitetura">1.1 O que é arquitetura</h2>
+<p><strong>Arquitetura de software</strong> é o conjunto das <strong>decisões estruturais mais importantes e mais difíceis de mudar</strong>: quais são os grandes blocos do sistema, como eles se comunicam, onde rodam e quais <strong>qualidades</strong> (desempenho, segurança, escalabilidade...) o conjunto precisa entregar.</p>
+<p>Analogia: antes de construir um prédio, define-se a <strong>planta estrutural</strong> (colunas, fundação, elevadores). Trocar a fundação depois é caríssimo, trocar a cor da parede é barato. Arquitetura é a &quot;fundação&quot;.</p>
+<p><strong>Projeto (design)</strong> é mais detalhado (classes e métodos), <strong>arquitetura</strong> é mais amplo (módulos, serviços, comunicação).</p>
+<h2 id="1-2-atributos-de-qualidade-requisitos-nao-funcionais-que-guiam-a-arquitetura">1.2 Atributos de qualidade (requisitos não funcionais que guiam a arquitetura)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>O que significa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Desempenho</strong></td>
+<td>Tempo de resposta e vazão (<em>throughput</em>)</td>
+</tr>
+<tr>
+<td><strong>Escalabilidade</strong></td>
+<td>Capacidade de <strong>crescer</strong> para atender mais carga</td>
+</tr>
+<tr>
+<td><strong>Disponibilidade</strong></td>
+<td>Percentual de tempo em que o sistema está <strong>no ar</strong></td>
+</tr>
+<tr>
+<td><strong>Confiabilidade</strong></td>
+<td>Funcionar corretamente ao longo do tempo</td>
+</tr>
+<tr>
+<td><strong>Resiliência</strong></td>
+<td><strong>Se recuperar</strong> de falhas e continuar</td>
+</tr>
+<tr>
+<td><strong>Segurança</strong></td>
+<td>Proteger dados e acessos</td>
+</tr>
+<tr>
+<td><strong>Manutenibilidade / Modificabilidade</strong></td>
+<td>Facilidade de mudar</td>
+</tr>
+<tr>
+<td><strong>Testabilidade</strong></td>
+<td>Facilidade de testar</td>
+</tr>
+<tr>
+<td><strong>Interoperabilidade</strong></td>
+<td>Trocar informações com outros sistemas</td>
+</tr>
+<tr>
+<td><strong>Portabilidade</strong></td>
+<td>Rodar em outros ambientes</td>
+</tr>
+<tr>
+<td><strong>Observabilidade</strong></td>
+<td>Entender o que acontece por dentro a partir do que se vê por fora</td>
+</tr>
+</tbody></table></div>
+<p><strong>Trade-offs</strong>: quase tudo tem custo. Mais segurança pode reduzir desempenho. Mais flexibilidade pode aumentar a complexidade. Arquitetar é <strong>escolher conscientemente</strong> o que priorizar.</p>
+<h3 id="disponibilidade-em-quot-noves-quot">Disponibilidade em &quot;noves&quot;</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Disponibilidade</th>
+<th>Indisponibilidade por ano</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>99%</td>
+<td>cerca de 3,65 dias</td>
+</tr>
+<tr>
+<td>99,9% (três noves)</td>
+<td>cerca de 8,76 horas</td>
+</tr>
+<tr>
+<td>99,99% (quatro noves)</td>
+<td>cerca de 52,6 minutos</td>
+</tr>
+<tr>
+<td>99,999% (cinco noves)</td>
+<td>cerca de 5,26 minutos</td>
+</tr>
+</tbody></table></div>
+<p>Cálculo: <code>disponibilidade = tempo no ar / tempo total</code>. Em sistemas <strong>em série</strong>, a disponibilidade total é o <strong>produto</strong> (dois componentes de 99% dão 98,01%). Em <strong>paralelo (redundância)</strong>, melhora.</p>
+<h2 id="1-3-escalabilidade">1.3 Escalabilidade</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Como</th>
+<th>Característica</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Vertical (scale up)</strong></td>
+<td>Dar <strong>mais recursos</strong> a uma máquina (CPU, RAM)</td>
+<td>Simples, tem <strong>limite físico</strong>, ponto único de falha</td>
+</tr>
+<tr>
+<td><strong>Horizontal (scale out)</strong></td>
+<td>Adicionar <strong>mais máquinas/instâncias</strong></td>
+<td>Quase ilimitada, exige que a aplicação seja <strong>sem estado</strong> (<em>stateless</em>) e balanceamento</td>
+</tr>
+</tbody></table></div>
+<p><strong>Aplicação stateless</strong>: não guarda estado de sessão no servidor (o estado fica em banco, cache ou no cliente, como JWT). Isso permite que qualquer instância atenda qualquer requisição.</p>
+<p><strong>Elasticidade</strong>: capacidade de <strong>aumentar e diminuir automaticamente</strong> conforme a demanda (típico da nuvem).</p>
+<h2 id="1-4-visoes-e-documentacao">1.4 Visões e documentação</h2>
+<ul>
+<li><strong>Modelo 4+1</strong> (Kruchten): visões <strong>lógica, de processos, de desenvolvimento, física</strong> e os <strong>cenários (casos de uso)</strong> que as unem.</li>
+<li><strong>C4 model</strong>: Contexto, <strong>Contêineres</strong>, Componentes, Código.</li>
+<li><strong>ADR</strong> (<em>Architecture Decision Record</em>): registro curto de <strong>cada decisão</strong> (contexto, decisão, consequências).</li>
+<li><strong>ISO/IEC/IEEE 42010</strong>: padrão para descrição de arquitetura.</li>
+</ul>
+<h2 id="1-5-como-isso-cai-em-prova">1.5 Como isso cai em prova</h2>
+<ul>
+<li>Escalar verticalmente = mais recursos. Horizontalmente = mais instâncias.</li>
+<li>Disponibilidade em noves.</li>
+<li>Arquitetura = decisões difíceis de mudar, guiadas por requisitos não funcionais.</li>
+</ul>
+<hr>
+<h1 id="2-estilos-e-padroes-arquiteturais">2. Estilos e padrões arquiteturais</h1>
+<h2 id="2-1-arquitetura-em-camadas-layered">2.1 Arquitetura em camadas (layered)</h2>
+<p>Divide o sistema em <strong>camadas</strong>, cada uma só conversa com a <strong>imediatamente abaixo</strong>.</p>
+<pre><code>+-----------------------+
+|  Apresentação (UI)    |  telas, controllers
++-----------------------+
+|  Negócio (domínio)    |  regras, services
++-----------------------+
+|  Persistência         |  repositories, DAO
++-----------------------+
+|  Banco de dados       |
++-----------------------+
+</code></pre>
+<p>Vantagens: separação de responsabilidades, fácil de entender, equipes especializadas. Contras: pode virar <strong>monolito rígido</strong>, &quot;<strong>sink hole</strong>&quot; (camadas que só repassam), mudanças atravessam todas as camadas.</p>
+<p>Variação <strong>3 camadas (three-tier)</strong>: apresentação, aplicação, dados (físicas, em máquinas separadas). <strong>Cliente-servidor</strong> é o caso básico de 2 camadas.</p>
+<h2 id="2-2-mvc-e-variacoes">2.2 MVC e variações</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Padrão</th>
+<th>Componentes</th>
+<th>Característica</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>MVC</strong></td>
+<td><strong>Model</strong> (dados e regras), <strong>View</strong> (apresentação), <strong>Controller</strong> (recebe a entrada e coordena)</td>
+<td>Separa a interface da lógica. Em web (Spring MVC), o controller recebe a requisição</td>
+</tr>
+<tr>
+<td><strong>MVP</strong></td>
+<td>Model, View, <strong>Presenter</strong></td>
+<td>A View é &quot;burra&quot;, o Presenter faz a lógica</td>
+</tr>
+<tr>
+<td><strong>MVVM</strong></td>
+<td>Model, View, <strong>ViewModel</strong></td>
+<td><strong>Data binding</strong> entre View e ViewModel (Angular, WPF, Vue)</td>
+</tr>
+</tbody></table></div>
+<p>Fluxo do MVC web: requisição -&gt; <strong>Controller</strong> -&gt; chama o <strong>Model</strong> -&gt; escolhe a <strong>View</strong> -&gt; resposta.</p>
+<h2 id="2-3-monolito">2.3 Monolito</h2>
+<p>Toda a aplicação <strong>em um único artefato implantável</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Vantagens</th>
+<th>Desvantagens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Simples de desenvolver, testar e implantar no começo</td>
+<td>Cresce e vira &quot;<strong>big ball of mud</strong>&quot;</td>
+</tr>
+<tr>
+<td>Chamadas locais (rápidas, transacionais)</td>
+<td>Escala <strong>tudo junto</strong> (não dá para escalar só uma parte)</td>
+</tr>
+<tr>
+<td>Menos complexidade operacional</td>
+<td>Uma falha pode derrubar tudo; implantação grande e arriscada; amarrado a uma tecnologia</td>
+</tr>
+</tbody></table></div>
+<p><strong>Monolito modular</strong>: um só deploy, mas <strong>módulos bem isolados</strong> por dentro. Muitas vezes é a <strong>melhor escolha inicial</strong>.</p>
+<h2 id="2-4-microsservicos">2.4 Microsserviços</h2>
+<p>Aplicação composta de <strong>serviços pequenos, independentes</strong>, cada um com <strong>uma responsabilidade de negócio</strong>, <strong>implantação própria</strong>, e (idealmente) <strong>seu próprio banco de dados</strong>, comunicando-se por rede (HTTP/REST, gRPC, mensageria).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Vantagens</th>
+<th>Desvantagens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Escala independente</strong> por serviço</td>
+<td><strong>Complexidade distribuída</strong> (rede, latência, falhas parciais)</td>
+</tr>
+<tr>
+<td><strong>Deploy independente</strong> e frequente</td>
+<td><strong>Consistência de dados</strong> é difícil (sem transação única)</td>
+</tr>
+<tr>
+<td>Equipes autônomas, <strong>tecnologias diferentes</strong></td>
+<td>Muita <strong>operação</strong> (observabilidade, orquestração)</td>
+</tr>
+<tr>
+<td><strong>Isolamento de falhas</strong></td>
+<td>Testes de integração complicados</td>
+</tr>
+</tbody></table></div>
+<p>Características: <strong>acoplamento fraco</strong>, <strong>alta coesão</strong>, <strong>fronteiras por domínio de negócio</strong> (bounded context do DDD), <strong>banco por serviço</strong>, comunicação via API ou eventos, <strong>automação</strong> (CI/CD, contêineres).</p>
+<p>Regra: não comece com microsserviços &quot;por moda&quot;. Eles resolvem problemas de <strong>escala organizacional e técnica</strong>, mas trazem custos reais.</p>
+<h3 id="padroes-tipicos-de-microsservicos">Padrões típicos de microsserviços</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Padrão</th>
+<th>Para quê</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>API Gateway</strong></td>
+<td><strong>Ponto único de entrada</strong>: roteamento, autenticação, limite de taxa, agregação</td>
+</tr>
+<tr>
+<td><strong>Service Discovery</strong></td>
+<td>Serviços <strong>se encontram</strong> dinamicamente (Eureka, Consul, DNS do Kubernetes)</td>
+</tr>
+<tr>
+<td><strong>Circuit Breaker</strong></td>
+<td><strong>Corta chamadas</strong> a um serviço que está falhando, evitando falhas em cascata (Resilience4j)</td>
+</tr>
+<tr>
+<td><strong>Retry com backoff</strong></td>
+<td>Tentar de novo com <strong>espera crescente</strong></td>
+</tr>
+<tr>
+<td><strong>Timeout</strong></td>
+<td>Não esperar para sempre</td>
+</tr>
+<tr>
+<td><strong>Bulkhead</strong> (anteparo)</td>
+<td><strong>Isola recursos</strong> para uma falha não consumir tudo</td>
+</tr>
+<tr>
+<td><strong>Saga</strong></td>
+<td>Transação <strong>distribuída</strong> por uma sequência de transações locais com <strong>compensações</strong></td>
+</tr>
+<tr>
+<td><strong>CQRS</strong></td>
+<td>Separar o modelo de <strong>escrita (Command)</strong> do de <strong>leitura (Query)</strong></td>
+</tr>
+<tr>
+<td><strong>Event Sourcing</strong></td>
+<td>Guardar os <strong>eventos</strong> que mudaram o estado, e não só o estado atual</td>
+</tr>
+<tr>
+<td><strong>Database per Service</strong></td>
+<td>Cada serviço dono dos seus dados</td>
+</tr>
+<tr>
+<td><strong>Sidecar / Service Mesh</strong></td>
+<td>Funções de rede (segurança, observabilidade) em um <strong>proxy ao lado</strong> do serviço (Istio, Linkerd)</td>
+</tr>
+<tr>
+<td><strong>Strangler Fig</strong></td>
+<td>Migrar um monolito aos poucos</td>
+</tr>
+<tr>
+<td><strong>Config externa</strong></td>
+<td>Configuração fora do código (12-factor)</td>
+</tr>
+<tr>
+<td><strong>BFF</strong> (Backend for Frontend)</td>
+<td>Um backend sob medida para cada tipo de cliente (web, mobile)</td>
+</tr>
+</tbody></table></div>
+<h4 id="circuit-breaker-3-estados">Circuit Breaker (3 estados)</h4>
+<pre><code>        falhas demais
+Fechado --------------&gt; Aberto  (recusa as chamadas, responde rápido com erro/fallback)
+   ^                       |
+   |  sucesso              | passou o tempo de espera
+   |                       v
+   +------------------ Semiaberto (deixa passar poucas chamadas de teste)
+</code></pre>
+<ul>
+<li><strong>Fechado (closed)</strong>: tudo passa normalmente.</li>
+<li><strong>Aberto (open)</strong>: falhas passaram do limite, <strong>bloqueia</strong>.</li>
+<li><strong>Semiaberto (half-open)</strong>: testa se o serviço voltou.</li>
+</ul>
+<h4 id="saga-exemplo">Saga (exemplo)</h4>
+<p>Pedido de compra: <strong>Criar pedido -&gt; Reservar estoque -&gt; Cobrar pagamento -&gt; Confirmar</strong>. Se o pagamento falha, executa as <strong>compensações</strong> em ordem inversa: <strong>Liberar estoque -&gt; Cancelar pedido</strong>.</p>
+<p>Dois estilos: <strong>coreografia</strong> (cada serviço reage a eventos dos outros, sem coordenador central) e <strong>orquestração</strong> (um <strong>orquestrador</strong> comanda a sequência).</p>
+<h4 id="cqrs">CQRS</h4>
+<p>Separa <strong>comandos</strong> (alteram o estado) de <strong>consultas</strong> (leem). Permite otimizar cada lado (escrita normalizada, leitura em <strong>modelo desnormalizado</strong>/cache). Combina com <strong>Event Sourcing</strong>. Acrescenta complexidade (consistência eventual entre os dois lados).</p>
+<h2 id="2-5-soa-arquitetura-orientada-a-servicos">2.5 SOA (Arquitetura Orientada a Serviços)</h2>
+<p>Estilo anterior aos microsserviços, em que a aplicação é composta de <strong>serviços reutilizáveis</strong> de negócio, em geral <strong>SOAP/XML</strong>, ligados por um <strong>ESB</strong> (<em>Enterprise Service Bus</em>), que cuida de roteamento, transformação e orquestração.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>SOA</th>
+<th>Microsserviços</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Escopo</td>
+<td><strong>Corporativo</strong> (reuso entre sistemas)</td>
+<td><strong>Uma aplicação</strong> (autonomia)</td>
+</tr>
+<tr>
+<td>Comunicação</td>
+<td>Frequentemente <strong>ESB</strong> inteligente, SOAP</td>
+<td><strong>&quot;Smart endpoints, dumb pipes&quot;</strong>: REST, mensageria simples</td>
+</tr>
+<tr>
+<td>Dados</td>
+<td>Banco compartilhado comum</td>
+<td><strong>Banco por serviço</strong></td>
+</tr>
+<tr>
+<td>Tamanho</td>
+<td>Serviços maiores</td>
+<td>Serviços pequenos</td>
+</tr>
+<tr>
+<td>Governança</td>
+<td>Centralizada</td>
+<td>Descentralizada</td>
+</tr>
+</tbody></table></div>
+<h2 id="2-6-arquitetura-orientada-a-eventos-eda">2.6 Arquitetura orientada a eventos (EDA)</h2>
+<p>Componentes se comunicam por <strong>eventos</strong> (algo que <strong>aconteceu</strong>: <code>PedidoCriado</code>). Um <strong>produtor</strong> publica, <strong>consumidores</strong> reagem. Gera <strong>baixo acoplamento</strong> (o produtor não conhece quem consome) e <strong>assincronia</strong>.</p>
+<ul>
+<li><strong>Event notification</strong> (avisa que algo aconteceu), <strong>event-carried state transfer</strong> (o evento leva os dados), <strong>event sourcing</strong>.</li>
+<li>Contras: mais difícil de <strong>depurar</strong> e acompanhar o fluxo, <strong>consistência eventual</strong>, ordem e duplicidade de mensagens.</li>
+</ul>
+<h2 id="2-7-serverless-e-faas">2.7 Serverless e FaaS</h2>
+<p>O desenvolvedor sobe <strong>funções</strong>; o provedor cuida de servidores, escala (até <strong>zero</strong>) e cobra <strong>por execução</strong>. Exemplos: AWS Lambda, Azure Functions, Google Cloud Functions.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Vantagens</th>
+<th>Desvantagens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sem gerir servidor, escala automática, paga pelo uso</td>
+<td><strong>Cold start</strong> (latência da primeira chamada), limite de tempo de execução, <strong>vendor lock-in</strong>, difícil de depurar localmente</td>
+</tr>
+</tbody></table></div>
+<h2 id="2-8-arquitetura-hexagonal-ports-and-adapters-e-clean-architecture">2.8 Arquitetura hexagonal (Ports and Adapters) e Clean Architecture</h2>
+<p>Ideia comum: o <strong>núcleo de negócio (domínio)</strong> fica no centro, <strong>sem depender</strong> de frameworks, banco ou interface. O mundo externo se liga por <strong>portas (interfaces)</strong> e <strong>adaptadores (implementações)</strong>.</p>
+<pre><code>   [ UI / REST ] --adapter--&gt; (porta) \
+                                       [  DOMÍNIO / CASOS DE USO  ]
+   [ Banco ]   &lt;--adapter-- (porta)  /
+</code></pre>
+<ul>
+<li><strong>Regra da dependência</strong>: as dependências apontam <strong>para dentro</strong> (do externo para o domínio). Aplicação direta do <strong>DIP</strong>.</li>
+<li>Benefícios: domínio <strong>testável sem banco nem web</strong>, troca de tecnologia sem mexer no negócio.</li>
+<li><strong>Onion Architecture</strong> é uma variante.</li>
+</ul>
+<h2 id="2-9-domain-driven-design-ddd">2.9 Domain-Driven Design (DDD)</h2>
+<p>Abordagem para <strong>domínios complexos</strong>, colocando o <strong>modelo de negócio</strong> no centro, construído com os <strong>especialistas do negócio</strong>.</p>
+<h3 id="estrategico">Estratégico</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Linguagem ubíqua</strong></td>
+<td><strong>Vocabulário comum</strong> entre devs e negócio, usado no código</td>
+</tr>
+<tr>
+<td><strong>Domínio / subdomínio</strong></td>
+<td>Núcleo (core), de suporte, genérico</td>
+</tr>
+<tr>
+<td><strong>Bounded Context</strong> (contexto delimitado)</td>
+<td><strong>Fronteira</strong> em que um modelo e seus termos têm um significado preciso (&quot;Cliente&quot; em Vendas é diferente de &quot;Cliente&quot; em Cobrança)</td>
+</tr>
+<tr>
+<td><strong>Context Map</strong></td>
+<td>Mapa das <strong>relações</strong> entre contextos (parceria, cliente-fornecedor, <strong>camada anticorrupção</strong>, núcleo compartilhado)</td>
+</tr>
+<tr>
+<td><strong>Camada anticorrupção (ACL)</strong></td>
+<td>Traduz entre o modelo externo e o seu, protegendo o domínio</td>
+</tr>
+</tbody></table></div>
+<h3 id="tatico">Tático</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Bloco</th>
+<th>O que é</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Entidade</strong></td>
+<td>Objeto com <strong>identidade</strong> que persiste ao longo do tempo (Cliente com id)</td>
+</tr>
+<tr>
+<td><strong>Objeto de valor (Value Object)</strong></td>
+<td>Definido <strong>pelos valores</strong>, <strong>imutável</strong>, sem identidade (Dinheiro, Endereço, CPF)</td>
+</tr>
+<tr>
+<td><strong>Agregado</strong></td>
+<td><strong>Grupo</strong> de entidades e objetos de valor tratado como <strong>unidade de consistência</strong>, com uma <strong>raiz do agregado (Aggregate Root)</strong> que é a única porta de entrada</td>
+</tr>
+<tr>
+<td><strong>Repositório</strong></td>
+<td>Abstração de <strong>coleção</strong> para guardar e buscar agregados</td>
+</tr>
+<tr>
+<td><strong>Serviço de domínio</strong></td>
+<td>Regra que <strong>não pertence</strong> a uma entidade específica</td>
+</tr>
+<tr>
+<td><strong>Evento de domínio</strong></td>
+<td>Algo relevante que <strong>aconteceu</strong> no domínio</td>
+</tr>
+<tr>
+<td><strong>Fábrica</strong></td>
+<td>Cria agregados complexos</td>
+</tr>
+</tbody></table></div>
+<p>Exemplo: <code>Pedido</code> (raiz) contém <code>ItemPedido</code>. Ninguém altera o item direto, só pelo <code>Pedido</code>, que mantém a regra (&quot;total = soma dos itens&quot;).</p>
+<h2 id="2-10-outros-estilos-e-conceitos">2.10 Outros estilos e conceitos</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Estilo</th>
+<th>Ideia</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Cliente-servidor</strong></td>
+<td>Cliente solicita, servidor atende</td>
+</tr>
+<tr>
+<td><strong>Peer-to-peer (P2P)</strong></td>
+<td>Nós <strong>iguais</strong>, cada um cliente e servidor (BitTorrent)</td>
+</tr>
+<tr>
+<td><strong>Pipes and filters</strong></td>
+<td>Dados passam por uma <strong>sequência de filtros</strong> (pipeline Unix, ETL)</td>
+</tr>
+<tr>
+<td><strong>Microkernel / plug-in</strong></td>
+<td>Núcleo pequeno mais <strong>extensões</strong> (Eclipse, navegadores)</td>
+</tr>
+<tr>
+<td><strong>Broker</strong></td>
+<td>Intermediário que liga clientes a serviços</td>
+</tr>
+<tr>
+<td><strong>Blackboard</strong></td>
+<td>Componentes cooperam sobre uma área de dados comum</td>
+</tr>
+<tr>
+<td><strong>Space-based</strong></td>
+<td>Dados e processamento distribuídos em memória, para escala extrema</td>
+</tr>
+<tr>
+<td><strong>Event-driven</strong></td>
+<td>Reage a eventos</td>
+</tr>
+<tr>
+<td><strong>Orientada a recursos (REST)</strong></td>
+<td>Recursos acessados por URL e verbos</td>
+</tr>
+</tbody></table></div>
+<h2 id="2-11-como-isso-cai-em-prova">2.11 Como isso cai em prova</h2>
+<ul>
+<li>Camadas: cada uma só fala com a de baixo. MVC: Model, View, Controller.</li>
+<li>Microsserviços: deploy independente, <strong>banco por serviço</strong>, API Gateway, Circuit Breaker, Saga.</li>
+<li>SOA: ESB, SOAP, reuso corporativo.</li>
+<li>Hexagonal/Clean: dependências <strong>apontam para dentro</strong>, domínio isolado.</li>
+<li>DDD: linguagem ubíqua, bounded context, agregado, objeto de valor.</li>
+<li>Serverless: cold start, paga por execução.</li>
+</ul>
+<hr>
+<h1 id="3-apis-e-padroes-de-comunicacao">3. APIs e padrões de comunicação</h1>
+<h2 id="3-1-http-o-basico">3.1 HTTP: o básico</h2>
+<p><strong>HTTP</strong> (HyperText Transfer Protocol) é o protocolo da web, <strong>cliente-servidor</strong>, <strong>sem estado</strong> (cada requisição é independente), de <strong>requisição e resposta</strong>.</p>
+<p>Uma requisição:</p>
+<pre><code>POST /api/pedidos HTTP/1.1
+Host: loja.com.br
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOi...
+
+{&quot;produtoId&quot;: 7, &quot;quantidade&quot;: 2}
+</code></pre>
+<p>Uma resposta:</p>
+<pre><code>HTTP/1.1 201 Created
+Content-Type: application/json
+Location: /api/pedidos/123
+
+{&quot;id&quot;: 123, &quot;status&quot;: &quot;CRIADO&quot;}
+</code></pre>
+<h3 id="metodos-verbos">Métodos (verbos)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Uso</th>
+<th><strong>Seguro</strong>? (não altera)</th>
+<th><strong>Idempotente</strong>? (repetir = mesmo efeito)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>GET</code></td>
+<td><strong>Ler</strong> um recurso</td>
+<td>Sim</td>
+<td>Sim</td>
+</tr>
+<tr>
+<td><code>HEAD</code></td>
+<td>Só cabeçalhos</td>
+<td>Sim</td>
+<td>Sim</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><strong>Criar</strong> / executar ação</td>
+<td>Não</td>
+<td><strong>Não</strong></td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><strong>Substituir</strong> o recurso inteiro (ou criar com id conhecido)</td>
+<td>Não</td>
+<td><strong>Sim</strong></td>
+</tr>
+<tr>
+<td><code>PATCH</code></td>
+<td><strong>Alterar parcialmente</strong></td>
+<td>Não</td>
+<td>Em geral <strong>não</strong></td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><strong>Remover</strong></td>
+<td>Não</td>
+<td><strong>Sim</strong></td>
+</tr>
+<tr>
+<td><code>OPTIONS</code></td>
+<td>Descobrir métodos permitidos (CORS)</td>
+<td>Sim</td>
+<td>Sim</td>
+</tr>
+</tbody></table></div>
+<p><strong>Idempotência</strong>: fazer a mesma operação <strong>uma ou várias vezes</strong> deixa o sistema no <strong>mesmo estado</strong>. <code>PUT /usuarios/5</code> com os mesmos dados 10 vezes resulta no mesmo usuário. <code>POST /pedidos</code> 10 vezes cria 10 pedidos. (Para tornar <code>POST</code> seguro contra repetição, usa-se uma <strong>chave de idempotência</strong>.)</p>
+<h3 id="codigos-de-status-por-familia">Códigos de status (por família)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Faixa</th>
+<th>Significa</th>
+<th>Principais</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1xx</strong></td>
+<td>Informativo</td>
+<td>100 Continue</td>
+</tr>
+<tr>
+<td><strong>2xx</strong></td>
+<td><strong>Sucesso</strong></td>
+<td><strong>200</strong> OK, <strong>201</strong> Created, <strong>202</strong> Accepted (aceito, processa depois), <strong>204</strong> No Content</td>
+</tr>
+<tr>
+<td><strong>3xx</strong></td>
+<td><strong>Redirecionamento</strong></td>
+<td>301 Moved Permanently, 302 Found, <strong>304</strong> Not Modified (cache)</td>
+</tr>
+<tr>
+<td><strong>4xx</strong></td>
+<td><strong>Erro do cliente</strong></td>
+<td><strong>400</strong> Bad Request, <strong>401</strong> Unauthorized (não autenticado), <strong>403</strong> Forbidden (autenticado, <strong>sem permissão</strong>), <strong>404</strong> Not Found, 405 Method Not Allowed, <strong>409</strong> Conflict, 422 Unprocessable Entity, <strong>429</strong> Too Many Requests</td>
+</tr>
+<tr>
+<td><strong>5xx</strong></td>
+<td><strong>Erro do servidor</strong></td>
+<td><strong>500</strong> Internal Server Error, 502 Bad Gateway, <strong>503</strong> Service Unavailable, 504 Gateway Timeout</td>
+</tr>
+</tbody></table></div>
+<p>Pegadinha: <strong>401</strong> = &quot;quem é você?&quot; (falta autenticação). <strong>403</strong> = &quot;sei quem é, mas <strong>não pode</strong>&quot;.</p>
+<h3 id="cabecalhos-importantes">Cabeçalhos importantes</h3>
+<p><code>Content-Type</code> (formato do corpo enviado), <code>Accept</code> (formato desejado), <code>Authorization</code>, <code>Cache-Control</code>, <code>ETag</code> (validador de cache e controle de concorrência otimista), <code>Cookie</code>/<code>Set-Cookie</code>, <code>Location</code>, <code>CORS</code> (<code>Access-Control-Allow-Origin</code>).</p>
+<h3 id="versoes-do-http">Versões do HTTP</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Versão</th>
+<th>Novidade</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>HTTP/1.1</strong></td>
+<td>Conexões persistentes (keep-alive), mas uma requisição por vez por conexão (<em>head-of-line blocking</em>)</td>
+</tr>
+<tr>
+<td><strong>HTTP/2</strong></td>
+<td><strong>Multiplexação</strong> (várias requisições na mesma conexão), compressão de cabeçalhos, binário, server push</td>
+</tr>
+<tr>
+<td><strong>HTTP/3</strong></td>
+<td>Sobre <strong>QUIC</strong> (UDP), reduz latência e bloqueio de cabeçalho</td>
+</tr>
+<tr>
+<td><strong>HTTPS</strong></td>
+<td>HTTP sobre <strong>TLS</strong> (criptografia, autenticidade)</td>
+</tr>
+</tbody></table></div>
+<h2 id="3-2-rest">3.2 REST</h2>
+<p><strong>REST</strong> (REpresentational State Transfer) é um <strong>estilo arquitetural</strong> (Roy Fielding, 2000) para sistemas distribuídos na web, baseado em <strong>recursos</strong> identificados por URLs e manipulados por verbos HTTP. <strong>Não é protocolo nem padrão</strong>, é um conjunto de restrições.</p>
+<h3 id="as-6-restricoes-do-rest">As 6 restrições do REST</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Restrição</th>
+<th>Significa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Cliente-servidor</strong></td>
+<td>Separação de responsabilidades</td>
+</tr>
+<tr>
+<td><strong>Sem estado (stateless)</strong></td>
+<td>Cada requisição traz <strong>toda a informação</strong> necessária; o servidor <strong>não guarda sessão</strong></td>
+</tr>
+<tr>
+<td><strong>Cache</strong></td>
+<td>Respostas devem indicar se podem ser <strong>cacheadas</strong></td>
+</tr>
+<tr>
+<td><strong>Interface uniforme</strong></td>
+<td>Recursos identificados por URI, manipulação por <strong>representações</strong>, mensagens <strong>autodescritivas</strong>, <strong>HATEOAS</strong></td>
+</tr>
+<tr>
+<td><strong>Sistema em camadas</strong></td>
+<td>Intermediários (proxy, gateway, balanceador) transparentes</td>
+</tr>
+<tr>
+<td><strong>Código sob demanda</strong> (opcional)</td>
+<td>Servidor pode enviar código executável (JavaScript)</td>
+</tr>
+</tbody></table></div>
+<h3 id="modelando-uma-api-rest">Modelando uma API REST</h3>
+<p>Use <strong>substantivos no plural</strong> para recursos, verbos HTTP para ações:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Operação</th>
+<th>Requisição</th>
+<th>Resposta típica</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Listar</td>
+<td><code>GET /clientes</code></td>
+<td>200 e lista</td>
+</tr>
+<tr>
+<td>Ler um</td>
+<td><code>GET /clientes/42</code></td>
+<td>200 ou <strong>404</strong></td>
+</tr>
+<tr>
+<td>Criar</td>
+<td><code>POST /clientes</code></td>
+<td><strong>201</strong> e <code>Location: /clientes/43</code></td>
+</tr>
+<tr>
+<td>Substituir</td>
+<td><code>PUT /clientes/42</code></td>
+<td>200 ou 204</td>
+</tr>
+<tr>
+<td>Alterar parte</td>
+<td><code>PATCH /clientes/42</code></td>
+<td>200 ou 204</td>
+</tr>
+<tr>
+<td>Remover</td>
+<td><code>DELETE /clientes/42</code></td>
+<td><strong>204</strong></td>
+</tr>
+<tr>
+<td>Sub-recurso</td>
+<td><code>GET /clientes/42/pedidos</code></td>
+<td>200 e lista</td>
+</tr>
+<tr>
+<td>Filtro/paginação</td>
+<td><code>GET /clientes?cidade=Brasilia&amp;page=2&amp;size=20</code></td>
+<td>200</td>
+</tr>
+</tbody></table></div>
+<p>Evite: <code>GET /buscarClientePorId?id=42</code>, <code>POST /deletarCliente</code> (verbo na URL).</p>
+<p><strong>Versionamento</strong>: na URL (<code>/v1/clientes</code>), em cabeçalho, ou por <em>media type</em>.</p>
+<h3 id="modelo-de-maturidade-de-richardson">Modelo de maturidade de Richardson</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Nível</th>
+<th>Característica</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>0</strong></td>
+<td>Um único endpoint, usa HTTP só como <strong>túnel</strong> (estilo RPC/SOAP)</td>
+</tr>
+<tr>
+<td><strong>1</strong></td>
+<td><strong>Recursos</strong> (várias URLs)</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>Recursos + <strong>verbos HTTP e códigos de status</strong> corretos</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td><strong>HATEOAS</strong>: respostas trazem <strong>links</strong> para as próximas ações possíveis</td>
+</tr>
+</tbody></table></div>
+<h3 id="hateoas">HATEOAS</h3>
+<p><em>Hypermedia As The Engine Of Application State</em>: a resposta inclui <strong>links</strong> guiando o cliente.</p>
+<pre><code class="language-json">{
+  &quot;id&quot;: 123,
+  &quot;status&quot;: &quot;CRIADO&quot;,
+  &quot;_links&quot;: {
+    &quot;self&quot;:     { &quot;href&quot;: &quot;/pedidos/123&quot; },
+    &quot;pagar&quot;:    { &quot;href&quot;: &quot;/pedidos/123/pagamento&quot;, &quot;method&quot;: &quot;POST&quot; },
+    &quot;cancelar&quot;: { &quot;href&quot;: &quot;/pedidos/123&quot;, &quot;method&quot;: &quot;DELETE&quot; }
+  }
+}
+</code></pre>
+<h3 id="boas-praticas">Boas práticas</h3>
+<ul>
+<li><strong>Paginação</strong>, filtros e ordenação.</li>
+<li>Resposta de <strong>erro padronizada</strong> (por exemplo, RFC 7807 <em>Problem Details</em>).</li>
+<li><strong>Idempotência</strong> em <code>PUT</code> e <code>DELETE</code>.</li>
+<li><strong>Documentação</strong> com <strong>OpenAPI/Swagger</strong>.</li>
+<li><strong>Limite de taxa (rate limiting)</strong> e <strong>HTTPS</strong> sempre.</li>
+<li>Não vazar detalhes internos nos erros.</li>
+</ul>
+<h2 id="3-3-soap-e-wsdl">3.3 SOAP e WSDL</h2>
+<p><strong>SOAP</strong> (Simple Object Access Protocol) é um <strong>protocolo</strong> de troca de mensagens em <strong>XML</strong>, geralmente sobre HTTP (também SMTP).</p>
+<pre><code class="language-xml">&lt;soap:Envelope xmlns:soap=&quot;http://www.w3.org/2003/05/soap-envelope&quot;&gt;
+  &lt;soap:Header&gt; ... (segurança, transação) ... &lt;/soap:Header&gt;
+  &lt;soap:Body&gt;
+    &lt;ConsultarSaldo&gt;&lt;conta&gt;12345&lt;/conta&gt;&lt;/ConsultarSaldo&gt;
+  &lt;/soap:Body&gt;
+&lt;/soap:Envelope&gt;
+</code></pre>
+<ul>
+<li>Estrutura: <strong>Envelope</strong> (obrigatório), <strong>Header</strong> (opcional), <strong>Body</strong> (obrigatório), <strong>Fault</strong> (erros).</li>
+<li><strong>WSDL</strong>: documento XML que <strong>descreve o serviço</strong> (operações, mensagens, endereço). É o &quot;contrato&quot;.</li>
+<li><strong>UDDI</strong>: diretório de serviços (praticamente em desuso).</li>
+<li><strong>WS-Security, WS-Transaction...</strong>: extensões <strong>WS-</strong>*.</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>REST</th>
+<th>SOAP</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tipo</td>
+<td><strong>Estilo arquitetural</strong></td>
+<td><strong>Protocolo</strong></td>
+</tr>
+<tr>
+<td>Formato</td>
+<td>JSON, XML, outros</td>
+<td><strong>Só XML</strong></td>
+</tr>
+<tr>
+<td>Contrato</td>
+<td>Opcional (OpenAPI)</td>
+<td><strong>WSDL</strong> obrigatório</td>
+</tr>
+<tr>
+<td>Verbos HTTP</td>
+<td>Usa nativamente</td>
+<td>Em geral só POST</td>
+</tr>
+<tr>
+<td>Peso</td>
+<td>Leve</td>
+<td>Mais pesado</td>
+</tr>
+<tr>
+<td>Segurança/transações</td>
+<td>Via HTTPS, OAuth</td>
+<td><strong>WS-Security</strong>, transações</td>
+</tr>
+<tr>
+<td>Uso</td>
+<td>APIs web modernas</td>
+<td>Integrações corporativas e legadas, bancos, governo</td>
+</tr>
+</tbody></table></div>
+<h2 id="3-4-json-e-xml">3.4 JSON e XML</h2>
+<pre><code class="language-json">{ &quot;nome&quot;: &quot;Ana&quot;, &quot;idade&quot;: 30, &quot;telefones&quot;: [&quot;9999&quot;, &quot;8888&quot;], &quot;ativo&quot;: true, &quot;endereco&quot;: null }
+</code></pre>
+<pre><code class="language-xml">&lt;pessoa&gt;&lt;nome&gt;Ana&lt;/nome&gt;&lt;idade&gt;30&lt;/idade&gt;&lt;/pessoa&gt;
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>JSON</th>
+<th>XML</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Peso</td>
+<td>Mais <strong>leve</strong></td>
+<td>Mais verboso</td>
+</tr>
+<tr>
+<td>Tipos</td>
+<td>string, número, booleano, null, objeto, array</td>
+<td>Tudo é texto (tipos via schema)</td>
+</tr>
+<tr>
+<td>Comentários</td>
+<td><strong>Não</strong></td>
+<td>Sim</td>
+</tr>
+<tr>
+<td>Validação</td>
+<td>JSON Schema</td>
+<td><strong>XSD</strong>, DTD</td>
+</tr>
+<tr>
+<td>Transformação</td>
+<td></td>
+<td><strong>XSLT</strong>, consulta com <strong>XPath/XQuery</strong></td>
+</tr>
+<tr>
+<td>Atributos/namespaces</td>
+<td>Não</td>
+<td>Sim</td>
+</tr>
+</tbody></table></div>
+<p><strong>Bem formado</strong> (<em>well-formed</em>): segue a sintaxe (uma raiz, tags fechadas, aspas). <strong>Válido</strong>: além disso, segue o schema (XSD/DTD).</p>
+<p>Outros: <strong>YAML</strong> (configuração, legível), <strong>CSV</strong>, <strong>Protocol Buffers</strong> (binário, usado no gRPC), <strong>Avro</strong>.</p>
+<h2 id="3-5-graphql">3.5 GraphQL</h2>
+<p>Linguagem de consulta para APIs: o <strong>cliente escolhe exatamente os campos</strong> que quer, em <strong>um único endpoint</strong> (<code>POST /graphql</code>).</p>
+<pre><code class="language-graphql">query {
+  cliente(id: 42) {
+    nome
+    pedidos { id total }
+  }
+}
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Vantagens</th>
+<th>Desvantagens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Evita <strong>over-fetching</strong> (vir dado demais) e <strong>under-fetching</strong> (precisar de várias chamadas)</td>
+<td>Cache HTTP mais difícil</td>
+</tr>
+<tr>
+<td>Um endpoint, esquema <strong>tipado</strong></td>
+<td>Risco de consultas muito pesadas (precisa limitar profundidade)</td>
+</tr>
+<tr>
+<td>Bom para clientes variados</td>
+<td>Complexidade no servidor (problema <strong>N+1</strong>)</td>
+</tr>
+</tbody></table></div>
+<p>Operações: <strong>Query</strong> (ler), <strong>Mutation</strong> (alterar), <strong>Subscription</strong> (tempo real).</p>
+<h2 id="3-6-grpc">3.6 gRPC</h2>
+<p>Framework de <strong>RPC</strong> (chamada de procedimento remoto) do Google: usa <strong>HTTP/2</strong> e <strong>Protocol Buffers</strong> (serialização <strong>binária</strong>). O contrato vai em um arquivo <code>.proto</code>.</p>
+<pre><code class="language-proto">service PedidoService {
+  rpc CriarPedido (PedidoRequest) returns (PedidoResponse);
+}
+</code></pre>
+<p>Vantagens: <strong>rápido e compacto</strong>, <strong>streaming</strong> bidirecional, código gerado para várias linguagens. Contras: não é amigável direto no navegador, menos legível. Ideal para comunicação <strong>interna</strong> entre microsserviços.</p>
+<h2 id="3-7-comparativo">3.7 Comparativo</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>REST</th>
+<th>SOAP</th>
+<th>GraphQL</th>
+<th>gRPC</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Formato</td>
+<td>JSON/XML</td>
+<td>XML</td>
+<td>JSON</td>
+<td>Protobuf (binário)</td>
+</tr>
+<tr>
+<td>Transporte</td>
+<td>HTTP</td>
+<td>HTTP/SMTP</td>
+<td>HTTP</td>
+<td><strong>HTTP/2</strong></td>
+</tr>
+<tr>
+<td>Contrato</td>
+<td>OpenAPI (opcional)</td>
+<td><strong>WSDL</strong></td>
+<td>Schema</td>
+<td><code>.proto</code></td>
+</tr>
+<tr>
+<td>Ponto forte</td>
+<td>Simplicidade, cache</td>
+<td>Padrões corporativos</td>
+<td>Flexibilidade de consulta</td>
+<td>Desempenho</td>
+</tr>
+</tbody></table></div>
+<h2 id="3-8-comunicacao-sincrona-x-assincrona">3.8 Comunicação síncrona x assíncrona</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Síncrona</th>
+<th>Assíncrona</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Como</td>
+<td>O cliente <strong>espera</strong> a resposta (HTTP request-response)</td>
+<td>O cliente envia e <strong>segue</strong> (mensageria, eventos)</td>
+</tr>
+<tr>
+<td>Acoplamento</td>
+<td><strong>Temporal</strong> forte (os dois precisam estar no ar)</td>
+<td>Fraco</td>
+</tr>
+<tr>
+<td>Falha</td>
+<td>Propaga falhas</td>
+<td>Absorve picos e falhas (a fila guarda)</td>
+</tr>
+<tr>
+<td>Complexidade</td>
+<td>Menor</td>
+<td>Maior (consistência eventual, ordem, duplicidade)</td>
+</tr>
+</tbody></table></div>
+<h2 id="3-9-webhooks-websocket-sse-polling">3.9 Webhooks, WebSocket, SSE, polling</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Técnica</th>
+<th>Como funciona</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Polling</strong></td>
+<td>O cliente <strong>pergunta repetidamente</strong> &quot;tem novidade?&quot;</td>
+</tr>
+<tr>
+<td><strong>Long polling</strong></td>
+<td>A requisição fica aberta até haver novidade</td>
+</tr>
+<tr>
+<td><strong>Webhook</strong></td>
+<td>O servidor <strong>chama uma URL do cliente</strong> quando um evento ocorre (&quot;não nos ligue, nós ligamos para você&quot;)</td>
+</tr>
+<tr>
+<td><strong>Server-Sent Events (SSE)</strong></td>
+<td>O servidor <strong>empurra</strong> eventos ao cliente por uma conexão HTTP (só servidor para cliente)</td>
+</tr>
+<tr>
+<td><strong>WebSocket</strong></td>
+<td>Conexão <strong>bidirecional e persistente</strong> (chat, jogos, cotações)</td>
+</tr>
+</tbody></table></div>
+<h2 id="3-10-como-isso-cai-em-prova">3.10 Como isso cai em prova</h2>
+<ul>
+<li>GET, PUT e DELETE são <strong>idempotentes</strong>. POST <strong>não</strong>.</li>
+<li>201 (criado), 204 (sem conteúdo), 401 (não autenticado), 403 (proibido), 404, 409, 500, 503.</li>
+<li>REST: 6 restrições, <strong>stateless</strong>, HATEOAS no nível 3 de Richardson.</li>
+<li>SOAP: XML, WSDL, Envelope. REST não é protocolo.</li>
+<li>gRPC: HTTP/2 + Protobuf. GraphQL: o cliente escolhe os campos.</li>
+<li>Webhook: o servidor chama o cliente.</li>
+</ul>
+<hr>
+<h1 id="4-mensageria-e-integracao-entre-sistemas">4. Mensageria e integração entre sistemas</h1>
+<h2 id="4-1-por-que-usar-mensageria">4.1 Por que usar mensageria</h2>
+<p>Em vez de um sistema <strong>chamar diretamente</strong> o outro, ele <strong>deixa uma mensagem em um intermediário (broker)</strong> e segue. O outro lado processa quando puder.</p>
+<p>Benefícios:</p>
+<ul>
+<li><strong>Desacoplamento</strong> (no tempo e no conhecimento).</li>
+<li><strong>Absorção de picos</strong> (a fila segura as mensagens).</li>
+<li><strong>Resiliência</strong> (se o consumidor cair, a mensagem espera).</li>
+<li><strong>Escalabilidade</strong> (vários consumidores dividem o trabalho).</li>
+</ul>
+<p>Custos: mais uma peça para operar, <strong>consistência eventual</strong>, tratar <strong>duplicatas</strong> e <strong>ordem</strong>.</p>
+<h2 id="4-2-modelos">4.2 Modelos</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Como</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Fila (ponto a ponto, queue)</strong></td>
+<td>Cada mensagem é consumida por <strong>um só</strong> consumidor (os consumidores <strong>competem</strong>)</td>
+<td>Fila de pedidos a processar</td>
+</tr>
+<tr>
+<td><strong>Tópico (publicar/assinar, pub/sub)</strong></td>
+<td>Cada mensagem vai para <strong>todos os assinantes</strong></td>
+<td>Evento &quot;PedidoCriado&quot; para Estoque, Cobrança e E-mail</td>
+</tr>
+</tbody></table></div>
+<h2 id="4-3-conceitos-de-mensageria">4.3 Conceitos de mensageria</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Explicação</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Produtor / Consumidor</strong></td>
+<td>Quem envia / quem recebe</td>
+</tr>
+<tr>
+<td><strong>Broker</strong></td>
+<td>Servidor de mensagens</td>
+</tr>
+<tr>
+<td><strong>ACK</strong> (confirmação)</td>
+<td>O consumidor avisa que <strong>processou</strong> com sucesso; se não, a mensagem volta</td>
+</tr>
+<tr>
+<td><strong>DLQ</strong> (<em>Dead Letter Queue</em>)</td>
+<td>Fila das mensagens que <strong>falharam várias vezes</strong> (para análise)</td>
+</tr>
+<tr>
+<td><strong>Entrega</strong></td>
+<td><strong>At-most-once</strong> (no máximo uma, pode perder), <strong>at-least-once</strong> (pelo menos uma, <strong>pode duplicar</strong>), <strong>exactly-once</strong> (uma só, difícil e caro)</td>
+</tr>
+<tr>
+<td><strong>Idempotência do consumidor</strong></td>
+<td>Processar a mesma mensagem 2 vezes não pode causar dano (necessária com at-least-once)</td>
+</tr>
+<tr>
+<td><strong>Ordenação</strong></td>
+<td>Nem sempre garantida (Kafka garante <strong>dentro de uma partição</strong>)</td>
+</tr>
+<tr>
+<td><strong>Backpressure</strong></td>
+<td>O consumidor sinaliza que está sobrecarregado</td>
+</tr>
+<tr>
+<td><strong>Outbox pattern</strong></td>
+<td>Grava o <strong>evento no mesmo banco e na mesma transação</strong> da mudança, e um processo publica depois (evita o problema de gravar e publicar em dois lugares)</td>
+</tr>
+</tbody></table></div>
+<h3 id="pegadinha-at-least-once-exige-idempotencia">Pegadinha: at-least-once exige idempotência</h3>
+<p>Se o consumidor processou, mas a confirmação (ACK) se perdeu, o broker reentrega. Se o processamento &quot;debitar saldo&quot; não for idempotente, debita <strong>duas vezes</strong>. Solução: guardar o <strong>id da mensagem processada</strong> e ignorar repetidas.</p>
+<h2 id="4-4-rabbitmq-x-kafka">4.4 RabbitMQ x Kafka</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>RabbitMQ</strong></th>
+<th><strong>Apache Kafka</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tipo</td>
+<td><strong>Message broker</strong> tradicional (AMQP)</td>
+<td><strong>Plataforma de streaming de eventos</strong> (log distribuído)</td>
+</tr>
+<tr>
+<td>Modelo</td>
+<td>Filas e exchanges (direct, topic, fanout, headers)</td>
+<td><strong>Tópicos particionados</strong>, log <strong>imutável</strong> e persistente</td>
+</tr>
+<tr>
+<td>Mensagem após consumo</td>
+<td>Em geral <strong>removida</strong></td>
+<td><strong>Permanece</strong> (retenção por tempo/tamanho), pode ser <strong>relida</strong></td>
+</tr>
+<tr>
+<td>Consumo</td>
+<td>Broker &quot;empurra&quot; ao consumidor</td>
+<td>Consumidor <strong>puxa</strong>, controla o <strong>offset</strong></td>
+</tr>
+<tr>
+<td>Ordem</td>
+<td>Por fila</td>
+<td><strong>Por partição</strong></td>
+</tr>
+<tr>
+<td>Escala</td>
+<td>Boa</td>
+<td><strong>Altíssima vazão</strong>, escala por partição</td>
+</tr>
+<tr>
+<td>Uso típico</td>
+<td>Tarefas, roteamento complexo</td>
+<td><strong>Streaming</strong>, eventos, logs, integração de dados em larga escala</td>
+</tr>
+</tbody></table></div>
+<p>Kafka em resumo:</p>
+<ul>
+<li><strong>Tópico</strong> dividido em <strong>partições</strong>. Cada partição é um <strong>log ordenado</strong> de mensagens com <strong>offset</strong>.</li>
+<li><strong>Consumer group</strong>: os consumidores de um grupo <strong>dividem as partições</strong> (cada partição vai para um só consumidor do grupo). Grupos diferentes recebem tudo, de forma independente.</li>
+<li><strong>Replicação</strong> entre brokers para tolerância a falhas (líder e seguidores).</li>
+<li>A chave da mensagem define a <strong>partição</strong> (mesma chave, mesma partição, mantém ordem).</li>
+</ul>
+<p>RabbitMQ: <strong>exchanges</strong> recebem as mensagens e as roteiam para <strong>filas</strong> via <strong>bindings</strong>: <strong>direct</strong> (chave exata), <strong>topic</strong> (padrão com curingas), <strong>fanout</strong> (para todas), <strong>headers</strong>.</p>
+<p>Outros: ActiveMQ, <strong>AWS SQS/SNS</strong>, Google Pub/Sub, Azure Service Bus, <strong>MQTT</strong> (leve, IoT), <strong>AMQP</strong> (protocolo aberto), <strong>JMS</strong> (API Java).</p>
+<h2 id="4-5-padroes-de-integracao-eip-enterprise-integration-patterns">4.5 Padrões de integração (EIP, Enterprise Integration Patterns)</h2>
+<p>Do livro de Hohpe e Woolf. Alguns:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Padrão</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Message Channel</strong></td>
+<td>Canal por onde as mensagens passam</td>
+</tr>
+<tr>
+<td><strong>Message Router</strong></td>
+<td>Encaminha conforme o conteúdo</td>
+</tr>
+<tr>
+<td><strong>Message Translator</strong></td>
+<td><strong>Converte</strong> de um formato para outro</td>
+</tr>
+<tr>
+<td><strong>Content-Based Router</strong></td>
+<td>Decide o destino pelo <strong>conteúdo</strong></td>
+</tr>
+<tr>
+<td><strong>Splitter / Aggregator</strong></td>
+<td>Divide uma mensagem em várias / junta várias em uma</td>
+</tr>
+<tr>
+<td><strong>Publish-Subscribe Channel</strong></td>
+<td>Um para muitos</td>
+</tr>
+<tr>
+<td><strong>Dead Letter Channel</strong></td>
+<td>Destino das mensagens com erro</td>
+</tr>
+<tr>
+<td><strong>Idempotent Receiver</strong></td>
+<td>Receptor que tolera duplicatas</td>
+</tr>
+<tr>
+<td><strong>Claim Check</strong></td>
+<td>Guarda o corpo grande fora e passa só uma <strong>referência</strong></td>
+</tr>
+<tr>
+<td><strong>Request-Reply</strong></td>
+<td>Pedido e resposta em canais assíncronos</td>
+</tr>
+<tr>
+<td><strong>Correlation Identifier</strong></td>
+<td>Id que liga resposta ao pedido</td>
+</tr>
+</tbody></table></div>
+<p>Frameworks: <strong>Apache Camel</strong>, Spring Integration, <strong>ESB</strong> (Mule, WSO2, Tibco).</p>
+<h2 id="4-6-formas-de-integracao-de-sistemas">4.6 Formas de integração de sistemas</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Estilo</th>
+<th>Como</th>
+<th>Característica</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Transferência de arquivos</strong></td>
+<td>Um sistema gera, outro lê (CSV, XML)</td>
+<td>Simples, em lote, atraso</td>
+</tr>
+<tr>
+<td><strong>Banco de dados compartilhado</strong></td>
+<td>Vários sistemas no mesmo banco</td>
+<td><strong>Acoplamento forte</strong>, evite</td>
+</tr>
+<tr>
+<td><strong>Chamada remota (RPC/API)</strong></td>
+<td>REST, SOAP, gRPC</td>
+<td>Síncrona</td>
+</tr>
+<tr>
+<td><strong>Mensageria</strong></td>
+<td>Filas e tópicos</td>
+<td>Assíncrona, desacoplada</td>
+</tr>
+<tr>
+<td><strong>ETL / ELT / CDC</strong></td>
+<td>Replicação de dados</td>
+<td>Dados analíticos</td>
+</tr>
+</tbody></table></div>
+<p><strong>CDC (Change Data Capture)</strong>: captura as <strong>mudanças</strong> do banco (lendo o log de transações) e as publica. Ferramenta típica: <strong>Debezium</strong> (com Kafka).</p>
+<h2 id="4-7-interoperabilidade-no-governo">4.7 Interoperabilidade no governo</h2>
+<ul>
+<li><strong>e-PING</strong>: Padrões de Interoperabilidade de Governo Eletrônico (antigo).</li>
+<li><strong>GOV.BR</strong>: plataforma de serviços digitais do governo federal (autenticação única, assinatura eletrônica).</li>
+<li><strong>X-Road, Conecta gov.br</strong>: troca de dados entre órgãos.</li>
+<li><strong>PIX</strong>: arquitetura de pagamentos instantâneos do Banco Central (APIs, mensageria, SPI).</li>
+</ul>
+<h2 id="4-8-como-isso-cai-em-prova">4.8 Como isso cai em prova</h2>
+<ul>
+<li>Fila: um consumidor. Tópico: todos os assinantes.</li>
+<li>DLQ guarda mensagens que falharam.</li>
+<li>At-least-once pode duplicar, logo o consumidor precisa ser <strong>idempotente</strong>.</li>
+<li>Kafka: log particionado e persistente, offset, consumer group. RabbitMQ: exchanges e filas.</li>
+<li>Webhook, ESB, CDC.</li>
+</ul>
+<hr>
+<h1 id="5-resiliencia-desempenho-e-escala">5. Resiliência, desempenho e escala</h1>
+<h2 id="5-1-cache">5.1 Cache</h2>
+<p>Guardar resultados <strong>caros</strong> para responder rápido.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Camada</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Navegador</td>
+<td><code>Cache-Control</code>, <code>ETag</code></td>
+</tr>
+<tr>
+<td><strong>CDN</strong></td>
+<td>Conteúdo estático próximo do usuário</td>
+</tr>
+<tr>
+<td>Aplicação</td>
+<td>Cache em memória (Caffeine)</td>
+</tr>
+<tr>
+<td><strong>Cache distribuído</strong></td>
+<td><strong>Redis</strong>, Memcached</td>
+</tr>
+<tr>
+<td>Banco</td>
+<td>Cache de consultas, buffer pool</td>
+</tr>
+</tbody></table></div>
+<p>Estratégias de escrita/leitura:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Estratégia</th>
+<th>Como</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Cache-aside</strong> (lazy)</td>
+<td>A aplicação consulta o cache, se falha busca no banco e <strong>grava no cache</strong></td>
+</tr>
+<tr>
+<td><strong>Read-through</strong></td>
+<td>O cache busca sozinho no banco quando falha</td>
+</tr>
+<tr>
+<td><strong>Write-through</strong></td>
+<td>Grava no cache e no banco <strong>juntos</strong> (consistente, mais lento)</td>
+</tr>
+<tr>
+<td><strong>Write-behind</strong> (write-back)</td>
+<td>Grava no cache e <strong>no banco depois</strong> (rápido, risco de perda)</td>
+</tr>
+</tbody></table></div>
+<p><strong>Invalidação</strong>: o problema mais difícil. Usa-se <strong>TTL</strong> (tempo de vida), invalidação explícita ao escrever, ou versionamento. <strong>Cache stampede</strong>: muitas requisições simultâneas após a expiração derrubam o banco (solução: lock, TTL com variação aleatória, pré-aquecimento).</p>
+<p>Políticas de remoção: <strong>LRU</strong> (menos recentemente usado), LFU (menos frequentemente usado), FIFO, TTL.</p>
+<h2 id="5-2-balanceamento-de-carga">5.2 Balanceamento de carga</h2>
+<p>Distribui as requisições entre várias instâncias.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Algoritmo</th>
+<th>Como</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Round robin</strong></td>
+<td>Em rodízio</td>
+</tr>
+<tr>
+<td><strong>Menos conexões (least connections)</strong></td>
+<td>Para a instância com menos conexões ativas</td>
+</tr>
+<tr>
+<td><strong>IP hash</strong></td>
+<td>O mesmo cliente vai sempre à mesma instância</td>
+</tr>
+<tr>
+<td><strong>Ponderado</strong></td>
+<td>Instâncias maiores recebem mais</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>Camada 4 (transporte, TCP) x <strong>camada 7</strong> (aplicação, HTTP, olha URL/cabeçalho).</li>
+<li><strong>Health check</strong>: o balanceador <strong>remove</strong> instâncias doentes.</li>
+<li><strong>Sessão persistente (sticky session)</strong>: prende o cliente a uma instância (evite, prefira stateless).</li>
+<li>Exemplos: <strong>Nginx, HAProxy</strong>, AWS ALB/ELB.</li>
+<li><strong>Proxy reverso</strong>: recebe pelo servidor e repassa para os de trás (esconde, balanceia, faz TLS, cache). <strong>Proxy direto (forward)</strong>: age em nome do cliente.</li>
+</ul>
+<h2 id="5-3-alta-disponibilidade-e-recuperacao">5.3 Alta disponibilidade e recuperação</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Redundância</strong></td>
+<td>Duplicar componentes</td>
+</tr>
+<tr>
+<td><strong>Failover</strong></td>
+<td>Troca automática para o componente reserva</td>
+</tr>
+<tr>
+<td><strong>Ativo-ativo</strong></td>
+<td>Todos atendem ao mesmo tempo</td>
+</tr>
+<tr>
+<td><strong>Ativo-passivo</strong></td>
+<td>Um atende, outro espera</td>
+</tr>
+<tr>
+<td><strong>Ponto único de falha (SPOF)</strong></td>
+<td>Componente cuja queda derruba tudo (elimine)</td>
+</tr>
+<tr>
+<td><strong>RTO</strong> (<em>Recovery Time Objective</em>)</td>
+<td><strong>Quanto tempo</strong> aceita-se ficar fora</td>
+</tr>
+<tr>
+<td><strong>RPO</strong> (<em>Recovery Point Objective</em>)</td>
+<td><strong>Quantos dados</strong> aceita-se perder (em tempo)</td>
+</tr>
+<tr>
+<td><strong>Backup 3-2-1</strong></td>
+<td>3 cópias, 2 mídias diferentes, 1 fora do local</td>
+</tr>
+<tr>
+<td><strong>DR (Disaster Recovery)</strong></td>
+<td>Plano de recuperação de desastres (site alternativo: <em>hot, warm, cold</em>)</td>
+</tr>
+<tr>
+<td><strong>Multi-AZ / multi-região</strong></td>
+<td>Distribuir em zonas de disponibilidade/regiões</td>
+</tr>
+</tbody></table></div>
+<p>Exemplo: RPO de 15 minutos significa que, após um desastre, pode-se perder <strong>até 15 minutos de dados</strong>. RTO de 2 horas significa que o serviço deve voltar em <strong>até 2 horas</strong>.</p>
+<h2 id="5-4-padroes-de-resiliencia-resumo">5.4 Padrões de resiliência (resumo)</h2>
+<p>Timeout, <strong>Retry com backoff exponencial e jitter</strong>, <strong>Circuit Breaker</strong>, <strong>Bulkhead</strong>, <strong>Fallback</strong>, <strong>Rate limiting</strong>, <strong>Load shedding</strong> (descartar carga excedente), degradação graciosa, <strong>chaos engineering</strong> (provocar falhas de propósito, como o Chaos Monkey).</p>
+<h2 id="5-5-observabilidade">5.5 Observabilidade</h2>
+<p>Os <strong>três pilares</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Pilar</th>
+<th>O que é</th>
+<th>Ferramentas</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Logs</strong></td>
+<td>Registros de eventos</td>
+<td>ELK (Elasticsearch, Logstash, Kibana), Loki</td>
+</tr>
+<tr>
+<td><strong>Métricas</strong></td>
+<td>Números ao longo do tempo (CPU, latência, taxa de erro)</td>
+<td><strong>Prometheus</strong>, Grafana</td>
+</tr>
+<tr>
+<td><strong>Traces (rastreamento distribuído)</strong></td>
+<td>O caminho de <strong>uma requisição</strong> por vários serviços</td>
+<td><strong>OpenTelemetry</strong>, Jaeger, Zipkin</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Correlation ID / trace ID</strong>: identificador que <strong>acompanha a requisição</strong> pelos serviços.</li>
+<li><strong>Health checks</strong>: <code>/health</code>, <em>liveness</em> (está vivo?) e <em>readiness</em> (está pronto para receber tráfego?).</li>
+<li><strong>Golden signals</strong> (Google SRE): <strong>latência, tráfego, erros e saturação</strong>.</li>
+<li><strong>Monitoramento</strong> diz <strong>que</strong> algo está errado. <strong>Observabilidade</strong> ajuda a entender <strong>por quê</strong>.</li>
+</ul>
+<h2 id="5-6-os-12-fatores-12-factor-app">5.6 Os 12 fatores (12-factor app)</h2>
+<p>Boas práticas para aplicações em nuvem:</p>
+<ol>
+<li><strong>Base de código</strong> única, versionada.</li>
+<li><strong>Dependências</strong> declaradas explicitamente.</li>
+<li><strong>Configuração</strong> no <strong>ambiente</strong> (não no código).</li>
+<li><strong>Serviços de apoio</strong> (banco, fila) como recursos anexados.</li>
+<li><strong>Build, release, run</strong> separados.</li>
+<li><strong>Processos</strong> sem estado (stateless).</li>
+<li><strong>Vínculo de porta</strong> (a app expõe um serviço por porta).</li>
+<li><strong>Concorrência</strong> por escala horizontal de processos.</li>
+<li><strong>Descartabilidade</strong> (iniciar rápido, desligar com elegância).</li>
+<li><strong>Paridade</strong> entre dev e produção.</li>
+<li><strong>Logs</strong> como fluxo de eventos (stdout).</li>
+<li><strong>Processos administrativos</strong> pontuais.</li>
+</ol>
+<h2 id="5-7-como-isso-cai-em-prova">5.7 Como isso cai em prova</h2>
+<ul>
+<li>RTO = tempo. RPO = dados.</li>
+<li>Cache-aside, write-through, write-behind. LRU.</li>
+<li>Round robin, least connections, health check.</li>
+<li>Três pilares: logs, métricas, traces.</li>
+<li>Circuit breaker, retry, bulkhead, fallback.</li>
+<li>12-factor: configuração no ambiente, stateless.</li>
+</ul>
+<hr>
+<h1 id="6-resumao-de-pegadinhas-de-prova">6. Resumão de pegadinhas de prova</h1>
+<ol>
+<li>Arquitetura = decisões <strong>difíceis de mudar</strong>, guiadas por requisitos <strong>não funcionais</strong>.</li>
+<li>Escala <strong>vertical</strong> = mais recurso na máquina. <strong>Horizontal</strong> = mais máquinas (exige stateless).</li>
+<li><strong>Camadas</strong>: cada uma fala com a de baixo. <strong>MVC</strong>: Model, View, Controller.</li>
+<li><strong>Microsserviços</strong>: deploy independente, banco por serviço, descentralizados. <strong>SOA</strong>: ESB, reuso corporativo, SOAP.</li>
+<li><strong>Saga</strong> = transação distribuída com <strong>compensações</strong>. <strong>CQRS</strong> = separar leitura e escrita.</li>
+<li><strong>Circuit breaker</strong> tem 3 estados: fechado, aberto, semiaberto.</li>
+<li><strong>Hexagonal/Clean</strong>: dependências para <strong>dentro</strong>, domínio no centro.</li>
+<li><strong>DDD</strong>: linguagem ubíqua, bounded context, agregado (com raiz), objeto de valor (imutável).</li>
+<li><strong>Idempotentes</strong>: GET, PUT, DELETE. <strong>Não</strong>: POST (e PATCH em geral).</li>
+<li><strong>201</strong> criado, <strong>204</strong> sem conteúdo, <strong>401</strong> não autenticado, <strong>403</strong> sem permissão, <strong>409</strong> conflito, <strong>503</strong> indisponível.</li>
+<li><strong>REST</strong> não é protocolo. 6 restrições. <strong>HATEOAS</strong> = nível 3 de Richardson. <strong>Stateless</strong>.</li>
+<li><strong>SOAP</strong> = protocolo XML com WSDL e Envelope. <strong>gRPC</strong> = HTTP/2 + Protobuf. <strong>GraphQL</strong> = cliente escolhe os campos.</li>
+<li><strong>PUT</strong> substitui inteiro, <strong>PATCH</strong> altera parte.</li>
+<li><strong>Fila</strong> = um consumidor. <strong>Tópico</strong> = todos os assinantes. <strong>DLQ</strong> = mensagens que falharam.</li>
+<li><strong>At-least-once</strong> pode duplicar, exige consumidor <strong>idempotente</strong>.</li>
+<li><strong>Kafka</strong> = log persistente e particionado, offset. <strong>RabbitMQ</strong> = broker com exchanges e filas.</li>
+<li><strong>RTO</strong> = quanto tempo fora. <strong>RPO</strong> = quanto dado perdido.</li>
+<li><strong>Cache-aside</strong>: a aplicação gerencia. <strong>Write-through</strong>: grava nos dois. <strong>Write-behind</strong>: grava no banco depois.</li>
+<li><strong>Webhook</strong>: o servidor chama o cliente. <strong>WebSocket</strong>: bidirecional.</li>
+<li>Observabilidade: <strong>logs, métricas, traces</strong>. Golden signals: latência, tráfego, erros, saturação.</li>
+<li><strong>12-factor</strong>: configuração no ambiente.</li>
+<li><strong>Outbox pattern</strong> evita gravar no banco e publicar em dois lugares sem consistência.</li>
+<li><strong>Strangler Fig</strong>: migrar o legado aos poucos.</li>
+</ol>
+</article>
+<div class="pn"><i></i><a href="/docs/banco-de-dados-e-sql.html" style="text-align:right"><span>Próximo</span>1. Fundamentos de banco de dados</a></div></div>
+<script>
+(function(){var K='bib-fs',P='bib-pos:arquitetura-e-integracao',fs=parseInt(localStorage.getItem(K)||'18',10),r=document.documentElement;
+function set(n){fs=Math.min(26,Math.max(14,n));r.style.setProperty('--fs',fs+'px');try{localStorage.setItem(K,fs)}catch(e){}}
+set(fs);document.getElementById('am').onclick=function(){set(fs-1)};document.getElementById('ap').onclick=function(){set(fs+1)};
+try{localStorage.setItem('bib-last',JSON.stringify({u:'/docs/arquitetura-e-integracao.html',t:"1. Arquitetura de software: conceitos"}));var y=parseInt(localStorage.getItem(P)||'0',10);if(y&&!location.hash)setTimeout(function(){scrollTo(0,y)},50)}catch(e){}
+var tm;addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){try{localStorage.setItem(P,Math.round(scrollY))}catch(e){}},300)});
+document.querySelectorAll('details.toc a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('details.toc').open=false})});
+// busca dentro do documento (o app instalado na tela inicial não tem Ctrl+F)
+var art=document.getElementById('art'),bar=document.getElementById('sbar'),si=document.getElementById('si'),sn=document.getElementById('sn'),hits=[],cur=-1,t2;
+function nz(c){return c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function clear(){art.querySelectorAll('mark.f').forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()});hits=[];cur=-1}
+function show(i){if(!hits.length){sn.textContent='0/0';return}if(cur>=0)hits[cur].classList.remove('cur');cur=(i+hits.length)%hits.length;hits[cur].classList.add('cur');sn.textContent=(cur+1)+'/'+hits.length;var r=hits[cur].getBoundingClientRect();scrollTo(0,scrollY+r.top-window.innerHeight/3)}
+function find(){clear();var q=si.value.trim();if(q.length<2){sn.textContent='0/0';return}var nq=nz(q),w=document.createTreeWalker(art,NodeFilter.SHOW_TEXT),nodes=[],n;while(n=w.nextNode())nodes.push(n);
+nodes.forEach(function(node){var txt=node.nodeValue,map=[],ns='';for(var i=0;i<txt.length;i++){var c=nz(txt[i]);for(var j=0;j<c.length;j++){ns+=c[j];map.push(i)}}
+var pos=[],k=-1;while((k=ns.indexOf(nq,k+1))>=0)pos.push(k);if(!pos.length)return;
+var frag=document.createDocumentFragment(),last=0;pos.forEach(function(s){var a=map[s],b=map[s+nq.length-1]+1;if(a<last)return;frag.appendChild(document.createTextNode(txt.slice(last,a)));var m=document.createElement('mark');m.className='f';m.textContent=txt.slice(a,b);frag.appendChild(m);hits.push(m);last=b});
+frag.appendChild(document.createTextNode(txt.slice(last)));node.parentNode.replaceChild(frag,node)});show(0)}
+function open(){bar.classList.add('on');si.focus();si.select()}
+function close(){bar.classList.remove('on');clear();si.value='';sn.textContent='0/0'}
+document.getElementById('sb').onclick=function(){bar.classList.contains('on')?close():open()};
+document.getElementById('sc').onclick=close;
+document.getElementById('sx').onclick=function(){show(cur+1)};document.getElementById('sp').onclick=function(){show(cur-1)};
+si.addEventListener('input',function(){clearTimeout(t2);t2=setTimeout(find,250)});
+si.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();show(e.shiftKey?cur-1:cur+1)}else if(e.key==='Escape')close()});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('/sw.js').catch(function(){});})();
+</script></body></html>

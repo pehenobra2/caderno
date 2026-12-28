@@ -1,0 +1,9 @@
+{
+  "name": "Caderno de Questões TI",
+  "short_name": "Caderno TI",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f3f6f8",
+  "theme_color": "#0f6a8a",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

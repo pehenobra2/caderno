@@ -1,0 +1,1409 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0b6b82"><link rel="manifest" href="/manifest.webmanifest"><title>1. Java: fundamentos que caem em prova</title><style>
+:root{--bg:#f6f7f9;--surface:#fff;--ink:#1b2430;--muted:#5b6675;--line:#dfe3e9;--accent:#0b6b82;--soft:#e3f1f5;--code:#eef1f4;--fs:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#12161b;--surface:#1a2027;--ink:#e6eaf0;--muted:#9aa6b4;--line:#2b343e;--accent:#58b6cf;--soft:#173038;--code:#222a33}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;padding:8px 12px}
+.bar a.b,.bar button{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;text-decoration:none;cursor:pointer}
+.bar .sp{flex:1;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+h1.t{font-size:24px;margin:8px 0 4px}p.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+article{font-size:var(--fs);line-height:1.65;overflow-wrap:anywhere}
+article h1{font-size:1.5em;line-height:1.25;margin:1.2em 0 .5em}article h2{font-size:1.28em;margin:1.8em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}
+article h3{font-size:1.1em;margin:1.4em 0 .4em}article h4{font-size:1em;margin:1.2em 0 .3em}
+article p,article li{text-wrap:pretty}article img{max-width:100%}
+article code{font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:.1em .35em;border-radius:4px}
+article pre{background:var(--code);border-radius:8px;padding:12px 14px;overflow-x:auto;line-height:1.5}
+article pre code{background:none;padding:0;font-size:.82em;white-space:pre}
+article blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+.tw{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;font-size:.88em;min-width:100%}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--code)}
+details.toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0 6px}
+details.toc summary{cursor:pointer;font-weight:600;font-size:15px}details.toc ol{margin:8px 0 2px;padding-left:0;list-style:none;font-size:15px}
+details.toc li.l3{padding-left:16px;font-size:14px}details.toc li{padding:3px 0}
+.sbar{position:sticky;top:49px;z-index:4;display:none;gap:6px;align-items:center;background:var(--surface);border-bottom:1px solid var(--line);padding:8px 12px}
+.sbar.on{display:flex}.sbar input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.sbar button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}
+.sbar .n{font-size:13px;color:var(--muted);min-width:42px;text-align:center;white-space:nowrap}
+mark.f{background:#ffe38a;color:#000;border-radius:2px}mark.f.cur{background:#ff9f43;outline:2px solid #ff9f43}
+@media(max-width:480px){.bar .sp{font-size:0}}
+.pn{display:flex;gap:10px;justify-content:space-between;margin-top:34px;font-size:15px}.pn a{flex:1;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;text-decoration:none}
+.pn span{display:block;font-size:12px;color:var(--muted)}
+input[type=search]{width:100%;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.g{margin:22px 0 6px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.li{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:7px 0;text-decoration:none;color:var(--ink)}
+.li small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.li mark,.sn mark{background:#ffe38a;color:#000;border-radius:2px}
+.sn{font-size:14px;color:var(--muted);margin-top:4px}
+.cont{display:block;background:var(--soft);border:1px solid var(--accent);border-radius:10px;padding:11px 14px;margin:12px 0;text-decoration:none;color:var(--ink)}
+</style></head><body>
+<div class="bar"><a class="b" href="/docs/">Biblioteca</a><a class="b" href="/">Caderno</a><span class="sp">1. Java: fundamentos que caem em prova</span><button id="sb" aria-label="Buscar neste documento">Buscar</button><button id="am" aria-label="Diminuir letra">A-</button><button id="ap" aria-label="Aumentar letra">A+</button></div>
+<div class="sbar" id="sbar"><input id="si" type="search" placeholder="Buscar neste documento" autocomplete="off"><span class="n" id="sn">0/0</span><button id="sp" aria-label="Anterior">&#8249;</button><button id="sx" aria-label="Próximo">&#8250;</button><button id="sc" aria-label="Fechar">&#215;</button></div>
+<div class="wrap"><details class="toc"><summary>Sumário (44)</summary><ol><li class="l2"><a href="#1-1-a-plataforma">1.1 A plataforma</a></li><li class="l2"><a href="#1-2-memoria-da-jvm">1.2 Memória da JVM</a></li><li class="l2"><a href="#1-3-tipos-e-variaveis">1.3 Tipos e variáveis</a></li><li class="l2"><a href="#1-4-modificadores-de-acesso">1.4 Modificadores de acesso</a></li><li class="l2"><a href="#1-5-como-isso-cai-em-prova">1.5 Como isso cai em prova</a></li><li class="l2"><a href="#2-1-classes-objetos-construtores">2.1 Classes, objetos, construtores</a></li><li class="l2"><a href="#2-2-os-quatro-pilares">2.2 Os quatro pilares</a></li><li class="l3"><a href="#sobrecarga-x-sobrescrita">Sobrecarga x sobrescrita</a></li><li class="l3"><a href="#polimorfismo-na-pratica">Polimorfismo na prática</a></li><li class="l2"><a href="#2-3-classe-abstrata-x-interface">2.3 Classe abstrata x interface</a></li><li class="l2"><a href="#2-4-excecoes">2.4 Exceções</a></li><li class="l2"><a href="#2-5-como-isso-cai-em-prova">2.5 Como isso cai em prova</a></li><li class="l2"><a href="#3-1-hierarquia-de-colecoes">3.1 Hierarquia de coleções</a></li><li class="l2"><a href="#3-2-generics">3.2 Generics</a></li><li class="l2"><a href="#3-3-lambdas-e-interfaces-funcionais">3.3 Lambdas e interfaces funcionais</a></li><li class="l2"><a href="#3-4-streams-java-8">3.4 Streams (Java 8+)</a></li><li class="l2"><a href="#3-5-como-isso-cai-em-prova">3.5 Como isso cai em prova</a></li><li class="l2"><a href="#4-1-threads">4.1 Threads</a></li><li class="l2"><a href="#4-2-sincronizacao">4.2 Sincronização</a></li><li class="l2"><a href="#4-3-executors-e-completablefuture">4.3 Executors e CompletableFuture</a></li><li class="l2"><a href="#4-4-como-isso-cai-em-prova">4.4 Como isso cai em prova</a></li><li class="l2"><a href="#5-1-o-que-e-o-spring">5.1 O que é o Spring</a></li><li class="l2"><a href="#5-2-beans">5.2 Beans</a></li><li class="l2"><a href="#5-3-spring-boot">5.3 Spring Boot</a></li><li class="l2"><a href="#5-4-api-rest-com-spring-mvc">5.4 API REST com Spring MVC</a></li><li class="l2"><a href="#5-5-spring-data-jpa">5.5 Spring Data JPA</a></li><li class="l2"><a href="#5-6-spring-security-visao-geral">5.6 Spring Security (visão geral)</a></li><li class="l2"><a href="#5-7-aop-programacao-orientada-a-aspectos">5.7 AOP (Programação Orientada a Aspectos)</a></li><li class="l2"><a href="#5-8-testes-e-recursos-extras">5.8 Testes e recursos extras</a></li><li class="l2"><a href="#5-9-como-isso-cai-em-prova">5.9 Como isso cai em prova</a></li><li class="l2"><a href="#6-1-conceitos">6.1 Conceitos</a></li><li class="l2"><a href="#6-2-mapeamento-basico">6.2 Mapeamento básico</a></li><li class="l2"><a href="#6-3-relacionamentos">6.3 Relacionamentos</a></li><li class="l2"><a href="#6-4-ciclo-de-vida-das-entidades-e-persistence-context">6.4 Ciclo de vida das entidades e persistence context</a></li><li class="l2"><a href="#6-5-consultas">6.5 Consultas</a></li><li class="l3"><a href="#o-problema-n-1">O problema N+1</a></li><li class="l3"><a href="#lazyinitializationexception">LazyInitializationException</a></li><li class="l2"><a href="#6-6-concorrencia-bloqueio-otimista-e-pessimista">6.6 Concorrência: bloqueio otimista e pessimista</a></li><li class="l2"><a href="#6-7-heranca-em-jpa">6.7 Herança em JPA</a></li><li class="l2"><a href="#6-8-migracoes-de-banco-flyway-e-liquibase">6.8 Migrações de banco (Flyway e Liquibase)</a></li><li class="l2"><a href="#6-9-como-isso-cai-em-prova">6.9 Como isso cai em prova</a></li><li class="l2"><a href="#java">Java</a></li><li class="l2"><a href="#spring">Spring</a></li><li class="l2"><a href="#jpa">JPA</a></li></ol></details><article id="art"><h1 id="1-java-fundamentos-que-caem-em-prova">1. Java: fundamentos que caem em prova</h1>
+<h2 id="1-1-a-plataforma">1.1 A plataforma</h2>
+<pre><code> Código-fonte (.java)  --javac--&gt;  Bytecode (.class)  --JVM--&gt;  Execução (SO)
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Sigla</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>JVM</strong></td>
+<td><strong>Java Virtual Machine</strong>: executa o <strong>bytecode</strong>. Dá a <strong>portabilidade</strong> (&quot;escreva uma vez, rode em qualquer lugar&quot;)</td>
+</tr>
+<tr>
+<td><strong>JRE</strong></td>
+<td>Java Runtime Environment: <strong>JVM + bibliotecas</strong> para <strong>executar</strong></td>
+</tr>
+<tr>
+<td><strong>JDK</strong></td>
+<td>Java Development Kit: <strong>JRE + ferramentas de desenvolvimento</strong> (javac, jar, javadoc, jdb)</td>
+</tr>
+<tr>
+<td><strong>JIT</strong></td>
+<td>Compilador <strong>Just-In-Time</strong>: compila <strong>trechos quentes</strong> do bytecode para código nativo em tempo de execução</td>
+</tr>
+<tr>
+<td><strong>Garbage Collector (GC)</strong></td>
+<td>Libera <strong>automaticamente</strong> a memória de objetos <strong>sem referências</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>Java é</strong>: <strong>orientada a objetos</strong>, <strong>fortemente tipada</strong>, <strong>compilada para bytecode e interpretada/JIT pela JVM</strong>, com <strong>gerenciamento automático de memória</strong>, <strong>multithread</strong>. <strong>Não tem ponteiros</strong> explícitos nem <strong>herança múltipla de classes</strong> (mas permite <strong>múltiplas interfaces</strong>).</p>
+<h2 id="1-2-memoria-da-jvm">1.2 Memória da JVM</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Área</th>
+<th>O que guarda</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Heap</strong></td>
+<td><strong>Objetos</strong> e arrays (compartilhado entre threads). <strong>Coletado pelo GC</strong></td>
+</tr>
+<tr>
+<td><strong>Stack (pilha)</strong></td>
+<td><strong>Variáveis locais</strong> e <strong>chamadas de método</strong> (<strong>uma por thread</strong>). Estouro = <strong>StackOverflowError</strong></td>
+</tr>
+<tr>
+<td><strong>Metaspace</strong> (Java 8+; antes PermGen)</td>
+<td><strong>Metadados das classes</strong></td>
+</tr>
+<tr>
+<td><strong>PC Register, Native Stack</strong></td>
+<td>Controle de execução</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>OutOfMemoryError</strong>: heap esgotado.</li>
+<li>O GC trabalha com <strong>gerações</strong>: <strong>Young</strong> (Eden + Survivor, objetos novos) e <strong>Old/Tenured</strong> (objetos longevos). <strong>Minor GC</strong> (young, frequente e rápido), <strong>Major/Full GC</strong> (old, mais custoso). Coletores: <strong>Serial, Parallel, G1 (padrão a partir do Java 9), ZGC, Shenandoah</strong>.</li>
+<li><strong><code>System.gc()</code></strong> apenas <strong>sugere</strong> a coleta, não garante.</li>
+<li><strong>Vazamento de memória</strong> em Java: objetos <strong>ainda referenciados</strong> (ex.: em coleções estáticas), mas <strong>não mais usados</strong>.</li>
+</ul>
+<h2 id="1-3-tipos-e-variaveis">1.3 Tipos e variáveis</h2>
+<p><strong>Tipos primitivos (8)</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Tamanho</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>byte</code></td>
+<td>8 bits</td>
+<td>-128 a 127</td>
+</tr>
+<tr>
+<td><code>short</code></td>
+<td>16 bits</td>
+<td></td>
+</tr>
+<tr>
+<td><code>int</code></td>
+<td>32 bits</td>
+<td><strong>Padrão</strong> de inteiros</td>
+</tr>
+<tr>
+<td><code>long</code></td>
+<td>64 bits</td>
+<td>Sufixo <code>L</code></td>
+</tr>
+<tr>
+<td><code>float</code></td>
+<td>32 bits</td>
+<td>Sufixo <code>f</code></td>
+</tr>
+<tr>
+<td><code>double</code></td>
+<td>64 bits</td>
+<td><strong>Padrão</strong> de decimais</td>
+</tr>
+<tr>
+<td><code>char</code></td>
+<td>16 bits</td>
+<td><strong>Unicode</strong> (UTF-16)</td>
+</tr>
+<tr>
+<td><code>boolean</code></td>
+<td>(JVM)</td>
+<td><code>true</code> ou <code>false</code></td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Wrappers</strong>: <code>Integer</code>, <code>Long</code>, <code>Double</code>, <code>Boolean</code>, <code>Character</code>... <strong>Autoboxing</strong> (int -&gt; Integer) e <strong>unboxing</strong>. Wrapper pode ser <strong><code>null</code></strong>; primitivo <strong>não</strong>.</li>
+<li><strong>Cache de Integer</strong>: valores de <strong>-128 a 127</strong> são cacheados. <code>Integer a = 127, b = 127; a == b</code> é <strong>true</strong>. Com <strong>128</strong>, <code>a == b</code> é <strong>false</strong> (use <code>equals</code>).</li>
+<li><strong>Strings são imutáveis</strong>. <code>String s = &quot;a&quot;; s += &quot;b&quot;;</code> cria <strong>novo objeto</strong>. Para muitas concatenações use <strong><code>StringBuilder</code></strong> (não thread-safe, rápido) ou <strong><code>StringBuffer</code></strong> (<strong>synchronized</strong>, thread-safe).</li>
+<li><strong>String pool</strong>: literais iguais <strong>compartilham o mesmo objeto</strong>. <code>&quot;a&quot; == &quot;a&quot;</code> é <strong>true</strong>. <code>new String(&quot;a&quot;) == &quot;a&quot;</code> é <strong>false</strong>. <strong>Sempre compare conteúdo com <code>equals</code></strong>.</li>
+<li><strong>Passagem de parâmetros</strong>: Java é <strong>sempre por valor</strong>. Para objetos, passa-se <strong>o valor da referência</strong> (cópia do endereço). Você <strong>pode alterar o estado</strong> do objeto, mas <strong>não</strong> reatribuir a referência original.</li>
+<li><strong><code>var</code></strong> (Java 10+): inferência de tipo para variáveis <strong>locais</strong>.</li>
+<li><strong>Divisão inteira</strong>: <code>7 / 2 = 3</code>. <code>7 % 2 = 1</code>. <code>7 / 2.0 = 3.5</code>.</li>
+<li><strong><code>==</code> x <code>equals</code></strong>: <code>==</code> compara <strong>referências</strong> (em objetos) ou <strong>valores</strong> (em primitivos). <code>equals</code> compara <strong>conteúdo</strong> (se sobrescrito).</li>
+<li><strong>Contrato <code>equals</code>/<code>hashCode</code></strong>: <strong>objetos iguais devem ter o mesmo hashCode</strong>. Se sobrescrever um, <strong>sobrescreva o outro</strong>. Essencial para <strong>HashMap/HashSet</strong>.</li>
+</ul>
+<h2 id="1-4-modificadores-de-acesso">1.4 Modificadores de acesso</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Modificador</th>
+<th>Mesma classe</th>
+<th>Mesmo pacote</th>
+<th>Subclasse (outro pacote)</th>
+<th>Qualquer lugar</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>private</code></td>
+<td>Sim</td>
+<td>Não</td>
+<td>Não</td>
+<td>Não</td>
+</tr>
+<tr>
+<td><em>(padrão / package-private)</em></td>
+<td>Sim</td>
+<td>Sim</td>
+<td>Não</td>
+<td>Não</td>
+</tr>
+<tr>
+<td><code>protected</code></td>
+<td>Sim</td>
+<td>Sim</td>
+<td><strong>Sim</strong></td>
+<td>Não</td>
+</tr>
+<tr>
+<td><code>public</code></td>
+<td>Sim</td>
+<td>Sim</td>
+<td>Sim</td>
+<td>Sim</td>
+</tr>
+</tbody></table></div>
+<p><strong>Outros modificadores</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Modificador</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>static</code></td>
+<td>Pertence à <strong>classe</strong>, não à instância. Não acessa membros de instância diretamente</td>
+</tr>
+<tr>
+<td><code>final</code></td>
+<td><strong>Variável</strong>: não pode ser reatribuída. <strong>Método</strong>: não pode ser <strong>sobrescrito</strong>. <strong>Classe</strong>: não pode ser <strong>herdada</strong> (ex.: <code>String</code>)</td>
+</tr>
+<tr>
+<td><code>abstract</code></td>
+<td><strong>Classe</strong>: não pode ser instanciada. <strong>Método</strong>: sem corpo, obriga a subclasse</td>
+</tr>
+<tr>
+<td><code>synchronized</code></td>
+<td>Exclusão mútua (um thread por vez)</td>
+</tr>
+<tr>
+<td><code>volatile</code></td>
+<td>Garante <strong>visibilidade</strong> da variável entre threads (<strong>não</strong> garante atomicidade de operações compostas)</td>
+</tr>
+<tr>
+<td><code>transient</code></td>
+<td>Campo <strong>ignorado na serialização</strong></td>
+</tr>
+<tr>
+<td><code>native</code></td>
+<td>Método implementado em outra linguagem (C)</td>
+</tr>
+<tr>
+<td><code>strictfp</code></td>
+<td>Ponto flutuante estrito</td>
+</tr>
+</tbody></table></div>
+<p><code>final</code> com objeto: <strong>a referência</strong> não muda, mas <strong>o estado</strong> do objeto pode mudar (ex.: <code>final List&lt;String&gt; l</code>; <code>l.add(...)</code> é permitido).</p>
+<h2 id="1-5-como-isso-cai-em-prova">1.5 Como isso cai em prova</h2>
+<ul>
+<li><strong>JVM/JRE/JDK</strong>. <strong>Heap x Stack</strong>. <strong>GC</strong>.</li>
+<li><strong>String imutável</strong>, <code>StringBuilder</code> x <code>StringBuffer</code>. <strong><code>==</code> x <code>equals</code></strong>.</li>
+<li><strong>Passagem por valor</strong>. <strong>Cache de Integer (-128 a 127)</strong>.</li>
+<li><strong>Modificadores</strong>: <code>protected</code> inclui o pacote. <code>final</code> em classe/método/variável.</li>
+</ul>
+<hr>
+<h1 id="2-orientacao-a-objetos-em-java">2. Orientação a objetos em Java</h1>
+<h2 id="2-1-classes-objetos-construtores">2.1 Classes, objetos, construtores</h2>
+<pre><code class="language-java">public class Conta {
+    private double saldo;               // atributo (encapsulado)
+    private static int total = 0;       // atributo de classe
+
+    public Conta(double saldoInicial) { // construtor
+        this.saldo = saldoInicial;
+        total++;
+    }
+    public Conta() { this(0); }         // chama outro construtor
+
+    public void depositar(double v) {
+        if (v &lt;= 0) throw new IllegalArgumentException(&quot;valor inválido&quot;);
+        saldo += v;
+    }
+    public double getSaldo() { return saldo; }
+}
+</code></pre>
+<ul>
+<li><strong>Construtor</strong>: mesmo nome da classe, <strong>sem tipo de retorno</strong>. Se <strong>nenhum</strong> for declarado, o compilador cria um <strong>construtor padrão</strong> (sem argumentos). Se declarar <strong>qualquer</strong> construtor, o padrão <strong>deixa de existir</strong>.</li>
+<li><strong><code>this</code></strong>: referência à instância atual. <strong><code>this(...)</code></strong> chama outro construtor da mesma classe. <strong><code>super(...)</code></strong> chama o construtor da superclasse e deve ser a <strong>primeira instrução</strong>.</li>
+<li><strong>Blocos de inicialização</strong>: <code>static { }</code> (uma vez, ao carregar a classe) e <code>{ }</code> (a cada instância, antes do construtor).</li>
+</ul>
+<h2 id="2-2-os-quatro-pilares">2.2 Os quatro pilares</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Pilar</th>
+<th>Em Java</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Encapsulamento</strong></td>
+<td>Atributos <code>private</code> + <strong>getters/setters</strong></td>
+</tr>
+<tr>
+<td><strong>Herança</strong></td>
+<td><code>class B extends A</code> (<strong>herança simples</strong> de classe)</td>
+</tr>
+<tr>
+<td><strong>Polimorfismo</strong></td>
+<td><strong>Sobrescrita</strong> (runtime) e <strong>sobrecarga</strong> (compile time)</td>
+</tr>
+<tr>
+<td><strong>Abstração</strong></td>
+<td><code>abstract class</code> e <code>interface</code></td>
+</tr>
+</tbody></table></div>
+<h3 id="sobrecarga-x-sobrescrita">Sobrecarga x sobrescrita</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Sobrecarga (overload)</strong></th>
+<th><strong>Sobrescrita (override)</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Onde</td>
+<td><strong>Mesma classe</strong></td>
+<td><strong>Subclasse</strong></td>
+</tr>
+<tr>
+<td>Assinatura</td>
+<td><strong>Mesmo nome, parâmetros diferentes</strong></td>
+<td><strong>Mesma assinatura</strong></td>
+</tr>
+<tr>
+<td>Resolução</td>
+<td><strong>Compilação</strong> (polimorfismo estático)</td>
+<td><strong>Execução</strong> (polimorfismo dinâmico)</td>
+</tr>
+<tr>
+<td>Retorno</td>
+<td>Pode variar</td>
+<td>Igual ou <strong>covariante</strong> (subtipo)</td>
+</tr>
+<tr>
+<td>Visibilidade</td>
+<td>Livre</td>
+<td><strong>Igual ou mais ampla</strong></td>
+</tr>
+<tr>
+<td>Exceções</td>
+<td>Livre</td>
+<td><strong>Não pode lançar checked mais amplas</strong></td>
+</tr>
+</tbody></table></div>
+<p><code>@Override</code> faz o compilador <strong>verificar</strong> a sobrescrita.</p>
+<p><strong>Métodos <code>static</code> e <code>private</code> não são sobrescritos</strong> (apenas &quot;escondidos&quot; / não herdados).</p>
+<h3 id="polimorfismo-na-pratica">Polimorfismo na prática</h3>
+<pre><code class="language-java">abstract class Animal { abstract String som(); }
+class Cachorro extends Animal { String som() { return &quot;Au&quot;; } }
+class Gato extends Animal { String som() { return &quot;Miau&quot;; } }
+
+Animal a = new Cachorro();   // tipo da referência: Animal; tipo do objeto: Cachorro
+a.som();                     // &quot;Au&quot; (o método chamado depende do objeto real)
+</code></pre>
+<ul>
+<li><strong>Upcasting</strong> (subclasse -&gt; superclasse): <strong>implícito e seguro</strong>.</li>
+<li><strong>Downcasting</strong> (superclasse -&gt; subclasse): <strong>explícito</strong> e pode lançar <strong>ClassCastException</strong>. Use <code>instanceof</code> antes.</li>
+<li>Acesso a <strong>atributos</strong> depende do <strong>tipo da referência</strong>, não do objeto (não há polimorfismo de atributos).</li>
+</ul>
+<h2 id="2-3-classe-abstrata-x-interface">2.3 Classe abstrata x interface</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Classe abstrata</strong></th>
+<th><strong>Interface</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Herança</td>
+<td><strong>Uma</strong> só (<code>extends</code>)</td>
+<td><strong>Várias</strong> (<code>implements</code>)</td>
+</tr>
+<tr>
+<td>Atributos de instância</td>
+<td><strong>Sim</strong></td>
+<td><strong>Não</strong> (apenas constantes <code>public static final</code>)</td>
+</tr>
+<tr>
+<td>Construtor</td>
+<td><strong>Sim</strong></td>
+<td><strong>Não</strong></td>
+</tr>
+<tr>
+<td>Métodos</td>
+<td>Abstratos e concretos</td>
+<td>Abstratos, <strong><code>default</code></strong>, <strong><code>static</code></strong>, <strong><code>private</code></strong> (Java 9+)</td>
+</tr>
+<tr>
+<td>Uso</td>
+<td><strong>&quot;É um&quot;</strong> com <strong>código compartilhado</strong></td>
+<td><strong>Contrato / capacidade</strong> (&quot;pode fazer&quot;)</td>
+</tr>
+</tbody></table></div>
+<p><strong>Interface funcional</strong>: <strong>um único método abstrato</strong> (<code>@FunctionalInterface</code>). Base das <strong>lambdas</strong>. Ex.: <code>Runnable</code>, <code>Comparator</code>, <code>Function</code>, <code>Predicate</code>.</p>
+<p><strong>Interface <code>default</code></strong>: método com implementação padrão. <strong>Conflito do diamante</strong>: se duas interfaces têm o mesmo <code>default</code>, a classe <strong>deve sobrescrever</strong>.</p>
+<p><strong>Classes aninhadas</strong>: <strong>estática</strong>, <strong>interna (inner)</strong>, <strong>local</strong>, <strong>anônima</strong>. <strong><code>record</code></strong> (Java 16+): classe <strong>imutável concisa</strong> para dados (gera construtor, getters, <code>equals</code>, <code>hashCode</code>, <code>toString</code>). <strong><code>sealed</code></strong> (Java 17): restringe quem pode estender. <strong><code>enum</code></strong>: conjunto fixo de constantes (pode ter campos e métodos).</p>
+<h2 id="2-4-excecoes">2.4 Exceções</h2>
+<pre><code> Throwable
+  |-- Error                  (JVM: OutOfMemoryError, StackOverflowError)  -&gt; não tratar
+  |-- Exception
+       |-- (checked)         IOException, SQLException, ...              -&gt; OBRIGATÓRIO tratar/declarar
+       |-- RuntimeException  (unchecked)
+            NullPointerException, IllegalArgumentException,
+            ArrayIndexOutOfBoundsException, ClassCastException, ArithmeticException
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Verificada em compilação?</th>
+<th>Exemplos</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Checked</strong></td>
+<td><strong>Sim</strong>: <code>try/catch</code> <strong>ou</strong> <code>throws</code></td>
+<td><code>IOException</code>, <code>SQLException</code>, <code>ClassNotFoundException</code></td>
+</tr>
+<tr>
+<td><strong>Unchecked</strong> (<code>RuntimeException</code>)</td>
+<td><strong>Não</strong></td>
+<td><code>NullPointerException</code>, <code>IllegalArgumentException</code>, <code>ArithmeticException</code></td>
+</tr>
+<tr>
+<td><strong>Error</strong></td>
+<td>Não (não se trata)</td>
+<td><code>OutOfMemoryError</code></td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-java">try {
+    // código que pode falhar
+} catch (FileNotFoundException e) {   // mais específica PRIMEIRO
+    ...
+} catch (IOException | SQLException e) {  // multi-catch
+    ...
+} finally {
+    // SEMPRE executa (exceto System.exit ou queda da JVM)
+}
+
+// try-with-resources: fecha automaticamente (AutoCloseable)
+try (BufferedReader br = new BufferedReader(new FileReader(&quot;a.txt&quot;))) {
+    return br.readLine();
+}
+</code></pre>
+<ul>
+<li><strong><code>throw</code></strong> lança uma exceção. <strong><code>throws</code></strong> declara no método.</li>
+<li><strong>Ordem dos <code>catch</code></strong>: <strong>do mais específico para o mais genérico</strong>. O contrário <strong>não compila</strong>.</li>
+<li><strong><code>finally</code> executa mesmo com <code>return</code></strong> no try. Um <code>return</code> no finally <strong>sobrescreve</strong> o do try.</li>
+<li><strong><code>try-with-resources</code></strong>: recursos que implementam <strong><code>AutoCloseable</code></strong> são fechados automaticamente.</li>
+<li><strong>Exceção personalizada</strong>: estender <code>Exception</code> (checked) ou <code>RuntimeException</code> (unchecked).</li>
+</ul>
+<h2 id="2-5-como-isso-cai-em-prova">2.5 Como isso cai em prova</h2>
+<ul>
+<li>Sobrecarga (compilação) x sobrescrita (execução). <strong><code>static</code> não é sobrescrito</strong>.</li>
+<li>Classe abstrata x interface. <strong>Interface funcional</strong> = 1 método abstrato.</li>
+<li><strong>Checked x unchecked</strong>. <strong>catch do específico ao genérico</strong>. <strong>finally</strong> sempre roda.</li>
+<li>Polimorfismo: o método executado depende do <strong>objeto real</strong>.</li>
+</ul>
+<hr>
+<h1 id="3-colecoes-generics-streams-e-lambdas">3. Coleções, generics, streams e lambdas</h1>
+<h2 id="3-1-hierarquia-de-colecoes">3.1 Hierarquia de coleções</h2>
+<pre><code> Iterable
+   |
+ Collection
+   |-- List  (ordenada, aceita duplicados)   ArrayList, LinkedList, Vector
+   |-- Set   (sem duplicados)                HashSet, LinkedHashSet, TreeSet
+   |-- Queue (fila)                          LinkedList, PriorityQueue, ArrayDeque
+
+ Map (chave -&gt; valor)  *não* estende Collection
+   HashMap, LinkedHashMap, TreeMap, Hashtable, ConcurrentHashMap
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Estrutura</th>
+<th>Característica</th>
+<th>Complexidade típica</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>ArrayList</strong></td>
+<td><strong>Array dinâmico</strong>. Acesso por índice <strong>O(1)</strong>, inserção/remoção no meio <strong>O(n)</strong></td>
+<td>get O(1)</td>
+</tr>
+<tr>
+<td><strong>LinkedList</strong></td>
+<td><strong>Lista duplamente encadeada</strong>. Inserção nas pontas O(1), acesso por índice <strong>O(n)</strong>. Implementa <strong>List e Deque</strong></td>
+<td>get O(n)</td>
+</tr>
+<tr>
+<td><strong>Vector</strong></td>
+<td>Como ArrayList, mas <strong>sincronizado</strong> (legado)</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>HashSet</strong></td>
+<td><strong>Sem ordem</strong>, baseado em <strong>HashMap</strong>. add/contains <strong>O(1)</strong> médio</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>LinkedHashSet</strong></td>
+<td>Mantém a <strong>ordem de inserção</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>TreeSet</strong></td>
+<td><strong>Ordenado</strong> (árvore <strong>rubro-negra</strong>), <strong>O(log n)</strong>. Não aceita <code>null</code> (com ordem natural)</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>HashMap</strong></td>
+<td>Chave -&gt; valor, <strong>sem ordem</strong>, aceita <strong>uma chave null</strong> e <strong>valores null</strong>, <strong>não thread-safe</strong>. O(1) médio</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>LinkedHashMap</strong></td>
+<td>Mantém ordem de <strong>inserção</strong> (ou de acesso, para LRU)</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>TreeMap</strong></td>
+<td>Ordenado por <strong>chave</strong>, O(log n)</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Hashtable</strong></td>
+<td><strong>Sincronizado</strong> (legado), <strong>não aceita null</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>ConcurrentHashMap</strong></td>
+<td><strong>Thread-safe</strong> com alta concorrência, <strong>não aceita null</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>PriorityQueue</strong></td>
+<td><strong>Heap</strong>: o menor (ou pelo comparador) sai primeiro</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>ArrayDeque</strong></td>
+<td>Pilha/fila eficiente (preferida a <code>Stack</code>)</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Set</strong> usa <strong><code>equals</code> e <code>hashCode</code></strong> (HashSet) ou <strong><code>compareTo</code>/Comparator</strong> (TreeSet) para detectar duplicados.</li>
+<li><strong><code>Comparable</code></strong> (<code>compareTo</code>): <strong>ordem natural</strong> da própria classe. <strong><code>Comparator</code></strong> (<code>compare</code>): <strong>ordem externa</strong>, múltiplas ordenações.</li>
+<li><strong>Fail-fast</strong>: modificar a coleção durante a iteração (sem o iterador) lança <strong>ConcurrentModificationException</strong>.</li>
+<li><strong><code>List.of(...)</code></strong>, <strong><code>Set.of(...)</code></strong>, <strong><code>Map.of(...)</code></strong> (Java 9+): coleções <strong>imutáveis</strong> (lançam <code>UnsupportedOperationException</code> em modificação e <strong>não aceitam null</strong>).</li>
+<li><strong>Collections.synchronizedList(...)</strong> torna uma lista thread-safe.</li>
+</ul>
+<h2 id="3-2-generics">3.2 Generics</h2>
+<pre><code class="language-java">List&lt;String&gt; nomes = new ArrayList&lt;&gt;();   // diamante (inferência)
+nomes.add(&quot;Ana&quot;);
+String s = nomes.get(0);                  // sem cast
+
+public static &lt;T extends Comparable&lt;T&gt;&gt; T maior(T a, T b) {   // método genérico
+    return a.compareTo(b) &gt; 0 ? a : b;
+}
+</code></pre>
+<ul>
+<li><strong>Segurança de tipos em tempo de compilação</strong> e <strong>elimina casts</strong>.</li>
+<li><strong>Type erasure (apagamento de tipos)</strong>: os tipos genéricos <strong>são apagados em execução</strong>. Por isso <strong>não se pode</strong> fazer <code>new T()</code>, <code>instanceof List&lt;String&gt;</code> nem <code>new List&lt;String&gt;[10]</code>. Genéricos <strong>não aceitam primitivos</strong> (<code>List&lt;int&gt;</code> é inválido; use <code>List&lt;Integer&gt;</code>).</li>
+<li><strong>Curingas (wildcards)</strong>: <code>?</code> (qualquer), <code>? extends T</code> (T <strong>ou subtipos</strong>; <strong>leitura</strong>/produtor), <code>? super T</code> (T <strong>ou supertipos</strong>; <strong>escrita</strong>/consumidor). <strong>PECS</strong>: <em>Producer Extends, Consumer Super</em>.</li>
+<li><strong><code>List&lt;Object&gt;</code> não é supertipo de <code>List&lt;String&gt;</code></strong> (genéricos são <strong>invariantes</strong>).</li>
+</ul>
+<h2 id="3-3-lambdas-e-interfaces-funcionais">3.3 Lambdas e interfaces funcionais</h2>
+<pre><code class="language-java">// Sintaxe: (parâmetros) -&gt; expressão ou bloco
+Comparator&lt;String&gt; porTamanho = (a, b) -&gt; a.length() - b.length();
+Runnable r = () -&gt; System.out.println(&quot;oi&quot;);
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Interface</th>
+<th>Método</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Function&lt;T,R&gt;</code></td>
+<td><code>R apply(T)</code></td>
+<td>Transforma</td>
+</tr>
+<tr>
+<td><code>Predicate&lt;T&gt;</code></td>
+<td><code>boolean test(T)</code></td>
+<td>Testa condição</td>
+</tr>
+<tr>
+<td><code>Consumer&lt;T&gt;</code></td>
+<td><code>void accept(T)</code></td>
+<td>Consome (sem retorno)</td>
+</tr>
+<tr>
+<td><code>Supplier&lt;T&gt;</code></td>
+<td><code>T get()</code></td>
+<td>Fornece (sem entrada)</td>
+</tr>
+<tr>
+<td><code>BiFunction&lt;T,U,R&gt;</code></td>
+<td><code>R apply(T,U)</code></td>
+<td>Dois parâmetros</td>
+</tr>
+<tr>
+<td><code>UnaryOperator&lt;T&gt;</code></td>
+<td><code>T apply(T)</code></td>
+<td>Entrada e saída do mesmo tipo</td>
+</tr>
+<tr>
+<td><code>BinaryOperator&lt;T&gt;</code></td>
+<td><code>T apply(T,T)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Runnable</code></td>
+<td><code>void run()</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Callable&lt;V&gt;</code></td>
+<td><code>V call()</code></td>
+<td>Retorna valor e <strong>pode lançar exceção</strong></td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>Variáveis locais usadas em lambda devem ser <strong>efetivamente finais</strong> (não reatribuídas).</li>
+<li><strong>Referência a método</strong>: <code>String::length</code>, <code>System.out::println</code>, <code>Pessoa::new</code>.</li>
+</ul>
+<h2 id="3-4-streams-java-8">3.4 Streams (Java 8+)</h2>
+<pre><code class="language-java">List&lt;Pessoa&gt; pessoas = ...;
+
+List&lt;String&gt; nomes = pessoas.stream()
+    .filter(p -&gt; p.getIdade() &gt;= 18)       // operação intermediária (lazy)
+    .map(Pessoa::getNome)                  // transforma
+    .sorted()
+    .distinct()
+    .limit(10)
+    .collect(Collectors.toList());         // operação terminal
+
+double media = pessoas.stream().mapToInt(Pessoa::getIdade).average().orElse(0);
+
+Map&lt;String, List&lt;Pessoa&gt;&gt; porCidade =
+    pessoas.stream().collect(Collectors.groupingBy(Pessoa::getCidade));
+</code></pre>
+<ul>
+<li><strong>Stream não é estrutura de dados</strong>: é um <strong>pipeline</strong> de operações sobre uma fonte. <strong>Não modifica</strong> a fonte. <strong>Só pode ser consumido uma vez</strong>.</li>
+<li><strong>Operações intermediárias</strong> (<strong>preguiçosas, retornam Stream</strong>): <code>filter</code>, <code>map</code>, <code>flatMap</code>, <code>distinct</code>, <code>sorted</code>, <code>limit</code>, <code>skip</code>, <code>peek</code>.</li>
+<li><strong>Operações terminais</strong> (<strong>disparam o processamento</strong>): <code>collect</code>, <code>forEach</code>, <code>reduce</code>, <code>count</code>, <code>min</code>, <code>max</code>, <code>findFirst</code>, <code>anyMatch</code>, <code>allMatch</code>, <code>noneMatch</code>, <code>toList</code> (Java 16+).</li>
+<li><strong><code>map</code></strong> transforma 1 -&gt; 1. <strong><code>flatMap</code></strong> &quot;achata&quot; (1 -&gt; muitos, em um só stream).</li>
+<li><strong><code>parallelStream()</code></strong>: execução paralela (cuidado com estado compartilhado).</li>
+<li><strong><code>Optional&lt;T&gt;</code></strong>: contêiner que pode ou não ter valor, para <strong>evitar <code>null</code></strong>: <code>of</code>, <code>ofNullable</code>, <code>empty</code>, <code>isPresent</code>, <code>ifPresent</code>, <code>orElse</code>, <code>orElseGet</code>, <code>orElseThrow</code>, <code>map</code>.</li>
+<li><strong>Date/Time API</strong> (Java 8): <code>LocalDate</code>, <code>LocalDateTime</code>, <code>Instant</code>, <code>Duration</code>, <code>Period</code>, <code>ZonedDateTime</code>. <strong>Imutáveis</strong> e <strong>thread-safe</strong> (ao contrário de <code>Date</code>/<code>Calendar</code>).</li>
+</ul>
+<h2 id="3-5-como-isso-cai-em-prova">3.5 Como isso cai em prova</h2>
+<ul>
+<li>List (duplicados, ordem) x Set (sem duplicados) x Map (chave-valor).</li>
+<li><strong>HashMap</strong> aceita null e não é thread-safe. <strong>Hashtable/ConcurrentHashMap</strong> não aceitam null.</li>
+<li><strong>Generics</strong>: type erasure, sem primitivos. <strong>PECS</strong>.</li>
+<li><strong>Stream</strong>: intermediária (lazy) x terminal. Só consome 1 vez. <code>map</code> x <code>flatMap</code>.</li>
+<li><strong>Optional</strong> evita NullPointerException.</li>
+</ul>
+<hr>
+<h1 id="4-concorrencia-em-java">4. Concorrência em Java</h1>
+<h2 id="4-1-threads">4.1 Threads</h2>
+<pre><code class="language-java">Thread t = new Thread(() -&gt; System.out.println(&quot;rodando&quot;));
+t.start();    // CRIA a nova thread. t.run() apenas chamaria o método na thread atual!
+t.join();     // espera terminar
+</code></pre>
+<ul>
+<li><strong><code>start()</code></strong> inicia <strong>nova thread</strong>. <strong><code>run()</code></strong> chamado diretamente executa <strong>na thread atual</strong> (pegadinha).</li>
+<li><strong>Estados</strong>: NEW, RUNNABLE, BLOCKED, WAITING, TIMED_WAITING, TERMINATED.</li>
+<li><strong>Criar</strong>: <code>extends Thread</code> ou <code>implements Runnable</code> (<strong>preferível</strong>) ou <code>Callable</code> (com retorno) via <code>ExecutorService</code>.</li>
+</ul>
+<h2 id="4-2-sincronizacao">4.2 Sincronização</h2>
+<ul>
+<li><strong>Condição de corrida (<em>race condition</em>)</strong>: resultado depende da ordem de execução das threads.</li>
+<li><strong><code>synchronized</code></strong> (método ou bloco): <strong>exclusão mútua</strong> com <strong>monitor</strong> do objeto.</li>
+<li><strong><code>volatile</code></strong>: visibilidade, <strong>não</strong> atomicidade (<code>count++</code> <strong>não</strong> é atômico).</li>
+<li><strong>Atômicos</strong>: <code>AtomicInteger</code>, <code>AtomicLong</code> (operações <strong>atômicas sem lock</strong>, via CAS).</li>
+<li><strong><code>ReentrantLock</code></strong>, <strong><code>ReadWriteLock</code></strong>, <strong><code>Semaphore</code></strong>, <strong><code>CountDownLatch</code></strong>, <strong><code>CyclicBarrier</code></strong>.</li>
+<li><strong>Deadlock</strong>: duas threads esperam <strong>uma pela outra</strong>. Prevenção: <strong>ordem fixa</strong> de aquisição de locks, <strong>timeout</strong>.</li>
+<li><strong><code>wait()</code>, <code>notify()</code>, <code>notifyAll()</code></strong>: comunicação entre threads (dentro de <code>synchronized</code>).</li>
+</ul>
+<h2 id="4-3-executors-e-completablefuture">4.3 Executors e CompletableFuture</h2>
+<pre><code class="language-java">ExecutorService pool = Executors.newFixedThreadPool(4);
+Future&lt;Integer&gt; f = pool.submit(() -&gt; 42);   // Callable
+Integer r = f.get();                          // bloqueia até o resultado
+pool.shutdown();
+
+CompletableFuture.supplyAsync(() -&gt; buscar())
+    .thenApply(x -&gt; x * 2)
+    .thenAccept(System.out::println);
+</code></pre>
+<ul>
+<li><strong>Pool de threads</strong> reaproveita threads e <strong>limita</strong> a concorrência.</li>
+<li><strong><code>Future</code></strong>: resultado futuro (<code>get()</code> <strong>bloqueia</strong>). <strong><code>CompletableFuture</code></strong>: <strong>composição assíncrona</strong> sem bloquear.</li>
+<li><strong>Virtual threads</strong> (Java 21): threads <strong>leves</strong> gerenciadas pela JVM, para <strong>alta concorrência</strong> (milhões) com código simples e bloqueante.</li>
+<li><strong>Estruturas concorrentes</strong>: <code>ConcurrentHashMap</code>, <code>CopyOnWriteArrayList</code>, <code>BlockingQueue</code>.</li>
+</ul>
+<h2 id="4-4-como-isso-cai-em-prova">4.4 Como isso cai em prova</h2>
+<ul>
+<li><strong><code>start()</code> x <code>run()</code></strong>. <strong><code>volatile</code> não é atômico</strong>. <strong>Deadlock</strong>. <strong>synchronized</strong>.</li>
+<li><code>Runnable</code> (sem retorno) x <code>Callable</code> (retorno e exceção). <strong>Future.get() bloqueia</strong>.</li>
+</ul>
+<hr>
+<h1 id="5-spring-framework-e-spring-boot">5. Spring Framework e Spring Boot</h1>
+<h2 id="5-1-o-que-e-o-spring">5.1 O que é o Spring</h2>
+<p>Framework que fornece <strong>infraestrutura</strong> para aplicações Java, baseado em <strong>Inversão de Controle (IoC)</strong> e <strong>Injeção de Dependência (DI)</strong>.</p>
+<p><strong>Inversão de Controle</strong>: <strong>o framework</strong> (contêiner) controla a <strong>criação e o ciclo de vida</strong> dos objetos, em vez de o próprio código fazer <code>new</code>.</p>
+<p><strong>Injeção de dependência</strong>: o contêiner <strong>entrega</strong> (injeta) as dependências prontas.</p>
+<pre><code class="language-java">// Sem DI: acoplamento forte
+class PedidoService { private PedidoRepository repo = new PedidoRepositoryImpl(); }
+
+// Com DI: acoplamento fraco (depende da abstração)
+@Service
+class PedidoService {
+    private final PedidoRepository repo;
+    public PedidoService(PedidoRepository repo) { this.repo = repo; }   // injeção por construtor
+}
+</code></pre>
+<p><strong>Formas de injeção</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Forma</th>
+<th>Avaliação</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Construtor</strong></td>
+<td><strong>Recomendada</strong>: dependências <strong>obrigatórias</strong>, objeto <strong>imutável</strong> (<code>final</code>), fácil de <strong>testar</strong>. Se há <strong>um único</strong> construtor, <code>@Autowired</code> é <strong>dispensável</strong></td>
+</tr>
+<tr>
+<td><strong>Setter</strong></td>
+<td>Para dependências <strong>opcionais</strong></td>
+</tr>
+<tr>
+<td><strong>Campo (<code>@Autowired</code> no atributo)</strong></td>
+<td><strong>Desencorajada</strong>: dificulta testes, oculta dependências</td>
+</tr>
+</tbody></table></div>
+<p><strong>Contêiner IoC</strong>: <code>BeanFactory</code> (básico) e <strong><code>ApplicationContext</code></strong> (completo: eventos, i18n, AOP, etc.).</p>
+<h2 id="5-2-beans">5.2 Beans</h2>
+<ul>
+<li><strong>Bean</strong>: objeto <strong>gerenciado pelo contêiner</strong>.</li>
+<li><strong>Estereótipos</strong> (todos especializações de <code>@Component</code>):</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Anotação</th>
+<th>Camada</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>@Component</code></td>
+<td>Genérico</td>
+</tr>
+<tr>
+<td><code>@Service</code></td>
+<td><strong>Regras de negócio</strong></td>
+</tr>
+<tr>
+<td><code>@Repository</code></td>
+<td><strong>Acesso a dados</strong> (e <strong>traduz exceções</strong> de persistência para <code>DataAccessException</code>)</td>
+</tr>
+<tr>
+<td><code>@Controller</code></td>
+<td><strong>MVC</strong> (retorna views)</td>
+</tr>
+<tr>
+<td><code>@RestController</code></td>
+<td><code>@Controller</code> + <code>@ResponseBody</code> (retorna <strong>JSON</strong>)</td>
+</tr>
+<tr>
+<td><code>@Configuration</code> + <code>@Bean</code></td>
+<td><strong>Configuração Java</strong>: métodos <code>@Bean</code> <strong>declaram beans</strong></td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Escopos</strong>: <strong><code>singleton</code> (padrão: uma instância por contêiner)</strong>, <code>prototype</code> (nova a cada solicitação), <code>request</code>, <code>session</code>, <code>application</code>, <code>websocket</code> (os quatro últimos em contexto web).</li>
+<li><strong>Ciclo de vida</strong>: instanciação -&gt; injeção -&gt; <code>@PostConstruct</code> -&gt; uso -&gt; <code>@PreDestroy</code> -&gt; destruição.</li>
+<li><strong><code>@Autowired</code></strong>: resolve por <strong>tipo</strong>. <strong>Mais de um candidato</strong> causa erro: use <strong><code>@Primary</code></strong> (preferido) ou <strong><code>@Qualifier(&quot;nome&quot;)</code></strong>.</li>
+<li><strong><code>@Value(&quot;${prop}&quot;)</code></strong>: injeta propriedade. <strong><code>@ConfigurationProperties</code></strong>: agrupa propriedades tipadas.</li>
+<li><strong><code>@Lazy</code></strong>: criação sob demanda. <strong><code>@Profile(&quot;dev&quot;)</code></strong>: ativa o bean só em um perfil.</li>
+<li><strong><code>@Scope(&quot;prototype&quot;)</code></strong>.</li>
+<li><strong>Dependência circular</strong>: A depende de B e B depende de A (problema em injeção por construtor). Solução: refatorar, <code>@Lazy</code>.</li>
+</ul>
+<h2 id="5-3-spring-boot">5.3 Spring Boot</h2>
+<p>Simplifica o Spring com <strong>convenção sobre configuração</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Recurso</th>
+<th>O que faz</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Autoconfiguração</strong> (<code>@EnableAutoConfiguration</code>)</td>
+<td>Configura beans <strong>automaticamente</strong> conforme as <strong>dependências no classpath</strong></td>
+</tr>
+<tr>
+<td><strong>Starters</strong> (<code>spring-boot-starter-web</code>, <code>-data-jpa</code>, <code>-security</code>, <code>-test</code>)</td>
+<td><strong>Conjuntos de dependências</strong> prontos</td>
+</tr>
+<tr>
+<td><strong>Servidor embutido</strong> (Tomcat padrão)</td>
+<td><strong>JAR executável</strong> (<code>java -jar</code>), sem instalar servidor</td>
+</tr>
+<tr>
+<td><strong><code>@SpringBootApplication</code></strong></td>
+<td>= <strong><code>@Configuration</code> + <code>@EnableAutoConfiguration</code> + <code>@ComponentScan</code></strong></td>
+</tr>
+<tr>
+<td><strong>Actuator</strong></td>
+<td><strong>Endpoints de monitoramento</strong> (<code>/actuator/health</code>, <code>metrics</code>, <code>info</code>)</td>
+</tr>
+<tr>
+<td><strong>application.properties / .yml</strong></td>
+<td>Configuração externalizada, <strong>perfis</strong> (<code>application-dev.yml</code>)</td>
+</tr>
+<tr>
+<td><strong>DevTools</strong></td>
+<td>Reinício automático em desenvolvimento</td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-java">@SpringBootApplication
+public class App {
+    public static void main(String[] args) { SpringApplication.run(App.class, args); }
+}
+</code></pre>
+<p><strong>Ordem de precedência da configuração</strong> (da maior para a menor, resumo): argumentos de linha de comando &gt; variáveis de ambiente &gt; <code>application-{perfil}.properties</code> &gt; <code>application.properties</code> &gt; valores padrão. <strong>(confira)</strong></p>
+<h2 id="5-4-api-rest-com-spring-mvc">5.4 API REST com Spring MVC</h2>
+<pre><code class="language-java">@RestController
+@RequestMapping(&quot;/api/clientes&quot;)
+public class ClienteController {
+
+    private final ClienteService service;
+    public ClienteController(ClienteService service) { this.service = service; }
+
+    @GetMapping                     // GET /api/clientes
+    public List&lt;ClienteDTO&gt; listar() { return service.listar(); }
+
+    @GetMapping(&quot;/{id}&quot;)            // GET /api/clientes/5
+    public ClienteDTO buscar(@PathVariable Long id) { return service.buscar(id); }
+
+    @PostMapping                    // POST /api/clientes
+    @ResponseStatus(HttpStatus.CREATED)
+    public ClienteDTO criar(@Valid @RequestBody ClienteDTO dto) { return service.criar(dto); }
+
+    @PutMapping(&quot;/{id}&quot;)
+    public ClienteDTO atualizar(@PathVariable Long id, @Valid @RequestBody ClienteDTO dto) { ... }
+
+    @DeleteMapping(&quot;/{id}&quot;)
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void excluir(@PathVariable Long id) { service.excluir(id); }
+
+    @GetMapping(&quot;/busca&quot;)           // GET /api/clientes/busca?nome=ana
+    public List&lt;ClienteDTO&gt; buscar(@RequestParam String nome) { ... }
+}
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Anotação</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>@RequestMapping</code></td>
+<td>Mapeia URL/método HTTP (classe ou método)</td>
+</tr>
+<tr>
+<td><code>@GetMapping</code>, <code>@PostMapping</code>, <code>@PutMapping</code>, <code>@PatchMapping</code>, <code>@DeleteMapping</code></td>
+<td>Atalhos por verbo</td>
+</tr>
+<tr>
+<td><code>@PathVariable</code></td>
+<td>Variável <strong>da URL</strong> (<code>/clientes/{id}</code>)</td>
+</tr>
+<tr>
+<td><code>@RequestParam</code></td>
+<td><strong>Parâmetro de consulta</strong> (<code>?nome=ana</code>)</td>
+</tr>
+<tr>
+<td><code>@RequestBody</code></td>
+<td>Converte o <strong>corpo JSON</strong> em objeto (via <strong>Jackson</strong>)</td>
+</tr>
+<tr>
+<td><code>@ResponseBody</code></td>
+<td>Escreve o retorno <strong>direto no corpo</strong></td>
+</tr>
+<tr>
+<td><code>@RequestHeader</code></td>
+<td>Lê cabeçalho</td>
+</tr>
+<tr>
+<td><code>@Valid</code> / <code>@Validated</code></td>
+<td>Dispara <strong>validação</strong> (Bean Validation)</td>
+</tr>
+<tr>
+<td><code>ResponseEntity&lt;T&gt;</code></td>
+<td>Controla <strong>status, cabeçalhos e corpo</strong> da resposta</td>
+</tr>
+</tbody></table></div>
+<p><strong>Bean Validation</strong> (Jakarta): <code>@NotNull</code>, <code>@NotBlank</code> (texto não nulo e com conteúdo), <code>@NotEmpty</code>, <code>@Size</code>, <code>@Min</code>, <code>@Max</code>, <code>@Email</code>, <code>@Pattern</code>, <code>@Past</code>, <code>@Future</code>.</p>
+<p><strong>Tratamento global de exceções</strong>:</p>
+<pre><code class="language-java">@RestControllerAdvice
+public class TratadorErros {
+    @ExceptionHandler(RecursoNaoEncontradoException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ErroDTO naoEncontrado(RecursoNaoEncontradoException e) { return new ErroDTO(e.getMessage()); }
+}
+</code></pre>
+<p><strong>Códigos HTTP</strong>: <strong>200</strong> OK, <strong>201</strong> Created, <strong>204</strong> No Content, <strong>400</strong> Bad Request, <strong>401</strong> Unauthorized (não autenticado), <strong>403</strong> Forbidden (sem permissão), <strong>404</strong> Not Found, <strong>409</strong> Conflict, <strong>422</strong> Unprocessable Entity, <strong>500</strong> Internal Server Error.</p>
+<p><strong>DTO (Data Transfer Object)</strong>: objeto para <strong>trafegar dados</strong> entre camadas/API, <strong>sem expor a entidade</strong> de persistência. <strong>Mapeadores</strong>: MapStruct, ModelMapper.</p>
+<p><strong>Camadas</strong> (arquitetura em camadas): <strong>Controller -&gt; Service -&gt; Repository -&gt; Banco</strong>. Controller (HTTP), Service (<strong>regras de negócio</strong> e <strong>transações</strong>), Repository (dados).</p>
+<h2 id="5-5-spring-data-jpa">5.5 Spring Data JPA</h2>
+<pre><code class="language-java">public interface ClienteRepository extends JpaRepository&lt;Cliente, Long&gt; {
+    List&lt;Cliente&gt; findByNomeContainingIgnoreCase(String nome);   // query derivada do nome do método
+    Optional&lt;Cliente&gt; findByCpf(String cpf);
+    boolean existsByEmail(String email);
+
+    @Query(&quot;SELECT c FROM Cliente c WHERE c.cidade = :cidade&quot;)   // JPQL
+    List&lt;Cliente&gt; porCidade(@Param(&quot;cidade&quot;) String cidade);
+
+    @Query(value = &quot;SELECT * FROM cliente WHERE ativo = 1&quot;, nativeQuery = true)   // SQL nativo
+    List&lt;Cliente&gt; ativos();
+}
+</code></pre>
+<ul>
+<li>Você declara a <strong>interface</strong>, o Spring Data <strong>gera a implementação</strong>.</li>
+<li><strong>Hierarquia</strong>: <code>Repository</code> -&gt; <code>CrudRepository</code> (CRUD) -&gt; <code>PagingAndSortingRepository</code> (paginação e ordenação) -&gt; <strong><code>JpaRepository</code></strong> (+ <code>flush</code>, <code>saveAll</code>, etc.).</li>
+<li><strong>Métodos derivados</strong>: <code>findBy</code>, <code>existsBy</code>, <code>countBy</code>, <code>deleteBy</code> + atributos + <code>And</code>/<code>Or</code>/<code>Between</code>/<code>LessThan</code>/<code>Containing</code>/<code>OrderBy</code>.</li>
+<li><strong>Paginação</strong>: <code>Pageable</code> e <code>Page&lt;T&gt;</code>: <code>repo.findAll(PageRequest.of(0, 10, Sort.by(&quot;nome&quot;)))</code>.</li>
+<li><strong><code>save()</code></strong>: insere (se novo) ou atualiza (se existe). <strong><code>findById</code></strong> retorna <code>Optional</code>.</li>
+<li><strong><code>@Transactional</code></strong>: delimita a <strong>transação</strong> (geralmente na <strong>camada de serviço</strong>). Se uma <strong><code>RuntimeException</code></strong> (unchecked) é lançada, <strong>faz rollback</strong> por padrão. <strong>Checked exception não faz rollback</strong> por padrão (configure <code>rollbackFor</code>).</li>
+<li><strong>Propagação</strong>: <code>REQUIRED</code> (padrão, participa da existente ou cria), <code>REQUIRES_NEW</code> (cria nova), <code>SUPPORTS</code>, <code>MANDATORY</code>, <code>NEVER</code>, <code>NOT_SUPPORTED</code>, <code>NESTED</code>.</li>
+<li><strong>Pegadinha do proxy</strong>: <code>@Transactional</code> funciona por <strong>proxy (AOP)</strong>. <strong>Chamada de um método <code>@Transactional</code> por outro método da mesma classe (auto-invocação)</strong> <strong>não</strong> passa pelo proxy, então a transação <strong>não é aplicada</strong>.</li>
+</ul>
+<h2 id="5-6-spring-security-visao-geral">5.6 Spring Security (visão geral)</h2>
+<ul>
+<li><strong>Autenticação</strong> (quem é você) x <strong>autorização</strong> (o que pode fazer).</li>
+<li>Baseado em uma <strong>cadeia de filtros (<code>SecurityFilterChain</code>)</strong>.</li>
+<li><strong><code>UserDetailsService</code></strong> carrega o usuário. <strong><code>PasswordEncoder</code></strong> (use <strong>BCrypt</strong>; <strong>nunca</strong> guardar senha em texto puro).</li>
+<li><strong><code>@PreAuthorize(&quot;hasRole(&#39;ADMIN&#39;)&quot;)</code></strong> (segurança por método), <code>@EnableMethodSecurity</code>.</li>
+<li><strong>JWT</strong> para APIs <strong>stateless</strong>: filtro valida o token em cada requisição. <strong>CSRF</strong> é relevante para <strong>sessões/cookies</strong>; em APIs <strong>stateless com token</strong> costuma ser desabilitado.</li>
+<li><strong>OAuth2 / OpenID Connect</strong>: <strong>Resource Server</strong> valida tokens; <strong>Authorization Server</strong> emite.</li>
+<li><strong>CORS</strong>: configuração de origens permitidas.</li>
+</ul>
+<h2 id="5-7-aop-programacao-orientada-a-aspectos">5.7 AOP (Programação Orientada a Aspectos)</h2>
+<p>Separa <strong>preocupações transversais</strong> (logs, transações, segurança, auditoria) da lógica de negócio.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Aspect</strong></td>
+<td>Módulo da preocupação transversal (<code>@Aspect</code>)</td>
+</tr>
+<tr>
+<td><strong>Advice</strong></td>
+<td><strong>O que</strong> executar: <code>@Before</code>, <code>@After</code>, <code>@AfterReturning</code>, <code>@AfterThrowing</code>, <code>@Around</code></td>
+</tr>
+<tr>
+<td><strong>Pointcut</strong></td>
+<td><strong>Onde</strong> aplicar (expressão que seleciona métodos)</td>
+</tr>
+<tr>
+<td><strong>Join point</strong></td>
+<td>Ponto de execução (no Spring, <strong>execução de método</strong>)</td>
+</tr>
+<tr>
+<td><strong>Weaving</strong></td>
+<td>Aplicação do aspecto (no Spring, em <strong>runtime via proxy</strong>)</td>
+</tr>
+</tbody></table></div>
+<p><code>@Transactional</code>, <code>@Cacheable</code>, <code>@Async</code>, <code>@Retryable</code> funcionam <strong>por AOP/proxy</strong>.</p>
+<h2 id="5-8-testes-e-recursos-extras">5.8 Testes e recursos extras</h2>
+<ul>
+<li><strong>JUnit 5</strong> (Jupiter): <code>@Test</code>, <code>@BeforeEach</code>, <code>@AfterEach</code>, <code>@BeforeAll</code>, <code>@ParameterizedTest</code>, <code>@DisplayName</code>.</li>
+<li><strong>Mockito</strong>: <code>@Mock</code>, <code>@InjectMocks</code>, <code>when(...).thenReturn(...)</code>, <code>verify(...)</code>.</li>
+<li><strong>Spring Boot Test</strong>: <code>@SpringBootTest</code> (contexto completo), <code>@WebMvcTest</code> (<strong>só a camada web</strong>), <code>@DataJpaTest</code> (<strong>só a persistência</strong>, com banco em memória), <code>@MockBean</code>/<code>@MockitoBean</code>, <strong><code>MockMvc</code></strong>.</li>
+<li><strong>Testcontainers</strong>: banco real em contêiner nos testes.</li>
+<li><strong>Cache</strong>: <code>@EnableCaching</code>, <code>@Cacheable</code>, <code>@CacheEvict</code>, <code>@CachePut</code>.</li>
+<li><strong>Assíncrono</strong>: <code>@Async</code> + <code>@EnableAsync</code>. <strong>Agendamento</strong>: <code>@Scheduled</code> + <code>@EnableScheduling</code>.</li>
+<li><strong>Eventos</strong>: <code>ApplicationEventPublisher</code>, <code>@EventListener</code>.</li>
+<li><strong>Spring Cloud</strong>: ferramentas para <strong>microsserviços</strong> (Config Server, Gateway, Eureka/Service Discovery, Circuit Breaker via Resilience4j, OpenFeign).</li>
+<li><strong>Spring WebFlux</strong>: programação <strong>reativa e não bloqueante</strong> (<code>Mono</code> = 0 ou 1 elemento, <code>Flux</code> = 0 a N), sobre <strong>Reactor</strong> e servidor Netty.</li>
+<li><strong>Spring Batch</strong>: processamento em <strong>lote</strong>.</li>
+<li><strong>Maven / Gradle</strong>: gerenciadores de build/dependências. <strong>Maven</strong>: <code>pom.xml</code>, <strong>ciclo de vida</strong> (<code>validate</code>, <code>compile</code>, <code>test</code>, <code>package</code>, <code>verify</code>, <code>install</code>, <code>deploy</code>). <strong>Escopos</strong> de dependência: <code>compile</code>, <code>provided</code>, <code>runtime</code>, <code>test</code>.</li>
+</ul>
+<h2 id="5-9-como-isso-cai-em-prova">5.9 Como isso cai em prova</h2>
+<ul>
+<li><strong>IoC/DI</strong>: o contêiner cria e injeta. <strong>Injeção por construtor</strong> é a recomendada.</li>
+<li><strong>Singleton é o escopo padrão</strong>.</li>
+<li><code>@SpringBootApplication</code> = Configuration + EnableAutoConfiguration + ComponentScan.</li>
+<li><code>@PathVariable</code> (URL) x <code>@RequestParam</code> (query) x <code>@RequestBody</code> (JSON).</li>
+<li><code>@Transactional</code>: rollback em <strong>unchecked</strong>; <strong>auto-invocação</strong> não funciona.</li>
+<li><code>@Repository</code> traduz exceções. <code>@RestController</code> = <code>@Controller</code> + <code>@ResponseBody</code>.</li>
+<li><strong>401</strong> (não autenticado) x <strong>403</strong> (sem permissão).</li>
+</ul>
+<hr>
+<h1 id="6-jpa-e-hibernate">6. JPA e Hibernate</h1>
+<h2 id="6-1-conceitos">6.1 Conceitos</h2>
+<ul>
+<li><strong>ORM (Object-Relational Mapping)</strong>: mapeia <strong>classes</strong> para <strong>tabelas</strong>, <strong>objetos</strong> para <strong>linhas</strong>, <strong>atributos</strong> para <strong>colunas</strong>.</li>
+<li><strong>JPA (Jakarta Persistence API)</strong>: <strong>especificação</strong> (a &quot;interface&quot;). <strong>Hibernate</strong>: <strong>implementação</strong> mais usada (também <strong>EclipseLink</strong>).</li>
+<li><strong>Descompasso objeto-relacional (<em>impedance mismatch</em>)</strong>: herança, identidade, associações e navegação não têm correspondência direta no modelo relacional.</li>
+</ul>
+<h2 id="6-2-mapeamento-basico">6.2 Mapeamento básico</h2>
+<pre><code class="language-java">@Entity
+@Table(name = &quot;cliente&quot;)
+public class Cliente {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = &quot;nome&quot;, nullable = false, length = 100)
+    private String nome;
+
+    @Column(unique = true)
+    private String cpf;
+
+    @Enumerated(EnumType.STRING)         // grava o NOME do enum (preferível a ORDINAL)
+    private Status status;
+
+    @Temporal(TemporalType.DATE)         // só para java.util.Date (LocalDate dispensa)
+    private Date nascimento;
+
+    @Transient                           // NÃO persiste este campo
+    private int idade;
+
+    @Version
+    private Long versao;                 // controle de concorrência otimista
+}
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Anotação</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>@Entity</code></td>
+<td>Classe persistente. Exige <strong>construtor sem argumentos</strong> (public ou protected), <strong>não pode ser <code>final</code></strong> e <strong>precisa de <code>@Id</code></strong></td>
+</tr>
+<tr>
+<td><code>@Table</code></td>
+<td>Nome da tabela, schema, restrições</td>
+</tr>
+<tr>
+<td><code>@Id</code></td>
+<td><strong>Chave primária</strong></td>
+</tr>
+<tr>
+<td><code>@GeneratedValue</code></td>
+<td>Geração automática da chave</td>
+</tr>
+<tr>
+<td><code>@Column</code></td>
+<td>Detalhes da coluna</td>
+</tr>
+<tr>
+<td><code>@Enumerated</code></td>
+<td><strong><code>STRING</code></strong> (nome) x <strong><code>ORDINAL</code></strong> (posição, <strong>frágil</strong> se a ordem do enum mudar)</td>
+</tr>
+<tr>
+<td><code>@Transient</code></td>
+<td>Não persiste</td>
+</tr>
+<tr>
+<td><code>@Lob</code></td>
+<td>Objeto grande (BLOB/CLOB)</td>
+</tr>
+<tr>
+<td><code>@Embedded</code> / <code>@Embeddable</code></td>
+<td><strong>Objeto de valor</strong> incorporado na mesma tabela</td>
+</tr>
+<tr>
+<td><code>@Version</code></td>
+<td><strong>Bloqueio otimista</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>Estratégias de geração de chave</strong> (<code>GenerationType</code>):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Estratégia</th>
+<th>Como funciona</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>IDENTITY</code></td>
+<td><strong>Auto-incremento</strong> do banco. <strong>Desabilita o <em>batch insert</em></strong> (precisa do INSERT para obter o ID)</td>
+</tr>
+<tr>
+<td><code>SEQUENCE</code></td>
+<td><strong>Sequência</strong> do banco. Permite <strong>batch</strong> e pré-alocação</td>
+</tr>
+<tr>
+<td><code>TABLE</code></td>
+<td>Tabela auxiliar (lenta, raramente usada)</td>
+</tr>
+<tr>
+<td><code>AUTO</code></td>
+<td>O provedor escolhe</td>
+</tr>
+<tr>
+<td><code>UUID</code></td>
+<td>Gera UUID (JPA 3.1)</td>
+</tr>
+</tbody></table></div>
+<h2 id="6-3-relacionamentos">6.3 Relacionamentos</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Anotação</th>
+<th>Relação</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>@OneToOne</code></td>
+<td>1:1</td>
+<td>Pessoa e Passaporte</td>
+</tr>
+<tr>
+<td><code>@OneToMany</code></td>
+<td>1:N</td>
+<td>Cliente tem vários Pedidos</td>
+</tr>
+<tr>
+<td><code>@ManyToOne</code></td>
+<td>N:1</td>
+<td>Pedido pertence a um Cliente</td>
+</tr>
+<tr>
+<td><code>@ManyToMany</code></td>
+<td>N:N</td>
+<td>Aluno e Disciplina (usa <strong>tabela de junção</strong> <code>@JoinTable</code>)</td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-java">@Entity
+class Pedido {
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = &quot;cliente_id&quot;)       // lado &quot;dono&quot; da relação (tem a chave estrangeira)
+    private Cliente cliente;
+}
+
+@Entity
+class Cliente {
+    @OneToMany(mappedBy = &quot;cliente&quot;, cascade = CascadeType.ALL, orphanRemoval = true)
+    private List&lt;Pedido&gt; pedidos = new ArrayList&lt;&gt;();   // lado &quot;inverso&quot; (sem coluna própria)
+}
+</code></pre>
+<ul>
+<li><strong>Lado dono (<em>owning side</em>)</strong>: quem <strong>tem a chave estrangeira</strong> (<code>@JoinColumn</code>). <strong><code>mappedBy</code></strong> indica o <strong>lado inverso</strong> (referencia o atributo do dono). <strong>Sem <code>mappedBy</code></strong>, em um <code>@OneToMany</code> bidirecional, o JPA cria uma <strong>tabela de junção extra</strong>.</li>
+<li><strong>Unidirecional x bidirecional</strong>: bidirecional exige <strong>manter os dois lados sincronizados</strong> (métodos utilitários <code>addPedido</code>, que setam os dois lados).</li>
+<li><strong>Cascade</strong> (propaga operações): <code>PERSIST</code>, <code>MERGE</code>, <code>REMOVE</code>, <code>REFRESH</code>, <code>DETACH</code>, <strong><code>ALL</code></strong>.</li>
+<li><strong><code>orphanRemoval = true</code></strong>: <strong>remove</strong> o filho que <strong>deixou de estar</strong> na coleção do pai.</li>
+<li><strong>Fetch</strong>: <code>LAZY</code> (carrega <strong>sob demanda</strong>) x <code>EAGER</code> (<strong>carrega junto</strong>).</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Anotação</th>
+<th>Fetch <strong>padrão</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>@OneToMany</code>, <code>@ManyToMany</code></td>
+<td><strong>LAZY</strong></td>
+</tr>
+<tr>
+<td><code>@ManyToOne</code>, <code>@OneToOne</code></td>
+<td><strong>EAGER</strong></td>
+</tr>
+</tbody></table></div>
+<p>(Boa prática: usar <strong><code>LAZY</code> em tudo</strong> e buscar o que precisa com <strong><code>JOIN FETCH</code></strong> ou <strong>EntityGraph</strong>.)</p>
+<h2 id="6-4-ciclo-de-vida-das-entidades-e-persistence-context">6.4 Ciclo de vida das entidades e persistence context</h2>
+<pre><code>   new            persist()/save()        commit/flush
+  ------&gt; NEW ------------------&gt; MANAGED ------------&gt; (sincronizado com o banco)
+                                     |  ^
+                      detach/close   |  | merge()
+                                     v  |
+                                  DETACHED          remove() -&gt; REMOVED
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>New / Transient</strong></td>
+<td>Objeto criado com <code>new</code>, <strong>não</strong> associado ao contexto, sem linha no banco</td>
+</tr>
+<tr>
+<td><strong>Managed / Persistent</strong></td>
+<td><strong>Gerenciado</strong> pelo <code>EntityManager</code>. Alterações são <strong>detectadas e sincronizadas</strong> automaticamente (<em><strong>dirty checking</strong></em>) no <code>flush</code>/commit</td>
+</tr>
+<tr>
+<td><strong>Detached</strong></td>
+<td>Já foi gerenciado, mas o contexto foi <strong>fechado</strong>. Mudanças <strong>não</strong> são sincronizadas</td>
+</tr>
+<tr>
+<td><strong>Removed</strong></td>
+<td>Marcado para exclusão</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong><code>EntityManager</code></strong>: interface principal (<code>persist</code>, <code>find</code>, <code>merge</code>, <code>remove</code>, <code>createQuery</code>, <code>flush</code>).</li>
+<li><strong>Persistence Context (cache de 1º nível)</strong>: <strong>&quot;área&quot;</strong> onde as entidades gerenciadas ficam, <strong>garante uma única instância por identidade</strong> dentro da transação (<code>find</code> repetido do mesmo id <strong>não vai ao banco</strong> de novo).</li>
+<li><strong><code>persist</code></strong> (novo -&gt; gerenciado) x <strong><code>merge</code></strong> (copia estado de um objeto <strong>destacado</strong> para um gerenciado e retorna a <strong>instância gerenciada</strong>).</li>
+<li><strong><code>flush</code></strong>: envia as mudanças ao banco (<strong>sem commit</strong>). <strong><code>commit</code></strong> confirma a transação.</li>
+<li><strong><code>getReference</code></strong>: retorna um <strong>proxy</strong> sem ir ao banco (lazy).</li>
+<li><strong>Cache de 2º nível</strong>: compartilhado entre <code>EntityManager</code>s (opcional).</li>
+</ul>
+<h2 id="6-5-consultas">6.5 Consultas</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Forma</th>
+<th>Característica</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>JPQL</strong></td>
+<td>Linguagem <strong>orientada a objetos</strong> (usa <strong>entidades e atributos</strong>, não tabelas e colunas)</td>
+</tr>
+<tr>
+<td><strong>Query nativa</strong></td>
+<td><strong>SQL puro</strong> (perde portabilidade)</td>
+</tr>
+<tr>
+<td><strong>Criteria API</strong></td>
+<td>Consultas <strong>programáticas e tipadas</strong></td>
+</tr>
+<tr>
+<td><strong>Métodos derivados / <code>@Query</code></strong> (Spring Data)</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Named queries</strong></td>
+<td><code>@NamedQuery</code></td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-java">// JPQL
+SELECT c FROM Cliente c WHERE c.cidade = :cidade ORDER BY c.nome
+SELECT c FROM Cliente c JOIN FETCH c.pedidos WHERE c.id = :id
+</code></pre>
+<h3 id="o-problema-n-1">O problema N+1</h3>
+<p>Ao listar <strong>N clientes</strong> e acessar <code>cliente.getPedidos()</code> (LAZY) em um laço, o JPA executa <strong>1 consulta</strong> (clientes) + <strong>N consultas</strong> (pedidos de cada cliente) = <strong>N+1</strong>.</p>
+<p><strong>Soluções</strong>: <strong><code>JOIN FETCH</code></strong> na JPQL, <strong><code>@EntityGraph</code></strong>, <strong><code>@BatchSize</code></strong>, <strong>projeções/DTO</strong>.</p>
+<h3 id="lazyinitializationexception"><code>LazyInitializationException</code></h3>
+<p>Acessar uma associação <strong>LAZY</strong> <strong>fora do contexto de persistência</strong> (sessão/transação fechada). <strong>Soluções</strong>: <code>JOIN FETCH</code>, <strong><code>@Transactional</code></strong> na camada de serviço, <strong>DTO</strong>, EntityGraph. <strong>Evitar</strong> <code>open-in-view</code> como &quot;solução&quot;.</p>
+<h2 id="6-6-concorrencia-bloqueio-otimista-e-pessimista">6.6 Concorrência: bloqueio otimista e pessimista</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Otimista</strong></th>
+<th><strong>Pessimista</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ideia</td>
+<td><strong>Assume que conflitos são raros</strong>. Não trava. <strong>Verifica no commit</strong></td>
+<td><strong>Assume que conflitos são comuns</strong>. <strong>Trava o registro</strong> na leitura</td>
+</tr>
+<tr>
+<td>Mecanismo</td>
+<td>Coluna <strong><code>@Version</code></strong>. Se a versão mudou, lança <strong><code>OptimisticLockException</code></strong></td>
+<td><code>LockModeType.PESSIMISTIC_WRITE</code> (<code>SELECT ... FOR UPDATE</code>)</td>
+</tr>
+<tr>
+<td>Vantagem</td>
+<td>Melhor <strong>escalabilidade</strong></td>
+<td><strong>Evita conflitos</strong>, mas pode causar <strong>bloqueios/deadlocks</strong></td>
+</tr>
+</tbody></table></div>
+<h2 id="6-7-heranca-em-jpa">6.7 Herança em JPA</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Estratégia (<code>@Inheritance</code>)</th>
+<th>Tabelas</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><code>SINGLE_TABLE</code></strong> (padrão)</td>
+<td><strong>Uma tabela</strong> para toda a hierarquia, com coluna discriminadora (<code>@DiscriminatorColumn</code>). <strong>Rápida</strong>, mas com <strong>muitas colunas nulas</strong></td>
+</tr>
+<tr>
+<td><strong><code>JOINED</code></strong></td>
+<td><strong>Uma tabela por classe</strong>, ligadas por chave. <strong>Normalizada</strong>, mas exige <strong>JOINs</strong></td>
+</tr>
+<tr>
+<td><strong><code>TABLE_PER_CLASS</code></strong></td>
+<td><strong>Uma tabela por classe concreta</strong>, com todas as colunas. Consultas polimórficas custosas</td>
+</tr>
+<tr>
+<td><strong><code>@MappedSuperclass</code></strong></td>
+<td>Superclasse <strong>não é entidade</strong>, só <strong>compartilha mapeamento</strong> (ex.: <code>id</code>, <code>criadoEm</code>)</td>
+</tr>
+</tbody></table></div>
+<h2 id="6-8-migracoes-de-banco-flyway-e-liquibase">6.8 Migrações de banco (Flyway e Liquibase)</h2>
+<p>Ferramentas de <strong>versionamento do esquema</strong>: aplicam <strong>scripts em ordem</strong> e registram o que já foi aplicado.</p>
+<ul>
+<li><strong>Flyway</strong>: scripts SQL versionados (<code>V1__criar_tabelas.sql</code>).</li>
+<li><strong>Liquibase</strong>: <strong>changelogs</strong> (XML, YAML, JSON ou SQL), com <strong>changeSets</strong>.</li>
+<li><code>spring.jpa.hibernate.ddl-auto</code>: <code>none</code>, <code>validate</code>, <code>update</code>, <code>create</code>, <code>create-drop</code>. <strong>Em produção</strong>, <strong>não use <code>update</code>/<code>create</code></strong>: prefira <strong><code>validate</code> ou <code>none</code></strong> + migrações.</li>
+</ul>
+<h2 id="6-9-como-isso-cai-em-prova">6.9 Como isso cai em prova</h2>
+<ul>
+<li><strong>JPA é especificação</strong>, <strong>Hibernate é implementação</strong>.</li>
+<li><strong>Fetch padrão</strong>: <code>*ToMany</code> = LAZY; <code>*ToOne</code> = EAGER.</li>
+<li><strong><code>mappedBy</code></strong> = lado inverso. <strong>Dono</strong> = quem tem a FK.</li>
+<li><strong>Estados</strong>: new, managed, detached, removed. <strong>Dirty checking</strong>.</li>
+<li><strong>N+1</strong> e <strong><code>JOIN FETCH</code></strong>. <strong><code>LazyInitializationException</code></strong>.</li>
+<li><strong><code>@Enumerated(STRING)</code></strong> em vez de ORDINAL. <strong><code>IDENTITY</code> desabilita batch</strong>.</li>
+<li><strong><code>@Version</code></strong> = bloqueio otimista.</li>
+<li><strong>JPQL usa entidades</strong>, SQL nativo usa tabelas.</li>
+</ul>
+<hr>
+<h1 id="7-resumao-de-pegadinhas-de-prova">7. Resumão de pegadinhas de prova</h1>
+<h2 id="java">Java</h2>
+<ol>
+<li><strong>JDK ⊃ JRE ⊃ JVM</strong>. Bytecode roda na JVM (portabilidade).</li>
+<li><strong>Heap</strong> (objetos, GC) x <strong>Stack</strong> (variáveis locais, chamadas). <strong>StackOverflowError</strong> x <strong>OutOfMemoryError</strong>.</li>
+<li><strong>String é imutável</strong>. <strong><code>==</code> compara referência</strong>, <code>equals</code> compara conteúdo. <strong>Cache de Integer</strong>: -128 a 127.</li>
+<li><strong>Java é sempre passagem por valor</strong> (a referência é copiada).</li>
+<li><strong><code>protected</code></strong> acessa também o <strong>mesmo pacote</strong>.</li>
+<li><strong><code>final</code></strong>: variável (não reatribui), método (não sobrescreve), classe (não herda).</li>
+<li><strong>Sobrecarga</strong> = compilação. <strong>Sobrescrita</strong> = execução. <strong><code>static</code> e <code>private</code> não são sobrescritos</strong>.</li>
+<li><strong>Interface</strong>: várias por classe, <code>default</code>, <code>static</code>. <strong>Classe abstrata</strong>: uma só, tem estado.</li>
+<li><strong>Checked</strong> (obrigatório tratar) x <strong>unchecked</strong> (<code>RuntimeException</code>). <strong>catch do específico ao genérico</strong>. <strong>finally</strong> quase sempre executa.</li>
+<li><strong><code>equals</code> e <code>hashCode</code></strong> devem ser coerentes.</li>
+<li><strong>HashMap</strong> aceita null e não é thread-safe. <strong>Hashtable</strong> e <strong>ConcurrentHashMap</strong> não aceitam null.</li>
+<li><strong>Generics</strong>: sem primitivos, <strong>type erasure</strong>. <code>List&lt;Object&gt;</code> não é supertipo de <code>List&lt;String&gt;</code>.</li>
+<li><strong>Stream</strong>: intermediárias são <strong>lazy</strong>, só roda com <strong>terminal</strong>. Só consome <strong>uma vez</strong>.</li>
+<li><strong><code>start()</code> cria thread</strong>. <strong><code>run()</code> não</strong>. <strong><code>volatile</code> não torna <code>count++</code> atômico</strong>.</li>
+<li><strong>Variáveis em lambda</strong> devem ser <strong>efetivamente finais</strong>.</li>
+</ol>
+<h2 id="spring">Spring</h2>
+<ol start="16">
+<li><strong>IoC</strong>: o contêiner controla a criação. <strong>DI por construtor</strong> é a recomendada.</li>
+<li><strong>Escopo padrão: singleton</strong>.</li>
+<li><strong><code>@SpringBootApplication</code></strong> = Configuration + EnableAutoConfiguration + ComponentScan.</li>
+<li><strong><code>@Autowired</code> com dois candidatos</strong>: <code>@Primary</code> ou <code>@Qualifier</code>.</li>
+<li><strong><code>@RestController</code></strong> = <code>@Controller</code> + <code>@ResponseBody</code>. <strong><code>@Repository</code></strong> traduz exceções.</li>
+<li><strong><code>@PathVariable</code></strong> (URL) x <strong><code>@RequestParam</code></strong> (query) x <strong><code>@RequestBody</code></strong> (corpo).</li>
+<li><strong><code>@Transactional</code></strong>: rollback em <strong>unchecked</strong>; <strong>auto-invocação não aplica</strong> (proxy).</li>
+<li><strong>401</strong> = não autenticado. <strong>403</strong> = sem permissão.</li>
+<li><strong>BCrypt</strong> para senha. <strong>JWT</strong> para API stateless.</li>
+<li><strong><code>@WebMvcTest</code></strong> = só web. <strong><code>@DataJpaTest</code></strong> = só persistência. <strong><code>@SpringBootTest</code></strong> = tudo.</li>
+</ol>
+<h2 id="jpa">JPA</h2>
+<ol start="26">
+<li><strong>JPA</strong> = especificação. <strong>Hibernate</strong> = implementação.</li>
+<li>Fetch padrão: <strong><code>@OneToMany</code>/<code>@ManyToMany</code> = LAZY</strong>; <strong><code>@ManyToOne</code>/<code>@OneToOne</code> = EAGER</strong>.</li>
+<li><strong><code>mappedBy</code></strong> indica o <strong>lado inverso</strong>. O <strong>dono</strong> tem a <strong>chave estrangeira</strong>.</li>
+<li><strong>Estados</strong>: new, managed, detached, removed. <strong>Dirty checking</strong> só para <strong>managed</strong>.</li>
+<li><strong>N+1</strong> resolve-se com <strong><code>JOIN FETCH</code>/EntityGraph</strong>. <strong>LazyInitializationException</strong> = acesso LAZY fora da sessão.</li>
+<li><strong><code>@Enumerated(EnumType.STRING)</code></strong> é mais seguro que ORDINAL.</li>
+<li><strong><code>@Version</code></strong> = <strong>bloqueio otimista</strong>. <strong><code>SELECT ... FOR UPDATE</code></strong> = pessimista.</li>
+<li><strong><code>SINGLE_TABLE</code></strong> é a <strong>estratégia padrão</strong> de herança.</li>
+<li><strong><code>ddl-auto</code></strong>: em produção use <strong><code>validate</code>/<code>none</code></strong> + <strong>Flyway/Liquibase</strong>.</li>
+</ol>
+</article>
+<div class="pn"><a href="/docs/ia-e-ciencia-de-dados.html"><span>Anterior</span>1. Visão geral: IA, aprendizado de máquina e ciência de dados</a><a href="/docs/lgpd.html" style="text-align:right"><span>Próximo</span>Aviso antes de começar</a></div></div>
+<script>
+(function(){var K='bib-fs',P='bib-pos:java',fs=parseInt(localStorage.getItem(K)||'18',10),r=document.documentElement;
+function set(n){fs=Math.min(26,Math.max(14,n));r.style.setProperty('--fs',fs+'px');try{localStorage.setItem(K,fs)}catch(e){}}
+set(fs);document.getElementById('am').onclick=function(){set(fs-1)};document.getElementById('ap').onclick=function(){set(fs+1)};
+try{localStorage.setItem('bib-last',JSON.stringify({u:'/docs/java.html',t:"1. Java: fundamentos que caem em prova"}));var y=parseInt(localStorage.getItem(P)||'0',10);if(y&&!location.hash)setTimeout(function(){scrollTo(0,y)},50)}catch(e){}
+var tm;addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){try{localStorage.setItem(P,Math.round(scrollY))}catch(e){}},300)});
+document.querySelectorAll('details.toc a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('details.toc').open=false})});
+// busca dentro do documento (o app instalado na tela inicial não tem Ctrl+F)
+var art=document.getElementById('art'),bar=document.getElementById('sbar'),si=document.getElementById('si'),sn=document.getElementById('sn'),hits=[],cur=-1,t2;
+function nz(c){return c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function clear(){art.querySelectorAll('mark.f').forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()});hits=[];cur=-1}
+function show(i){if(!hits.length){sn.textContent='0/0';return}if(cur>=0)hits[cur].classList.remove('cur');cur=(i+hits.length)%hits.length;hits[cur].classList.add('cur');sn.textContent=(cur+1)+'/'+hits.length;var r=hits[cur].getBoundingClientRect();scrollTo(0,scrollY+r.top-window.innerHeight/3)}
+function find(){clear();var q=si.value.trim();if(q.length<2){sn.textContent='0/0';return}var nq=nz(q),w=document.createTreeWalker(art,NodeFilter.SHOW_TEXT),nodes=[],n;while(n=w.nextNode())nodes.push(n);
+nodes.forEach(function(node){var txt=node.nodeValue,map=[],ns='';for(var i=0;i<txt.length;i++){var c=nz(txt[i]);for(var j=0;j<c.length;j++){ns+=c[j];map.push(i)}}
+var pos=[],k=-1;while((k=ns.indexOf(nq,k+1))>=0)pos.push(k);if(!pos.length)return;
+var frag=document.createDocumentFragment(),last=0;pos.forEach(function(s){var a=map[s],b=map[s+nq.length-1]+1;if(a<last)return;frag.appendChild(document.createTextNode(txt.slice(last,a)));var m=document.createElement('mark');m.className='f';m.textContent=txt.slice(a,b);frag.appendChild(m);hits.push(m);last=b});
+frag.appendChild(document.createTextNode(txt.slice(last)));node.parentNode.replaceChild(frag,node)});show(0)}
+function open(){bar.classList.add('on');si.focus();si.select()}
+function close(){bar.classList.remove('on');clear();si.value='';sn.textContent='0/0'}
+document.getElementById('sb').onclick=function(){bar.classList.contains('on')?close():open()};
+document.getElementById('sc').onclick=close;
+document.getElementById('sx').onclick=function(){show(cur+1)};document.getElementById('sp').onclick=function(){show(cur-1)};
+si.addEventListener('input',function(){clearTimeout(t2);t2=setTimeout(find,250)});
+si.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();show(e.shiftKey?cur-1:cur+1)}else if(e.key==='Escape')close()});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('/sw.js').catch(function(){});})();
+</script></body></html>

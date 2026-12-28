@@ -1,0 +1,779 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0b6b82"><link rel="manifest" href="/manifest.webmanifest"><title>Guia do concurso: DPDF (Edital 1/2026, Instituto ACCESS)</title><style>
+:root{--bg:#f6f7f9;--surface:#fff;--ink:#1b2430;--muted:#5b6675;--line:#dfe3e9;--accent:#0b6b82;--soft:#e3f1f5;--code:#eef1f4;--fs:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#12161b;--surface:#1a2027;--ink:#e6eaf0;--muted:#9aa6b4;--line:#2b343e;--accent:#58b6cf;--soft:#173038;--code:#222a33}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;padding:8px 12px}
+.bar a.b,.bar button{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;text-decoration:none;cursor:pointer}
+.bar .sp{flex:1;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+h1.t{font-size:24px;margin:8px 0 4px}p.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+article{font-size:var(--fs);line-height:1.65;overflow-wrap:anywhere}
+article h1{font-size:1.5em;line-height:1.25;margin:1.2em 0 .5em}article h2{font-size:1.28em;margin:1.8em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}
+article h3{font-size:1.1em;margin:1.4em 0 .4em}article h4{font-size:1em;margin:1.2em 0 .3em}
+article p,article li{text-wrap:pretty}article img{max-width:100%}
+article code{font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:.1em .35em;border-radius:4px}
+article pre{background:var(--code);border-radius:8px;padding:12px 14px;overflow-x:auto;line-height:1.5}
+article pre code{background:none;padding:0;font-size:.82em;white-space:pre}
+article blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+.tw{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;font-size:.88em;min-width:100%}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--code)}
+details.toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0 6px}
+details.toc summary{cursor:pointer;font-weight:600;font-size:15px}details.toc ol{margin:8px 0 2px;padding-left:0;list-style:none;font-size:15px}
+details.toc li.l3{padding-left:16px;font-size:14px}details.toc li{padding:3px 0}
+.sbar{position:sticky;top:49px;z-index:4;display:none;gap:6px;align-items:center;background:var(--surface);border-bottom:1px solid var(--line);padding:8px 12px}
+.sbar.on{display:flex}.sbar input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.sbar button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}
+.sbar .n{font-size:13px;color:var(--muted);min-width:42px;text-align:center;white-space:nowrap}
+mark.f{background:#ffe38a;color:#000;border-radius:2px}mark.f.cur{background:#ff9f43;outline:2px solid #ff9f43}
+@media(max-width:480px){.bar .sp{font-size:0}}
+.pn{display:flex;gap:10px;justify-content:space-between;margin-top:34px;font-size:15px}.pn a{flex:1;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;text-decoration:none}
+.pn span{display:block;font-size:12px;color:var(--muted)}
+input[type=search]{width:100%;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.g{margin:22px 0 6px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.li{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:7px 0;text-decoration:none;color:var(--ink)}
+.li small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.li mark,.sn mark{background:#ffe38a;color:#000;border-radius:2px}
+.sn{font-size:14px;color:var(--muted);margin-top:4px}
+.cont{display:block;background:var(--soft);border:1px solid var(--accent);border-radius:10px;padding:11px 14px;margin:12px 0;text-decoration:none;color:var(--ink)}
+</style></head><body>
+<div class="bar"><a class="b" href="/docs/">Biblioteca</a><a class="b" href="/">Caderno</a><span class="sp">Guia do concurso: DPDF (Edital 1/2026, Instituto ACCESS)</span><button id="sb" aria-label="Buscar neste documento">Buscar</button><button id="am" aria-label="Diminuir letra">A-</button><button id="ap" aria-label="Aumentar letra">A+</button></div>
+<div class="sbar" id="sbar"><input id="si" type="search" placeholder="Buscar neste documento" autocomplete="off"><span class="n" id="sn">0/0</span><button id="sp" aria-label="Anterior">&#8249;</button><button id="sx" aria-label="Próximo">&#8250;</button><button id="sc" aria-label="Fechar">&#215;</button></div>
+<div class="wrap"><details class="toc"><summary>Sumário (15)</summary><ol><li class="l2"><a href="#1-1-realidade-das-vagas-sem-ilusao">1.1 Realidade das vagas (sem ilusão)</a></li><li class="l2"><a href="#2-1-prova-objetiva-70-questoes-5-alternativas">2.1 Prova objetiva: 70 questões, 5 alternativas</a></li><li class="l3"><a href="#criterios-para-ser-aprovado-na-objetiva-item-10-14-4">Critérios para ser aprovado na objetiva (item 10.14.4)</a></li><li class="l2"><a href="#2-2-prova-discursiva-3-horas-a-tarde">2.2 Prova discursiva (3 horas, à tarde)</a></li><li class="l3"><a href="#eliminacoes-na-discursiva">Eliminações na discursiva</a></li><li class="l3"><a href="#como-o-desconto-por-erro-funciona-exemplo">Como o desconto por erro funciona (exemplo)</a></li><li class="l2"><a href="#2-3-avaliacao-de-titulos-6-pontos-so-classificatoria">2.3 Avaliação de títulos (6 pontos, só classificatória)</a></li><li class="l2"><a href="#4-1-conhecimentos-especificos-49-questoes-peso-2">4.1 Conhecimentos específicos (49 questões, peso 2)</a></li><li class="l2"><a href="#4-2-conhecimentos-basicos-21-questoes-peso-1">4.2 Conhecimentos básicos (21 questões, peso 1)</a></li><li class="l2"><a href="#4-3-o-que-o-dpdf-cobra-que-o-sarah-nao-cobra">4.3 O que o DPDF cobra que o SARAH não cobra</a></li><li class="l2"><a href="#fase-a-agora-ate-31-01-sarah-primeiro">Fase A: agora até 31/01 (SARAH primeiro)</a></li><li class="l2"><a href="#fase-b-01-a-21-02-dpdf-em-tempo-integral">Fase B: 01 a 21/02 (DPDF em tempo integral)</a></li><li class="l2"><a href="#burocracia">Burocracia</a></li><li class="l2"><a href="#documentos-de-titulos-para-01-a-04-06-2027">Documentos de títulos (para 01 a 04/06/2027)</a></li><li class="l2"><a href="#dia-da-prova">Dia da prova</a></li></ol></details><article id="art"><h1 id="guia-do-concurso-dpdf-edital-1-2026-instituto-access">Guia do concurso: DPDF (Edital 1/2026, Instituto ACCESS)</h1>
+<blockquote>
+<p>Documento criado em 16/12/2026 a partir do <strong>Edital nº 1</strong> e da <strong>retificação (Edital nº 2, de 10/11/2026)</strong> que você me enviou. Os dados em tabela vêm do edital. Onde aparecer <strong>(confira)</strong>, é interpretação minha. Pasta sugerida: <code>Concurso/dpdf/Guia DPDF.md</code>. A retificação (Edital 2) mexe em <strong>reserva de vagas, validade de laudo e títulos de advocacia</strong>. <strong>Não muda</strong> nada do conteúdo de Desenvolvimento de Sistemas.</p>
+</blockquote>
+<hr>
+<h1 id="1-resumo-em-uma-tabela">1. Resumo em uma tabela</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>O que diz o edital</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Órgão</strong></td>
+<td>Defensoria Pública do Distrito Federal (DPDF)</td>
+</tr>
+<tr>
+<td><strong>Banca</strong></td>
+<td>Instituto ACCESS</td>
+</tr>
+<tr>
+<td><strong>Cargo</strong></td>
+<td>Analista de Apoio à Assistência Judiciária</td>
+</tr>
+<tr>
+<td><strong>Sua especialidade</strong></td>
+<td><strong>Informática, área Desenvolvimento de Sistemas</strong> (Cargo 4)</td>
+</tr>
+<tr>
+<td><strong>Vagas</strong></td>
+<td><strong>1 imediata</strong> (ampla concorrência) + <strong>cadastro de reserva de 50</strong> (24 AC, 11 PcD, 10 negros, 5 hipossuficientes)</td>
+</tr>
+<tr>
+<td><strong>Remuneração inicial</strong></td>
+<td>R$ 11.514,95 (vencimento R$ 8.731,96 + gratificações) + auxílio-alimentação de R$ 1.701,41</td>
+</tr>
+<tr>
+<td><strong>Jornada</strong></td>
+<td>35 horas semanais</td>
+</tr>
+<tr>
+<td><strong>Requisito (Cargo 4)</strong></td>
+<td>Graduação em <strong>Tecnologia da Informação</strong> ou graduação em qualquer área com especialização em TI, com diploma registrado e MEC <strong>(confira se o seu curso de Engenharia de Software se enquadra em &quot;graduação em TI&quot;)</strong></td>
+</tr>
+<tr>
+<td><strong>Taxa</strong></td>
+<td>R$ 110,00 (boleto ou Pix)</td>
+</tr>
+<tr>
+<td><strong>Inscrições</strong></td>
+<td>03/12/2026 a <strong>07/01/2027</strong>, pagamento até <strong>08/01/2027</strong></td>
+</tr>
+<tr>
+<td><strong>Provas</strong></td>
+<td><strong>21/02/2027</strong>: objetiva de manhã (4h30), discursiva à tarde (3h)</td>
+</tr>
+<tr>
+<td><strong>Validade</strong></td>
+<td>2 anos</td>
+</tr>
+<tr>
+<td><strong>Regime</strong></td>
+<td>Concurso público para servidor do DF</td>
+</tr>
+</tbody></table></div>
+<h2 id="1-1-realidade-das-vagas-sem-ilusao">1.1 Realidade das vagas (sem ilusão)</h2>
+<ul>
+<li><strong>1 vaga imediata</strong> para Desenvolvimento de Sistemas. O resto é <strong>cadastro de reserva</strong> (50 posições).</li>
+<li>O edital define que a <strong>discursiva só é corrigida para os 42 melhores da ampla concorrência</strong> (e mais 17 PcD, 17 negros e 9 hipossuficientes, totalizando 85 provas) na sua área. Quem ficar fora desse corte é <strong>eliminado</strong> (itens 14.5 e 14.6).</li>
+<li><strong>Estar entre os melhores da objetiva é o que importa.</strong> Passar na nota mínima não basta.</li>
+</ul>
+<hr>
+<h1 id="2-as-fases-e-como-cada-uma-pesa">2. As fases e como cada uma pesa</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Valor</th>
+<th>Caráter</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1. Prova objetiva</strong></td>
+<td>119 pontos</td>
+<td>Eliminatória e classificatória</td>
+</tr>
+<tr>
+<td><strong>2. Prova discursiva</strong></td>
+<td>50 pontos</td>
+<td>Eliminatória e classificatória</td>
+</tr>
+<tr>
+<td><strong>3. Avaliação de títulos</strong></td>
+<td>6 pontos</td>
+<td>Só classificatória</td>
+</tr>
+</tbody></table></div>
+<p><strong>Classificação final</strong> = objetiva + discursiva + títulos.</p>
+<h2 id="2-1-prova-objetiva-70-questoes-5-alternativas">2.1 Prova objetiva: 70 questões, 5 alternativas</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Bloco</th>
+<th>Matéria</th>
+<th>Questões</th>
+<th>Peso</th>
+<th>Pontos</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Básicos</strong></td>
+<td>Língua Portuguesa</td>
+<td>5</td>
+<td>1</td>
+<td>5</td>
+</tr>
+<tr>
+<td></td>
+<td>LODF e Lei Complementar Distrital 828/2010</td>
+<td>4</td>
+<td>1</td>
+<td>4</td>
+</tr>
+<tr>
+<td></td>
+<td>Regime Jurídico dos Servidores do DF</td>
+<td>3</td>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr>
+<td></td>
+<td>Conhecimentos do DF e Política para Mulheres</td>
+<td>2</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td></td>
+<td>Lei Maria da Penha</td>
+<td>3</td>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr>
+<td></td>
+<td>Noções de Informática</td>
+<td>2</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td></td>
+<td>Noções de Primeiros Socorros</td>
+<td>2</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Subtotal básicos</strong></td>
+<td><strong>21</strong></td>
+<td></td>
+<td><strong>21</strong></td>
+</tr>
+<tr>
+<td><strong>Específicos</strong></td>
+<td>Engenharia de Software e de Requisitos</td>
+<td>6</td>
+<td>2</td>
+<td>12</td>
+</tr>
+<tr>
+<td></td>
+<td>Desenvolvimento de Sistemas</td>
+<td>8</td>
+<td>2</td>
+<td>16</td>
+</tr>
+<tr>
+<td></td>
+<td>Arquitetura de Software</td>
+<td>5</td>
+<td>2</td>
+<td>10</td>
+</tr>
+<tr>
+<td></td>
+<td>Banco de Dados e Gestão de Dados</td>
+<td>4</td>
+<td>2</td>
+<td>8</td>
+</tr>
+<tr>
+<td></td>
+<td>Qualidade e Testes de Software</td>
+<td>4</td>
+<td>2</td>
+<td>8</td>
+</tr>
+<tr>
+<td></td>
+<td>DevOps e Entrega de Software</td>
+<td>5</td>
+<td>2</td>
+<td>10</td>
+</tr>
+<tr>
+<td></td>
+<td>Segurança da Informação e Desenvolvimento Seguro</td>
+<td>4</td>
+<td>2</td>
+<td>8</td>
+</tr>
+<tr>
+<td></td>
+<td>Documentação, Manutenção e Suporte de Sistemas</td>
+<td>4</td>
+<td>2</td>
+<td>8</td>
+</tr>
+<tr>
+<td></td>
+<td>Gestão e Governança de TI</td>
+<td>5</td>
+<td>2</td>
+<td>10</td>
+</tr>
+<tr>
+<td></td>
+<td>Fiscalização de Contratos de TI</td>
+<td>4</td>
+<td>2</td>
+<td>8</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Subtotal específicos</strong></td>
+<td><strong>49</strong></td>
+<td></td>
+<td><strong>98</strong></td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Total</strong></td>
+<td><strong>70</strong></td>
+<td></td>
+<td><strong>119</strong></td>
+</tr>
+</tbody></table></div>
+<h3 id="criterios-para-ser-aprovado-na-objetiva-item-10-14-4">Critérios para ser aprovado na objetiva (item 10.14.4)</h3>
+<p>Precisa cumprir <strong>tudo</strong> ao mesmo tempo:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Critério</th>
+<th>Em questões (conta feita por mim)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>50% do total</strong> da objetiva (59,5 pontos)</td>
+<td>Pelo menos 60 pontos</td>
+</tr>
+<tr>
+<td><strong>50% nos básicos</strong> (10,5 de 21)</td>
+<td><strong>11 questões</strong> certas dos 21</td>
+</tr>
+<tr>
+<td><strong>50% nos específicos</strong> (49 de 98)</td>
+<td><strong>25 questões</strong> certas das 49</td>
+</tr>
+<tr>
+<td><strong>Português maior que zero</strong></td>
+<td><strong>Pelo menos 1</strong> das 5 de Português</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>Os mínimos são só para não ser eliminado.</strong> Para ficar entre os 42, você precisa de muito mais. O corte real dependerá da turma.</p>
+</blockquote>
+<p><strong>Observação:</strong> os <strong>específicos valem o dobro</strong> (peso 2). Cada acerto em TI vale 2 pontos, enquanto um acerto em Português vale 1. Mas <strong>os básicos são mais fáceis de ganhar</strong> e têm <strong>eliminação por 50%</strong>: não os abandone.</p>
+<h2 id="2-2-prova-discursiva-3-horas-a-tarde">2.2 Prova discursiva (3 horas, à tarde)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Tamanho</th>
+<th>Valor</th>
+<th>Cálculo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Dissertação sobre tema de atualidade</strong></td>
+<td>até <strong>30 linhas</strong></td>
+<td>20 pontos</td>
+<td><code>ND = NC - (4 x NE / TL)</code></td>
+</tr>
+<tr>
+<td><strong>3 questões técnicas</strong> da sua área</td>
+<td>até <strong>20 linhas cada</strong></td>
+<td>10 pontos cada (30 no total)</td>
+<td><code>NQ = NC - (2 x NE / TL)</code> por questão</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td><strong>50 pontos</strong></td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p>Legenda: NC = nota de conteúdo, NE = número de erros (grafia, morfossintaxe, vocabulário), TL = total de linhas escritas.</p>
+<h3 id="eliminacoes-na-discursiva">Eliminações na discursiva</h3>
+<ul>
+<li><strong>Dissertação com menos de 10 pontos</strong> elimina.</li>
+<li><strong>Soma das 3 questões técnicas com menos de 15 pontos</strong> elimina.</li>
+<li><strong>Nota zero</strong> se fugir ao tema ou gênero, não escrever, ficar ilegível ou se identificar fora do lugar permitido.</li>
+<li>Escrever fora do espaço ou <strong>além do limite de linhas</strong> é desconsiderado.</li>
+<li>Texto <strong>manuscrito</strong>, com caneta <strong>azul ou preta transparente</strong>.</li>
+</ul>
+<h3 id="como-o-desconto-por-erro-funciona-exemplo">Como o desconto por erro funciona (exemplo)</h3>
+<pre><code>Dissertação com 30 linhas e 6 erros:  desconto = 4 x 6 / 30 = 0,8 ponto
+Questão técnica com 20 linhas e 4 erros: desconto = 2 x 4 / 20 = 0,4 ponto
+
+Se escrever só 15 linhas com os mesmos 6 erros na dissertação:
+desconto = 4 x 6 / 15 = 1,6 ponto
+</code></pre>
+<p>Lições: <strong>escreva até o limite</strong> e <strong>revise o português</strong>. Veja o documento <strong>16 (redação)</strong> para o método completo.</p>
+<h2 id="2-3-avaliacao-de-titulos-6-pontos-so-classificatoria">2.3 Avaliação de títulos (6 pontos, só classificatória)</h2>
+<p>Fase <strong>só para quem passou na objetiva e na discursiva</strong>. Você enviará documentos por <strong>upload</strong> (não por e-mail, correio ou requerimento).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Alínea</th>
+<th>Título</th>
+<th>Valor</th>
+<th>Máximo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td>Doutorado na especialidade</td>
+<td>1,50</td>
+<td>1,50</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Mestrado na especialidade</td>
+<td>1,00</td>
+<td>1,00</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Pós-graduação <strong>especialização</strong>, <strong>mínimo de 360 h/a</strong>, na especialidade</td>
+<td>0,50 cada</td>
+<td>1,00</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Aprovação em processo seletivo <strong>na Administração Pública</strong> para a especialidade</td>
+<td>0,25 cada</td>
+<td>0,50</td>
+</tr>
+<tr>
+<td>E</td>
+<td><strong>Experiência</strong> profissional de nível superior na área (público ou privado)</td>
+<td><strong>0,20 por ano completo</strong>, sem sobreposição</td>
+<td>2,00</td>
+</tr>
+</tbody></table></div>
+<p><strong>Regras que podem te pegar:</strong></p>
+<ol>
+<li>A experiência da alínea E só conta <strong>depois da conclusão da graduação</strong>. <strong>Estágio não conta.</strong></li>
+<li>Cada documento precisa seguir o modelo do edital: <strong>diploma</strong>, <strong>CTPS</strong> (páginas de identificação e de registro do empregador) e <strong>declaração do empregador</strong> atestando a escolaridade do cargo, a espécie do serviço e as atividades.</li>
+<li><strong>(confira)</strong> Você foi efetivado na BPOCONSIG como <strong>Técnico de Informática Nível I</strong> desde 01/07/2026. O edital exige que a declaração <strong>ateste que o cargo é de nível superior</strong>. Se o seu cargo formal for de nível técnico, a banca pode não aceitar. Vale conversar com o RH sobre a redação da declaração (a descrição das atividades que você faz pode ser mais importante que o nome do cargo, mas é a banca que decide).</li>
+<li>Os títulos só serão pedidos <strong>depois</strong>, no edital de convocação (previsto para <strong>1 a 4/06/2027</strong>). Mas <strong>comece a reunir os documentos desde já</strong>.</li>
+</ol>
+<hr>
+<h1 id="3-cronograma">3. Cronograma</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Evento</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>03/12/2026 a <strong>07/01/2027</strong></td>
+<td>Inscrições</td>
+</tr>
+<tr>
+<td><strong>08/01/2027</strong></td>
+<td>Último dia para pagar a taxa</td>
+</tr>
+<tr>
+<td>15/01/2027</td>
+<td>Resultado preliminar das inscrições</td>
+</tr>
+<tr>
+<td>27/01/2027</td>
+<td>Resultado definitivo das inscrições</td>
+</tr>
+<tr>
+<td>15/02/2027</td>
+<td>Convocação para as provas e consulta do local (Cartão de Confirmação)</td>
+</tr>
+<tr>
+<td><strong>21/02/2027</strong></td>
+<td><strong>Prova objetiva (manhã, 4h30) e discursiva (tarde, 3h)</strong></td>
+</tr>
+<tr>
+<td>22/02/2027</td>
+<td>Gabaritos preliminares e padrão de resposta preliminar da discursiva</td>
+</tr>
+<tr>
+<td>23/02 a 01/03/2027</td>
+<td><strong>Recursos</strong> contra questões, gabarito e padrão de resposta</td>
+</tr>
+<tr>
+<td>23/03/2027</td>
+<td>Gabaritos definitivos e resultado preliminar da objetiva</td>
+</tr>
+<tr>
+<td>06/04/2027</td>
+<td>Resultado definitivo da objetiva</td>
+</tr>
+<tr>
+<td>05/05/2027</td>
+<td>Resultado preliminar da discursiva</td>
+</tr>
+<tr>
+<td>31/05/2027</td>
+<td>Resultado definitivo da discursiva e convocação para títulos</td>
+</tr>
+<tr>
+<td>01 a 04/06/2027</td>
+<td><strong>Envio dos títulos</strong></td>
+</tr>
+<tr>
+<td>07/07/2027</td>
+<td>Resultado dos títulos e resultado geral consolidado</td>
+</tr>
+<tr>
+<td>23/07/2027</td>
+<td>Resultado definitivo do concurso</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h1 id="4-o-que-estudar-mapa-por-materia-e-arquivo-seu">4. O que estudar: mapa por matéria e arquivo seu</h1>
+<h2 id="4-1-conhecimentos-especificos-49-questoes-peso-2">4.1 Conhecimentos específicos (49 questões, peso 2)</h2>
+<p>Ordem sugerida por <strong>valor da matéria</strong> (questões x 2).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Matéria (questões)</th>
+<th>Itens importantes do edital</th>
+<th>Arquivo seu</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Desenvolvimento de Sistemas (8)</strong></td>
+<td>POO, <strong>Java SE (LTS)</strong>, Jakarta EE, <strong>JPA, Hibernate, JDBC, Spring e Spring Boot</strong>, HTML5, CSS3, JavaScript, <strong>TypeScript</strong>, SPA, responsivo, UX/UI, acessibilidade, <strong>REST/JSON/XML</strong>, autenticação, versionamento de APIs, serviços web, mensageria, manutenção (corretiva, adaptativa, perfectiva, preventiva), refatoração</td>
+<td><code>Java.md</code>, <code>TS front, csharp e dontnet.md</code>, <code>Estrutura de dados e algoritmo.md</code>, <code>Arquitetura e integração.md</code></td>
+</tr>
+<tr>
+<td><strong>Engenharia de Software e de Requisitos (6)</strong></td>
+<td>Ciclo de vida, requisitos (funcionais e não funcionais), casos de uso, histórias, critérios de aceitação, <strong>UML</strong>, <strong>SOLID e padrões de projeto</strong>, Scrum e Kanban, documentação</td>
+<td><code>Engenharia de Software.md</code></td>
+</tr>
+<tr>
+<td><strong>Arquitetura de Software (5)</strong></td>
+<td>Cliente-servidor, camadas, MVC, <strong>SOA, microsserviços, eventos</strong>, proxy reverso, balanceamento, coesão, acoplamento, resiliência, tuning, <strong>IaaS/PaaS/SaaS</strong>, <strong>Docker e Kubernetes</strong></td>
+<td><code>Arquitetura e integração.md</code>, <code>DevOps.md</code></td>
+</tr>
+<tr>
+<td><strong>DevOps e Entrega (5)</strong></td>
+<td><strong>Git</strong> (branching, merging), <strong>CI/CD</strong>, pipelines, DevSecOps, observabilidade (logs, métricas, rastreamento)</td>
+<td><code>DevOps.md</code></td>
+</tr>
+<tr>
+<td><strong>Gestão e Governança de TI (5)</strong></td>
+<td><strong>PETI, PDTI</strong>, indicadores, <strong>PMBOK 7</strong>, <strong>ITIL 4</strong> (incidentes, problemas, mudanças, configuração, disponibilidade, capacidade, continuidade), <strong>COBIT 2019</strong>, <strong>LAI</strong>, <strong>LGPD</strong></td>
+<td><code>Governança e gestão de TI.md</code>, <code>LGPD.md</code></td>
+</tr>
+<tr>
+<td><strong>Banco de Dados e Gestão de Dados (4)</strong></td>
+<td>Modelagem, normalização, <strong>SQL (DDL, DML, DCL, TCL)</strong>, transações, índices, JDBC/ORM, NoSQL, modelo corporativo, metadados</td>
+<td><code>Banco de dados e SQL.md</code></td>
+</tr>
+<tr>
+<td><strong>Qualidade e Testes (4)</strong></td>
+<td>Clean Code, refatoração, dívida técnica, <strong>SonarQube</strong>, testes (unitário, integração, regressão, desempenho), <strong>JUnit</strong>, cobertura</td>
+<td><code>Engenharia de Software.md</code>, <code>DevOps.md</code></td>
+</tr>
+<tr>
+<td><strong>Segurança e Desenvolvimento Seguro (4)</strong></td>
+<td>Confidencialidade, integridade e disponibilidade, autenticação/autorização, criptografia, certificados, <strong>SSDLC</strong>, <strong>OWASP Top 10 e ASVS</strong>, <strong>SAST, DAST, SCA</strong>, gestão de riscos</td>
+<td><code>Segurança da informação.md</code></td>
+</tr>
+<tr>
+<td><strong>Documentação, Manutenção e Suporte (4)</strong></td>
+<td>Documentação técnica, componentes reutilizáveis, manutenção, suporte, treinamento, relatórios e pareceres</td>
+<td><code>Engenharia de Software.md</code></td>
+</tr>
+<tr>
+<td><strong>Fiscalização de Contratos de TI (4)</strong></td>
+<td>Planejamento da contratação, seleção do fornecedor, <strong>gestão e fiscalização contratual</strong>, riscos, <strong>SLA e indicadores</strong>, <strong>Lei 14.133/2021</strong>, <strong>IN SGD/ME 94/2022</strong>, <strong>IN SEGES/ME 65/2021</strong></td>
+<td><code>Governança e gestão de TI.md</code> e documento de LGPD, LAI e contratações</td>
+</tr>
+</tbody></table></div>
+<h2 id="4-2-conhecimentos-basicos-21-questoes-peso-1">4.2 Conhecimentos básicos (21 questões, peso 1)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Matéria (questões)</th>
+<th>O que estudar</th>
+<th>Arquivo seu</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Língua Portuguesa (5)</strong></td>
+<td>Interpretação, gramática (vírgula, crase, concordância, regência)</td>
+<td><code>Português.md</code></td>
+</tr>
+<tr>
+<td><strong>LODF e LC 828/2010 (4)</strong></td>
+<td>Lei Orgânica do DF e <strong>Lei Orgânica da Defensoria Pública do DF</strong></td>
+<td><code>Direitos Administrativos.md</code> (confira se está na parte de DF)</td>
+</tr>
+<tr>
+<td><strong>Regime Jurídico dos Servidores do DF (3)</strong></td>
+<td>Lei Complementar 840/2011</td>
+<td><code>Direitos Administrativos.md</code></td>
+</tr>
+<tr>
+<td><strong>Conhecimentos do DF e Política para Mulheres (2)</strong></td>
+<td>Geografia, história, administração e políticas para mulheres do DF</td>
+<td><code>Maria da Penha, Política para Mulheres no DF, Informática Básica e Primeiros Socorros.md</code></td>
+</tr>
+<tr>
+<td><strong>Lei Maria da Penha (3)</strong></td>
+<td>Lei 11.340/2006</td>
+<td>mesmo arquivo acima</td>
+</tr>
+<tr>
+<td><strong>Noções de Informática (2)</strong></td>
+<td>Sistemas operacionais, editores, planilhas</td>
+<td>mesmo arquivo acima</td>
+</tr>
+<tr>
+<td><strong>Primeiros Socorros (2)</strong></td>
+<td>Princípios e procedimentos iniciais</td>
+<td>mesmo arquivo acima</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>Os arquivos de legislação do DF têm &quot;(confira)&quot;</strong> em artigos e números que não pude verificar diretamente. Antes da prova, <strong>confira no texto oficial</strong> os pontos que mais caem (prazos, penalidades, números de artigos).</p>
+</blockquote>
+<h2 id="4-3-o-que-o-dpdf-cobra-que-o-sarah-nao-cobra">4.3 O que o DPDF cobra que o SARAH não cobra</h2>
+<ul>
+<li><strong>Java</strong> (Spring, JPA, Hibernate), <strong>JUnit</strong>, <strong>SonarQube</strong>.</li>
+<li><strong>Fiscalização de contratos de TI</strong> (Lei 14.133, IN 94/2022, IN 65/2021).</li>
+<li><strong>ITIL 4, COBIT 2019, PMBOK 7</strong>.</li>
+<li><strong>Todos os básicos</strong> (Português, legislação do DF, Maria da Penha, informática, primeiros socorros).</li>
+<li><strong>Dissertação de atualidades</strong> e <strong>3 questões técnicas</strong> na discursiva.</li>
+</ul>
+<hr>
+<h1 id="5-plano-ate-21-02-convive-com-o-sarah">5. Plano até 21/02 (convive com o SARAH)</h1>
+<p>Você tem <strong>duas provas com 3 semanas de diferença</strong> (31/01 e 21/02). O que serve para os dois é muito: BD, engenharia de software, arquitetura, DevOps, segurança, governança. O que é <strong>só do DPDF</strong> precisa de tempo próprio.</p>
+<h2 id="fase-a-agora-ate-31-01-sarah-primeiro">Fase A: agora até 31/01 (SARAH primeiro)</h2>
+<p>Reserve <strong>cerca de 1 dia por semana (20%)</strong> para o que é só do DPDF, em ordem:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Semana</th>
+<th>Tema só do DPDF</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 (16 a 22/12)</td>
+<td><strong>Português</strong> (arquivo do Português, regras de vírgula e crase)</td>
+</tr>
+<tr>
+<td>2 (23 a 29/12)</td>
+<td><strong>Java, Spring e JPA</strong></td>
+</tr>
+<tr>
+<td>3 (30/12 a 05/01)</td>
+<td><strong>Legislação do DF</strong> (LODF, LC 828/2010, LC 840/2011)</td>
+</tr>
+<tr>
+<td>4 (06 a 12/01)</td>
+<td><strong>Maria da Penha e Política para Mulheres</strong></td>
+</tr>
+<tr>
+<td>5 (13 a 19/01)</td>
+<td><strong>Fiscalização de contratos de TI</strong> (Lei 14.133, INs)</td>
+</tr>
+<tr>
+<td>6 (20 a 26/01)</td>
+<td>Nenhum. Foco total no SARAH</td>
+</tr>
+</tbody></table></div>
+<h2 id="fase-b-01-a-21-02-dpdf-em-tempo-integral">Fase B: 01 a 21/02 (DPDF em tempo integral)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Período</th>
+<th>Foco</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>01 a 05/02</td>
+<td>Revisão dos erros do SARAH (o que serve para os dois). <strong>Não</strong> comece conteúdo novo</td>
+</tr>
+<tr>
+<td>06 a 12/02</td>
+<td>Governança (ITIL, COBIT, PMBOK, PETI e PDTI), qualidade e testes, segurança e desenvolvimento seguro</td>
+</tr>
+<tr>
+<td>13 a 17/02</td>
+<td><strong>Simulados</strong> do caderno DPDF 1 e 2 e Básicas, cronometrados, e <strong>discursivas</strong> (1 dissertação + 3 técnicas)</td>
+</tr>
+<tr>
+<td>18 a 20/02</td>
+<td>Revisão do caderno de erros, <strong>não estude conteúdo novo</strong></td>
+</tr>
+<tr>
+<td>21/02</td>
+<td>Prova</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h1 id="6-estrategia-da-prova-do-dpdf">6. Estratégia da prova do DPDF</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ponto</th>
+<th>Sugestão</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Duração</strong></td>
+<td>Objetiva (manhã): 4h30. Discursiva (tarde): 3h</td>
+</tr>
+<tr>
+<td><strong>Ordem da objetiva</strong></td>
+<td>Comece pelos <strong>específicos</strong> (peso 2). Os básicos fáceis (Português, informática) pegue depois, para não perder tempo</td>
+</tr>
+<tr>
+<td><strong>Chute</strong></td>
+<td>Pelo edital, a pontuação é <strong>quantidade de acertos x valor da questão</strong>. Não encontrei desconto por erro <strong>(confira o caderno de prova)</strong></td>
+</tr>
+<tr>
+<td><strong>Discursiva (tarde)</strong></td>
+<td>Faça a dissertação primeiro, depois as 3 técnicas. Cada técnica em ~30 minutos</td>
+</tr>
+<tr>
+<td><strong>Atenção</strong></td>
+<td><strong>Não assine nem rubrique</strong> a folha de texto definitivo. <strong>Nota zero</strong> se houver identificação fora do lugar</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h1 id="7-banco-de-temas-para-a-discursiva-do-dpdf">7. Banco de temas para a discursiva do DPDF</h1>
+<p><strong>Dissertação (atualidades, 30 linhas)</strong> com foco no que a Defensoria trata:</p>
+<ol>
+<li>Acesso à justiça e assistência jurídica gratuita para a população vulnerável.</li>
+<li>Tecnologia e inteligência artificial no serviço público de justiça.</li>
+<li>Proteção de dados pessoais em órgãos públicos (LGPD).</li>
+<li>Inclusão digital e cidadania.</li>
+<li>Políticas públicas de enfrentamento à violência contra a mulher.</li>
+<li>Segurança cibernética em instituições públicas.</li>
+</ol>
+<p><strong>Questões técnicas (20 linhas cada)</strong>, baseadas nas matérias do edital:</p>
+<ol>
+<li>Diferença entre <strong>SAST, DAST e SCA</strong> e como usá-los num pipeline de CI/CD.</li>
+<li><strong>Princípios SOLID</strong>: explique e dê um exemplo.</li>
+<li><strong>Manutenção corretiva, adaptativa, perfectiva e preventiva</strong>: diferencie com exemplos.</li>
+<li><strong>REST x SOAP</strong> e como versionar e documentar uma API.</li>
+<li><strong>Gerenciamento de incidentes x problemas</strong> no ITIL 4.</li>
+<li><strong>Fiscalização de um contrato de desenvolvimento de software</strong>: o que acompanhar e quais indicadores (SLA).</li>
+<li><strong>Normalização</strong> até a 3FN, com exemplo.</li>
+<li><strong>Transações e níveis de isolamento</strong>.</li>
+<li>Como <strong>JPA/Hibernate</strong> evita SQL manual e quais cuidados (problema N+1, lazy loading).</li>
+<li><strong>Plano de continuidade e recuperação de desastres</strong> para um sistema da Defensoria.</li>
+</ol>
+<hr>
+<h1 id="8-checklist">8. Checklist</h1>
+<h2 id="burocracia">Burocracia</h2>
+<ul>
+<li><input disabled="" type="checkbox"> <strong>Inscrição</strong> feita no site do Instituto ACCESS até <strong>07/01/2027</strong>.</li>
+<li><input disabled="" type="checkbox"> <strong>Taxa paga</strong> (R$ 110,00) até <strong>08/01/2027</strong>.</li>
+<li><input disabled="" type="checkbox"> Escolher <strong>Informática, Desenvolvimento de Sistemas (Cargo 4)</strong> e a modalidade de concorrência <strong>(ampla concorrência, a menos que se enquadre em outra)</strong>.</li>
+<li><input disabled="" type="checkbox"> Guardar comprovantes.</li>
+<li><input disabled="" type="checkbox"> Marcar na agenda: 15/02 (local), 21/02 (prova), 22/02 (gabarito), 23/02 a 01/03 (recurso).</li>
+</ul>
+<h2 id="documentos-de-titulos-para-01-a-04-06-2027">Documentos de títulos (para 01 a 04/06/2027)</h2>
+<ul>
+<li><input disabled="" type="checkbox"> <strong>Diploma</strong> de graduação.</li>
+<li><input disabled="" type="checkbox"> <strong>CTPS</strong> com as páginas de identificação e de registro do empregador.</li>
+<li><input disabled="" type="checkbox"> <strong>Declaração do empregador</strong> (conferir com o RH se pode atestar nível superior, ver item 2.3).</li>
+<li><input disabled="" type="checkbox"> Certificados de <strong>pós-graduação</strong> (mínimo de 360 h/a) e <strong>histórico escolar</strong>, se houver.</li>
+</ul>
+<h2 id="dia-da-prova">Dia da prova</h2>
+<ul>
+<li><input disabled="" type="checkbox"> Documento de identidade válido e <strong>Cartão de Confirmação de Inscrição</strong>.</li>
+<li><input disabled="" type="checkbox"> Caneta esferográfica <strong>azul ou preta transparente</strong>.</li>
+<li><input disabled="" type="checkbox"> Garrafa e lanche em embalagem transparente.</li>
+<li><input disabled="" type="checkbox"> Celular e relógio <strong>desligados e lacrados</strong>.</li>
+<li><input disabled="" type="checkbox"> Revisar o checklist de redação do documento 16.</li>
+</ul>
+</article>
+<div class="pn"><i></i><i></i></div></div>
+<script>
+(function(){var K='bib-fs',P='bib-pos:dpdf-guia',fs=parseInt(localStorage.getItem(K)||'18',10),r=document.documentElement;
+function set(n){fs=Math.min(26,Math.max(14,n));r.style.setProperty('--fs',fs+'px');try{localStorage.setItem(K,fs)}catch(e){}}
+set(fs);document.getElementById('am').onclick=function(){set(fs-1)};document.getElementById('ap').onclick=function(){set(fs+1)};
+try{localStorage.setItem('bib-last',JSON.stringify({u:'/docs/dpdf-guia.html',t:"Guia do concurso: DPDF (Edital 1/2026, Instituto ACCESS)"}));var y=parseInt(localStorage.getItem(P)||'0',10);if(y&&!location.hash)setTimeout(function(){scrollTo(0,y)},50)}catch(e){}
+var tm;addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){try{localStorage.setItem(P,Math.round(scrollY))}catch(e){}},300)});
+document.querySelectorAll('details.toc a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('details.toc').open=false})});
+// busca dentro do documento (o app instalado na tela inicial não tem Ctrl+F)
+var art=document.getElementById('art'),bar=document.getElementById('sbar'),si=document.getElementById('si'),sn=document.getElementById('sn'),hits=[],cur=-1,t2;
+function nz(c){return c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function clear(){art.querySelectorAll('mark.f').forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()});hits=[];cur=-1}
+function show(i){if(!hits.length){sn.textContent='0/0';return}if(cur>=0)hits[cur].classList.remove('cur');cur=(i+hits.length)%hits.length;hits[cur].classList.add('cur');sn.textContent=(cur+1)+'/'+hits.length;var r=hits[cur].getBoundingClientRect();scrollTo(0,scrollY+r.top-window.innerHeight/3)}
+function find(){clear();var q=si.value.trim();if(q.length<2){sn.textContent='0/0';return}var nq=nz(q),w=document.createTreeWalker(art,NodeFilter.SHOW_TEXT),nodes=[],n;while(n=w.nextNode())nodes.push(n);
+nodes.forEach(function(node){var txt=node.nodeValue,map=[],ns='';for(var i=0;i<txt.length;i++){var c=nz(txt[i]);for(var j=0;j<c.length;j++){ns+=c[j];map.push(i)}}
+var pos=[],k=-1;while((k=ns.indexOf(nq,k+1))>=0)pos.push(k);if(!pos.length)return;
+var frag=document.createDocumentFragment(),last=0;pos.forEach(function(s){var a=map[s],b=map[s+nq.length-1]+1;if(a<last)return;frag.appendChild(document.createTextNode(txt.slice(last,a)));var m=document.createElement('mark');m.className='f';m.textContent=txt.slice(a,b);frag.appendChild(m);hits.push(m);last=b});
+frag.appendChild(document.createTextNode(txt.slice(last)));node.parentNode.replaceChild(frag,node)});show(0)}
+function open(){bar.classList.add('on');si.focus();si.select()}
+function close(){bar.classList.remove('on');clear();si.value='';sn.textContent='0/0'}
+document.getElementById('sb').onclick=function(){bar.classList.contains('on')?close():open()};
+document.getElementById('sc').onclick=close;
+document.getElementById('sx').onclick=function(){show(cur+1)};document.getElementById('sp').onclick=function(){show(cur-1)};
+si.addEventListener('input',function(){clearTimeout(t2);t2=setTimeout(find,250)});
+si.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();show(e.shiftKey?cur-1:cur+1)}else if(e.key==='Escape')close()});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('/sw.js').catch(function(){});})();
+</script></body></html>

@@ -1,0 +1,1383 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0b6b82"><link rel="manifest" href="/manifest.webmanifest"><title>Aviso antes de começar</title><style>
+:root{--bg:#f6f7f9;--surface:#fff;--ink:#1b2430;--muted:#5b6675;--line:#dfe3e9;--accent:#0b6b82;--soft:#e3f1f5;--code:#eef1f4;--fs:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#12161b;--surface:#1a2027;--ink:#e6eaf0;--muted:#9aa6b4;--line:#2b343e;--accent:#58b6cf;--soft:#173038;--code:#222a33}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;padding:8px 12px}
+.bar a.b,.bar button{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;text-decoration:none;cursor:pointer}
+.bar .sp{flex:1;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+h1.t{font-size:24px;margin:8px 0 4px}p.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+article{font-size:var(--fs);line-height:1.65;overflow-wrap:anywhere}
+article h1{font-size:1.5em;line-height:1.25;margin:1.2em 0 .5em}article h2{font-size:1.28em;margin:1.8em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}
+article h3{font-size:1.1em;margin:1.4em 0 .4em}article h4{font-size:1em;margin:1.2em 0 .3em}
+article p,article li{text-wrap:pretty}article img{max-width:100%}
+article code{font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:.1em .35em;border-radius:4px}
+article pre{background:var(--code);border-radius:8px;padding:12px 14px;overflow-x:auto;line-height:1.5}
+article pre code{background:none;padding:0;font-size:.82em;white-space:pre}
+article blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+.tw{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;font-size:.88em;min-width:100%}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--code)}
+details.toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0 6px}
+details.toc summary{cursor:pointer;font-weight:600;font-size:15px}details.toc ol{margin:8px 0 2px;padding-left:0;list-style:none;font-size:15px}
+details.toc li.l3{padding-left:16px;font-size:14px}details.toc li{padding:3px 0}
+.sbar{position:sticky;top:49px;z-index:4;display:none;gap:6px;align-items:center;background:var(--surface);border-bottom:1px solid var(--line);padding:8px 12px}
+.sbar.on{display:flex}.sbar input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.sbar button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}
+.sbar .n{font-size:13px;color:var(--muted);min-width:42px;text-align:center;white-space:nowrap}
+mark.f{background:#ffe38a;color:#000;border-radius:2px}mark.f.cur{background:#ff9f43;outline:2px solid #ff9f43}
+@media(max-width:480px){.bar .sp{font-size:0}}
+.pn{display:flex;gap:10px;justify-content:space-between;margin-top:34px;font-size:15px}.pn a{flex:1;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;text-decoration:none}
+.pn span{display:block;font-size:12px;color:var(--muted)}
+input[type=search]{width:100%;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.g{margin:22px 0 6px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.li{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:7px 0;text-decoration:none;color:var(--ink)}
+.li small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.li mark,.sn mark{background:#ffe38a;color:#000;border-radius:2px}
+.sn{font-size:14px;color:var(--muted);margin-top:4px}
+.cont{display:block;background:var(--soft);border:1px solid var(--accent);border-radius:10px;padding:11px 14px;margin:12px 0;text-decoration:none;color:var(--ink)}
+</style></head><body>
+<div class="bar"><a class="b" href="/docs/">Biblioteca</a><a class="b" href="/">Caderno</a><span class="sp">Aviso antes de começar</span><button id="sb" aria-label="Buscar neste documento">Buscar</button><button id="am" aria-label="Diminuir letra">A-</button><button id="ap" aria-label="Aumentar letra">A+</button></div>
+<div class="sbar" id="sbar"><input id="si" type="search" placeholder="Buscar neste documento" autocomplete="off"><span class="n" id="sn">0/0</span><button id="sp" aria-label="Anterior">&#8249;</button><button id="sx" aria-label="Próximo">&#8250;</button><button id="sc" aria-label="Fechar">&#215;</button></div>
+<div class="wrap"><details class="toc"><summary>Sumário (74)</summary><ol><li class="l2"><a href="#1-1-o-que-e-e-para-que-serve">1.1 O que é e para que serve</a></li><li class="l2"><a href="#1-2-alcance-territorial-art-3">1.2 Alcance territorial (art. 3º)</a></li><li class="l2"><a href="#1-3-quando-a-lgpd-nao-se-aplica-art-4">1.3 Quando a LGPD não se aplica (art. 4º)</a></li><li class="l2"><a href="#1-4-conceitos-art-5">1.4 Conceitos (art. 5º)</a></li><li class="l2"><a href="#1-5-principios-art-6-boa-fe-10">1.5 Princípios (art. 6º): boa-fé + 10</a></li><li class="l2"><a href="#2-1-bases-legais-para-dados-pessoais-art-7-10-hipoteses">2.1 Bases legais para dados pessoais (art. 7º): 10 hipóteses</a></li><li class="l3"><a href="#consentimento-requisitos-art-8">Consentimento: requisitos (art. 8º)</a></li><li class="l3"><a href="#legitimo-interesse-cuidados">Legítimo interesse: cuidados</a></li><li class="l2"><a href="#2-2-dados-pessoais-sensiveis-art-11">2.2 Dados pessoais sensíveis (art. 11)</a></li><li class="l2"><a href="#2-3-criancas-e-adolescentes-art-14">2.3 Crianças e adolescentes (art. 14)</a></li><li class="l2"><a href="#2-4-termino-do-tratamento-arts-15-e-16">2.4 Término do tratamento (arts. 15 e 16)</a></li><li class="l2"><a href="#2-5-direitos-do-titular-art-18">2.5 Direitos do titular (art. 18)</a></li><li class="l2"><a href="#2-6-obrigacoes-dos-agentes">2.6 Obrigações dos agentes</a></li><li class="l3"><a href="#registro-das-operacoes-art-37">Registro das operações (art. 37)</a></li><li class="l3"><a href="#relatorio-de-impacto-ripd-art-38">Relatório de Impacto (RIPD, art. 38)</a></li><li class="l3"><a href="#encarregado-art-41">Encarregado (art. 41)</a></li><li class="l3"><a href="#seguranca-e-sigilo-art-46">Segurança e sigilo (art. 46)</a></li><li class="l3"><a href="#comunicacao-de-incidente-de-seguranca-art-48">Comunicação de incidente de segurança (art. 48)</a></li><li class="l3"><a href="#responsabilidade-e-ressarcimento-arts-42-a-45">Responsabilidade e ressarcimento (arts. 42 a 45)</a></li><li class="l3"><a href="#boas-praticas-e-governanca-art-50">Boas práticas e governança (art. 50)</a></li><li class="l2"><a href="#2-7-transferencia-internacional-arts-33-a-36">2.7 Transferência internacional (arts. 33 a 36)</a></li><li class="l2"><a href="#2-8-como-isso-cai-em-prova">2.8 Como isso cai em prova</a></li><li class="l2"><a href="#3-1-tratamento-pelo-poder-publico-arts-23-a-30">3.1 Tratamento pelo poder público (arts. 23 a 30)</a></li><li class="l2"><a href="#3-2-anpd">3.2 ANPD</a></li><li class="l2"><a href="#3-3-sancoes-administrativas-art-52">3.3 Sanções administrativas (art. 52)</a></li><li class="l2"><a href="#3-4-como-isso-cai-em-prova">3.4 Como isso cai em prova</a></li><li class="l2"><a href="#4-1-convivencia-transparencia-x-privacidade">4.1 Convivência: transparência x privacidade</a></li><li class="l2"><a href="#4-2-outros-pontos">4.2 Outros pontos</a></li><li class="l2"><a href="#5-1-visao-geral">5.1 Visão geral</a></li><li class="l2"><a href="#5-2-transparencia-ativa-e-passiva">5.2 Transparência ativa e passiva</a></li><li class="l2"><a href="#5-3-pedido-de-acesso-transparencia-passiva">5.3 Pedido de acesso (transparência passiva)</a></li><li class="l3"><a href="#recursos-cadeia-de-instancias-no-poder-executivo-federal">Recursos (cadeia de instâncias no Poder Executivo federal)</a></li><li class="l2"><a href="#5-4-classificacao-das-informacoes-em-grau-de-sigilo">5.4 Classificação das informações em grau de sigilo</a></li><li class="l2"><a href="#5-5-dados-abertos">5.5 Dados abertos</a></li><li class="l2"><a href="#5-6-como-isso-cai-em-prova">5.6 Como isso cai em prova</a></li><li class="l2"><a href="#6-1-marco-civil-da-internet-lei-12-965-2014">6.1 Marco Civil da Internet (Lei 12.965/2014)</a></li><li class="l2"><a href="#6-2-lei-do-software-lei-9-609-1998-e-direitos-autorais-9-610-1998">6.2 Lei do Software (Lei 9.609/1998) e Direitos Autorais (9.610/1998)</a></li><li class="l2"><a href="#6-3-outras-normas">6.3 Outras normas</a></li><li class="l2"><a href="#6-4-como-isso-cai-em-prova">6.4 Como isso cai em prova</a></li><li class="l2"><a href="#7-1-panorama">7.1 Panorama</a></li><li class="l2"><a href="#7-2-principios-art-5">7.2 Princípios (art. 5º)</a></li><li class="l2"><a href="#7-3-objetivos-da-licitacao-art-11">7.3 Objetivos da licitação (art. 11)</a></li><li class="l2"><a href="#7-4-agentes-publicos-e-governanca-arts-7-8-11-169">7.4 Agentes públicos e governança (arts. 7º, 8º, 11, 169)</a></li><li class="l2"><a href="#7-5-modalidades-art-28">7.5 Modalidades (art. 28)</a></li><li class="l2"><a href="#7-6-fases-do-processo-licitatorio-art-17">7.6 Fases do processo licitatório (art. 17)</a></li><li class="l2"><a href="#7-7-planejamento-dfd-etp-riscos-tr">7.7 Planejamento: DFD, ETP, riscos, TR</a></li><li class="l2"><a href="#7-8-contratacao-direta">7.8 Contratação direta</a></li><li class="l3"><a href="#inexigibilidade-art-74-inviabilidade-de-competicao">Inexigibilidade (art. 74): inviabilidade de competição</a></li><li class="l3"><a href="#dispensa-art-75-competicao-possivel-mas-a-lei-autoriza-dispensar">Dispensa (art. 75): competição possível, mas a lei autoriza dispensar</a></li><li class="l2"><a href="#7-9-contratos-administrativos">7.9 Contratos administrativos</a></li><li class="l3"><a href="#clausulas-exorbitantes-art-104-prerrogativas-da-administracao">Cláusulas exorbitantes (art. 104): prerrogativas da administração</a></li><li class="l3"><a href="#vigencia-arts-105-a-114-confira">Vigência (arts. 105 a 114; confira)</a></li><li class="l3"><a href="#garantia-arts-96-a-102">Garantia (arts. 96 a 102)</a></li><li class="l3"><a href="#alteracoes-art-124-e-seguintes">Alterações (art. 124 e seguintes)</a></li><li class="l3"><a href="#extincao-art-137-em-diante">Extinção (art. 137 em diante)</a></li><li class="l3"><a href="#sancoes-administrativas-art-156">Sanções administrativas (art. 156)</a></li><li class="l2"><a href="#7-10-registro-de-precos-srp-e-outros-instrumentos">7.10 Registro de preços (SRP) e outros instrumentos</a></li><li class="l2"><a href="#7-11-como-isso-cai-em-prova">7.11 Como isso cai em prova</a></li><li class="l2"><a href="#8-1-contexto">8.1 Contexto</a></li><li class="l2"><a href="#8-2-fases-do-processo">8.2 Fases do processo</a></li><li class="l2"><a href="#8-3-fase-1-planejamento-da-contratacao">8.3 Fase 1: Planejamento da contratação</a></li><li class="l2"><a href="#8-4-fase-2-selecao-do-fornecedor">8.4 Fase 2: Seleção do fornecedor</a></li><li class="l2"><a href="#8-5-fase-3-gestao-do-contrato">8.5 Fase 3: Gestão do contrato</a></li><li class="l2"><a href="#8-6-diretrizes-e-vedacoes-importantes-confira-o-texto">8.6 Diretrizes e vedações importantes (confira o texto)</a></li><li class="l2"><a href="#8-7-outros-normativos-de-tic-confira-a-vigencia">8.7 Outros normativos de TIC (confira a vigência)</a></li><li class="l2"><a href="#8-8-como-isso-cai-em-prova">8.8 Como isso cai em prova</a></li><li class="l2"><a href="#9-1-fiscalizacao-art-117">9.1 Fiscalização (art. 117)</a></li><li class="l2"><a href="#9-2-estagios-da-despesa-publica">9.2 Estágios da despesa pública</a></li><li class="l2"><a href="#9-3-como-isso-cai-em-prova">9.3 Como isso cai em prova</a></li><li class="l2"><a href="#lgpd">LGPD</a></li><li class="l2"><a href="#lai">LAI</a></li><li class="l2"><a href="#marco-civil-e-outras">Marco Civil e outras</a></li><li class="l2"><a href="#licitacoes">Licitações</a></li><li class="l2"><a href="#in-94-2022">IN 94/2022</a></li></ol></details><article id="art"><h1 id="aviso-antes-de-comecar">Aviso antes de começar</h1>
+<p>Este documento trata de <strong>leis e normas</strong>. Eu escrevi com base no que conheço e conferi alguns números (como os valores de dispensa de licitação). Mesmo assim, <strong>antes da prova, confira o texto atualizado</strong> dos artigos mais cobrados (Planalto, ANPD, gov.br/governodigital). Onde tem a marca <strong>(confira)</strong>, o dado costuma mudar ou eu quero que você valide na fonte.</p>
+<p>Ordem do documento: <strong>LGPD</strong> (1 a 4), <strong>LAI</strong> (5), <strong>Marco Civil e outras leis de TI</strong> (6), <strong>Contratações públicas de TI</strong> (7 a 11).</p>
+<hr>
+<h1 id="1-lgpd-lei-13-709-2018-visao-geral">1. LGPD (Lei 13.709/2018): visão geral</h1>
+<h2 id="1-1-o-que-e-e-para-que-serve">1.1 O que é e para que serve</h2>
+<p>A <strong>Lei Geral de Proteção de Dados Pessoais</strong> regula o <strong>tratamento de dados pessoais</strong>, inclusive nos meios digitais, por <strong>pessoa natural ou pessoa jurídica (de direito público ou privado)</strong>, com o objetivo de <strong>proteger os direitos fundamentais de liberdade e privacidade</strong> e o <strong>livre desenvolvimento da personalidade da pessoa natural</strong>.</p>
+<p><strong>Fundamentos</strong> (art. 2º): respeito à <strong>privacidade</strong>; <strong>autodeterminação informativa</strong>; liberdade de expressão, informação, comunicação e opinião; <strong>inviolabilidade da intimidade, honra e imagem</strong>; desenvolvimento econômico e tecnológico e inovação; <strong>livre iniciativa, livre concorrência e defesa do consumidor</strong>; direitos humanos, livre desenvolvimento da personalidade, dignidade e exercício da cidadania.</p>
+<p><strong>Autodeterminação informativa</strong>: o titular <strong>decide</strong> sobre o uso dos seus dados.</p>
+<h2 id="1-2-alcance-territorial-art-3">1.2 Alcance territorial (art. 3º)</h2>
+<p>Aplica-se a qualquer operação de tratamento, <strong>independentemente do meio, do país da sede ou do país onde estejam os dados</strong>, desde que:</p>
+<ul>
+<li>a operação seja realizada <strong>no território nacional</strong>; ou</li>
+<li>a atividade vise <strong>oferecer bens ou serviços</strong> ou tratar dados de <strong>indivíduos localizados no Brasil</strong>; ou</li>
+<li>os dados tenham sido <strong>coletados no território nacional</strong>.</li>
+</ul>
+<h2 id="1-3-quando-a-lgpd-nao-se-aplica-art-4">1.3 Quando a LGPD <strong>não</strong> se aplica (art. 4º)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Hipótese</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tratamento por pessoa natural para fins <strong>exclusivamente particulares e não econômicos</strong></td>
+<td>Agenda de contatos pessoal</td>
+</tr>
+<tr>
+<td>Fins <strong>exclusivamente jornalísticos e artísticos</strong></td>
+<td>Reportagem</td>
+</tr>
+<tr>
+<td>Fins <strong>exclusivamente acadêmicos</strong> (aplicam-se os arts. 7º e 11 da lei)</td>
+<td>Pesquisa</td>
+</tr>
+<tr>
+<td><strong>Segurança pública, defesa nacional, segurança do Estado, investigação e repressão de infrações penais</strong></td>
+<td>(regidos por lei específica)</td>
+</tr>
+<tr>
+<td>Dados <strong>provenientes de fora do Brasil</strong>, que <strong>não</strong> sejam comunicados ou compartilhados com agentes brasileiros nem objeto de transferência internacional com país de proteção adequada</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<h2 id="1-4-conceitos-art-5">1.4 Conceitos (art. 5º)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>Definição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Dado pessoal</strong></td>
+<td>Informação relacionada a <strong>pessoa natural identificada ou identificável</strong> (nome, CPF, e-mail, IP quando identifica)</td>
+</tr>
+<tr>
+<td><strong>Dado pessoal sensível</strong></td>
+<td>Origem <strong>racial ou étnica</strong>, <strong>convicção religiosa</strong>, <strong>opinião política</strong>, filiação a <strong>sindicato</strong> ou organização religiosa, filosófica ou política, dado referente à <strong>saúde ou à vida sexual</strong>, dado <strong>genético ou biométrico</strong>, quando vinculado a uma pessoa natural</td>
+</tr>
+<tr>
+<td><strong>Dado anonimizado</strong></td>
+<td>Dado relativo a titular que <strong>não possa ser identificado</strong>, considerando os meios técnicos razoáveis. <strong>Não é dado pessoal</strong>, salvo se o processo puder ser <strong>revertido</strong> com esforços razoáveis</td>
+</tr>
+<tr>
+<td><strong>Pseudonimização</strong></td>
+<td>O dado perde a possibilidade de associação a um indivíduo <strong>a não ser pelo uso de informação adicional</strong> mantida separadamente. <strong>Continua sendo dado pessoal</strong></td>
+</tr>
+<tr>
+<td><strong>Titular</strong></td>
+<td>Pessoa natural a quem se referem os dados</td>
+</tr>
+<tr>
+<td><strong>Controlador</strong></td>
+<td>Pessoa a quem competem as <strong>decisões</strong> sobre o tratamento</td>
+</tr>
+<tr>
+<td><strong>Operador</strong></td>
+<td>Quem realiza o tratamento <strong>em nome do controlador</strong></td>
+</tr>
+<tr>
+<td><strong>Encarregado (DPO)</strong></td>
+<td>Pessoa indicada pelo controlador e operador para atuar como <strong>canal de comunicação</strong> entre controlador, titulares e a ANPD</td>
+</tr>
+<tr>
+<td><strong>Agentes de tratamento</strong></td>
+<td><strong>Controlador e operador</strong> (o encarregado <strong>não</strong> é agente de tratamento)</td>
+</tr>
+<tr>
+<td><strong>Tratamento</strong></td>
+<td><strong>Toda operação</strong>: coleta, produção, recepção, classificação, utilização, acesso, reprodução, transmissão, distribuição, processamento, arquivamento, armazenamento, eliminação, avaliação, controle, modificação, comunicação, transferência, difusão ou extração</td>
+</tr>
+<tr>
+<td><strong>Consentimento</strong></td>
+<td><strong>Manifestação livre, informada e inequívoca</strong> pela qual o titular concorda com o tratamento para uma <strong>finalidade determinada</strong></td>
+</tr>
+<tr>
+<td><strong>Anonimização</strong></td>
+<td>Utilização de meios técnicos para que o dado <strong>perca a possibilidade de associação</strong> a um indivíduo</td>
+</tr>
+<tr>
+<td><strong>Bloqueio</strong></td>
+<td>Suspensão <strong>temporária</strong> de qualquer operação de tratamento, com <strong>guarda</strong> do dado</td>
+</tr>
+<tr>
+<td><strong>Eliminação</strong></td>
+<td><strong>Exclusão</strong> de dado ou conjunto de dados armazenados</td>
+</tr>
+<tr>
+<td><strong>Uso compartilhado de dados</strong></td>
+<td>Comunicação, difusão, transferência, interconexão ou tratamento compartilhado</td>
+</tr>
+<tr>
+<td><strong>Transferência internacional</strong></td>
+<td>Transferência de dados pessoais para <strong>país estrangeiro</strong> ou organismo internacional</td>
+</tr>
+<tr>
+<td><strong>ANPD</strong></td>
+<td><strong>Autoridade Nacional de Proteção de Dados</strong>: órgão responsável por zelar, implementar e <strong>fiscalizar</strong> o cumprimento da lei</td>
+</tr>
+<tr>
+<td><strong>Relatório de impacto (RIPD)</strong></td>
+<td>Documentação do controlador com a <strong>descrição dos processos</strong> que podem gerar <strong>riscos</strong> às liberdades civis e direitos fundamentais, e as <strong>medidas de mitigação</strong></td>
+</tr>
+</tbody></table></div>
+<p>Exemplo para fixar:</p>
+<ul>
+<li>Uma <strong>empresa de e-commerce</strong> (controlador) usa um <strong>serviço de nuvem para guardar os pedidos</strong> (operador). O <strong>cliente</strong> é o <strong>titular</strong>. O <strong>DPO</strong> é o contato.</li>
+<li>O CPF é <strong>dado pessoal</strong>. A <strong>foto do rosto usada para reconhecimento facial</strong> é <strong>dado biométrico (sensível)</strong>.</li>
+</ul>
+<p><strong>Pegadinhas</strong>:</p>
+<ul>
+<li><strong>Dado de pessoa jurídica não é dado pessoal</strong>. Mas o dado de <strong>sócio ou funcionário</strong> da empresa (pessoa natural) pode ser.</li>
+<li><strong>Operador</strong> age em nome do <strong>controlador</strong>. Se o operador tomar decisões por conta própria, responde como controlador.</li>
+<li><strong>Encarregado</strong> pode ser <strong>pessoa natural ou jurídica</strong>. Em regra, o controlador indica. Não é agente de tratamento.</li>
+<li><strong>Dado pessoal de acesso público</strong> continua sob a LGPD (considera-se a finalidade, a boa-fé e o interesse público).</li>
+</ul>
+<h2 id="1-5-principios-art-6-boa-fe-10">1.5 Princípios (art. 6º): boa-fé + 10</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Princípio</th>
+<th>Significa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Finalidade</strong></td>
+<td>Propósitos <strong>legítimos, específicos, explícitos e informados</strong> ao titular, <strong>sem tratamento posterior incompatível</strong></td>
+</tr>
+<tr>
+<td><strong>Adequação</strong></td>
+<td>Compatibilidade do tratamento com as finalidades informadas</td>
+</tr>
+<tr>
+<td><strong>Necessidade</strong></td>
+<td><strong>Mínimo necessário</strong> para atingir a finalidade (<strong>minimização</strong>), com dados <strong>pertinentes, proporcionais e não excessivos</strong></td>
+</tr>
+<tr>
+<td><strong>Livre acesso</strong></td>
+<td><strong>Consulta facilitada e gratuita</strong> sobre a forma e a duração do tratamento e a integralidade dos dados</td>
+</tr>
+<tr>
+<td><strong>Qualidade dos dados</strong></td>
+<td><strong>Exatidão, clareza, relevância e atualização</strong></td>
+</tr>
+<tr>
+<td><strong>Transparência</strong></td>
+<td>Informações <strong>claras, precisas e facilmente acessíveis</strong>, observados os segredos comercial e industrial</td>
+</tr>
+<tr>
+<td><strong>Segurança</strong></td>
+<td>Medidas técnicas e administrativas contra acessos não autorizados e situações acidentais ou ilícitas</td>
+</tr>
+<tr>
+<td><strong>Prevenção</strong></td>
+<td>Medidas para <strong>prevenir danos</strong></td>
+</tr>
+<tr>
+<td><strong>Não discriminação</strong></td>
+<td><strong>Impossibilidade</strong> de tratamento para fins <strong>discriminatórios ilícitos ou abusivos</strong></td>
+</tr>
+<tr>
+<td><strong>Responsabilização e prestação de contas</strong></td>
+<td>O agente <strong>demonstra</strong> a adoção de medidas eficazes e capazes de comprovar a conformidade</td>
+</tr>
+</tbody></table></div>
+<p>Memória: <strong>FANT-LQ-SPNR</strong> (Finalidade, Adequação, Necessidade, Transparência, Livre acesso, Qualidade, Segurança, Prevenção, Não discriminação, Responsabilização).</p>
+<hr>
+<h1 id="2-lgpd-bases-legais-direitos-e-deveres">2. LGPD: bases legais, direitos e deveres</h1>
+<h2 id="2-1-bases-legais-para-dados-pessoais-art-7-10-hipoteses">2.1 Bases legais para dados pessoais (art. 7º): 10 hipóteses</h2>
+<p>O tratamento <strong>só pode ocorrer</strong> se houver <strong>uma</strong> destas bases:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Base</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>I</td>
+<td><strong>Consentimento</strong> do titular</td>
+<td>Aceitar receber newsletter</td>
+</tr>
+<tr>
+<td>II</td>
+<td><strong>Cumprimento de obrigação legal ou regulatória</strong> pelo controlador</td>
+<td>Guardar notas fiscais</td>
+</tr>
+<tr>
+<td>III</td>
+<td>Pela <strong>administração pública</strong>, para <strong>execução de políticas públicas</strong> previstas em lei, regulamentos, contratos, convênios</td>
+<td>Programa social</td>
+</tr>
+<tr>
+<td>IV</td>
+<td><strong>Estudos por órgão de pesquisa</strong> (garantida, sempre que possível, a anonimização)</td>
+<td>Censo</td>
+</tr>
+<tr>
+<td>V</td>
+<td><strong>Execução de contrato</strong> ou procedimentos preliminares, a pedido do titular</td>
+<td>Entregar a compra</td>
+</tr>
+<tr>
+<td>VI</td>
+<td><strong>Exercício regular de direitos</strong> em processo judicial, administrativo ou arbitral</td>
+<td>Provas em processo</td>
+</tr>
+<tr>
+<td>VII</td>
+<td><strong>Proteção da vida</strong> ou da incolumidade física do titular ou de terceiro</td>
+<td>Emergência</td>
+</tr>
+<tr>
+<td>VIII</td>
+<td><strong>Tutela da saúde</strong>, <strong>exclusivamente</strong> em procedimento por profissionais de saúde, serviços de saúde ou autoridade sanitária</td>
+<td>Atendimento médico</td>
+</tr>
+<tr>
+<td>IX</td>
+<td><strong>Legítimo interesse</strong> do controlador ou de terceiro (exceto se prevalecerem direitos e liberdades do titular)</td>
+<td>Prevenção a fraudes</td>
+</tr>
+<tr>
+<td>X</td>
+<td><strong>Proteção do crédito</strong></td>
+<td>Consulta de score</td>
+</tr>
+</tbody></table></div>
+<h3 id="consentimento-requisitos-art-8">Consentimento: requisitos (art. 8º)</h3>
+<ul>
+<li><strong>Livre, informado e inequívoco</strong>, para <strong>finalidade determinada</strong>.</li>
+<li>Por <strong>escrito ou outro meio</strong> que demonstre a manifestação. Em cláusula <strong>destacada</strong> quando por escrito.</li>
+<li><strong>Ônus da prova</strong> é do <strong>controlador</strong>.</li>
+<li><strong>Autorizações genéricas são nulas</strong>.</li>
+<li><strong>Pode ser revogado a qualquer momento</strong>, por procedimento <strong>gratuito e facilitado</strong>.</li>
+<li>Se a finalidade mudar, o titular deve ser <strong>informado</strong> e pode <strong>revogar</strong>.</li>
+</ul>
+<h3 id="legitimo-interesse-cuidados">Legítimo interesse: cuidados</h3>
+<ul>
+<li><strong>Não é uma &quot;carta branca&quot;</strong>. Exige <strong>teste de ponderação (LIA, Legitimate Interest Assessment)</strong>: finalidade legítima, necessidade, balanceamento com os direitos do titular, e <strong>transparência</strong>.</li>
+<li><strong>Não pode ser usado para dados sensíveis</strong> (o art. 11 não prevê essa base).</li>
+<li>O <strong>poder público</strong>, em geral, tem como base principal as <strong>obrigações legais</strong> e a <strong>execução de políticas públicas</strong>.</li>
+</ul>
+<h2 id="2-2-dados-pessoais-sensiveis-art-11">2.2 Dados pessoais <strong>sensíveis</strong> (art. 11)</h2>
+<p>Bases <strong>mais restritas</strong>:</p>
+<p>I. <strong>Consentimento</strong>, de forma <strong>específica e destacada</strong>, para <strong>finalidades específicas</strong>. II. <strong>Sem consentimento</strong>, quando <strong>indispensável</strong> para: a) <strong>obrigação legal ou regulatória</strong> pelo controlador; b) tratamento compartilhado de dados necessários à <strong>execução, pela administração pública, de políticas públicas</strong> previstas em leis ou regulamentos; c) <strong>estudos por órgão de pesquisa</strong> (anonimização sempre que possível); d) <strong>exercício regular de direitos</strong>, inclusive em contrato e em processo; e) <strong>proteção da vida</strong> ou da incolumidade física; f) <strong>tutela da saúde</strong>, em procedimento por profissionais de saúde, serviços de saúde ou autoridade sanitária; g) <strong>garantia da prevenção à fraude e à segurança do titular</strong>, nos processos de identificação e autenticação de cadastro em sistemas eletrônicos.</p>
+<p><strong>Diferenças em relação aos dados pessoais comuns</strong>: <strong>não há</strong> &quot;execução de contrato&quot;, <strong>&quot;legítimo interesse&quot;</strong> nem <strong>&quot;proteção do crédito&quot;</strong> para dados sensíveis. O consentimento deve ser <strong>específico e destacado</strong>.</p>
+<h2 id="2-3-criancas-e-adolescentes-art-14">2.3 Crianças e adolescentes (art. 14)</h2>
+<ul>
+<li>Tratamento no <strong>melhor interesse</strong> da criança e do adolescente.</li>
+<li>Dados de <strong>crianças</strong> (até 12 anos incompletos): <strong>consentimento específico e em destaque</strong> dado por <strong>pelo menos um dos pais ou responsável legal</strong>.</li>
+<li>Informações sobre o tratamento devem ser <strong>simples, claras e acessíveis</strong>, adequadas ao entendimento da criança.</li>
+<li><strong>Não se condiciona</strong> a participação em jogos e aplicações ao fornecimento de <strong>informações pessoais além das estritamente necessárias</strong>.</li>
+<li>(A ANPD entende que o art. 14 se aplica também a adolescentes e que as bases do art. 7º e 11 podem ser usadas, desde que no melhor interesse. <strong>Confira o enunciado.</strong>)</li>
+</ul>
+<h2 id="2-4-termino-do-tratamento-arts-15-e-16">2.4 Término do tratamento (arts. 15 e 16)</h2>
+<p>O tratamento <strong>termina</strong> quando: a <strong>finalidade foi alcançada</strong> ou os dados deixaram de ser necessários; <strong>fim do período</strong> de tratamento; <strong>comunicação do titular</strong> (inclusive revogação do consentimento); <strong>determinação da ANPD</strong> por violação da lei.</p>
+<p>Após o término, os dados devem ser <strong>eliminados</strong>, <strong>ressalvadas</strong> as hipóteses de <strong>conservação</strong>: cumprimento de <strong>obrigação legal ou regulatória</strong>; <strong>estudo por órgão de pesquisa</strong> (com anonimização); <strong>transferência a terceiro</strong> (respeitados os requisitos); <strong>uso exclusivo do controlador, vedado o acesso por terceiros, e desde que anonimizados</strong>.</p>
+<h2 id="2-5-direitos-do-titular-art-18">2.5 Direitos do titular (art. 18)</h2>
+<p>O titular pode, <strong>a qualquer momento e mediante requisição</strong>, obter do controlador:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Direito</th>
+<th>Em palavras simples</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Confirmação</strong> da existência de tratamento</td>
+<td>&quot;Vocês tratam meus dados?&quot;</td>
+</tr>
+<tr>
+<td><strong>Acesso</strong> aos dados</td>
+<td>&quot;Quais dados vocês têm?&quot;</td>
+</tr>
+<tr>
+<td><strong>Correção</strong> de dados incompletos, inexatos ou desatualizados</td>
+<td>&quot;Corrijam meu endereço&quot;</td>
+</tr>
+<tr>
+<td><strong>Anonimização, bloqueio ou eliminação</strong> de dados <strong>desnecessários, excessivos ou tratados em desconformidade</strong></td>
+<td>&quot;Apaguem o que não precisam&quot;</td>
+</tr>
+<tr>
+<td><strong>Portabilidade</strong> a outro fornecedor, mediante requisição expressa e observados os segredos comercial e industrial</td>
+<td>&quot;Leve meus dados para outra empresa&quot;</td>
+</tr>
+<tr>
+<td><strong>Eliminação</strong> dos dados tratados <strong>com o consentimento</strong> (exceto hipóteses de conservação)</td>
+<td>&quot;Apaguem tudo, eu retiro meu consentimento&quot;</td>
+</tr>
+<tr>
+<td><strong>Informação</strong> sobre as entidades <strong>públicas e privadas</strong> com as quais o controlador <strong>compartilhou</strong> os dados</td>
+<td>&quot;Com quem vocês compartilharam?&quot;</td>
+</tr>
+<tr>
+<td><strong>Informação</strong> sobre a possibilidade de <strong>não fornecer consentimento</strong> e sobre as <strong>consequências da negativa</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Revogação do consentimento</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Oposição</strong> a tratamento realizado com <strong>fundamento em uma das hipóteses de dispensa de consentimento</strong>, em caso de descumprimento da lei</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Revisão de decisões automatizadas</strong> (art. 20)</td>
+<td>&quot;Um humano pode rever a decisão do algoritmo?&quot;</td>
+</tr>
+<tr>
+<td><strong>Petição</strong> contra o controlador perante a <strong>ANPD</strong> e perante organismos de defesa do consumidor</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p><strong>Prazos</strong> de resposta (art. 19): confirmação de existência ou acesso: <strong>imediatamente</strong>, em formato simplificado, <strong>ou em até 15 dias</strong>, por <strong>declaração clara e completa</strong> (origem, inexistência de registro, critérios, finalidade).</p>
+<p>Os direitos são exercidos <strong>gratuitamente</strong>.</p>
+<p><strong>Revisão de decisões automatizadas</strong>: o titular pode solicitar a revisão de decisões tomadas <strong>unicamente com base em tratamento automatizado</strong> que afetem seus interesses (perfis pessoal, profissional, de consumo e de crédito). O controlador deve fornecer informações sobre os <strong>critérios e procedimentos</strong>, observados os segredos comercial e industrial. (A redação original falava em revisão <strong>por pessoa natural</strong>, que foi <strong>vetada</strong>.)</p>
+<h2 id="2-6-obrigacoes-dos-agentes">2.6 Obrigações dos agentes</h2>
+<h3 id="registro-das-operacoes-art-37">Registro das operações (art. 37)</h3>
+<p>Controlador e operador devem manter <strong>registro das operações de tratamento</strong> (ROPA, <em>Record of Processing Activities</em>), especialmente quando baseado em legítimo interesse.</p>
+<h3 id="relatorio-de-impacto-ripd-art-38">Relatório de Impacto (RIPD, art. 38)</h3>
+<p>A <strong>ANPD</strong> pode determinar ao controlador que elabore o RIPD, inclusive de dados sensíveis, referente às suas operações. Deve conter, no mínimo: <strong>descrição dos tipos de dados coletados</strong>, a <strong>metodologia</strong> usada na coleta e para a garantia da segurança das informações, e a <strong>análise do controlador</strong> quanto a medidas, salvaguardas e <strong>mecanismos de mitigação de risco</strong>.</p>
+<h3 id="encarregado-art-41">Encarregado (art. 41)</h3>
+<ul>
+<li>Indicação <strong>obrigatória</strong> pelo controlador (a ANPD pode dispensar para <strong>agentes de tratamento de pequeno porte</strong>, conforme regulamentação).</li>
+<li><strong>Identidade e contato</strong> divulgados <strong>publicamente</strong>, de forma clara e objetiva, <strong>preferencialmente no sítio eletrônico</strong> do controlador.</li>
+<li>Atividades: <strong>aceitar reclamações e comunicações</strong> dos titulares, prestar esclarecimentos e adotar providências; <strong>receber comunicações da ANPD</strong> e adotar providências; <strong>orientar os funcionários</strong> e os contratados sobre as práticas de proteção; executar as demais atribuições determinadas pelo controlador ou em normas complementares.</li>
+</ul>
+<h3 id="seguranca-e-sigilo-art-46">Segurança e sigilo (art. 46)</h3>
+<p>Os agentes devem adotar <strong>medidas de segurança, técnicas e administrativas</strong>, aptas a proteger os dados de <strong>acessos não autorizados</strong> e de <strong>situações acidentais ou ilícitas</strong> de destruição, perda, alteração, comunicação ou difusão. Essas medidas devem ser observadas <strong>desde a fase de concepção do produto ou serviço até a sua execução</strong> (<em><strong>privacy by design</strong></em>).</p>
+<p>Conceitos associados:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Privacy by design</strong></td>
+<td>A privacidade é considerada <strong>desde o projeto</strong></td>
+</tr>
+<tr>
+<td><strong>Privacy by default</strong></td>
+<td>A configuração padrão é a <strong>mais protetiva</strong></td>
+</tr>
+<tr>
+<td><strong>Minimização</strong></td>
+<td>Coletar o mínimo necessário</td>
+</tr>
+<tr>
+<td><strong>Pseudonimização, anonimização, criptografia</strong></td>
+<td>Técnicas de proteção</td>
+</tr>
+</tbody></table></div>
+<h3 id="comunicacao-de-incidente-de-seguranca-art-48">Comunicação de incidente de segurança (art. 48)</h3>
+<p>O controlador deve comunicar à <strong>ANPD</strong> e ao <strong>titular</strong> a ocorrência de incidente de segurança que possa acarretar <strong>risco ou dano relevante</strong> aos titulares. A comunicação deve mencionar: <strong>descrição da natureza dos dados afetados</strong>, <strong>informações sobre os titulares envolvidos</strong>, <strong>medidas técnicas e de segurança utilizadas</strong>, <strong>riscos relacionados ao incidente</strong>, <strong>motivos da demora</strong> (se não imediata) e <strong>medidas adotadas para reverter ou mitigar</strong> os efeitos.</p>
+<p><strong>Prazo</strong>: a lei fala em <strong>&quot;prazo razoável&quot;</strong>. A <strong>ANPD</strong>, por regulamento (Resolução CD/ANPD nº 15/2024), definiu <strong>3 dias úteis</strong> para comunicar à ANPD e aos titulares. <strong>(confira)</strong></p>
+<h3 id="responsabilidade-e-ressarcimento-arts-42-a-45">Responsabilidade e ressarcimento (arts. 42 a 45)</h3>
+<ul>
+<li>O controlador ou o operador que, em razão do tratamento, causar <strong>dano patrimonial, moral, individual ou coletivo</strong>, é obrigado a <strong>repará-lo</strong>.</li>
+<li><strong>Operador</strong> responde <strong>solidariamente</strong> pelos danos quando descumprir a lei ou <strong>não seguir as instruções lícitas do controlador</strong> (nesse caso, equipara-se ao controlador).</li>
+<li><strong>Controladores diretamente envolvidos</strong> no tratamento que causou o dano respondem <strong>solidariamente</strong>.</li>
+<li><strong>Inversão do ônus da prova</strong> a favor do titular (quando verossímil a alegação, hipossuficiência ou excessivamente onerosa).</li>
+<li><strong>Não respondem</strong> os agentes que provarem: que <strong>não realizaram</strong> o tratamento; que <strong>não houve violação</strong> à lei; ou que o dano é <strong>culpa exclusiva do titular ou de terceiro</strong>.</li>
+<li>As ações de reparação coletiva podem ser exercidas <strong>coletivamente em juízo</strong>.</li>
+</ul>
+<h3 id="boas-praticas-e-governanca-art-50">Boas práticas e governança (art. 50)</h3>
+<p>Controladores e operadores podem formular <strong>regras de boas práticas e de governança</strong>. Um <strong>programa de governança em privacidade</strong> deve, entre outros: demonstrar o <strong>comprometimento</strong> do controlador, ser aplicável a <strong>todo o conjunto de dados</strong>, ser adaptado à <strong>estrutura, escala e volume</strong>, estabelecer <strong>políticas e salvaguardas</strong> com base em <strong>avaliação sistemática de impactos e riscos</strong>, ter <strong>relação de confiança com o titular</strong>, estar integrado à <strong>estrutura geral de governança</strong>, contar com <strong>planos de resposta a incidentes</strong> e <strong>remediação</strong>, e ser <strong>atualizado</strong> continuamente.</p>
+<h2 id="2-7-transferencia-internacional-arts-33-a-36">2.7 Transferência internacional (arts. 33 a 36)</h2>
+<p>Permitida <strong>somente</strong> nos casos:</p>
+<ol>
+<li>Para países ou organismos internacionais com <strong>grau de proteção adequado</strong> (decisão da ANPD).</li>
+<li>Quando o controlador oferecer e comprovar <strong>garantias</strong> de cumprimento: <strong>cláusulas contratuais específicas</strong>, <strong>cláusulas-padrão contratuais</strong>, <strong>normas corporativas globais (BCR)</strong>, <strong>selos, certificados e códigos de conduta</strong>.</li>
+<li><strong>Cooperação jurídica internacional</strong>.</li>
+<li><strong>Proteção da vida</strong>.</li>
+<li><strong>Autorização da ANPD</strong>.</li>
+<li><strong>Compromisso assumido em acordo de cooperação internacional</strong>.</li>
+<li><strong>Execução de política pública</strong>.</li>
+<li><strong>Consentimento específico e em destaque</strong> do titular, com informação prévia sobre o caráter internacional.</li>
+<li>Necessidade para as hipóteses de <strong>obrigação legal, execução de contrato</strong> e <strong>exercício regular de direitos</strong>.</li>
+</ol>
+<h2 id="2-8-como-isso-cai-em-prova">2.8 Como isso cai em prova</h2>
+<ul>
+<li>Dado pessoal x sensível x anonimizado x pseudonimizado.</li>
+<li>Controlador (decide) x operador (executa) x encarregado (canal). Encarregado não é agente de tratamento.</li>
+<li>10 bases legais (art. 7º). Sensível: consentimento específico e destacado, sem legítimo interesse.</li>
+<li>Consentimento: livre, informado, inequívoco, finalidade determinada, revogável.</li>
+<li>Direitos do art. 18. Resposta de acesso: imediata ou em 15 dias.</li>
+<li>Comunicação de incidente à ANPD e ao titular.</li>
+<li>Solidariedade, inversão do ônus da prova.</li>
+</ul>
+<hr>
+<h1 id="3-lgpd-no-poder-publico-e-fiscalizacao">3. LGPD no poder público e fiscalização</h1>
+<h2 id="3-1-tratamento-pelo-poder-publico-arts-23-a-30">3.1 Tratamento pelo poder público (arts. 23 a 30)</h2>
+<ul>
+<li>Deve atender à <strong>finalidade pública</strong>, na persecução do <strong>interesse público</strong>, com o objetivo de executar as <strong>competências legais</strong> ou cumprir as <strong>atribuições legais do serviço público</strong>.</li>
+<li>Deve informar <strong>as hipóteses em que realizam o tratamento</strong>, fornecendo informações claras e atualizadas sobre a <strong>previsão legal, finalidade, procedimentos e práticas</strong>, em <strong>veículos de fácil acesso</strong> (<strong>preferencialmente nos sítios eletrônicos</strong>).</li>
+<li>Os órgãos devem indicar um <strong>encarregado</strong> (art. 23, III).</li>
+<li><strong>Uso compartilhado</strong> de dados pelo poder público deve atender a <strong>finalidades específicas de execução de políticas públicas e atribuição legal</strong>, respeitados os princípios da lei.</li>
+<li><strong>Vedada</strong> a transferência a <strong>entidades privadas</strong> de dados pessoais constantes de bases de dados a que tenha acesso, <strong>exceto</strong>: execução descentralizada de atividade pública, <strong>dados acessíveis publicamente</strong>, previsão legal ou contratos/convênios, ou prevenção de fraudes e irregularidades, proteção da segurança e integridade do titular.</li>
+<li><strong>Empresas públicas e sociedades de economia mista</strong> que atuam em <strong>regime de concorrência</strong> têm o <strong>mesmo tratamento</strong> das pessoas jurídicas privadas. Quando <strong>operacionalizarem políticas públicas</strong>, têm o tratamento do poder público.</li>
+<li>A <strong>ANPD</strong> pode solicitar relatório de impacto, emitir <strong>parecer técnico</strong> e <strong>sugerir</strong> padrões e boas práticas.</li>
+<li>Os <strong>prazos e procedimentos</strong> para o titular exercer seus direitos perante o poder público seguem a <strong>legislação específica</strong>, em especial a Lei do <strong>habeas data</strong> (9.507/1997), a Lei do processo administrativo federal (9.784/1999) e a <strong>LAI</strong>.</li>
+</ul>
+<h2 id="3-2-anpd">3.2 ANPD</h2>
+<ul>
+<li><strong>Autarquia de natureza especial</strong> (Lei 14.460/2022), vinculada ao <strong>Ministério da Justiça e Segurança Pública</strong>. (Antes, órgão da Presidência da República.) <strong>(confira)</strong></li>
+<li>Atribuições: zelar pela proteção, <strong>elaborar diretrizes</strong>, <strong>fiscalizar e aplicar sanções</strong>, <strong>apreciar petições</strong> de titulares, promover o conhecimento das normas, <strong>editar regulamentos</strong>, <strong>ouvir os agentes</strong>, <strong>realizar auditorias</strong>, firmar <strong>compromissos</strong> (termos de ajustamento de conduta).</li>
+<li><strong>Conselho Nacional de Proteção de Dados Pessoais e da Privacidade (CNPD)</strong>: órgão consultivo (23 representantes).</li>
+<li><strong>Sandbox regulatório</strong>: ambiente para testar inovação sob supervisão.</li>
+</ul>
+<h2 id="3-3-sancoes-administrativas-art-52">3.3 Sanções administrativas (art. 52)</h2>
+<p>Aplicadas <strong>somente pela ANPD</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Sanção</th>
+<th>Detalhe</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Advertência</strong></td>
+<td>Com indicação de prazo para adoção de <strong>medidas corretivas</strong></td>
+</tr>
+<tr>
+<td><strong>Multa simples</strong></td>
+<td><strong>Até 2% do faturamento</strong> da pessoa jurídica de direito privado, grupo ou conglomerado <strong>no Brasil</strong> no último exercício, <strong>excluídos os tributos</strong>, <strong>limitada a R$ 50.000.000,00 por infração</strong></td>
+</tr>
+<tr>
+<td><strong>Multa diária</strong></td>
+<td>Observado o <strong>mesmo limite total</strong> (R$ 50 milhões)</td>
+</tr>
+<tr>
+<td><strong>Publicização da infração</strong></td>
+<td>Após apurada e confirmada a ocorrência</td>
+</tr>
+<tr>
+<td><strong>Bloqueio</strong> dos dados pessoais</td>
+<td>Dos dados a que se refere a infração, <strong>até a regularização</strong></td>
+</tr>
+<tr>
+<td><strong>Eliminação</strong> dos dados pessoais</td>
+<td>Dos dados a que se refere a infração</td>
+</tr>
+<tr>
+<td><strong>Suspensão parcial do funcionamento do banco de dados</strong></td>
+<td>Por <strong>até 6 meses</strong>, <strong>prorrogável</strong> por igual período</td>
+</tr>
+<tr>
+<td><strong>Suspensão do exercício da atividade de tratamento</strong></td>
+<td>Por <strong>até 6 meses</strong>, <strong>prorrogável</strong> por igual período</td>
+</tr>
+<tr>
+<td><strong>Proibição parcial ou total</strong> das atividades relacionadas a tratamento</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p>Pontos importantes:</p>
+<ul>
+<li><strong>As sanções (arts. 52 a 54) passaram a valer em 1º de agosto de 2021.</strong></li>
+<li>As sanções são aplicadas <strong>após procedimento administrativo</strong> que possibilite a <strong>ampla defesa</strong>, de forma <strong>gradativa, isolada ou cumulativa</strong>.</li>
+<li><strong>Órgãos e entidades públicas</strong>: o art. 52, §3º, prevê que <strong>podem sofrer</strong> advertência, publicização, bloqueio, eliminação, suspensão (do banco de dados e da atividade de tratamento) e proibição, <strong>mas não as multas</strong> (simples e diária). Isso <strong>não afasta</strong> a responsabilização de agentes públicos pela Lei 8.112/1990, pela Lei de Improbidade e pela LAI.</li>
+<li>Critérios de dosimetria: <strong>gravidade e natureza</strong> das infrações, <strong>boa-fé</strong> do infrator, <strong>vantagem auferida</strong>, <strong>condição econômica</strong>, <strong>reincidência</strong>, <strong>grau do dano</strong>, <strong>cooperação</strong>, adoção de <strong>mecanismos de boas práticas</strong>, <strong>política de boas práticas</strong>, <strong>pronta adoção de medidas corretivas</strong>, <strong>proporcionalidade</strong>.</li>
+<li>A <strong>ANPD</strong> regulamentou a dosimetria (Resolução CD/ANPD nº 4/2023).</li>
+</ul>
+<h2 id="3-4-como-isso-cai-em-prova">3.4 Como isso cai em prova</h2>
+<ul>
+<li>Poder público: finalidade pública, encarregado, vedação de transferir a entidades privadas (com exceções).</li>
+<li>ANPD é a única que aplica as sanções administrativas.</li>
+<li>Multa: 2% do faturamento, limite R$ 50 milhões por infração. Suspensão: até 6 meses, prorrogável.</li>
+<li>Sanções válidas desde agosto de 2021.</li>
+</ul>
+<hr>
+<h1 id="4-lgpd-x-lai-e-outras-leis-relacionadas">4. LGPD x LAI e outras leis relacionadas</h1>
+<h2 id="4-1-convivencia-transparencia-x-privacidade">4.1 Convivência: transparência x privacidade</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>LAI (Lei 12.527/2011)</th>
+<th>LGPD (Lei 13.709/2018)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Foco</td>
+<td><strong>Transparência</strong> e acesso à informação pública</td>
+<td><strong>Privacidade</strong> e proteção de dados pessoais</td>
+</tr>
+<tr>
+<td>Regra</td>
+<td><strong>Publicidade é a regra, sigilo é a exceção</strong></td>
+<td>Tratamento <strong>somente</strong> com base legal</td>
+</tr>
+<tr>
+<td>Informação pessoal</td>
+<td><strong>Restrita</strong> (art. 31 da LAI)</td>
+<td>Protegida</td>
+</tr>
+</tbody></table></div>
+<p>Elas <strong>não se anulam</strong>: a LGPD <strong>não impede</strong> a transparência (LAI), e a LAI <strong>protege dados pessoais</strong>. O <strong>nome e o cargo de servidor</strong> e sua <strong>remuneração</strong> são, em regra, <strong>públicos</strong> (interesse público). A decisão exige <strong>ponderação</strong>.</p>
+<h2 id="4-2-outros-pontos">4.2 Outros pontos</h2>
+<ul>
+<li><strong>Habeas data</strong> (CF, art. 5º, LXXII): para conhecer e retificar informações <strong>pessoais</strong> em bancos de dados públicos. <strong>Direito à proteção de dados pessoais</strong> é <strong>direito fundamental</strong> (CF, art. 5º, LXXIX, incluído pela EC 115/2022), e a competência <strong>privativa da União</strong> para legislar sobre ele.</li>
+<li><strong>Marco Civil da Internet</strong> (6): princípios e deveres na rede.</li>
+<li><strong>Lei 12.527/2011 (LAI)</strong> (5).</li>
+<li><strong>Lei do Cadastro Positivo (12.414/2011)</strong>, <strong>Código de Defesa do Consumidor</strong> (bancos de dados de consumidores).</li>
+</ul>
+<hr>
+<h1 id="5-lai-lei-12-527-2011-acesso-a-informacao">5. LAI (Lei 12.527/2011): acesso à informação</h1>
+<h2 id="5-1-visao-geral">5.1 Visão geral</h2>
+<p>Regula o <strong>direito constitucional de acesso a informações públicas</strong> (CF, art. 5º, XXXIII; art. 37, § 3º, II; art. 216, § 2º). Aplica-se aos <strong>órgãos públicos</strong> dos três Poderes e níveis da federação, e às <strong>entidades privadas sem fins lucrativos</strong> que <strong>recebam recursos públicos</strong> (quanto à parcela dos recursos recebidos). Regulamentada, no âmbito federal, pelo <strong>Decreto 7.724/2012</strong>.</p>
+<p><strong>Diretrizes</strong> (art. 3º):</p>
+<ol>
+<li><strong>Observância da publicidade como preceito geral e do sigilo como exceção.</strong></li>
+<li><strong>Divulgação de informações de interesse público</strong>, <strong>independentemente de solicitações</strong>.</li>
+<li>Utilização de <strong>meios de comunicação viabilizados pela tecnologia da informação</strong>.</li>
+<li>Fomento ao <strong>desenvolvimento da cultura de transparência</strong>.</li>
+<li>Desenvolvimento do <strong>controle social</strong> da administração pública.</li>
+</ol>
+<h2 id="5-2-transparencia-ativa-e-passiva">5.2 Transparência ativa e passiva</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Transparência <strong>ativa</strong></th>
+<th>Transparência <strong>passiva</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>O que é</td>
+<td>O órgão <strong>divulga por iniciativa própria</strong></td>
+<td>O órgão <strong>responde a pedidos</strong></td>
+</tr>
+<tr>
+<td>Independe de requerimento?</td>
+<td><strong>Sim</strong></td>
+<td><strong>Não</strong>, depende do pedido</td>
+</tr>
+<tr>
+<td>Exemplo</td>
+<td><strong>Portal da Transparência</strong>, dados de licitações, remuneração, <strong>dados abertos</strong></td>
+<td><strong>Pedido de acesso (e-SIC / Fala.BR)</strong></td>
+</tr>
+<tr>
+<td>Obrigação</td>
+<td><strong>Sítio oficial</strong> na internet, com <strong>ferramenta de pesquisa</strong>, formatos <strong>abertos e não proprietários</strong>, <strong>acessibilidade</strong></td>
+<td><strong>Serviço de Informações ao Cidadão (SIC)</strong></td>
+</tr>
+</tbody></table></div>
+<p>Itens de divulgação ativa (art. 8º, §1º): <strong>estrutura organizacional</strong>, competências, endereços e telefones; <strong>repasses e transferências de recursos</strong>; <strong>despesas</strong>; <strong>licitações e contratos</strong>; <strong>dados gerais para acompanhamento de programas, ações, projetos e obras</strong>; <strong>respostas a perguntas mais frequentes</strong>.</p>
+<h2 id="5-3-pedido-de-acesso-transparencia-passiva">5.3 Pedido de acesso (transparência passiva)</h2>
+<ul>
+<li><strong>Qualquer pessoa</strong>, física ou jurídica, pode pedir. <strong>Não precisa justificar</strong> o motivo (é <strong>vedada</strong> a exigência de motivos determinantes). Exige <strong>identificação</strong> (nome, documento) e <strong>especificação</strong> da informação.</li>
+<li><strong>Gratuito</strong>. Cobra-se <strong>apenas o custo de reprodução</strong> (cópias), salvo para pessoas de <strong>baixa renda</strong>, que podem ser isentas.</li>
+<li><strong>Prazo para resposta</strong>: <strong>imediato</strong>, se disponível. Se não, <strong>até 20 dias</strong>, <strong>prorrogáveis por mais 10 dias</strong>, <strong>mediante justificativa expressa</strong> (total <strong>30 dias</strong>).</li>
+<li><strong>Negativa</strong> do acesso: deve ser <strong>fundamentada</strong>, indicar a <strong>razão</strong> da negativa e o direito de <strong>recurso</strong>.</li>
+<li><strong>Não serão atendidos</strong> pedidos: <strong>genéricos</strong>, <strong>desproporcionais ou desarrazoados</strong>, que exijam <strong>trabalhos adicionais</strong> de análise, interpretação ou consolidação de dados, ou que exijam <strong>serviço de produção ou tratamento de dados</strong> que não seja de competência do órgão (Decreto 7.724).</li>
+</ul>
+<h3 id="recursos-cadeia-de-instancias-no-poder-executivo-federal">Recursos (cadeia de instâncias no Poder Executivo federal)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Instância</th>
+<th>Prazo para recorrer</th>
+<th>Prazo para decidir</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1ª</strong>: <strong>autoridade hierarquicamente superior</strong> à que decidiu</td>
+<td><strong>10 dias</strong> a partir da ciência da decisão</td>
+<td><strong>5 dias</strong></td>
+</tr>
+<tr>
+<td><strong>2ª</strong>: <strong>Controladoria-Geral da União (CGU)</strong></td>
+<td><strong>10 dias</strong></td>
+<td><strong>5 dias</strong></td>
+</tr>
+<tr>
+<td><strong>3ª</strong>: <strong>Comissão Mista de Reavaliação de Informações (CMRI)</strong></td>
+<td><strong>10 dias</strong></td>
+<td>(conforme regimento)</td>
+</tr>
+</tbody></table></div>
+<p>(Também há <strong>recurso à CGU</strong> quando o órgão <strong>não indicar</strong> a autoridade classificadora, ou <strong>desrespeitar</strong> os procedimentos de classificação, e a CMRI para <strong>informação classificada</strong>. <strong>Confira</strong> o Decreto 7.724.)</p>
+<h2 id="5-4-classificacao-das-informacoes-em-grau-de-sigilo">5.4 Classificação das informações em grau de sigilo</h2>
+<p>Informações <strong>imprescindíveis à segurança da sociedade ou do Estado</strong> podem ser classificadas.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Grau</th>
+<th><strong>Prazo máximo</strong> de restrição</th>
+<th>Quem pode classificar (Poder Executivo federal)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Ultrassecreta</strong></td>
+<td><strong>25 anos</strong> (prorrogável <strong>uma vez</strong> por igual período)</td>
+<td><strong>Presidente, Vice-Presidente, Ministros de Estado e Comandantes das Forças Armadas</strong>, chefes de missões diplomáticas</td>
+</tr>
+<tr>
+<td><strong>Secreta</strong></td>
+<td><strong>15 anos</strong></td>
+<td>Os anteriores + <strong>titulares de autarquias, fundações, empresas públicas e sociedades de economia mista</strong></td>
+</tr>
+<tr>
+<td><strong>Reservada</strong></td>
+<td><strong>5 anos</strong></td>
+<td>Os anteriores + autoridades com função <strong>DAS 101.5 ou superior</strong> (e equivalentes)</td>
+</tr>
+</tbody></table></div>
+<p>Pontos-chave:</p>
+<ul>
+<li><strong>Os prazos máximos</strong> valem a partir da <strong>data da produção</strong> da informação. (Pode ser menor, ou <strong>até um evento</strong> que defina o fim.)</li>
+<li>Informação <strong>ultrassecreta</strong>: classificação <strong>só</strong> por autoridades mais altas; a <strong>delegação é vedada</strong> para o grau ultrassecreto.</li>
+<li>A classificação é feita por <strong>decisão formal</strong> com <strong>justificativa</strong> (<strong>Termo de Classificação de Informação, TCI</strong>).</li>
+<li>Há a <strong>reavaliação</strong> periódica e o <strong>rol de informações classificadas</strong> (publicado anualmente).</li>
+<li><strong>Informações que não podem ser classificadas</strong>: as que dizem respeito à <strong>violação de direitos humanos</strong> praticada por agentes públicos ou a mando de autoridades públicas, e as <strong>informações necessárias à tutela judicial ou administrativa de direitos fundamentais</strong>.</li>
+<li><strong>Informação pessoal</strong> (intimidade, vida privada, honra e imagem): <strong>acesso restrito</strong> por <strong>100 anos</strong> a partir da data de produção, a <strong>agentes públicos legalmente autorizados</strong> e à pessoa a que se refere. Pode ser divulgada com <strong>consentimento</strong> ou em casos legais (<strong>saúde, estatísticas, pesquisa de interesse público, defesa de direitos humanos</strong>, e <strong>fatos históricos</strong>).</li>
+<li><strong>Ninguém pode ser prejudicado</strong> por pedir acesso. O <strong>servidor</strong> que <strong>recusa</strong> informação <strong>ilegalmente</strong>, ou a retarda, <strong>responde</strong> por <strong>conduta ilícita</strong>.</li>
+</ul>
+<h2 id="5-5-dados-abertos">5.5 Dados abertos</h2>
+<p>Decreto 8.777/2016 (<strong>Política de Dados Abertos</strong> do Poder Executivo federal). <strong>Dados abertos</strong>: dados <strong>acessíveis ao público</strong>, representados em <strong>meio digital</strong>, <strong>estruturados em formato aberto</strong>, <strong>processáveis por máquina</strong>, referenciados na internet e disponibilizados sob <strong>licença aberta</strong>, e que <strong>possam ser livremente utilizados, consumidos ou cruzados</strong>. <strong>Plano de Dados Abertos (PDA)</strong>: documento que orienta a <strong>implementação e a promoção de abertura de dados</strong>. Portal: <strong>dados.gov.br</strong>.</p>
+<p>Princípios dos dados abertos (8 princípios, conforme referência): <strong>completos, primários, atuais, acessíveis, processáveis por máquina, de acesso não discriminatório, não proprietários, livres de licenças</strong>.</p>
+<h2 id="5-6-como-isso-cai-em-prova">5.6 Como isso cai em prova</h2>
+<ul>
+<li>Publicidade regra, sigilo exceção. <strong>Não exige justificativa</strong>. Gratuito (só custo de reprodução).</li>
+<li><strong>20 + 10 dias</strong>. Recurso em <strong>10 dias</strong>, decidido em <strong>5 dias</strong>.</li>
+<li>Sigilo: <strong>ultrassecreta 25</strong> (prorrogável uma vez), <strong>secreta 15</strong>, <strong>reservada 5</strong>. Informação pessoal: <strong>100 anos</strong>.</li>
+<li>Transparência ativa (de ofício) x passiva (por pedido).</li>
+<li>Violação de direitos humanos <strong>não</strong> pode ser classificada como sigilosa.</li>
+</ul>
+<hr>
+<h1 id="6-marco-civil-da-internet-e-outras-leis-de-ti">6. Marco Civil da Internet e outras leis de TI</h1>
+<h2 id="6-1-marco-civil-da-internet-lei-12-965-2014">6.1 Marco Civil da Internet (Lei 12.965/2014)</h2>
+<p><strong>Princípios</strong> (art. 3º): <strong>liberdade de expressão</strong>, <strong>proteção da privacidade</strong>, <strong>proteção dos dados pessoais</strong>, <strong>preservação e garantia da neutralidade de rede</strong>, <strong>preservação da estabilidade, segurança e funcionalidade da rede</strong>, <strong>responsabilização dos agentes</strong> conforme suas atividades, <strong>preservação da natureza participativa da rede</strong>, <strong>liberdade dos modelos de negócios</strong>.</p>
+<p><strong>Neutralidade de rede</strong>: o responsável pela transmissão deve tratar <strong>de forma isonômica</strong> quaisquer pacotes de dados, <strong>sem distinção por conteúdo, origem e destino, serviço, terminal ou aplicação</strong>.</p>
+<p><strong>Guarda de registros</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Registro</th>
+<th>Quem guarda</th>
+<th>Prazo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Registros de conexão</strong> (data e hora de início e término da conexão, IP)</td>
+<td><strong>Provedor de conexão</strong> (acesso)</td>
+<td><strong>1 ano</strong>, sob <strong>sigilo</strong>, em ambiente controlado e de segurança</td>
+</tr>
+<tr>
+<td><strong>Registros de acesso a aplicações</strong></td>
+<td><strong>Provedor de aplicações</strong> (constituído como pessoa jurídica, com atividade organizada e profissional e com fins econômicos)</td>
+<td><strong>6 meses</strong></td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Provedor de conexão</strong> <strong>não</strong> pode guardar <strong>registros de acesso a aplicações</strong>.</li>
+<li>A <strong>disponibilização dos registros</strong> depende de <strong>ordem judicial</strong>.</li>
+</ul>
+<p><strong>Responsabilidade civil</strong>:</p>
+<ul>
+<li><strong>Provedor de conexão</strong>: <strong>não</strong> responde por conteúdo de terceiros.</li>
+<li><strong>Provedor de aplicações</strong>: pelo <strong>art. 19</strong>, só responde por conteúdo de terceiros se, <strong>após ordem judicial específica</strong>, não tomar as providências. (<strong>Atenção</strong>: o <strong>STF</strong>, em <strong>2025</strong>, ao julgar o Tema 987, declarou a <strong>inconstitucionalidade parcial</strong> do art. 19, ampliando hipóteses de responsabilização após <strong>notificação extrajudicial</strong>. <strong>Confira</strong>.)</li>
+<li><strong>Art. 21</strong>: divulgação, sem autorização, de <strong>imagens, vídeos ou materiais com cenas de nudez ou atos sexuais privados</strong>: responsabilidade <strong>subsidiária</strong> após <strong>notificação do participante</strong>, <strong>sem necessidade de ordem judicial</strong>.</li>
+</ul>
+<p><strong>Direitos do usuário</strong> (art. 7º): <strong>inviolabilidade da intimidade e da vida privada</strong>, <strong>sigilo do fluxo das comunicações</strong> pela internet e <strong>das comunicações privadas armazenadas</strong> (salvo ordem judicial), <strong>não suspensão da conexão</strong> (salvo débito), <strong>informações claras</strong> nos contratos, <strong>não fornecimento a terceiros dos dados pessoais</strong> (salvo consentimento livre, expresso e informado), <strong>exclusão definitiva dos dados pessoais fornecidos a determinada aplicação</strong> a requerimento, ao término da relação.</p>
+<p><strong>Decreto 8.771/2016</strong> regulamenta o Marco Civil (neutralidade, guarda e padrões de segurança).</p>
+<h2 id="6-2-lei-do-software-lei-9-609-1998-e-direitos-autorais-9-610-1998">6.2 Lei do Software (Lei 9.609/1998) e Direitos Autorais (9.610/1998)</h2>
+<ul>
+<li><strong>Programa de computador</strong>: conjunto organizado de instruções em linguagem natural ou codificada, contida em suporte físico.</li>
+<li>Protegido pelo <strong>regime de propriedade intelectual das obras literárias</strong> (Lei de Direitos Autorais, 9.610/98), <strong>independentemente de registro</strong>. <strong>Registro</strong> (INPI) é <strong>facultativo</strong>.</li>
+<li><strong>Prazo de proteção</strong>: <strong>50 anos</strong>, a partir de <strong>1º de janeiro do ano subsequente</strong> ao da <strong>publicação</strong> ou, na ausência, da <strong>criação</strong>.</li>
+<li><strong>Direitos morais</strong>: o autor pode <strong>reivindicar a paternidade</strong> e <strong>opor-se a alterações</strong> que prejudiquem sua honra e reputação.</li>
+<li><strong>Software criado no vínculo de emprego ou serviço</strong>: pertence ao <strong>empregador/contratante</strong> quando decorrente do <strong>contrato</strong> ou das <strong>atribuições</strong>, ou se desenvolvido com <strong>recursos, dados, meios, materiais, instalações ou equipamentos</strong> do empregador. Salvo estipulação em contrário, a <strong>compensação</strong> pelo trabalho está no salário.</li>
+<li><strong>Cópia de segurança (backup)</strong>: permitida <strong>uma cópia</strong> para salvaguarda.</li>
+<li><strong>Contrato de licença</strong>: a <strong>licença de uso</strong> concede o direito de usar, <strong>não</strong> a titularidade.</li>
+<li><strong>Tipos de licença</strong>: <strong>proprietária (comercial)</strong>, <strong>software livre</strong> (liberdades: usar, estudar, redistribuir, modificar: <strong>GPL</strong> (copyleft forte, obriga a manter a licença nos derivados), <strong>LGPL</strong>, <strong>MIT/BSD/Apache</strong> (permissivas)), <strong>freeware</strong> (grátis, sem código aberto), <strong>shareware</strong> (testar e depois pagar).</li>
+<li><strong>Software público brasileiro (SPB)</strong> e <strong>Portal de software público</strong>.</li>
+</ul>
+<h2 id="6-3-outras-normas">6.3 Outras normas</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Norma</th>
+<th>Assunto (confira)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Lei 14.129/2021 (Lei do Governo Digital)</strong></td>
+<td><strong>Princípios, regras e instrumentos</strong> para o Governo Digital e eficiência pública: <strong>desburocratização</strong>, <strong>inovação</strong>, <strong>transformação digital</strong>, <strong>participação do cidadão</strong>; prevê <strong>dados abertos</strong>, <strong>interoperabilidade</strong>, <strong>plataformas de governo digital</strong>, <strong>identificação digital</strong></td>
+</tr>
+<tr>
+<td><strong>Lei 14.063/2020</strong></td>
+<td><strong>Assinaturas eletrônicas</strong> em interações com entes públicos: <strong>simples</strong>, <strong>avançada</strong>, <strong>qualificada</strong> (esta, com certificado ICP-Brasil, tem o <strong>maior</strong> nível de confiabilidade)</td>
+</tr>
+<tr>
+<td><strong>MP 2.200-2/2001</strong></td>
+<td><strong>ICP-Brasil</strong></td>
+</tr>
+<tr>
+<td><strong>Lei 12.737/2012 (Carolina Dieckmann)</strong></td>
+<td>Crime de <strong>invasão de dispositivo informático</strong> (CP, art. 154-A)</td>
+</tr>
+<tr>
+<td><strong>Lei 12.682/2012</strong></td>
+<td><strong>Digitalização</strong> e armazenamento de documentos em meio eletrônico</td>
+</tr>
+<tr>
+<td><strong>Lei 11.419/2006</strong></td>
+<td><strong>Processo eletrônico</strong> judicial</td>
+</tr>
+<tr>
+<td><strong>Decreto 8.539/2015</strong></td>
+<td><strong>Processo administrativo eletrônico</strong> na administração federal</td>
+</tr>
+<tr>
+<td><strong>Decreto 9.637/2018 (PNSI)</strong></td>
+<td><strong>Política Nacional de Segurança da Informação</strong></td>
+</tr>
+<tr>
+<td><strong>Lei 13.460/2017</strong></td>
+<td><strong>Defesa dos usuários</strong> dos serviços públicos</td>
+</tr>
+<tr>
+<td><strong>Decreto 7.845/2012</strong></td>
+<td>Tratamento de <strong>informação classificada</strong></td>
+</tr>
+<tr>
+<td><strong>Lei 12.846/2013 (Lei Anticorrupção)</strong></td>
+<td><strong>Responsabilização objetiva</strong> de <strong>pessoas jurídicas</strong> por atos contra a administração pública</td>
+</tr>
+<tr>
+<td><strong>Lei 8.429/1992 (Improbidade)</strong></td>
+<td>(atualizada pela <strong>Lei 14.230/2021</strong>)</td>
+</tr>
+</tbody></table></div>
+<h2 id="6-4-como-isso-cai-em-prova">6.4 Como isso cai em prova</h2>
+<ul>
+<li>Marco Civil: neutralidade de rede. Guarda: <strong>1 ano (conexão)</strong>, <strong>6 meses (aplicações)</strong>.</li>
+<li>Software: <strong>50 anos</strong>, registro facultativo. Pertence ao empregador se criado no vínculo.</li>
+<li>Assinatura eletrônica: simples, avançada, qualificada.</li>
+</ul>
+<hr>
+<h1 id="7-contratacoes-publicas-a-lei-14-133-2021">7. Contratações públicas: a Lei 14.133/2021</h1>
+<h2 id="7-1-panorama">7.1 Panorama</h2>
+<p>A <strong>Lei de Licitações e Contratos Administrativos</strong> (<strong>Lei 14.133/2021</strong>) substituiu a <strong>Lei 8.666/1993</strong>, a <strong>Lei 10.520/2002 (pregão)</strong> e o <strong>RDC (Lei 12.462/2011)</strong>. Esses diplomas foram <strong>revogados</strong> em <strong>30 de dezembro de 2023</strong> (até então coexistiam, e o gestor escolhia um regime). Aplica-se à <strong>administração pública direta, autárquica e fundacional</strong> de todos os Poderes e esferas, a <strong>fundos especiais</strong> e às demais entidades controladas pelo poder público. <strong>Não se aplica</strong> às <strong>empresas públicas e sociedades de economia mista</strong> (que seguem a <strong>Lei 13.303/2016</strong>, o Estatuto das Estatais), salvo o regime penal e outros dispositivos.</p>
+<p><strong>CF/88, art. 37, XXI</strong>: ressalvados os casos especificados na legislação, as obras, serviços, compras e alienações serão <strong>contratados mediante processo de licitação pública</strong> que assegure <strong>igualdade de condições a todos os concorrentes</strong>.</p>
+<h2 id="7-2-principios-art-5">7.2 Princípios (art. 5º)</h2>
+<p><strong>Legalidade, impessoalidade, moralidade, publicidade, eficiência, interesse público, probidade administrativa, igualdade, planejamento, transparência, eficácia, segregação de funções, motivação, vinculação ao edital, julgamento objetivo, segurança jurídica, razoabilidade, competitividade, proporcionalidade, celeridade, economicidade e desenvolvimento nacional sustentável.</strong></p>
+<p>Novidades de destaque: <strong>planejamento</strong>, <strong>segregação de funções</strong> (quem planeja, quem julga e quem fiscaliza <strong>não</strong> podem ser concentrados na mesma pessoa), <strong>segurança jurídica</strong>, <strong>celeridade</strong>.</p>
+<h2 id="7-3-objetivos-da-licitacao-art-11">7.3 Objetivos da licitação (art. 11)</h2>
+<p>I. Assegurar a seleção da <strong>proposta apta a gerar o resultado de contratação mais vantajoso</strong> para a administração, inclusive no <strong>ciclo de vida do objeto</strong>. II. Assegurar <strong>tratamento isonômico</strong> entre os licitantes e a <strong>justa competição</strong>. III. <strong>Evitar contratações com sobrepreço, preços manifestamente inexequíveis ou superfaturamento</strong> na execução. IV. Incentivar a <strong>inovação e o desenvolvimento nacional sustentável</strong>.</p>
+<p>Ciclo de vida do objeto: a licitação considera <strong>custos de aquisição, operação, manutenção e descarte</strong>, não só o preço inicial.</p>
+<h2 id="7-4-agentes-publicos-e-governanca-arts-7-8-11-169">7.4 Agentes públicos e governança (arts. 7º, 8º, 11, 169)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Agente</th>
+<th>Papel</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Agente de contratação</strong></td>
+<td><strong>Pessoa designada</strong> pela autoridade competente, <strong>servidor efetivo ou empregado público dos quadros permanentes</strong>, para <strong>tomar decisões, acompanhar o trâmite, dar impulso, conduzir a sessão pública</strong>, receber propostas, <strong>responder a impugnações</strong> e <strong>negociar</strong>. Na modalidade <strong>pregão</strong>, chama-se <strong>pregoeiro</strong></td>
+</tr>
+<tr>
+<td><strong>Comissão de contratação</strong></td>
+<td>Conjunto de <strong>no mínimo 3 membros</strong> (servidores efetivos), para licitações <strong>de bens e serviços especiais</strong> (e outras)</td>
+</tr>
+<tr>
+<td><strong>Gestor / fiscais do contrato</strong></td>
+<td>Acompanham e <strong>fiscalizam</strong> a execução</td>
+</tr>
+<tr>
+<td><strong>Autoridade competente</strong></td>
+<td><strong>Homologa</strong>, <strong>adjudica</strong> (nos termos da lei), decide recursos</td>
+</tr>
+<tr>
+<td><strong>Assessoria jurídica</strong></td>
+<td><strong>Análise jurídica prévia</strong> do edital e dos contratos</td>
+</tr>
+</tbody></table></div>
+<p>A alta administração é <strong>responsável pela governança das contratações</strong> (art. 11, parágrafo único): implementar <strong>processos e estruturas</strong>, incluindo <strong>gestão de riscos e controles internos</strong>, para <strong>avaliar, direcionar e monitorar</strong>, com o objetivo de alcançar os objetivos, <strong>promover um ambiente íntegro e confiável</strong>, <strong>assegurar o alinhamento das contratações ao planejamento estratégico</strong> e promover eficiência, efetividade e eficácia.</p>
+<p><strong>Três linhas de defesa</strong> (art. 169): 1ª linha (servidores e <strong>agentes de licitação</strong>, gestores), 2ª linha (<strong>unidades de assessoramento jurídico e de controle interno</strong>), 3ª linha (<strong>órgão central de controle interno</strong> e <strong>tribunal de contas</strong>).</p>
+<h2 id="7-5-modalidades-art-28">7.5 Modalidades (art. 28)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Modalidade</th>
+<th>Para quê</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Pregão</strong></td>
+<td><strong>Bens e serviços comuns</strong> (de qualidade e desempenho <strong>padronizáveis</strong> por <strong>especificações usuais de mercado</strong>). <strong>Critério</strong>: <strong>menor preço ou maior desconto</strong>. <strong>Não</strong> serve para <strong>serviços técnicos especializados de natureza predominantemente intelectual</strong> e obras e serviços de engenharia <strong>especiais</strong></td>
+</tr>
+<tr>
+<td><strong>Concorrência</strong></td>
+<td><strong>Bens e serviços especiais</strong>, <strong>obras</strong> e <strong>serviços comuns e especiais de engenharia</strong>. Critérios: menor preço, melhor técnica ou conteúdo artístico, técnica e preço, maior retorno econômico, maior desconto</td>
+</tr>
+<tr>
+<td><strong>Concurso</strong></td>
+<td>Escolha de <strong>trabalho técnico, científico ou artístico</strong>, com <strong>prêmio ou remuneração</strong> ao vencedor. Critério: <strong>melhor técnica ou conteúdo artístico</strong></td>
+</tr>
+<tr>
+<td><strong>Leilão</strong></td>
+<td><strong>Alienação</strong> de <strong>bens imóveis</strong> ou <strong>móveis inservíveis ou legalmente apreendidos</strong>. Critério: <strong>maior lance</strong></td>
+</tr>
+<tr>
+<td><strong>Diálogo competitivo</strong></td>
+<td>Para <strong>contratar objetos</strong> em que a administração: <strong>vise contratar inovação</strong>, ou <strong>não possa ter sua necessidade satisfeita sem adaptação</strong> das soluções disponíveis, ou <strong>não consiga definir</strong> (especificações técnicas, estrutura jurídica ou financeira). Há <strong>diálogos com licitantes pré-selecionados</strong> para <strong>desenvolver alternativas</strong>, depois <strong>propostas finais</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>Extintas</strong>: <strong>tomada de preços</strong>, <strong>convite</strong> e <strong>RDC</strong> (como modalidade autônoma).</p>
+<p><strong>Critérios de julgamento (art. 33)</strong>: <strong>menor preço</strong>; <strong>maior desconto</strong>; <strong>melhor técnica ou conteúdo artístico</strong>; <strong>técnica e preço</strong>; <strong>maior lance</strong> (leilão); <strong>maior retorno econômico</strong> (contratos de <strong>eficiência</strong>).</p>
+<p><strong>Regime de execução</strong> (art. 46): empreitada por <strong>preço unitário</strong>, <strong>preço global</strong>, <strong>integral</strong>; <strong>contratação por tarefa</strong>; <strong>contratação integrada</strong>; <strong>contratação semi-integrada</strong>; <strong>fornecimento e prestação de serviço associado</strong>.</p>
+<h2 id="7-6-fases-do-processo-licitatorio-art-17">7.6 Fases do processo licitatório (art. 17)</h2>
+<p>A lei <strong>inverteu</strong> a ordem de julgamento e habilitação em relação à Lei 8.666:</p>
+<ol>
+<li><strong>Preparatória</strong> (<strong>planejamento</strong>: DFD, ETP, gerenciamento de riscos, TR, estimativa de valor, edital).</li>
+<li><strong>Divulgação do edital</strong> de licitação (no <strong>PNCP</strong>).</li>
+<li><strong>Apresentação de propostas e lances</strong>, quando for o caso.</li>
+<li><strong>Julgamento</strong>.</li>
+<li><strong>Habilitação</strong>.</li>
+<li><strong>Recursal</strong>.</li>
+<li><strong>Homologação</strong>.</li>
+</ol>
+<p><strong>Habilitação</strong> ocorre <strong>depois</strong> do <strong>julgamento</strong> (regra), mas <strong>pode ser antecipada</strong> (<strong>inversão de fases</strong>), desde que <strong>motivada</strong> e <strong>prevista no edital</strong>.</p>
+<p><strong>Homologação</strong>: a autoridade <strong>confirma</strong> o procedimento. <strong>Adjudicação</strong>: <strong>atribui o objeto</strong> ao vencedor.</p>
+<p><strong>Publicidade</strong>: <strong>Portal Nacional de Contratações Públicas (PNCP)</strong> (art. 174): <strong>sítio eletrônico oficial</strong> para <strong>divulgação obrigatória</strong> dos atos. Também <strong>Diário Oficial</strong> (extrato).</p>
+<p><strong>Prazos mínimos de divulgação do edital até a abertura</strong> (art. 55; <strong>confira</strong>):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Objeto</th>
+<th>Prazo mínimo (dias úteis)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Aquisição de bens</strong>, critério <strong>menor preço ou maior desconto</strong></td>
+<td><strong>8</strong></td>
+</tr>
+<tr>
+<td><strong>Aquisição de bens</strong>, <strong>demais casos</strong> (técnica e preço etc.)</td>
+<td><strong>15</strong></td>
+</tr>
+<tr>
+<td><strong>Serviços comuns e obras e serviços comuns de engenharia</strong></td>
+<td><strong>10</strong></td>
+</tr>
+<tr>
+<td><strong>Serviços especiais e obras e serviços especiais de engenharia</strong></td>
+<td><strong>25</strong></td>
+</tr>
+<tr>
+<td><strong>Contratação integrada</strong></td>
+<td><strong>60</strong></td>
+</tr>
+<tr>
+<td><strong>Contratação semi-integrada</strong> e demais regimes de execução</td>
+<td><strong>35</strong></td>
+</tr>
+</tbody></table></div>
+<p>Os prazos para <strong>leilão, concurso, técnica e preço e diálogo competitivo</strong> têm regras próprias no art. 55 e no art. 32. <strong>Confira o texto.</strong></p>
+<p><strong>Pregão eletrônico</strong>: lances <strong>abertos</strong>, <strong>fechados</strong> ou <strong>combinados</strong> (modos de disputa: <strong>aberto</strong>, <strong>fechado e aberto</strong>, <strong>aberto e fechado</strong>). Preferência pela <strong>forma eletrônica</strong>.</p>
+<p><strong>Recursos e impugnação</strong> (art. 164 em diante):</p>
+<ul>
+<li><strong>Impugnação</strong> ao edital: até <strong>3 dias úteis</strong> antes da abertura (qualquer pessoa).</li>
+<li><strong>Recurso</strong>: <strong>3 dias úteis</strong> a partir da intimação ou lavratura da ata (contra julgamento, habilitação, anulação ou revogação).</li>
+<li><strong>Pedido de reconsideração</strong>: 3 dias úteis (contra decisão de <strong>contratos</strong> ou <strong>sanções</strong>, conforme o caso).</li>
+<li>A <strong>intenção de recorrer</strong> deve ser manifestada <strong>imediatamente</strong>.</li>
+</ul>
+<h2 id="7-7-planejamento-dfd-etp-riscos-tr">7.7 Planejamento: DFD, ETP, riscos, TR</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Artefato</th>
+<th>O que é</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>PCA</strong> (Plano de Contratações Anual)</td>
+<td>Planejamento das contratações do exercício, <strong>alinhado ao planejamento estratégico</strong> (art. 12, VII)</td>
+</tr>
+<tr>
+<td><strong>DFD</strong> (Documento de Formalização da Demanda)</td>
+<td><strong>Origem da demanda</strong> (necessidade, justificativa)</td>
+</tr>
+<tr>
+<td><strong>ETP</strong> (Estudo Técnico Preliminar)</td>
+<td><strong>Caracteriza o interesse público</strong> envolvido e a <strong>melhor solução</strong>, <strong>viabilidade da contratação</strong>, base do <strong>termo de referência</strong> (art. 18, §1º)</td>
+</tr>
+<tr>
+<td><strong>Análise de riscos / Matriz de riscos</strong></td>
+<td>Identifica os <strong>riscos</strong> da contratação (art. 18, X)</td>
+</tr>
+<tr>
+<td><strong>Pesquisa de preços / estimativa do valor</strong></td>
+<td>Valor estimado (art. 23)</td>
+</tr>
+<tr>
+<td><strong>TR</strong> (Termo de Referência)</td>
+<td><strong>Documento</strong> com os elementos para <strong>orientar o julgamento e a execução</strong> (art. 6º, XXIII). Em obras, <strong>projeto básico</strong></td>
+</tr>
+<tr>
+<td><strong>Edital</strong></td>
+<td><strong>Lei interna</strong> da licitação (<strong>vinculação ao edital</strong>)</td>
+</tr>
+<tr>
+<td><strong>Matriz de riscos</strong> (contrato)</td>
+<td><strong>Alocação de riscos</strong> entre contratante e contratado (art. 22)</td>
+</tr>
+<tr>
+<td><strong>Parecer jurídico</strong></td>
+<td><strong>Controle prévio de legalidade</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>Conteúdo do ETP</strong> (art. 18, §1º), <strong>para memorizar</strong>: <strong>descrição da necessidade</strong>; <strong>previsão no plano de contratações anual</strong>; <strong>requisitos da contratação</strong>; <strong>estimativas das quantidades</strong>; <strong>levantamento de mercado</strong>; <strong>estimativa do valor</strong>; <strong>descrição da solução como um todo</strong>; <strong>justificativas para o parcelamento ou não</strong>; <strong>demonstrativo dos resultados pretendidos</strong>; <strong>providências a serem adotadas</strong>; <strong>contratações correlatas ou interdependentes</strong>; <strong>descrição de possíveis impactos ambientais</strong>; <strong>posicionamento conclusivo</strong> sobre a <strong>adequação</strong> da contratação.</p>
+<p><strong>Conteúdo do TR</strong> (art. 6º, XXIII): <strong>definição do objeto</strong> (natureza, quantitativos, prazo do contrato, e, se for o caso, possibilidade de prorrogação); <strong>fundamentação da contratação</strong> (referência aos <strong>estudos técnicos preliminares</strong>); <strong>descrição da solução</strong> como um todo; <strong>requisitos da contratação</strong>; <strong>modelo de execução do objeto</strong>; <strong>modelo de gestão do contrato</strong>; <strong>critérios de medição e de pagamento</strong>; <strong>forma e critérios de seleção do fornecedor</strong>; <strong>estimativas do valor</strong>; <strong>adequação orçamentária</strong>.</p>
+<p><strong>Pesquisa de preços</strong> (art. 23): valor estimado com base no <strong>melhor preço aferido</strong>. Parâmetros (§1º): <strong>composição de custos unitários</strong>, <strong>contratações similares feitas pela administração</strong>, <strong>dados de pesquisa publicada em mídia especializada</strong>, <strong>sites de domínio amplo</strong>, <strong>tabelas de referência</strong>, <strong>pesquisa direta com fornecedores</strong> (mínimo de <strong>três</strong> propostas, com justificativa), <strong>base nacional de notas fiscais eletrônicas</strong>. A <strong>IN SEGES/ME 65/2021</strong> detalha o procedimento no âmbito federal (<strong>confira</strong>).</p>
+<h2 id="7-8-contratacao-direta">7.8 Contratação direta</h2>
+<h3 id="inexigibilidade-art-74-inviabilidade-de-competicao">Inexigibilidade (art. 74): <strong>inviabilidade de competição</strong></h3>
+<p>O rol é <strong>exemplificativo</strong>. Casos:</p>
+<p>I. <strong>Aquisição de materiais, equipamentos ou gêneros</strong> ou <strong>contratação de serviços</strong> que <strong>só possam ser fornecidos</strong> por <strong>produtor, empresa ou representante comercial exclusivos</strong> (vedada a preferência por marca, <strong>salvo</strong> exceções). II. Contratação de <strong>profissional do setor artístico</strong>, diretamente ou por empresário exclusivo, desde que <strong>consagrado pela crítica especializada ou pela opinião pública</strong>. III. <strong>Serviços técnicos especializados de natureza predominantemente intelectual</strong> com <strong>profissionais ou empresas de notória especialização</strong> (<strong>vedada a inexigibilidade para serviços de publicidade e divulgação</strong>): estudos técnicos, planejamentos, <strong>pareceres, perícias e avaliações em geral</strong>, <strong>assessorias ou consultorias técnicas e auditorias</strong>, fiscalização, supervisão ou gerenciamento de obras ou serviços, patrocínio ou defesa de causas judiciais ou administrativas, <strong>treinamento e aperfeiçoamento de pessoal</strong>, restauração de obras de arte e bens de valor histórico. IV. <strong>Objetos que devam ou possam ser contratados por meio de credenciamento</strong>. V. <strong>Aquisição ou locação de imóvel</strong> cujas características de instalações e localização tornem necessária sua escolha.</p>
+<h3 id="dispensa-art-75-competicao-possivel-mas-a-lei-autoriza-dispensar">Dispensa (art. 75): <strong>competição possível, mas a lei autoriza dispensar</strong></h3>
+<p>O rol é <strong>taxativo</strong>. Principais:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Hipótese</th>
+<th>Detalhe</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Baixo valor: obras e serviços de engenharia</strong> (e serviços de manutenção de veículos automotores)</td>
+<td>Até <strong>R$ 100.000</strong> (valor <strong>original da lei</strong>)</td>
+</tr>
+<tr>
+<td><strong>Baixo valor: outros serviços e compras</strong></td>
+<td>Até <strong>R$ 50.000</strong> (valor <strong>original da lei</strong>)</td>
+</tr>
+<tr>
+<td><strong>Licitação deserta</strong> (sem interessados)</td>
+<td>Se não puder ser repetida sem prejuízo, mantidas as condições do edital</td>
+</tr>
+<tr>
+<td><strong>Licitação fracassada</strong> (propostas inabilitadas/desclassificadas ou com preços superiores)</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Emergência ou calamidade pública</strong></td>
+<td>Para o que for <strong>necessário ao atendimento da situação</strong>, <strong>até 1 ano</strong> do <strong>ocorrido</strong>, <strong>vedadas a prorrogação e a recontratação</strong> de empresa já contratada com base nesse dispositivo</td>
+</tr>
+<tr>
+<td><strong>Outras hipóteses do art. 75</strong> (rol <strong>extenso e taxativo</strong>)</td>
+<td>Contratação de <strong>outro órgão ou entidade da administração</strong> para fornecer bens ou serviços, <strong>pesquisa, desenvolvimento e inovação</strong> (ICT), <strong>acordos internacionais</strong>, <strong>segurança e defesa nacional</strong>, <strong>intervenção no domínio econômico</strong>, <strong>compra de insumos estratégicos</strong> etc. (<strong>confira o art. 75</strong>)</td>
+</tr>
+</tbody></table></div>
+<p><strong>Valores atualizados</strong> (a lei prevê <strong>atualização anual</strong> por decreto, art. 182):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Dispositivo</th>
+<th>Valor original (Lei)</th>
+<th><strong>2025</strong> (Decreto 12.343/2024)</th>
+<th><strong>2026</strong> (Decreto 12.807/2025)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Art. 75, I (obras/engenharia)</td>
+<td>R$ 100.000,00</td>
+<td>R$ 125.451,15</td>
+<td><strong>R$ 130.984,20</strong></td>
+</tr>
+<tr>
+<td>Art. 75, II (compras e outros serviços)</td>
+<td>R$ 50.000,00</td>
+<td>R$ 62.725,59</td>
+<td><strong>R$ 65.492,11</strong></td>
+</tr>
+<tr>
+<td>Contratação de <strong>grande vulto</strong> (art. 6º, XXII)</td>
+<td>R$ 200 milhões</td>
+<td>R$ 250.902.323,87</td>
+<td><strong>R$ 261.968.421,04</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>Atenção</strong>: os valores <strong>mudam todo ano</strong> (no fim de dezembro, vale a partir de 1º de janeiro). A prova de 2027 deve usar os valores do ano. <strong>Confira o decreto vigente</strong> no dia da prova. Em geral, a banca cobra a <strong>regra</strong> (existe um teto, atualizado anualmente por decreto) e o <strong>valor original</strong> da lei, ou informa o valor no enunciado.</p>
+<p><strong>Regras de dispensa por valor</strong>: o <strong>somatório</strong> das despesas é feito considerando <strong>o mesmo ramo de atividade</strong>, <strong>mesma natureza</strong> e <strong>o exercício financeiro</strong> (<strong>fracionamento</strong> de despesa é <strong>vedado</strong>). Para <strong>consórcios públicos, autarquias e fundações qualificadas como agências executivas</strong>, o limite é <strong>dobrado</strong>. <strong>Pagamento</strong> em <strong>cartão de pagamento</strong> (preferencial) e <strong>publicidade no PNCP</strong>.</p>
+<p><strong>Processo de contratação direta</strong> (art. 72): <strong>documento de formalização da demanda</strong>, <strong>estudo técnico preliminar</strong>, <strong>análise de riscos</strong>, <strong>termo de referência</strong>, <strong>estimativa de despesa</strong>, <strong>parecer jurídico e pareceres técnicos</strong>, <strong>demonstração da compatibilidade da previsão de recursos orçamentários</strong>, <strong>comprovação de que o contratado preenche os requisitos de habilitação</strong>, <strong>razão da escolha do contratado</strong>, <strong>justificativa de preço</strong>, e <strong>autorização da autoridade competente</strong>.</p>
+<h2 id="7-9-contratos-administrativos">7.9 Contratos administrativos</h2>
+<h3 id="clausulas-exorbitantes-art-104-prerrogativas-da-administracao">Cláusulas exorbitantes (art. 104): prerrogativas da administração</h3>
+<p><strong>Modificar unilateralmente</strong> (para melhor adequação às finalidades de interesse público), <strong>extinguir unilateralmente</strong>, <strong>fiscalizar</strong> a execução, <strong>aplicar sanções</strong> e <strong>ocupar provisoriamente</strong> bens e serviços (em casos de serviços essenciais).</p>
+<h3 id="vigencia-arts-105-a-114-confira">Vigência (arts. 105 a 114; <strong>confira</strong>)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Contrato</th>
+<th>Vigência</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Regra geral</td>
+<td>Prevista no edital, respeitada a <strong>disponibilidade de crédito orçamentário</strong></td>
+</tr>
+<tr>
+<td><strong>Serviços e fornecimentos contínuos</strong></td>
+<td><strong>Até 5 anos</strong>, prorrogáveis sucessivamente até <strong>10 anos</strong></td>
+</tr>
+<tr>
+<td><strong>Operação continuada de sistemas estruturantes de TI</strong></td>
+<td><strong>Até 15 anos</strong> (art. 114)</td>
+</tr>
+<tr>
+<td><strong>Contratos que geram receita</strong> e <strong>contratos de eficiência</strong></td>
+<td><strong>Até 10 anos</strong> (sem investimento) ou <strong>até 35 anos</strong> (com investimento) (art. 110)</td>
+</tr>
+<tr>
+<td><strong>Contratos de escopo</strong> (entrega de objeto definido)</td>
+<td>Vigência até a <strong>entrega</strong>, com <strong>prorrogação</strong> se houver fatos que a justifiquem</td>
+</tr>
+<tr>
+<td><strong>Prazo indeterminado</strong></td>
+<td><strong>Vedado</strong> (exceto em hipóteses específicas)</td>
+</tr>
+</tbody></table></div>
+<p><strong>(confira os artigos 105 a 114)</strong></p>
+<h3 id="garantia-arts-96-a-102">Garantia (arts. 96 a 102)</h3>
+<p>A administração <strong>pode exigir garantia</strong> (a exigência deve constar do edital). Regra: <strong>até 5%</strong> do valor inicial do contrato, podendo chegar a <strong>até 10%</strong> mediante <strong>justificativa</strong> (complexidade técnica e riscos). Em <strong>obras e serviços de engenharia de grande vulto</strong>, pode-se exigir <strong>seguro-garantia com cláusula de retomada</strong>, de <strong>até 30%</strong> do valor inicial. <strong>Modalidades</strong> (art. 96): <strong>caução em dinheiro ou títulos da dívida pública</strong>, <strong>seguro-garantia</strong>, <strong>fiança bancária</strong> e <strong>título de capitalização</strong>.</p>
+<h3 id="alteracoes-art-124-e-seguintes">Alterações (art. 124 e seguintes)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Alteração</th>
+<th>Limite</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Unilateral</strong>, <strong>quantitativa</strong> (acréscimos ou supressões)</td>
+<td><strong>Até 25%</strong> do valor inicial (<strong>obras, serviços e compras</strong>); <strong>até 50%</strong> para <strong>reforma de edifício ou de equipamento</strong> (<strong>acréscimos</strong>)</td>
+</tr>
+<tr>
+<td>Supressões <strong>além</strong> do limite</td>
+<td><strong>Por acordo</strong> entre as partes</td>
+</tr>
+<tr>
+<td><strong>Por acordo</strong></td>
+<td>Para alterar regime de execução, <strong>restabelecer o equilíbrio econômico-financeiro</strong>, etc.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Reequilíbrio econômico-financeiro</strong>: <strong>fato imprevisível ou previsível de consequências incalculáveis</strong>, <strong>força maior, caso fortuito, fato do príncipe ou fato da administração</strong>. <strong>Reajuste</strong> (<strong>índice</strong>, <strong>após 1 ano</strong>) x <strong>repactuação</strong> (para serviços com <strong>mão de obra exclusiva</strong>, com base na <strong>demonstração analítica</strong> da variação dos custos) x <strong>revisão</strong> (reequilíbrio).</p>
+<h3 id="extincao-art-137-em-diante">Extinção (art. 137 em diante)</h3>
+<p><strong>Hipóteses</strong>: <strong>não cumprimento</strong> de cláusulas, <strong>lentidão</strong>, <strong>atraso injustificado</strong>, <strong>paralisação</strong>, <strong>subcontratação não admitida</strong>, <strong>desatendimento das determinações da fiscalização</strong>, <strong>cometimento reiterado de faltas</strong>, <strong>decretação de falência ou dissolução</strong>, <strong>razões de interesse público</strong>, etc. Pode ser <strong>unilateral</strong>, <strong>consensual</strong> (acordo), ou <strong>judicial</strong>. Exige <strong>contraditório e ampla defesa</strong>.</p>
+<h3 id="sancoes-administrativas-art-156">Sanções administrativas (art. 156)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Sanção</th>
+<th>Característica</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Advertência</strong></td>
+<td>Para <strong>infração leve</strong> (que não justifique sanção mais grave)</td>
+</tr>
+<tr>
+<td><strong>Multa</strong></td>
+<td><strong>0,5% a 30%</strong> do valor do contrato licitado ou contratado (<strong>moratória</strong> e <strong>compensatória</strong>)</td>
+</tr>
+<tr>
+<td><strong>Impedimento de licitar e contratar</strong></td>
+<td>Pelo <strong>prazo máximo de 3 anos</strong>, no <strong>âmbito do ente federativo</strong> que aplicou</td>
+</tr>
+<tr>
+<td><strong>Declaração de inidoneidade para licitar ou contratar</strong></td>
+<td><strong>3 a 6 anos</strong>, <strong>com abrangência em todas as esferas</strong> (<strong>só pode ser aplicada por ministro, secretário</strong> estadual ou municipal, conforme o caso)</td>
+</tr>
+</tbody></table></div>
+<p>Pode haver <strong>desconsideração da personalidade jurídica</strong>. <strong>Prazo de prescrição</strong>: <strong>5 anos</strong>. Crimes em licitações foram inseridos no <strong>Código Penal</strong> (arts. 337-E a 337-P), com pena de <strong>reclusão</strong>, como <strong>contratação direta ilegal</strong>, <strong>frustração do caráter competitivo</strong>, <strong>fraude</strong>, <strong>contratação inidônea</strong>, <strong>impedimento indevido</strong>, <strong>omissão grave de dado</strong>, <strong>perturbação de processo licitatório</strong>, <strong>violação de sigilo</strong>.</p>
+<h2 id="7-10-registro-de-precos-srp-e-outros-instrumentos">7.10 Registro de preços (SRP) e outros instrumentos</h2>
+<p><strong>Sistema de Registro de Preços (SRP)</strong>: conjunto de procedimentos para <strong>registro formal de preços relativos à prestação de serviços, a obras e à aquisição e locação de bens</strong> para <strong>contratações futuras</strong>. A <strong>ata de registro de preços</strong> é o documento <strong>vinculativo e obrigacional</strong>, com <strong>característica de compromisso para futura contratação</strong>. Hipóteses: <strong>demanda não definida</strong>, <strong>entregas parceladas</strong>, <strong>demanda eventual</strong>, <strong>muitos órgãos</strong>.</p>
+<ul>
+<li><strong>Órgão gerenciador</strong> (conduz o certame), <strong>participante</strong> (declara a demanda), <strong>não participante (carona)</strong> (adere à ata de outro órgão).</li>
+<li><strong>Vigência da ata</strong>: <strong>1 ano</strong>, <strong>prorrogável por 1 ano</strong> (<strong>acréscimo</strong> de quantidade <strong>não</strong> prorroga).</li>
+<li><strong>Não obriga</strong> a Administração a contratar. <strong>Preferência</strong> do fornecedor registrado (se houver igualdade de condições).</li>
+<li><strong>Carona (adesão por órgão não participante)</strong>: cada órgão aderente fica limitado a <strong>50%</strong> dos quantitativos registrados de cada item, e o <strong>conjunto</strong> das adesões a <strong>até o dobro</strong> do quantitativo de cada item registrado para o gerenciador e os participantes (<strong>confira o art. 86 e o Decreto 11.462/2023</strong>).</li>
+</ul>
+<p>Outros instrumentos auxiliares (art. 78): <strong>credenciamento</strong>, <strong>pré-qualificação</strong>, <strong>procedimento de manifestação de interesse (PMI)</strong>, <strong>sistema de registro de preços</strong>, <strong>registro cadastral</strong>.</p>
+<p><strong>Catálogo eletrônico de padronização</strong>, <strong>cartão de pagamento</strong> (contratação de baixo valor).</p>
+<p><strong>Parcerias e outros</strong>: <strong>PPP e concessões</strong> (Leis 8.987/95 e 11.079/04) possuem leis próprias.</p>
+<h2 id="7-11-como-isso-cai-em-prova">7.11 Como isso cai em prova</h2>
+<ul>
+<li>Lei 14.133 revogou 8.666, 10.520 e RDC (30/12/2023). Modalidades: <strong>pregão, concorrência, concurso, leilão, diálogo competitivo</strong>. <strong>Tomada de preços e convite</strong> foram extintos.</li>
+<li><strong>Pregão</strong>: bens e serviços <strong>comuns</strong>, menor preço ou maior desconto. Não serve para serviços intelectuais.</li>
+<li><strong>Habilitação depois do julgamento</strong> (inversão possível).</li>
+<li><strong>ETP, TR, riscos, PCA</strong>. <strong>Agente de contratação</strong>, <strong>comissão</strong> (mínimo 3).</li>
+<li><strong>Dispensa</strong>: rol <strong>taxativo</strong>. <strong>Inexigibilidade</strong>: rol <strong>exemplificativo</strong> (inviabilidade de competição).</li>
+<li>Sanções: advertência, multa (0,5% a 30%), impedimento (até 3 anos), inidoneidade (3 a 6 anos).</li>
+<li><strong>Segregação de funções</strong>, <strong>PNCP</strong>.</li>
+</ul>
+<hr>
+<h1 id="8-contratacao-de-solucoes-de-tic-in-sgd-me-94-2022">8. Contratação de soluções de TIC: IN SGD/ME 94/2022</h1>
+<h2 id="8-1-contexto">8.1 Contexto</h2>
+<p>A <strong>IN SGD/ME nº 94, de 23/12/2022</strong>, <strong>dispõe sobre o processo de contratação de soluções de Tecnologia da Informação e Comunicação (TIC)</strong> pelos <strong>órgãos e entidades integrantes do SISP</strong> (Sistema de Administração dos Recursos de Tecnologia da Informação, do Poder Executivo federal), <strong>à luz da Lei 14.133/2021</strong>. Substituiu a <strong>IN SGD/ME 1/2019</strong> (que seguia a Lei 8.666).</p>
+<p><strong>Soluções de TIC</strong> (conceito): conjunto de <strong>bens e serviços de TIC e automação</strong> que <strong>se integram para o alcance dos resultados pretendidos com a contratação</strong>: <strong>suporte e atendimento ao usuário</strong>, <strong>infraestrutura de TIC</strong>, <strong>comunicação de dados</strong>, <strong>softwares aplicativos</strong>, <strong>impressão e digitalização</strong>, entre outros.</p>
+<p><strong>Valor mínimo</strong>: a IN <strong>não se aplica</strong> a contratações cujo <strong>valor</strong> esteja <strong>abaixo do limite de dispensa por valor</strong> do <strong>art. 75, II</strong> da Lei 14.133 (compras e outros serviços). <strong>(confira o art. de aplicabilidade)</strong></p>
+<h2 id="8-2-fases-do-processo">8.2 Fases do processo</h2>
+<p>Três fases <strong>sequenciais</strong>, mais o <strong>gerenciamento de riscos</strong> <strong>em paralelo</strong>:</p>
+<pre><code> [ 1. Planejamento da contratação ] -&gt; [ 2. Seleção do fornecedor ] -&gt; [ 3. Gestão do contrato ]
+                          \______ Gerenciamento de riscos (contínuo) ______/
+</code></pre>
+<h2 id="8-3-fase-1-planejamento-da-contratacao">8.3 Fase 1: Planejamento da contratação</h2>
+<p>Passos típicos (artefatos entre parênteses):</p>
+<ol>
+<li><strong>Formalização da demanda</strong>: <strong>DOD</strong> (Documento de Oficialização da Demanda), pelo <strong>Integrante Requisitante</strong> (a área que precisa da solução).</li>
+<li><strong>Instituição da Equipe de Planejamento da Contratação (EPC)</strong>: com um <strong>Integrante Requisitante</strong>, um <strong>Integrante Técnico</strong> e um <strong>Integrante Administrativo</strong>.</li>
+<li><strong>Estudo Técnico Preliminar (ETP)</strong>: análise da necessidade, <strong>requisitos</strong>, <strong>levantamento de mercado e alternativas</strong> (soluções disponíveis, <strong>software público</strong>, <strong>código aberto</strong>, <strong>reaproveitamento</strong>), <strong>estimativa de custos</strong>, <strong>escolha e justificativa da solução</strong>, <strong>parcelamento</strong>, <strong>providências</strong>, <strong>impactos</strong>. <strong>Deve estar alinhada ao PDTI e ao PCA</strong>.</li>
+<li><strong>Análise de riscos</strong>: <strong>Mapa de Gerenciamento de Riscos (MGR)</strong>, com <strong>identificação, análise, avaliação e tratamento</strong>.</li>
+<li><strong>Estimativa do valor</strong> (<strong>pesquisa de preços</strong>, conforme IN SEGES/ME 65/2021).</li>
+<li><strong>Termo de Referência (TR)</strong> ou <strong>Projeto Básico</strong>: com <strong>modelo de execução</strong>, <strong>modelo de gestão</strong>, <strong>critérios de medição e pagamento</strong>, <strong>requisitos de segurança</strong>, <strong>sustentabilidade</strong>, <strong>requisitos de capacitação</strong>, <strong>de experiência da equipe</strong>, <strong>transição contratual</strong>, <strong>propriedade intelectual e transferência de conhecimento</strong>.</li>
+<li><strong>Aprovação e assinatura</strong> pela <strong>autoridade competente</strong>, e envio para a <strong>análise jurídica</strong>.</li>
+</ol>
+<p><strong>Requisitos de TIC</strong> no TR/ETP (exemplos): <strong>de negócio</strong>, <strong>de capacitação</strong>, <strong>legais</strong>, <strong>de manutenção</strong>, <strong>temporais</strong>, <strong>de segurança e privacidade</strong>, <strong>sociais, ambientais e culturais</strong>, <strong>arquitetura tecnológica</strong>, <strong>projeto e implementação</strong>, <strong>implantação</strong>, <strong>garantia e manutenção</strong>, <strong>capacitação</strong>, <strong>experiência profissional</strong>, <strong>formação da equipe</strong>, <strong>metodologia de trabalho</strong>.</p>
+<h2 id="8-4-fase-2-selecao-do-fornecedor">8.4 Fase 2: Seleção do fornecedor</h2>
+<ul>
+<li>Define a <strong>modalidade e o critério de julgamento</strong> (na maioria, <strong>pregão eletrônico</strong>, <strong>menor preço ou maior desconto</strong>, para TIC <strong>comum</strong>; <strong>técnica e preço</strong> para soluções complexas e <strong>serviços técnicos especializados de natureza intelectual</strong>).</li>
+<li><strong>Critérios de habilitação</strong> e <strong>qualificação técnica</strong>.</li>
+<li><strong>Pareceres</strong> e <strong>análise de alçadas</strong> (para <strong>contratações de maior vulto</strong>, a <strong>SGD</strong> analisa os artefatos: o <strong>comitê</strong> avalia a contratação).</li>
+<li><strong>Edital</strong>, sessão pública, <strong>adjudicação, homologação</strong>.</li>
+</ul>
+<h2 id="8-5-fase-3-gestao-do-contrato">8.5 Fase 3: Gestão do contrato</h2>
+<p>Atividades:</p>
+<ul>
+<li><strong>Reunião inaugural</strong>, <strong>plano de inserção</strong> (fornecedor), <strong>termo de ciência</strong>, <strong>termo de compromisso (sigilo)</strong>.</li>
+<li><strong>Papéis</strong>: <strong>Gestor do contrato</strong> (coordena e <strong>comanda</strong> o processo de gestão, <strong>responsável</strong> pelo <strong>histórico de gestão</strong> do contrato), <strong>Fiscal Requisitante</strong> (área de negócio), <strong>Fiscal Técnico</strong> (aspectos técnicos), <strong>Fiscal Administrativo</strong> (aspectos administrativos e <strong>trabalhistas</strong>), e <strong>Fiscal Setorial</strong> (quando a contratação envolver <strong>mais de uma unidade</strong>).</li>
+<li><strong>Ordem de serviço</strong> / <strong>Ordem de fornecimento</strong>.</li>
+<li><strong>Recebimento</strong>: <strong>provisório</strong> (pelo fiscal) e <strong>definitivo</strong> (pelo gestor ou comissão), com <strong>verificação</strong> da conformidade.</li>
+<li><strong>Pagamento por resultados</strong>: <strong>Acordo de Níveis de Serviço (ANS)</strong>, <strong>Instrumento de Medição de Resultado (IMR)</strong>, <strong>glosa</strong> (desconto) em caso de <strong>não atingimento</strong>.</li>
+<li><strong>Fiscalização</strong>, <strong>gestão de mudanças</strong>, <strong>repactuação/reajuste</strong>, <strong>sanções</strong>, <strong>transição contratual e encerramento</strong> (<strong>termo de encerramento</strong>, <strong>transferência de conhecimento</strong>, <strong>entrega de documentos e códigos-fonte</strong>).</li>
+<li><strong>Histórico de gestão do contrato</strong>.</li>
+</ul>
+<h2 id="8-6-diretrizes-e-vedacoes-importantes-confira-o-texto">8.6 Diretrizes e vedações importantes (confira o texto)</h2>
+<ul>
+<li><strong>Contratar resultados, não horas</strong>: priorizar <strong>remuneração por resultado ou entregas</strong> (<strong>ANS</strong>), e <strong>mensurar</strong> serviços (por exemplo, <strong>pontos de função</strong> para <strong>desenvolvimento e manutenção de software</strong>, <strong>métrica padronizada</strong> como <strong>PF/IFPUG/NESMA</strong>, ou <strong>unidade de serviço técnico (UST)</strong>).</li>
+<li><strong>Vedado</strong>: <strong>indicar marcas</strong> (salvo exceções), <strong>definir pessoas</strong> específicas para compor a equipe da contratada, <strong>estabelecer vínculo de subordinação</strong> (pessoalidade e subordinação) com os <strong>empregados da contratada</strong> (risco de <strong>vínculo empregatício</strong>), <strong>demandar atividades fora do objeto</strong>, e <strong>prever pagamento ou reembolso</strong> de <strong>despesas variáveis</strong> não previstas.</li>
+<li><strong>Vedada a contratação</strong>, no <strong>mesmo objeto</strong>, de <strong>planejamento, gestão, governança, controle</strong> de TIC <strong>e execução</strong>, quando houver <strong>risco de conflito</strong>: a <strong>governança e as atividades estratégicas</strong> são <strong>indelegáveis</strong>. A contratada <strong>não</strong> decide sobre prioridades nem gerencia o próprio contrato.</li>
+<li><strong>Segregação</strong> entre <strong>fiscalização</strong> e <strong>execução</strong>.</li>
+<li><strong>Segurança da informação, privacidade (LGPD) e sigilo</strong>: <strong>cláusulas</strong> e <strong>termos de compromisso</strong> com a contratada.</li>
+<li><strong>Transferência de conhecimento e propriedade intelectual</strong>: os <strong>direitos patrimoniais</strong> do <strong>software desenvolvido sob encomenda</strong> pertencem à <strong>administração</strong>, em regra, com <strong>entrega do código-fonte</strong> e <strong>documentação</strong>.</li>
+<li><strong>Soluções de nuvem</strong>: adoção conforme <strong>modelo de contratação de software e serviços de computação em nuvem</strong> (SGD), observando a <strong>IN 94</strong> e a <strong>soberania de dados</strong>.</li>
+</ul>
+<h2 id="8-7-outros-normativos-de-tic-confira-a-vigencia">8.7 Outros normativos de TIC (confira a vigência)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Norma</th>
+<th>Assunto</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>IN SEGES/ME 65/2021</strong></td>
+<td><strong>Pesquisa de preços</strong></td>
+</tr>
+<tr>
+<td><strong>IN SEGES/ME 5/2017</strong></td>
+<td>Contratação de <strong>serviços</strong> (terceirização), adequada à Lei 14.133 por normas posteriores</td>
+</tr>
+<tr>
+<td><strong>Decreto 11.462/2023</strong></td>
+<td><strong>Sistema de Registro de Preços</strong></td>
+</tr>
+<tr>
+<td><strong>Decreto 10.947/2022</strong></td>
+<td><strong>Plano de Contratações Anual</strong></td>
+</tr>
+<tr>
+<td><strong>Decreto 11.246/2022</strong></td>
+<td><strong>Agente de contratação</strong> e <strong>segregação de funções</strong></td>
+</tr>
+<tr>
+<td><strong>IN SGD/MGI nº 6/2023</strong></td>
+<td><strong>Análise de alçadas</strong> de contratações de TIC</td>
+</tr>
+<tr>
+<td><strong>Portarias SGD</strong></td>
+<td>Modelos, catálogos de soluções de TIC</td>
+</tr>
+<tr>
+<td><strong>Estratégia Federal de Governo Digital</strong></td>
+<td>Orienta contratações e prioridades</td>
+</tr>
+<tr>
+<td><strong>Acórdãos do TCU</strong></td>
+<td>Jurisprudência sobre <strong>TI</strong> (ex.: <strong>contratação de fábrica de software</strong>, <strong>pontos de função</strong>, <strong>terceirização</strong>, <strong>governança de TI</strong>)</td>
+</tr>
+</tbody></table></div>
+<h2 id="8-8-como-isso-cai-em-prova">8.8 Como isso cai em prova</h2>
+<ul>
+<li>IN 94: <strong>3 fases</strong> (planejamento, seleção, gestão) + <strong>gerenciamento de riscos em paralelo</strong>.</li>
+<li>Artefatos: <strong>DOD, ETP, MGR, TR</strong>. <strong>EPC</strong>: integrantes requisitante, técnico e administrativo.</li>
+<li>Fiscais: requisitante, técnico, administrativo, e gestor.</li>
+<li><strong>Pagamento por resultados (ANS)</strong>, não por horas. <strong>Vedada</strong> a subordinação a empregados da contratada.</li>
+<li>Governança de TIC <strong>indelegável</strong>.</li>
+</ul>
+<hr>
+<h1 id="9-gestao-e-fiscalizacao-de-contratos">9. Gestão e fiscalização de contratos</h1>
+<h2 id="9-1-fiscalizacao-art-117">9.1 Fiscalização (art. 117)</h2>
+<p>A execução deve ser <strong>acompanhada e fiscalizada por 1 ou mais fiscais</strong>, <strong>representantes da Administração</strong> especialmente designados. Pode-se <strong>contratar terceiros</strong> para <strong>assistir e subsidiar</strong> a fiscalização (<strong>sem eximir</strong> a responsabilidade do fiscal). Os fiscais <strong>informam ao gestor</strong> sobre eventuais <strong>irregularidades</strong>, para <strong>adoção de medidas</strong>.</p>
+<p><strong>Recebimento do objeto</strong> (art. 140):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Quem</th>
+<th>Como</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Provisório</strong></td>
+<td><strong>Responsável pelo acompanhamento e fiscalização</strong></td>
+<td>Comprovação <strong>sumária</strong> da conformidade</td>
+</tr>
+<tr>
+<td><strong>Definitivo</strong></td>
+<td><strong>Servidor ou comissão designada pela autoridade competente</strong></td>
+<td><strong>Após</strong> vistoria ou verificação de que o objeto cumpre as <strong>exigências</strong> do contrato</td>
+</tr>
+</tbody></table></div>
+<p>(Em <strong>obras</strong>: provisório pelo fiscal, <strong>definitivo</strong> pelo <strong>servidor ou comissão</strong> após <strong>observação</strong> por prazo.)</p>
+<p><strong>Responsabilidades</strong>: o contratado é <strong>responsável</strong> pelos <strong>danos causados</strong>, e pelos <strong>encargos</strong> (<strong>trabalhistas, previdenciários, fiscais e comerciais</strong>). A <strong>inadimplência</strong> do contratado <strong>não transfere</strong> à Administração a responsabilidade, <strong>salvo</strong> (<strong>encargos previdenciários</strong>, <strong>solidário</strong>) e (<strong>trabalhistas</strong> na <strong>terceirização com dedicação exclusiva de mão de obra</strong>: responsabilidade <strong>solidária</strong> <strong>se comprovada falha na fiscalização</strong>).</p>
+<p><strong>Subcontratação</strong>: <strong>parcial</strong> pode ser admitida <strong>nos limites</strong> do edital/contrato, <strong>vedada</strong> a subcontratação de <strong>empresas impedidas</strong>.</p>
+<p><strong>Pagamento</strong> (art. 141): <strong>ordem cronológica de exigibilidade</strong> por <strong>categoria</strong>, <strong>liquidação</strong> (verificação do direito) antes do pagamento. <strong>Prazo</strong>: <strong>até 30 dias</strong> da data do <strong>adimplemento</strong> (<strong>confira</strong>). <strong>Compensação financeira</strong> em caso de atraso.</p>
+<h2 id="9-2-estagios-da-despesa-publica">9.2 Estágios da despesa pública</h2>
+<p><strong>Empenho</strong> (reserva de dotação), <strong>liquidação</strong> (verificar o direito do credor), <strong>pagamento</strong>. A <strong>nota de empenho</strong> é <strong>obrigatória</strong> (Lei 4.320/64). O <strong>empenho</strong> não pode exceder o <strong>saldo</strong> da <strong>dotação</strong>.</p>
+<h2 id="9-3-como-isso-cai-em-prova">9.3 Como isso cai em prova</h2>
+<ul>
+<li>Fiscal acompanha. Recebimento <strong>provisório</strong> (fiscal) e <strong>definitivo</strong> (servidor ou comissão).</li>
+<li>A fiscalização <strong>não exclui</strong> a responsabilidade do contratado.</li>
+<li>Empenho, liquidação, pagamento.</li>
+</ul>
+<hr>
+<h1 id="10-resumao-de-pegadinhas-de-prova">10. Resumão de pegadinhas de prova</h1>
+<h2 id="lgpd">LGPD</h2>
+<ol>
+<li><strong>Dado pessoal</strong> = pessoa natural <strong>identificada ou identificável</strong>. Pessoa jurídica <strong>não</strong> tem dado pessoal.</li>
+<li><strong>Anonimizado</strong> não é dado pessoal (salvo reversão). <strong>Pseudonimizado continua sendo</strong> dado pessoal.</li>
+<li><strong>Controlador</strong> decide. <strong>Operador</strong> executa em nome dele. <strong>Encarregado</strong> é o canal. <strong>Agentes de tratamento</strong> = controlador e operador.</li>
+<li><strong>10 bases legais</strong> (art. 7º). <strong>Sensível</strong>: consentimento <strong>específico e destacado</strong>; <strong>sem legítimo interesse</strong>.</li>
+<li><strong>Consentimento</strong>: livre, informado, inequívoco, finalidade determinada, <strong>revogável</strong>. <strong>Ônus da prova do controlador</strong>. Autorização genérica é <strong>nula</strong>.</li>
+<li>Resposta ao titular: <strong>imediata</strong> (simplificada) ou <strong>em 15 dias</strong> (completa).</li>
+<li><strong>Incidente</strong>: comunica à <strong>ANPD e ao titular</strong>. Prazo regulamentado: <strong>3 dias úteis</strong>.</li>
+<li><strong>ANPD</strong> aplica as sanções. <strong>Multa até 2% do faturamento</strong>, <strong>limite R$ 50 milhões por infração</strong>. <strong>Suspensão até 6 meses</strong>, prorrogável.</li>
+<li><strong>Poder público</strong> tem <strong>encarregado</strong>, atua pela <strong>finalidade pública</strong>, <strong>não paga multa</strong>.</li>
+<li><strong>Operador</strong> responde <strong>solidariamente</strong> se descumprir a lei ou as instruções lícitas.</li>
+</ol>
+<h2 id="lai">LAI</h2>
+<ol start="11">
+<li><strong>Publicidade é regra, sigilo é exceção</strong>. <strong>Não exige justificativa</strong>. <strong>Gratuito</strong> (custo de reprodução).</li>
+<li><strong>Prazo</strong>: <strong>20 dias + 10</strong>. <strong>Recurso</strong>: <strong>10 dias</strong>. Decisão do recurso: <strong>5 dias</strong>. Instâncias: autoridade superior, <strong>CGU</strong>, <strong>CMRI</strong>.</li>
+<li><strong>Sigilo</strong>: <strong>ultrassecreta 25 anos</strong> (prorrogável <strong>uma vez</strong>), <strong>secreta 15</strong>, <strong>reservada 5</strong>. <strong>Informação pessoal</strong>: <strong>100 anos</strong>.</li>
+<li><strong>Transparência ativa</strong> (de ofício) x <strong>passiva</strong> (por pedido). <strong>Violação de direitos humanos não</strong> pode ser sigilosa.</li>
+</ol>
+<h2 id="marco-civil-e-outras">Marco Civil e outras</h2>
+<ol start="15">
+<li><strong>Guarda</strong>: registros de <strong>conexão 1 ano</strong> (provedor de conexão); de <strong>acesso a aplicações 6 meses</strong> (provedor de aplicações). <strong>Neutralidade de rede</strong>.</li>
+<li><strong>Software</strong>: <strong>50 anos</strong>, <strong>registro facultativo</strong>, pertence ao <strong>empregador</strong> se criado no vínculo.</li>
+</ol>
+<h2 id="licitacoes">Licitações</h2>
+<ol start="17">
+<li><strong>Lei 14.133</strong> revogou <strong>8.666, 10.520 e RDC</strong> (30/12/2023). <strong>Modalidades</strong>: pregão, concorrência, concurso, leilão, diálogo competitivo. <strong>Tomada de preços e convite</strong> extintos.</li>
+<li><strong>Pregão</strong>: bens e serviços <strong>comuns</strong>. <strong>Critério</strong>: menor preço ou maior desconto.</li>
+<li><strong>Fases</strong>: preparatória, divulgação, propostas e lances, <strong>julgamento</strong>, <strong>habilitação</strong>, recursal, homologação. <strong>Habilitação depois do julgamento</strong>.</li>
+<li><strong>Dispensa</strong>: rol <strong>taxativo</strong>. <strong>Inexigibilidade</strong>: <strong>inviabilidade de competição</strong>, rol <strong>exemplificativo</strong>.</li>
+<li><strong>Dispensa por valor (2026)</strong>: <strong>obras e engenharia R$ 130.984,20</strong>; <strong>compras e outros serviços R$ 65.492,11</strong>. Atualizados <strong>anualmente</strong>.</li>
+<li><strong>Sanções</strong>: advertência, multa (<strong>0,5% a 30%</strong>), impedimento (<strong>até 3 anos</strong>), inidoneidade (<strong>3 a 6 anos</strong>).</li>
+<li><strong>ETP</strong> (necessidade e melhor solução) e <strong>TR</strong> (orienta julgamento e execução). <strong>Agente de contratação</strong>. <strong>Comissão: mínimo 3</strong>.</li>
+<li><strong>SRP</strong>: ata de <strong>1 ano</strong>, <strong>prorrogável por mais 1</strong>. <strong>Carona</strong>.</li>
+<li><strong>Vigência</strong>: serviços <strong>contínuos até 5 anos</strong>, prorrogáveis até <strong>10</strong>. <strong>Sistemas estruturantes de TI até 15 anos</strong>.</li>
+<li><strong>Alteração unilateral</strong>: <strong>até 25%</strong> (<strong>50%</strong> para <strong>reforma</strong>).</li>
+</ol>
+<h2 id="in-94-2022">IN 94/2022</h2>
+<ol start="27">
+<li><strong>3 fases + riscos paralelo</strong>: <strong>planejamento, seleção, gestão</strong>.</li>
+<li><strong>DOD, ETP, MGR, TR</strong>. <strong>EPC</strong> (requisitante, técnico, administrativo).</li>
+<li><strong>Pagamento por resultado (ANS)</strong>, <strong>não</strong> horas. <strong>Vedada subordinação</strong> à contratada. <strong>Governança é indelegável</strong>.</li>
+<li><strong>Fiscais</strong>: requisitante, técnico, administrativo. <strong>Gestor</strong> coordena e mantém o <strong>histórico de gestão</strong>.</li>
+</ol>
+</article>
+<div class="pn"><a href="/docs/java.html"><span>Anterior</span>1. Java: fundamentos que caem em prova</a><a href="/docs/maria-da-penha-politica-para-mulheres-no-df-informatica-basica-e-primeiros-socorros.html" style="text-align:right"><span>Próximo</span>14b. Lei Maria da Penha, Política para Mulheres no DF, Informática Básica e Primeiros Socorros</a></div></div>
+<script>
+(function(){var K='bib-fs',P='bib-pos:lgpd',fs=parseInt(localStorage.getItem(K)||'18',10),r=document.documentElement;
+function set(n){fs=Math.min(26,Math.max(14,n));r.style.setProperty('--fs',fs+'px');try{localStorage.setItem(K,fs)}catch(e){}}
+set(fs);document.getElementById('am').onclick=function(){set(fs-1)};document.getElementById('ap').onclick=function(){set(fs+1)};
+try{localStorage.setItem('bib-last',JSON.stringify({u:'/docs/lgpd.html',t:"Aviso antes de começar"}));var y=parseInt(localStorage.getItem(P)||'0',10);if(y&&!location.hash)setTimeout(function(){scrollTo(0,y)},50)}catch(e){}
+var tm;addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){try{localStorage.setItem(P,Math.round(scrollY))}catch(e){}},300)});
+document.querySelectorAll('details.toc a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('details.toc').open=false})});
+// busca dentro do documento (o app instalado na tela inicial não tem Ctrl+F)
+var art=document.getElementById('art'),bar=document.getElementById('sbar'),si=document.getElementById('si'),sn=document.getElementById('sn'),hits=[],cur=-1,t2;
+function nz(c){return c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function clear(){art.querySelectorAll('mark.f').forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()});hits=[];cur=-1}
+function show(i){if(!hits.length){sn.textContent='0/0';return}if(cur>=0)hits[cur].classList.remove('cur');cur=(i+hits.length)%hits.length;hits[cur].classList.add('cur');sn.textContent=(cur+1)+'/'+hits.length;var r=hits[cur].getBoundingClientRect();scrollTo(0,scrollY+r.top-window.innerHeight/3)}
+function find(){clear();var q=si.value.trim();if(q.length<2){sn.textContent='0/0';return}var nq=nz(q),w=document.createTreeWalker(art,NodeFilter.SHOW_TEXT),nodes=[],n;while(n=w.nextNode())nodes.push(n);
+nodes.forEach(function(node){var txt=node.nodeValue,map=[],ns='';for(var i=0;i<txt.length;i++){var c=nz(txt[i]);for(var j=0;j<c.length;j++){ns+=c[j];map.push(i)}}
+var pos=[],k=-1;while((k=ns.indexOf(nq,k+1))>=0)pos.push(k);if(!pos.length)return;
+var frag=document.createDocumentFragment(),last=0;pos.forEach(function(s){var a=map[s],b=map[s+nq.length-1]+1;if(a<last)return;frag.appendChild(document.createTextNode(txt.slice(last,a)));var m=document.createElement('mark');m.className='f';m.textContent=txt.slice(a,b);frag.appendChild(m);hits.push(m);last=b});
+frag.appendChild(document.createTextNode(txt.slice(last)));node.parentNode.replaceChild(frag,node)});show(0)}
+function open(){bar.classList.add('on');si.focus();si.select()}
+function close(){bar.classList.remove('on');clear();si.value='';sn.textContent='0/0'}
+document.getElementById('sb').onclick=function(){bar.classList.contains('on')?close():open()};
+document.getElementById('sc').onclick=close;
+document.getElementById('sx').onclick=function(){show(cur+1)};document.getElementById('sp').onclick=function(){show(cur-1)};
+si.addEventListener('input',function(){clearTimeout(t2);t2=setTimeout(find,250)});
+si.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();show(e.shiftKey?cur-1:cur+1)}else if(e.key==='Escape')close()});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('/sw.js').catch(function(){});})();
+</script></body></html>

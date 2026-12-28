@@ -1,0 +1,1770 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0b6b82"><link rel="manifest" href="/manifest.webmanifest"><title>1. Governança x gestão e conceitos de base</title><style>
+:root{--bg:#f6f7f9;--surface:#fff;--ink:#1b2430;--muted:#5b6675;--line:#dfe3e9;--accent:#0b6b82;--soft:#e3f1f5;--code:#eef1f4;--fs:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#12161b;--surface:#1a2027;--ink:#e6eaf0;--muted:#9aa6b4;--line:#2b343e;--accent:#58b6cf;--soft:#173038;--code:#222a33}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;padding:8px 12px}
+.bar a.b,.bar button{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;text-decoration:none;cursor:pointer}
+.bar .sp{flex:1;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+h1.t{font-size:24px;margin:8px 0 4px}p.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+article{font-size:var(--fs);line-height:1.65;overflow-wrap:anywhere}
+article h1{font-size:1.5em;line-height:1.25;margin:1.2em 0 .5em}article h2{font-size:1.28em;margin:1.8em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}
+article h3{font-size:1.1em;margin:1.4em 0 .4em}article h4{font-size:1em;margin:1.2em 0 .3em}
+article p,article li{text-wrap:pretty}article img{max-width:100%}
+article code{font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:.1em .35em;border-radius:4px}
+article pre{background:var(--code);border-radius:8px;padding:12px 14px;overflow-x:auto;line-height:1.5}
+article pre code{background:none;padding:0;font-size:.82em;white-space:pre}
+article blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+.tw{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;font-size:.88em;min-width:100%}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--code)}
+details.toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0 6px}
+details.toc summary{cursor:pointer;font-weight:600;font-size:15px}details.toc ol{margin:8px 0 2px;padding-left:0;list-style:none;font-size:15px}
+details.toc li.l3{padding-left:16px;font-size:14px}details.toc li{padding:3px 0}
+.sbar{position:sticky;top:49px;z-index:4;display:none;gap:6px;align-items:center;background:var(--surface);border-bottom:1px solid var(--line);padding:8px 12px}
+.sbar.on{display:flex}.sbar input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.sbar button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}
+.sbar .n{font-size:13px;color:var(--muted);min-width:42px;text-align:center;white-space:nowrap}
+mark.f{background:#ffe38a;color:#000;border-radius:2px}mark.f.cur{background:#ff9f43;outline:2px solid #ff9f43}
+@media(max-width:480px){.bar .sp{font-size:0}}
+.pn{display:flex;gap:10px;justify-content:space-between;margin-top:34px;font-size:15px}.pn a{flex:1;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;text-decoration:none}
+.pn span{display:block;font-size:12px;color:var(--muted)}
+input[type=search]{width:100%;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.g{margin:22px 0 6px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.li{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:7px 0;text-decoration:none;color:var(--ink)}
+.li small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.li mark,.sn mark{background:#ffe38a;color:#000;border-radius:2px}
+.sn{font-size:14px;color:var(--muted);margin-top:4px}
+.cont{display:block;background:var(--soft);border:1px solid var(--accent);border-radius:10px;padding:11px 14px;margin:12px 0;text-decoration:none;color:var(--ink)}
+</style></head><body>
+<div class="bar"><a class="b" href="/docs/">Biblioteca</a><a class="b" href="/">Caderno</a><span class="sp">1. Governança x gestão e conceitos de base</span><button id="sb" aria-label="Buscar neste documento">Buscar</button><button id="am" aria-label="Diminuir letra">A-</button><button id="ap" aria-label="Aumentar letra">A+</button></div>
+<div class="sbar" id="sbar"><input id="si" type="search" placeholder="Buscar neste documento" autocomplete="off"><span class="n" id="sn">0/0</span><button id="sp" aria-label="Anterior">&#8249;</button><button id="sx" aria-label="Próximo">&#8250;</button><button id="sc" aria-label="Fechar">&#215;</button></div>
+<div class="wrap"><details class="toc"><summary>Sumário (71)</summary><ol><li class="l2"><a href="#1-1-governanca-corporativa-e-governanca-de-ti">1.1 Governança corporativa e governança de TI</a></li><li class="l2"><a href="#1-2-governanca-x-gestao">1.2 Governança x gestão</a></li><li class="l2"><a href="#1-3-pilares-da-governanca-de-ti-visao-classica">1.3 Pilares da governança de TI (visão clássica)</a></li><li class="l2"><a href="#1-4-governanca-publica-no-brasil">1.4 Governança pública no Brasil</a></li><li class="l2"><a href="#1-5-como-isso-cai-em-prova">1.5 Como isso cai em prova</a></li><li class="l2"><a href="#2-1-o-que-e">2.1 O que é</a></li><li class="l2"><a href="#2-2-principios">2.2 Princípios</a></li><li class="l3"><a href="#seis-principios-do-sistema-de-governanca">Seis princípios do sistema de governança</a></li><li class="l3"><a href="#tres-principios-do-framework-de-governanca">Três princípios do framework de governança</a></li><li class="l2"><a href="#2-3-objetivos-de-governanca-e-de-gestao-40-em-5-dominios">2.3 Objetivos de governança e de gestão: 40, em 5 domínios</a></li><li class="l2"><a href="#2-4-componentes-do-sistema-de-governanca-7">2.4 Componentes do sistema de governança (7)</a></li><li class="l2"><a href="#2-5-cascata-de-objetivos-e-fatores-de-design">2.5 Cascata de objetivos e fatores de design</a></li><li class="l2"><a href="#2-6-capacidade-e-maturidade">2.6 Capacidade e maturidade</a></li><li class="l2"><a href="#2-7-como-isso-cai-em-prova">2.7 Como isso cai em prova</a></li><li class="l2"><a href="#3-1-o-que-e">3.1 O que é</a></li><li class="l2"><a href="#3-2-sistema-de-valor-de-servico-svs">3.2 Sistema de Valor de Serviço (SVS)</a></li><li class="l2"><a href="#3-3-os-sete-principios-orientadores">3.3 Os sete princípios orientadores</a></li><li class="l2"><a href="#3-4-as-quatro-dimensoes-do-gerenciamento-de-servicos">3.4 As quatro dimensões do gerenciamento de serviços</a></li><li class="l2"><a href="#3-5-cadeia-de-valor-de-servico-seis-atividades">3.5 Cadeia de valor de serviço: seis atividades</a></li><li class="l2"><a href="#3-6-praticas-34">3.6 Práticas (34)</a></li><li class="l2"><a href="#3-7-praticas-mais-cobradas-definicoes-e-diferencas">3.7 Práticas mais cobradas: definições e diferenças</a></li><li class="l3"><a href="#evento-incidente-problema-erro-conhecido-requisicao">Evento, incidente, problema, erro conhecido, requisição</a></li><li class="l3"><a href="#gerenciamento-de-incidentes">Gerenciamento de incidentes</a></li><li class="l3"><a href="#gerenciamento-de-problemas">Gerenciamento de problemas</a></li><li class="l3"><a href="#habilitacao-de-mudanca-change-enablement">Habilitação de mudança (change enablement)</a></li><li class="l3"><a href="#central-de-servico-service-desk">Central de serviço (service desk)</a></li><li class="l3"><a href="#gerenciamento-de-nivel-de-servico">Gerenciamento de nível de serviço</a></li><li class="l3"><a href="#gerenciamento-de-liberacao-e-implantacao">Gerenciamento de liberação e implantação</a></li><li class="l3"><a href="#gerenciamento-de-configuracao-e-cmdb">Gerenciamento de configuração e CMDB</a></li><li class="l3"><a href="#gerenciamento-de-catalogo-de-servicos">Gerenciamento de catálogo de serviços</a></li><li class="l3"><a href="#capacidade-disponibilidade-e-continuidade">Capacidade, disponibilidade e continuidade</a></li><li class="l2"><a href="#3-8-itil-v3-2011-em-uma-olhada-cai-porque-o-texto-de-questoes-e-antigo">3.8 ITIL v3 (2011) em uma olhada (cai porque o texto de questões é antigo)</a></li><li class="l2"><a href="#3-9-como-isso-cai-em-prova">3.9 Como isso cai em prova</a></li><li class="l2"><a href="#4-1-projeto-programa-e-portfolio">4.1 Projeto, programa e portfólio</a></li><li class="l2"><a href="#4-2-pmbok-6-edicao-grupos-de-processos-e-areas-de-conhecimento">4.2 PMBOK 6ª edição: grupos de processos e áreas de conhecimento</a></li><li class="l3"><a href="#5-grupos-de-processos">5 grupos de processos</a></li><li class="l3"><a href="#10-areas-de-conhecimento">10 áreas de conhecimento</a></li><li class="l2"><a href="#4-3-pmbok-7-edicao-mudanca-de-abordagem">4.3 PMBOK 7ª edição: mudança de abordagem</a></li><li class="l2"><a href="#4-4-escopo-e-eap">4.4 Escopo e EAP</a></li><li class="l2"><a href="#4-5-cronograma-caminho-critico-cpm">4.5 Cronograma: caminho crítico (CPM)</a></li><li class="l2"><a href="#4-6-custos-gerenciamento-do-valor-agregado-evm">4.6 Custos: Gerenciamento do Valor Agregado (EVM)</a></li><li class="l3"><a href="#variacoes-e-indices">Variações e índices</a></li><li class="l3"><a href="#previsoes">Previsões</a></li><li class="l3"><a href="#exemplo-completo">Exemplo completo</a></li><li class="l2"><a href="#4-7-riscos-em-projetos">4.7 Riscos em projetos</a></li><li class="l2"><a href="#4-8-partes-interessadas-e-comunicacao">4.8 Partes interessadas e comunicação</a></li><li class="l2"><a href="#4-9-qualidade-em-projetos">4.9 Qualidade em projetos</a></li><li class="l2"><a href="#4-10-como-isso-cai-em-prova">4.10 Como isso cai em prova</a></li><li class="l2"><a href="#5-1-o-que-e-bpm">5.1 O que é BPM</a></li><li class="l2"><a href="#5-2-bpmn-2-0">5.2 BPMN 2.0</a></li><li class="l3"><a href="#elementos-de-fluxo">Elementos de fluxo</a></li><li class="l3"><a href="#tipos-de-tarefa">Tipos de tarefa</a></li><li class="l3"><a href="#conectores">Conectores</a></li><li class="l3"><a href="#participantes">Participantes</a></li><li class="l3"><a href="#artefatos">Artefatos</a></li><li class="l3"><a href="#outras-notacoes">Outras notações</a></li><li class="l2"><a href="#5-3-como-isso-cai-em-prova">5.3 Como isso cai em prova</a></li><li class="l2"><a href="#6-1-planejamento-estrategico">6.1 Planejamento estratégico</a></li><li class="l2"><a href="#6-2-analise-swot-fofa">6.2 Análise SWOT (FOFA)</a></li><li class="l2"><a href="#6-3-bsc-balanced-scorecard">6.3 BSC (Balanced Scorecard)</a></li><li class="l2"><a href="#6-4-outras-ferramentas">6.4 Outras ferramentas</a></li><li class="l2"><a href="#6-5-como-isso-cai-em-prova">6.5 Como isso cai em prova</a></li><li class="l2"><a href="#7-1-gestao-de-riscos-iso-31000">7.1 Gestão de riscos (ISO 31000)</a></li><li class="l2"><a href="#7-2-coso-e-as-tres-linhas">7.2 COSO e as três linhas</a></li><li class="l2"><a href="#7-3-auditoria-e-conformidade">7.3 Auditoria e conformidade</a></li><li class="l2"><a href="#7-4-como-isso-cai-em-prova">7.4 Como isso cai em prova</a></li><li class="l2"><a href="#8-1-peti-pdti-e-documentos-relacionados">8.1 PETI, PDTI e documentos relacionados</a></li><li class="l2"><a href="#8-2-comite-de-ti-e-governanca">8.2 Comitê de TI e governança</a></li><li class="l2"><a href="#8-3-gestao-de-portfolio-e-de-demandas-de-ti">8.3 Gestão de portfólio e de demandas de TI</a></li><li class="l2"><a href="#8-4-governanca-de-dados-e-arquitetura-corporativa">8.4 Governança de dados e arquitetura corporativa</a></li><li class="l2"><a href="#8-5-como-isso-cai-em-prova">8.5 Como isso cai em prova</a></li></ol></details><article id="art"><h1 id="1-governanca-x-gestao-e-conceitos-de-base">1. Governança x gestão e conceitos de base</h1>
+<h2 id="1-1-governanca-corporativa-e-governanca-de-ti">1.1 Governança corporativa e governança de TI</h2>
+<p><strong>Governança corporativa</strong>: sistema pelo qual as organizações são <strong>dirigidas, monitoradas e incentivadas</strong>, envolvendo a relação entre proprietários, conselho, diretoria e órgãos de controle. Princípios do IBGC: <strong>transparência, equidade, prestação de contas (<em>accountability</em>) e responsabilidade corporativa</strong>.</p>
+<p><strong>Governança de TI</strong> é parte da governança corporativa e garante que a <strong>TI esteja alinhada à estratégia</strong> do negócio, gere <strong>valor</strong>, tenha <strong>riscos controlados</strong> e use bem os <strong>recursos</strong>.</p>
+<h2 id="1-2-governanca-x-gestao">1.2 Governança x gestão</h2>
+<p>Diferença <strong>muito cobrada</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th><strong>Governança</strong></th>
+<th><strong>Gestão</strong></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Foco</td>
+<td><strong>Direcionar, avaliar e monitorar</strong></td>
+<td><strong>Planejar, construir, executar e controlar</strong></td>
+</tr>
+<tr>
+<td>Quem</td>
+<td><strong>Alta direção</strong> (conselho, comitês)</td>
+<td><strong>Gerentes</strong> e equipes</td>
+</tr>
+<tr>
+<td>Pergunta</td>
+<td>&quot;<strong>O que</strong> devemos fazer? Estamos no rumo certo?&quot;</td>
+<td>&quot;<strong>Como</strong> fazer? Está sendo feito bem?&quot;</td>
+</tr>
+<tr>
+<td>Horizonte</td>
+<td>Estratégico</td>
+<td>Tático e operacional</td>
+</tr>
+<tr>
+<td>Exemplo</td>
+<td>Definir que a TI deve reduzir custos e priorizar o portfólio</td>
+<td>Executar projetos e operar os serviços</td>
+</tr>
+</tbody></table></div>
+<p>Frase para decorar: <strong>a governança aponta o rumo, a gestão rema o barco.</strong></p>
+<p>No COBIT, <strong>EDM</strong> = governança (<strong>Avaliar, Dirigir e Monitorar</strong>). <strong>APO, BAI, DSS, MEA</strong> = gestão.</p>
+<h2 id="1-3-pilares-da-governanca-de-ti-visao-classica">1.3 Pilares da governança de TI (visão clássica)</h2>
+<p><strong>Alinhamento estratégico, entrega de valor, gestão de riscos, gestão de recursos e medição de desempenho.</strong></p>
+<h2 id="1-4-governanca-publica-no-brasil">1.4 Governança pública no Brasil</h2>
+<p><strong>Decreto 9.203/2017</strong>: política de governança da administração pública federal. Define <strong>governança pública</strong> como o conjunto de mecanismos de <strong>liderança, estratégia e controle</strong> postos em prática para <strong>avaliar, direcionar e monitorar</strong> a gestão, visando à condução de políticas públicas e à prestação de serviços de interesse da sociedade.</p>
+<p><strong>Princípios</strong> (confira o texto): capacidade de resposta, <strong>integridade</strong>, <strong>confiabilidade</strong>, <strong>melhoria regulatória</strong>, <strong>prestação de contas e responsabilidade</strong>, <strong>transparência</strong>.</p>
+<p><strong>Três mecanismos</strong>: <strong>liderança</strong>, <strong>estratégia</strong>, <strong>controle</strong>.</p>
+<p>Outros marcos de TI no governo federal (confira o texto vigente de cada um):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Instrumento</th>
+<th>Assunto</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>SISP</strong></td>
+<td>Sistema de Administração dos Recursos de <strong>Tecnologia da Informação</strong> do Poder Executivo federal</td>
+</tr>
+<tr>
+<td><strong>SGD</strong> (Secretaria de Governo Digital)</td>
+<td>Órgão central do SISP</td>
+</tr>
+<tr>
+<td><strong>Lei 14.129/2021 (Lei do Governo Digital)</strong></td>
+<td>Princípios e instrumentos para a <strong>digitalização</strong> dos serviços públicos</td>
+</tr>
+<tr>
+<td><strong>Estratégia Federal de Governo Digital</strong></td>
+<td>Diretrizes e metas de governo digital</td>
+</tr>
+<tr>
+<td><strong>PETI / PDTI</strong></td>
+<td>Planos de TI (seção 8)</td>
+</tr>
+<tr>
+<td><strong>Referencial Básico de Governança do TCU</strong></td>
+<td>Boas práticas de governança</td>
+</tr>
+<tr>
+<td><strong>IN SGD/ME 94/2022</strong></td>
+<td>Contratação de soluções de TIC (ver o documento de contratações)</td>
+</tr>
+</tbody></table></div>
+<h2 id="1-5-como-isso-cai-em-prova">1.5 Como isso cai em prova</h2>
+<ul>
+<li>Governança = direcionar, avaliar, monitorar (alta direção). Gestão = planejar, executar, controlar.</li>
+<li>Decreto 9.203/2017: liderança, estratégia e controle.</li>
+<li>Pilares: alinhamento estratégico, valor, riscos, recursos, desempenho.</li>
+</ul>
+<hr>
+<h1 id="2-cobit-2019">2. COBIT 2019</h1>
+<h2 id="2-1-o-que-e">2.1 O que é</h2>
+<p><strong>COBIT</strong> (<em>Control Objectives for Information and related Technology</em>) é um <strong>framework de governança e gestão de TI corporativa</strong>, da <strong>ISACA</strong>. Foca em <strong>o que</strong> a organização deve alcançar e <strong>por quê</strong>, <strong>não detalha o como</strong> (isso é mais papel do ITIL). É <strong>genérico</strong>, para qualquer organização, e cobre a <strong>TI corporativa de ponta a ponta</strong>.</p>
+<p>Visão: alinhar os <strong>objetivos de negócio</strong> aos <strong>objetivos de TI</strong>, gerando <strong>valor</strong>: <strong>benefícios, otimização de riscos e otimização de recursos</strong>.</p>
+<h2 id="2-2-principios">2.2 Princípios</h2>
+<h3 id="seis-principios-do-sistema-de-governanca">Seis princípios do <strong>sistema de governança</strong></h3>
+<ol>
+<li>Fornecer <strong>valor às partes interessadas</strong>.</li>
+<li><strong>Abordagem holística</strong>.</li>
+<li><strong>Sistema de governança dinâmico</strong>.</li>
+<li><strong>Governança distinta da gestão</strong>.</li>
+<li><strong>Adaptado às necessidades da empresa</strong>.</li>
+<li><strong>Sistema de governança de ponta a ponta</strong>.</li>
+</ol>
+<h3 id="tres-principios-do-framework-de-governanca">Três princípios do <strong>framework de governança</strong></h3>
+<ol>
+<li><strong>Baseado em modelo conceitual</strong>.</li>
+<li><strong>Aberto e flexível</strong>.</li>
+<li><strong>Alinhado a padrões principais</strong>.</li>
+</ol>
+<h2 id="2-3-objetivos-de-governanca-e-de-gestao-40-em-5-dominios">2.3 Objetivos de governança e de gestão: 40, em 5 domínios</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Domínio</th>
+<th>Sigla</th>
+<th>Tipo</th>
+<th>Nº de objetivos</th>
+<th>Foco</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Avaliar, Dirigir e Monitorar</strong></td>
+<td><strong>EDM</strong> (<em>Evaluate, Direct and Monitor</em>)</td>
+<td><strong>Governança</strong></td>
+<td><strong>5</strong></td>
+<td>A direção avalia, direciona e monitora</td>
+</tr>
+<tr>
+<td><strong>Alinhar, Planejar e Organizar</strong></td>
+<td><strong>APO</strong></td>
+<td>Gestão</td>
+<td><strong>14</strong></td>
+<td>Estratégia, arquitetura, portfólio, orçamento, riscos, segurança, fornecedores</td>
+</tr>
+<tr>
+<td><strong>Construir, Adquirir e Implementar</strong></td>
+<td><strong>BAI</strong></td>
+<td>Gestão</td>
+<td><strong>11</strong></td>
+<td>Projetos, requisitos, mudanças, ativos, configuração</td>
+</tr>
+<tr>
+<td><strong>Entregar, Servir e Suportar</strong></td>
+<td><strong>DSS</strong></td>
+<td>Gestão</td>
+<td><strong>6</strong></td>
+<td>Operações, incidentes, problemas, continuidade, segurança</td>
+</tr>
+<tr>
+<td><strong>Monitorar, Avaliar e Analisar</strong></td>
+<td><strong>MEA</strong></td>
+<td>Gestão</td>
+<td><strong>4</strong></td>
+<td>Desempenho, conformidade, controles</td>
+</tr>
+</tbody></table></div>
+<p>Soma: 5 + 14 + 11 + 6 + 4 = <strong>40</strong>.</p>
+<p>Alguns objetivos (sigla e tema):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Objetivo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>EDM01</td>
+<td>Garantir a definição e a manutenção do <strong>framework de governança</strong></td>
+</tr>
+<tr>
+<td>EDM02</td>
+<td>Garantir a <strong>entrega de benefícios</strong></td>
+</tr>
+<tr>
+<td>EDM03</td>
+<td>Garantir a <strong>otimização de riscos</strong></td>
+</tr>
+<tr>
+<td>EDM04</td>
+<td>Garantir a <strong>otimização de recursos</strong></td>
+</tr>
+<tr>
+<td>EDM05</td>
+<td>Garantir o <strong>engajamento das partes interessadas</strong></td>
+</tr>
+<tr>
+<td>APO01</td>
+<td>Gerenciar o framework de gestão de TI</td>
+</tr>
+<tr>
+<td>APO02</td>
+<td>Gerenciar a <strong>estratégia</strong></td>
+</tr>
+<tr>
+<td>APO03</td>
+<td>Gerenciar a <strong>arquitetura corporativa</strong></td>
+</tr>
+<tr>
+<td>APO05</td>
+<td>Gerenciar o <strong>portfólio</strong></td>
+</tr>
+<tr>
+<td>APO06</td>
+<td>Gerenciar <strong>orçamento e custos</strong></td>
+</tr>
+<tr>
+<td>APO07</td>
+<td>Gerenciar <strong>recursos humanos</strong></td>
+</tr>
+<tr>
+<td>APO08</td>
+<td>Gerenciar <strong>relacionamentos</strong></td>
+</tr>
+<tr>
+<td>APO09</td>
+<td>Gerenciar <strong>acordos de serviço</strong></td>
+</tr>
+<tr>
+<td>APO10</td>
+<td>Gerenciar <strong>fornecedores</strong></td>
+</tr>
+<tr>
+<td>APO11</td>
+<td>Gerenciar a <strong>qualidade</strong></td>
+</tr>
+<tr>
+<td>APO12</td>
+<td>Gerenciar <strong>riscos</strong></td>
+</tr>
+<tr>
+<td>APO13</td>
+<td>Gerenciar a <strong>segurança</strong></td>
+</tr>
+<tr>
+<td>BAI01</td>
+<td>Gerenciar <strong>programas</strong></td>
+</tr>
+<tr>
+<td>BAI02</td>
+<td>Gerenciar a <strong>definição de requisitos</strong></td>
+</tr>
+<tr>
+<td>BAI03</td>
+<td>Gerenciar <strong>identificação e construção de soluções</strong></td>
+</tr>
+<tr>
+<td>BAI06</td>
+<td>Gerenciar <strong>mudanças de TI</strong></td>
+</tr>
+<tr>
+<td>BAI09</td>
+<td>Gerenciar <strong>ativos</strong></td>
+</tr>
+<tr>
+<td>BAI10</td>
+<td>Gerenciar <strong>configuração</strong></td>
+</tr>
+<tr>
+<td>DSS01</td>
+<td>Gerenciar <strong>operações</strong></td>
+</tr>
+<tr>
+<td>DSS02</td>
+<td>Gerenciar <strong>requisições de serviço e incidentes</strong></td>
+</tr>
+<tr>
+<td>DSS03</td>
+<td>Gerenciar <strong>problemas</strong></td>
+</tr>
+<tr>
+<td>DSS04</td>
+<td>Gerenciar <strong>continuidade</strong></td>
+</tr>
+<tr>
+<td>DSS05</td>
+<td>Gerenciar <strong>serviços de segurança</strong></td>
+</tr>
+<tr>
+<td>DSS06</td>
+<td>Gerenciar <strong>controles de processos de negócio</strong></td>
+</tr>
+<tr>
+<td>MEA01</td>
+<td>Gerenciar <strong>monitoramento de desempenho e conformidade</strong></td>
+</tr>
+<tr>
+<td>MEA02</td>
+<td>Gerenciar o <strong>sistema de controle interno</strong></td>
+</tr>
+<tr>
+<td>MEA03</td>
+<td>Gerenciar a <strong>conformidade com requisitos externos</strong></td>
+</tr>
+<tr>
+<td>MEA04</td>
+<td>Gerenciar a <strong>garantia</strong> (assurance)</td>
+</tr>
+</tbody></table></div>
+<p>Memorize a <strong>lógica dos domínios</strong> (o que cada sigla significa e que EDM é governança), e o total <strong>40</strong>. Os códigos individuais se aprendem com a prática de questões.</p>
+<h2 id="2-4-componentes-do-sistema-de-governanca-7">2.4 Componentes do sistema de governança (7)</h2>
+<ol>
+<li><strong>Processos</strong>.</li>
+<li><strong>Estruturas organizacionais</strong>.</li>
+<li><strong>Fluxos de informação e itens</strong>.</li>
+<li><strong>Pessoas, habilidades e competências</strong>.</li>
+<li><strong>Políticas e procedimentos</strong>.</li>
+<li><strong>Cultura, ética e comportamento</strong>.</li>
+<li><strong>Serviços, infraestrutura e aplicações</strong>.</li>
+</ol>
+<h2 id="2-5-cascata-de-objetivos-e-fatores-de-design">2.5 Cascata de objetivos e fatores de design</h2>
+<ul>
+<li><strong>Cascata de objetivos (goals cascade)</strong>: traduz as <strong>necessidades das partes interessadas</strong> em <strong>objetivos corporativos</strong>, depois em <strong>objetivos de alinhamento</strong> (TI) e, por fim, em <strong>objetivos de governança e gestão</strong>. Garante o <strong>alinhamento TI-negócio</strong>.</li>
+<li><strong>Fatores de design (design factors)</strong>: <strong>11</strong> fatores que ajudam a <strong>adaptar</strong> o sistema de governança à organização (estratégia, objetivos, perfil de risco, requisitos de conformidade, papel da TI, modelo de sourcing, métodos de implementação, tamanho, etc.).</li>
+<li><strong>Áreas de foco (focus areas)</strong>: temas específicos (pequenas e médias empresas, segurança da informação, riscos, DevOps).</li>
+</ul>
+<h2 id="2-6-capacidade-e-maturidade">2.6 Capacidade e maturidade</h2>
+<p>O COBIT 2019 usa <strong>níveis de capacidade de 0 a 5 para processos</strong> (baseados no <strong>CMMI</strong>):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Nível</th>
+<th>Nome</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td><strong>Incompleto</strong></td>
+</tr>
+<tr>
+<td>1</td>
+<td><strong>Executado</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Gerenciado</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Estabelecido</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Previsível</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Otimizado</strong></td>
+</tr>
+</tbody></table></div>
+<p>A <strong>maturidade</strong> se aplica a <strong>áreas de foco</strong> (conjunto de processos), e a <strong>capacidade</strong> aos <strong>processos individuais</strong>. (O COBIT 5 usava um modelo de avaliação de processos baseado na ISO/IEC 15504, também com níveis de 0 a 5.)</p>
+<h2 id="2-7-como-isso-cai-em-prova">2.7 Como isso cai em prova</h2>
+<ul>
+<li>COBIT = governança e gestão (<strong>o quê</strong>). <strong>EDM = governança</strong>. 5 domínios, <strong>40 objetivos</strong>.</li>
+<li>Seis princípios do sistema de governança, três do framework.</li>
+<li>Sete componentes. Níveis de capacidade 0 a 5.</li>
+<li>ITIL é mais &quot;<strong>como</strong>&quot; para serviços. COBIT é mais &quot;<strong>o que</strong>&quot; para governança.</li>
+</ul>
+<hr>
+<h1 id="3-itil-4">3. ITIL 4</h1>
+<h2 id="3-1-o-que-e">3.1 O que é</h2>
+<p><strong>ITIL</strong> (<em>Information Technology Infrastructure Library</em>) é um conjunto de <strong>boas práticas para o gerenciamento de serviços de TI (ITSM)</strong>, hoje na <strong>versão 4</strong> (2019), publicado pela <strong>AXELOS</strong> (hoje PeopleCert). Foca em <strong>como</strong> entregar <strong>valor</strong> por meio de <strong>serviços</strong>.</p>
+<p>Conceitos centrais:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Definição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Serviço</strong></td>
+<td>Meio de <strong>cocriar valor</strong> facilitando <strong>resultados</strong> que os clientes querem alcançar, <strong>sem que o cliente gerencie custos e riscos específicos</strong></td>
+</tr>
+<tr>
+<td><strong>Valor</strong></td>
+<td><strong>Benefícios, utilidade e importância</strong> percebidos</td>
+</tr>
+<tr>
+<td><strong>Utilidade</strong> (<em>utility</em>)</td>
+<td><strong>O que</strong> o serviço faz (<strong>adequação ao propósito</strong>, <em>fit for purpose</em>)</td>
+</tr>
+<tr>
+<td><strong>Garantia</strong> (<em>warranty</em>)</td>
+<td><strong>Como</strong> o serviço se comporta (<strong>adequação ao uso</strong>, <em>fit for use</em>: disponibilidade, capacidade, continuidade, segurança)</td>
+</tr>
+<tr>
+<td><strong>Cocriação de valor</strong></td>
+<td>O valor é criado <strong>junto</strong> com o consumidor</td>
+</tr>
+<tr>
+<td><strong>Produto</strong></td>
+<td>Configuração de recursos oferecida à organização consumidora</td>
+</tr>
+<tr>
+<td><strong>Provedor / Consumidor</strong></td>
+<td>Quem oferece / quem usa (cliente, usuário, patrocinador)</td>
+</tr>
+<tr>
+<td><strong>Resultado, Saída, Custo, Risco</strong></td>
+<td>Elementos da proposta de valor</td>
+</tr>
+</tbody></table></div>
+<p>Memória: <strong>utilidade = o que faz (funcionalidade)</strong>. <strong>Garantia = como se comporta (qualidade)</strong>. Valor exige <strong>os dois</strong>.</p>
+<h2 id="3-2-sistema-de-valor-de-servico-svs">3.2 Sistema de Valor de Serviço (SVS)</h2>
+<p>Descreve <strong>como todos os componentes e atividades</strong> trabalham juntos para <strong>facilitar a criação de valor</strong>. Cinco componentes:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Princípios orientadores</strong></td>
+<td>Recomendações que guiam <strong>todas as decisões</strong></td>
+</tr>
+<tr>
+<td><strong>Governança</strong></td>
+<td><strong>Direcionar e controlar</strong> a organização</td>
+</tr>
+<tr>
+<td><strong>Cadeia de valor de serviço (SVC)</strong></td>
+<td><strong>Atividades</strong> que transformam demanda em valor</td>
+</tr>
+<tr>
+<td><strong>Práticas</strong></td>
+<td>Conjuntos de <strong>recursos organizacionais</strong> para realizar o trabalho</td>
+</tr>
+<tr>
+<td><strong>Melhoria contínua</strong></td>
+<td>Atividade <strong>recorrente em todos os níveis</strong></td>
+</tr>
+</tbody></table></div>
+<p>Entrada: <strong>oportunidade e demanda</strong>. Saída: <strong>valor</strong>.</p>
+<h2 id="3-3-os-sete-principios-orientadores">3.3 Os sete princípios orientadores</h2>
+<ol>
+<li><strong>Foque no valor</strong>.</li>
+<li><strong>Comece de onde você está</strong>.</li>
+<li><strong>Progrida iterativamente com feedback</strong>.</li>
+<li><strong>Colabore e promova visibilidade</strong>.</li>
+<li><strong>Pense e trabalhe de forma holística</strong>.</li>
+<li><strong>Mantenha simples e prático</strong>.</li>
+<li><strong>Otimize e automatize</strong>.</li>
+</ol>
+<h2 id="3-4-as-quatro-dimensoes-do-gerenciamento-de-servicos">3.4 As quatro dimensões do gerenciamento de serviços</h2>
+<ol>
+<li><strong>Organizações e pessoas</strong>.</li>
+<li><strong>Informação e tecnologia</strong>.</li>
+<li><strong>Parceiros e fornecedores</strong>.</li>
+<li><strong>Fluxos de valor e processos</strong>.</li>
+</ol>
+<p>Fatores externos que influenciam (<strong>PESTLE</strong>): <strong>P</strong>olíticos, <strong>E</strong>conômicos, <strong>S</strong>ociais, <strong>T</strong>ecnológicos, <strong>L</strong>egais, <strong>A</strong>mbientais (<em>Environmental</em>).</p>
+<h2 id="3-5-cadeia-de-valor-de-servico-seis-atividades">3.5 Cadeia de valor de serviço: seis atividades</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Atividade</th>
+<th>Para quê</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Planejar</strong></td>
+<td>Visão compartilhada, estratégia e melhoria</td>
+</tr>
+<tr>
+<td><strong>Melhorar</strong></td>
+<td>Melhoria contínua de produtos, serviços e práticas</td>
+</tr>
+<tr>
+<td><strong>Engajar</strong></td>
+<td>Entender as necessidades das partes interessadas e manter bom relacionamento</td>
+</tr>
+<tr>
+<td><strong>Projetar e fazer a transição</strong></td>
+<td>Garantir que serviços atendam às expectativas na <strong>qualidade, custo e tempo</strong></td>
+</tr>
+<tr>
+<td><strong>Obter/construir</strong></td>
+<td>Garantir que os componentes do serviço estejam disponíveis quando necessário</td>
+</tr>
+<tr>
+<td><strong>Entregar e suportar</strong></td>
+<td>Garantir que os serviços sejam <strong>entregues e suportados</strong> conforme o especificado</td>
+</tr>
+</tbody></table></div>
+<p>A cadeia é <strong>flexível</strong>: as atividades podem se combinar de várias formas (<strong>fluxos de valor</strong>), não é linear.</p>
+<h2 id="3-6-praticas-34">3.6 Práticas (34)</h2>
+<p>Em <strong>três grupos</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Grupo</th>
+<th>Exemplos</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Gerenciamento geral</strong> (14)</td>
+<td>Gerenciamento estratégico, de portfólio, de <strong>arquitetura</strong>, de <strong>serviços financeiros</strong>, de <strong>talentos</strong>, de <strong>mudança organizacional</strong>, <strong>medição e relatório</strong>, <strong>melhoria contínua</strong>, de <strong>conhecimento</strong>, de <strong>riscos</strong>, de <strong>segurança da informação</strong>, de <strong>relacionamento</strong>, de <strong>fornecedores</strong>, de projetos</td>
+</tr>
+<tr>
+<td><strong>Gerenciamento de serviços</strong> (17)</td>
+<td><strong>Análise de negócios</strong>, <strong>catálogo de serviços</strong>, <strong>projeto de serviço</strong>, <strong>nível de serviço</strong>, <strong>disponibilidade</strong>, <strong>capacidade e desempenho</strong>, <strong>continuidade de serviço</strong>, <strong>monitoramento e gerenciamento de eventos</strong>, <strong>central de serviço</strong>, <strong>gerenciamento de incidentes</strong>, <strong>de requisição de serviço</strong>, <strong>de problemas</strong>, <strong>de liberação</strong>, <strong>habilitação de mudança</strong>, <strong>validação e teste de serviço</strong>, <strong>configuração de serviço</strong>, <strong>gerenciamento de ativos de TI</strong></td>
+</tr>
+<tr>
+<td><strong>Gerenciamento técnico</strong> (3)</td>
+<td><strong>Gerenciamento de implantação</strong>, <strong>gerenciamento de infraestrutura e plataforma</strong>, <strong>desenvolvimento e gerenciamento de software</strong></td>
+</tr>
+</tbody></table></div>
+<h2 id="3-7-praticas-mais-cobradas-definicoes-e-diferencas">3.7 Práticas mais cobradas: definições e diferenças</h2>
+<h3 id="evento-incidente-problema-erro-conhecido-requisicao">Evento, incidente, problema, erro conhecido, requisição</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>Definição</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Evento</strong></td>
+<td><strong>Mudança de estado</strong> significativa para a gestão (informativo, alerta, exceção)</td>
+<td>Disco chegou a 80%</td>
+</tr>
+<tr>
+<td><strong>Incidente</strong></td>
+<td><strong>Interrupção não planejada</strong> ou <strong>redução da qualidade</strong> de um serviço</td>
+<td>O sistema de e-mail está fora do ar</td>
+</tr>
+<tr>
+<td><strong>Problema</strong></td>
+<td><strong>Causa, real ou potencial, de um ou mais incidentes</strong></td>
+<td>A causa raiz das quedas do e-mail</td>
+</tr>
+<tr>
+<td><strong>Erro conhecido</strong></td>
+<td><strong>Problema</strong> analisado, cuja <strong>causa raiz</strong> foi identificada, e que ainda <strong>não foi resolvido definitivamente</strong> (pode ter <em>workaround</em>)</td>
+<td>Falha de memória conhecida, com contorno</td>
+</tr>
+<tr>
+<td><strong>Solução de contorno (workaround)</strong></td>
+<td>Solução <strong>temporária</strong> que reduz ou elimina o impacto</td>
+<td>Reiniciar o serviço</td>
+</tr>
+<tr>
+<td><strong>Requisição de serviço</strong></td>
+<td>Pedido de <strong>algo previsto e padrão</strong> (não é falha)</td>
+<td>Pedir acesso, instalar software</td>
+</tr>
+<tr>
+<td><strong>Mudança</strong></td>
+<td><strong>Adição, modificação ou remoção</strong> de algo que pode afetar os serviços</td>
+<td>Atualizar o servidor</td>
+</tr>
+</tbody></table></div>
+<p><strong>Incidente x problema</strong>: o <strong>incidente</strong> é resolvido <strong>restaurando o serviço rápido</strong> (mesmo com contorno). O <strong>problema</strong> busca a <strong>causa raiz</strong> para <strong>evitar recorrência</strong>.</p>
+<h3 id="gerenciamento-de-incidentes">Gerenciamento de incidentes</h3>
+<ul>
+<li>Objetivo: <strong>minimizar o impacto negativo</strong> restaurando a operação <strong>normal o mais rápido possível</strong>.</li>
+<li><strong>Prioridade = impacto x urgência</strong>.<ul>
+<li><strong>Impacto</strong>: <strong>abrangência</strong> do efeito sobre o negócio.</li>
+<li><strong>Urgência</strong>: <strong>tempo</strong> até o impacto se tornar crítico.</li>
+</ul>
+</li>
+<li><strong>Escalonamento</strong>: <strong>funcional (horizontal)</strong>, para um grupo <strong>mais especializado</strong>, e <strong>hierárquico (vertical)</strong>, para <strong>níveis gerenciais</strong>.</li>
+<li><strong>Níveis de suporte</strong>: N1 (central de serviço, resolução inicial), N2 (especialistas), N3 (especialistas profundos / fornecedores).</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Impacto \ Urgência</th>
+<th>Alta</th>
+<th>Média</th>
+<th>Baixa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Alto</strong></td>
+<td><strong>P1</strong> (crítico)</td>
+<td>P2</td>
+<td>P3</td>
+</tr>
+<tr>
+<td><strong>Médio</strong></td>
+<td>P2</td>
+<td>P3</td>
+<td>P4</td>
+</tr>
+<tr>
+<td><strong>Baixo</strong></td>
+<td>P3</td>
+<td>P4</td>
+<td>P5</td>
+</tr>
+</tbody></table></div>
+<h3 id="gerenciamento-de-problemas">Gerenciamento de problemas</h3>
+<p>Três fases: <strong>identificação</strong>, <strong>controle</strong> (análise de causa raiz, registro de <strong>erro conhecido</strong>, contorno) e <strong>controle de erros</strong> (correção definitiva, geralmente por <strong>mudança</strong>).</p>
+<p>Técnicas de causa raiz: <strong>5 Porquês</strong>, <strong>diagrama de Ishikawa (espinha de peixe / causa e efeito)</strong>, <strong>diagrama de Pareto</strong>, análise de falhas.</p>
+<h3 id="habilitacao-de-mudanca-change-enablement">Habilitação de mudança (<em>change enablement</em>)</h3>
+<p>Maximiza o <strong>número de mudanças bem-sucedidas</strong> garantindo que <strong>riscos sejam avaliados</strong>, autorizando e gerenciando o <strong>calendário</strong>. Em ITIL 4, <strong>não é &quot;controle&quot; burocrático</strong>, é <strong>habilitar</strong> com <strong>agilidade proporcional ao risco</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo de mudança</th>
+<th>Característica</th>
+<th>Autorização</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Padrão (standard)</strong></td>
+<td><strong>Baixo risco, pré-autorizada</strong>, bem conhecida, com procedimento</td>
+<td><strong>Já aprovada</strong> (não precisa de aprovação a cada vez)</td>
+</tr>
+<tr>
+<td><strong>Normal</strong></td>
+<td>Precisa ser <strong>agendada, avaliada e autorizada</strong></td>
+<td><strong>Autoridade de mudança</strong> (conforme o risco)</td>
+</tr>
+<tr>
+<td><strong>Emergencial</strong></td>
+<td>Precisa ser implementada <strong>o mais rápido possível</strong> (restaurar serviço, corrigir falha grave)</td>
+<td>Procedimento <strong>acelerado</strong> (em geral, um <strong>CAB de emergência</strong>)</td>
+</tr>
+</tbody></table></div>
+<p><strong>CAB</strong> (<em>Change Advisory Board</em>): comitê consultivo de mudanças. <strong>Autoridade de mudança</strong>: quem <strong>aprova</strong> (no ITIL 4, a autoridade pode ser delegada: o gestor, o time).</p>
+<h3 id="central-de-servico-service-desk">Central de serviço (<em>service desk</em>)</h3>
+<p><strong>Ponto único de contato</strong> entre o provedor e os usuários. Trata incidentes e requisições. Modelos: <strong>local, centralizada, virtual, follow-the-sun</strong>.</p>
+<h3 id="gerenciamento-de-nivel-de-servico">Gerenciamento de nível de serviço</h3>
+<p>Define, registra e gerencia <strong>níveis de serviço</strong> com base em <strong>metas orientadas ao negócio</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Acordo</th>
+<th>Entre</th>
+<th>Conteúdo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>SLA</strong> (<em>Service Level Agreement</em>)</td>
+<td><strong>Provedor e cliente</strong></td>
+<td>Metas de serviço, penalidades</td>
+</tr>
+<tr>
+<td><strong>OLA</strong> (<em>Operational Level Agreement</em>)</td>
+<td><strong>Áreas internas</strong> do provedor</td>
+<td>Apoio entre equipes</td>
+</tr>
+<tr>
+<td><strong>UC</strong> (<em>Underpinning Contract</em>)</td>
+<td><strong>Provedor e fornecedor externo</strong></td>
+<td>Contrato de apoio</td>
+</tr>
+</tbody></table></div>
+<p>Regra: <strong>SLA</strong> (cliente), <strong>OLA</strong> (interno), <strong>UC</strong> (fornecedor).</p>
+<h3 id="gerenciamento-de-liberacao-e-implantacao">Gerenciamento de liberação e implantação</h3>
+<ul>
+<li><strong>Liberação (release)</strong>: torna <strong>serviços e funcionalidades</strong> disponíveis para o uso.</li>
+<li><strong>Implantação (deployment)</strong>: <strong>move</strong> componentes para ambientes ativos.</li>
+</ul>
+<h3 id="gerenciamento-de-configuracao-e-cmdb">Gerenciamento de configuração e <strong>CMDB</strong></h3>
+<p><strong>Item de configuração (IC)</strong>: qualquer componente que precisa ser <strong>gerenciado</strong> para entregar um serviço. <strong>CMDB</strong> (<em>Configuration Management Database</em>): banco com os <strong>ICs e seus relacionamentos</strong>. <strong>SKMS</strong> (<em>Service Knowledge Management System</em>) é o sistema de gestão do conhecimento de serviço.</p>
+<h3 id="gerenciamento-de-catalogo-de-servicos">Gerenciamento de catálogo de serviços</h3>
+<p><strong>Catálogo de serviços</strong>: lista dos <strong>serviços oferecidos</strong>, o que o cliente <strong>pode pedir</strong>. Contém <strong>serviços ativos</strong>.</p>
+<h3 id="capacidade-disponibilidade-e-continuidade">Capacidade, disponibilidade e continuidade</h3>
+<ul>
+<li><strong>Disponibilidade</strong>: <code>(tempo acordado de serviço - tempo de indisponibilidade) / tempo acordado de serviço</code>.</li>
+<li><strong>MTBF</strong> (tempo médio <strong>entre falhas</strong>), <strong>MTTR</strong> (tempo médio de <strong>reparo</strong>), <strong>MTRS</strong> (tempo médio para <strong>restaurar o serviço</strong>).</li>
+<li><strong>Continuidade</strong>: <strong>BIA</strong>, <strong>RTO</strong>, <strong>RPO</strong> (ver Segurança).</li>
+</ul>
+<h2 id="3-8-itil-v3-2011-em-uma-olhada-cai-porque-o-texto-de-questoes-e-antigo">3.8 ITIL v3 (2011) em uma olhada (cai porque o texto de questões é antigo)</h2>
+<p>O <strong>ciclo de vida do serviço</strong> tinha <strong>5 estágios</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Estágio</th>
+<th>Foco</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Estratégia de serviço</strong></td>
+<td>Definir <strong>por que e o que</strong> oferecer: <strong>portfólio de serviços</strong>, demanda, financeiro</td>
+</tr>
+<tr>
+<td><strong>Desenho de serviço</strong></td>
+<td><strong>Projetar</strong> serviços, catálogo, SLA, capacidade, disponibilidade, continuidade, segurança, fornecedores</td>
+</tr>
+<tr>
+<td><strong>Transição de serviço</strong></td>
+<td><strong>Colocar em produção</strong>: mudança, configuração, liberação e implantação, conhecimento, validação e teste</td>
+</tr>
+<tr>
+<td><strong>Operação de serviço</strong></td>
+<td><strong>Entregar e suportar</strong>: <strong>incidente, problema, evento, requisição, acesso</strong>, central de serviço</td>
+</tr>
+<tr>
+<td><strong>Melhoria contínua de serviço (CSI)</strong></td>
+<td><strong>Melhorar</strong> continuamente (modelo <strong>de 7 passos</strong>, ciclo <strong>PDCA</strong>)</td>
+</tr>
+</tbody></table></div>
+<p>ITIL v3 tinha <strong>processos, funções</strong> (central de serviço, gerenciamento técnico, de operações de TI, de aplicações) e <strong>papéis</strong> (dono do processo, gerente do processo). No ITIL 4, o foco migrou para <strong>práticas</strong> e <strong>fluxos de valor</strong>.</p>
+<h2 id="3-9-como-isso-cai-em-prova">3.9 Como isso cai em prova</h2>
+<ul>
+<li>Utilidade (o que faz) + garantia (como se comporta) = valor.</li>
+<li>SVS: 5 componentes. 7 princípios. 4 dimensões. Cadeia de valor com 6 atividades. 34 práticas.</li>
+<li>Incidente (restaurar rápido) x problema (causa raiz) x erro conhecido (causa conhecida, sem solução definitiva).</li>
+<li>Prioridade = impacto x urgência.</li>
+<li>Mudança padrão (pré-autorizada), normal, emergencial.</li>
+<li>SLA (cliente), OLA (interno), UC (fornecedor).</li>
+<li>CMDB guarda ICs e relacionamentos.</li>
+<li>ITIL v3: 5 estágios do ciclo de vida.</li>
+</ul>
+<hr>
+<h1 id="4-gerenciamento-de-projetos-pmbok-e-conceitos">4. Gerenciamento de projetos (PMBOK e conceitos)</h1>
+<h2 id="4-1-projeto-programa-e-portfolio">4.1 Projeto, programa e portfólio</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Definição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Projeto</strong></td>
+<td>Esforço <strong>temporário</strong> para criar um <strong>produto, serviço ou resultado único</strong></td>
+</tr>
+<tr>
+<td><strong>Programa</strong></td>
+<td>Grupo de <strong>projetos relacionados</strong>, gerenciados de forma coordenada para benefícios que não obteria isoladamente</td>
+</tr>
+<tr>
+<td><strong>Portfólio</strong></td>
+<td>Conjunto de projetos, programas e operações <strong>alinhados à estratégia</strong>, <strong>priorizados</strong> e gerenciados</td>
+</tr>
+<tr>
+<td><strong>Operação</strong></td>
+<td>Trabalho <strong>contínuo e repetitivo</strong> (não é projeto)</td>
+</tr>
+<tr>
+<td><strong>PMO</strong> (Escritório de Projetos)</td>
+<td>Estrutura que <strong>padroniza</strong> e apoia a gestão de projetos</td>
+</tr>
+</tbody></table></div>
+<p>Características do projeto: <strong>temporário</strong> (início e fim definidos), <strong>único</strong>, <strong>elaboração progressiva</strong>. Projeto <strong>não é</strong> processo contínuo.</p>
+<h2 id="4-2-pmbok-6-edicao-grupos-de-processos-e-areas-de-conhecimento">4.2 PMBOK 6ª edição: grupos de processos e áreas de conhecimento</h2>
+<h3 id="5-grupos-de-processos">5 grupos de processos</h3>
+<p><strong>Iniciação, Planejamento, Execução, Monitoramento e Controle, Encerramento.</strong></p>
+<h3 id="10-areas-de-conhecimento">10 áreas de conhecimento</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Área</th>
+<th>Foco</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Integração</strong></td>
+<td>Coordenar todas as outras áreas (<strong>termo de abertura</strong>, plano do projeto, <strong>controle integrado de mudanças</strong>)</td>
+</tr>
+<tr>
+<td><strong>Escopo</strong></td>
+<td>Garantir que o projeto inclua <strong>todo o trabalho necessário</strong> (e só ele): <strong>EAP</strong></td>
+</tr>
+<tr>
+<td><strong>Cronograma</strong></td>
+<td>Prazos, <strong>caminho crítico</strong></td>
+</tr>
+<tr>
+<td><strong>Custos</strong></td>
+<td>Orçamento e controle</td>
+</tr>
+<tr>
+<td><strong>Qualidade</strong></td>
+<td>Atender aos requisitos</td>
+</tr>
+<tr>
+<td><strong>Recursos</strong></td>
+<td>Equipe e recursos físicos</td>
+</tr>
+<tr>
+<td><strong>Comunicações</strong></td>
+<td>Informação certa, para a pessoa certa, na hora certa</td>
+</tr>
+<tr>
+<td><strong>Riscos</strong></td>
+<td>Identificar e tratar riscos</td>
+</tr>
+<tr>
+<td><strong>Aquisições</strong></td>
+<td>Contratar bens e serviços</td>
+</tr>
+<tr>
+<td><strong>Partes interessadas (stakeholders)</strong></td>
+<td>Engajamento</td>
+</tr>
+</tbody></table></div>
+<p>(Em edições mais antigas, &quot;Recursos&quot; era &quot;Recursos humanos&quot;. Total: <strong>49 processos</strong> na 6ª edição.)</p>
+<p><strong>Termo de abertura do projeto (TAP)</strong>: documento que <strong>autoriza formalmente</strong> o projeto e dá ao gerente <strong>autoridade</strong> para usar recursos. Emitido por <strong>patrocinador</strong>. Está no grupo de <strong>iniciação</strong>.</p>
+<p><strong>Plano de gerenciamento do projeto</strong>: no <strong>planejamento</strong>. <strong>Linha de base</strong>: escopo, cronograma e custo <strong>aprovados</strong> (alteram-se só por controle integrado de mudanças).</p>
+<h2 id="4-3-pmbok-7-edicao-mudanca-de-abordagem">4.3 PMBOK 7ª edição: mudança de abordagem</h2>
+<p>A 7ª edição (2021) <strong>deixa de ser baseada em processos</strong> e passa a ser baseada em <strong>princípios</strong> e <strong>domínios de desempenho</strong>, mais adequada a abordagens <strong>ágeis e híbridas</strong>.</p>
+<p><strong>12 princípios</strong>: ser um administrador diligente e respeitoso; criar um ambiente colaborativo; engajar as partes interessadas; focar no valor; reconhecer, avaliar e responder às interações do sistema; demonstrar comportamentos de liderança; adaptar com base no contexto; incorporar qualidade; navegar na complexidade; otimizar as respostas aos riscos; abraçar a adaptabilidade e a resiliência; permitir a mudança para alcançar o estado futuro.</p>
+<p><strong>8 domínios de desempenho</strong>: <strong>Partes interessadas, Equipe, Abordagem de desenvolvimento e ciclo de vida, Planejamento, Trabalho do projeto, Entrega, Medição e Incerteza.</strong></p>
+<p>Abordagens de ciclo de vida: <strong>preditivo (cascata)</strong>, <strong>iterativo</strong>, <strong>incremental</strong>, <strong>ágil</strong>, <strong>híbrido</strong>.</p>
+<h2 id="4-4-escopo-e-eap">4.4 Escopo e EAP</h2>
+<p><strong>EAP / WBS</strong> (<em>Work Breakdown Structure</em>): <strong>decomposição hierárquica</strong> do escopo total do projeto em <strong>entregas</strong> e <strong>pacotes de trabalho</strong>. Orientada a <strong>entregas</strong>, não a atividades. <strong>Regra dos 100%</strong>: a EAP <strong>inclui 100% do escopo</strong>, e <strong>nada além</strong>.</p>
+<pre><code>Sistema de Vendas
+ ├── 1. Gerenciamento do projeto
+ ├── 2. Requisitos
+ ├── 3. Cadastros
+ │    ├── 3.1 Cadastro de clientes     &lt;- pacote de trabalho
+ │    └── 3.2 Cadastro de produtos
+ ├── 4. Pedidos
+ └── 5. Testes e implantação
+</code></pre>
+<p><strong>Dicionário da EAP</strong>: descreve cada elemento. <strong>Declaração do escopo</strong>: o que <strong>está</strong> e o que <strong>não está</strong> incluído. <strong>Gold plating</strong> (acrescentar o que não foi pedido) e <strong>scope creep</strong> (crescimento descontrolado do escopo) são más práticas.</p>
+<h2 id="4-5-cronograma-caminho-critico-cpm">4.5 Cronograma: caminho crítico (CPM)</h2>
+<p><strong>Caminho crítico</strong>: a <strong>sequência mais longa</strong> de atividades dependentes, que determina o <strong>menor prazo possível</strong> do projeto. Atividades nele têm <strong>folga zero</strong>. Atrasar uma delas <strong>atrasa o projeto</strong>.</p>
+<p>Conceitos:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>ES</strong> (<em>Early Start</em>)</td>
+<td>Início <strong>mais cedo</strong></td>
+</tr>
+<tr>
+<td><strong>EF</strong> (<em>Early Finish</em>)</td>
+<td>Término <strong>mais cedo</strong> (<code>EF = ES + duração</code>)</td>
+</tr>
+<tr>
+<td><strong>LS</strong> (<em>Late Start</em>)</td>
+<td>Início <strong>mais tarde</strong> sem atrasar o projeto</td>
+</tr>
+<tr>
+<td><strong>LF</strong> (<em>Late Finish</em>)</td>
+<td>Término <strong>mais tarde</strong> sem atrasar o projeto (<code>LS = LF - duração</code>)</td>
+</tr>
+<tr>
+<td><strong>Folga total (float/slack)</strong></td>
+<td><code>LS - ES</code> ou <code>LF - EF</code></td>
+</tr>
+<tr>
+<td><strong>Folga livre</strong></td>
+<td>Quanto atrasa <strong>sem afetar o início da sucessora</strong></td>
+</tr>
+</tbody></table></div>
+<p>Passo a passo: <strong>passagem para frente</strong> (calcula ES e EF) e <strong>passagem para trás</strong> (calcula LF e LS).</p>
+<p>Exemplo: atividades</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Atividade</th>
+<th>Duração (dias)</th>
+<th>Predecessora</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td>3</td>
+<td>(nenhuma)</td>
+</tr>
+<tr>
+<td>B</td>
+<td>4</td>
+<td>A</td>
+</tr>
+<tr>
+<td>C</td>
+<td>2</td>
+<td>A</td>
+</tr>
+<tr>
+<td>D</td>
+<td>5</td>
+<td>B, C</td>
+</tr>
+</tbody></table></div>
+<p><strong>Passagem para frente</strong>:</p>
+<ul>
+<li>A: ES = 0, EF = 3.</li>
+<li>B: ES = 3, EF = 7.</li>
+<li>C: ES = 3, EF = 5.</li>
+<li>D: ES = máximo(EF de B, EF de C) = 7, EF = 12.</li>
+</ul>
+<p>Duração total = <strong>12 dias</strong>.</p>
+<p><strong>Passagem para trás</strong> (D termina em 12):</p>
+<ul>
+<li>D: LF = 12, LS = 7.</li>
+<li>B: LF = 7, LS = 3. (folga = 0)</li>
+<li>C: LF = 7, LS = 5. (folga = 5 - 3 = <strong>2</strong>)</li>
+<li>A: LF = menor(LS de B, LS de C) = min(3, 5) = 3, LS = 0. (folga 0)</li>
+</ul>
+<p><strong>Caminho crítico</strong>: <strong>A, B, D</strong> (folga zero). <strong>C</strong> tem folga de 2 dias.</p>
+<p>Tipos de dependência: <strong>FS</strong> (término-início, a mais comum), <strong>SS</strong> (início-início), <strong>FF</strong> (término-término), <strong>SF</strong> (início-término, rara). <strong>Antecipação (lead)</strong> adianta a sucessora. <strong>Espera (lag)</strong> a atrasa.</p>
+<p>Técnicas de compressão do cronograma:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Técnica</th>
+<th>Como</th>
+<th>Custo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Crashing (compressão)</strong></td>
+<td><strong>Adicionar recursos</strong> às atividades críticas</td>
+<td><strong>Aumenta o custo</strong></td>
+</tr>
+<tr>
+<td><strong>Fast tracking (paralelismo)</strong></td>
+<td>Executar em <strong>paralelo</strong> o que seria sequencial</td>
+<td><strong>Aumenta o risco</strong> (retrabalho)</td>
+</tr>
+</tbody></table></div>
+<p>Outras: <strong>PERT</strong> (estimativa de três pontos, <code>(O + 4M + P) / 6</code>), <strong>Gantt</strong> (barras no tempo), diagrama de rede, <strong>marcos (milestones)</strong>, <strong>cadeia crítica (CCPM)</strong>.</p>
+<h2 id="4-6-custos-gerenciamento-do-valor-agregado-evm">4.6 Custos: Gerenciamento do Valor Agregado (EVM)</h2>
+<p>Combina <strong>escopo, cronograma e custo</strong> para medir o desempenho.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Sigla</th>
+<th>Nome</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>BAC</strong></td>
+<td>Orçamento no término</td>
+<td>O <strong>orçamento total</strong> do projeto</td>
+</tr>
+<tr>
+<td><strong>PV</strong> (VP)</td>
+<td><strong>Valor planejado</strong></td>
+<td>Quanto <strong>deveria</strong> ter sido <strong>gasto/realizado</strong> até agora (segundo o planejado)</td>
+</tr>
+<tr>
+<td><strong>EV</strong> (VA)</td>
+<td><strong>Valor agregado</strong></td>
+<td>O <strong>valor do trabalho realmente concluído</strong> (em termos do orçamento)</td>
+</tr>
+<tr>
+<td><strong>AC</strong> (CR)</td>
+<td><strong>Custo real</strong></td>
+<td>Quanto <strong>realmente se gastou</strong></td>
+</tr>
+</tbody></table></div>
+<h3 id="variacoes-e-indices">Variações e índices</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Fórmula</th>
+<th>Nome</th>
+<th>Interpretação</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>CV = EV - AC</code></td>
+<td>Variação de custos</td>
+<td><strong>Positivo</strong> = abaixo do orçamento. <strong>Negativo</strong> = estourou</td>
+</tr>
+<tr>
+<td><code>SV = EV - PV</code></td>
+<td>Variação de prazo</td>
+<td><strong>Positivo</strong> = adiantado. <strong>Negativo</strong> = atrasado</td>
+</tr>
+<tr>
+<td><code>CPI = EV / AC</code></td>
+<td>Índice de desempenho de custos</td>
+<td><strong>&gt; 1</strong> abaixo do orçamento. <strong>&lt; 1</strong> acima</td>
+</tr>
+<tr>
+<td><code>SPI = EV / PV</code></td>
+<td>Índice de desempenho de prazo</td>
+<td><strong>&gt; 1</strong> adiantado. <strong>&lt; 1</strong> atrasado</td>
+</tr>
+</tbody></table></div>
+<p>Memória: <strong>EV sempre vem primeiro</strong> nas variações (<code>EV - algo</code>) e <strong>no numerador</strong> dos índices. <strong>Custo</strong> compara com <strong>AC</strong>. <strong>Prazo</strong> compara com <strong>PV</strong>.</p>
+<h3 id="previsoes">Previsões</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Fórmula</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>EAC = BAC / CPI</code></td>
+<td><strong>Estimativa no término</strong> (se o desempenho de custo atual <strong>continuar</strong>)</td>
+</tr>
+<tr>
+<td><code>EAC = AC + (BAC - EV)</code></td>
+<td>Se o desvio foi <strong>atípico</strong> (restante será conforme o orçamento)</td>
+</tr>
+<tr>
+<td><code>EAC = AC + (BAC - EV) / (CPI x SPI)</code></td>
+<td>Se <strong>custo e prazo</strong> influenciam</td>
+</tr>
+<tr>
+<td><code>ETC = EAC - AC</code></td>
+<td><strong>Estimativa para terminar</strong></td>
+</tr>
+<tr>
+<td><code>VAC = BAC - EAC</code></td>
+<td>Variação no término</td>
+</tr>
+<tr>
+<td><code>TCPI = (BAC - EV) / (BAC - AC)</code></td>
+<td>Desempenho <strong>necessário</strong> daqui em diante para <strong>cumprir o BAC</strong></td>
+</tr>
+</tbody></table></div>
+<h3 id="exemplo-completo">Exemplo completo</h3>
+<p>Projeto com <strong>BAC = R$ 100.000</strong>. Na data de status: <strong>PV = R$ 40.000</strong>, <strong>EV = R$ 30.000</strong>, <strong>AC = R$ 35.000</strong>.</p>
+<pre><code>CV  = EV - AC = 30.000 - 35.000 = -5.000     (acima do orçamento)
+SV  = EV - PV = 30.000 - 40.000 = -10.000    (atrasado)
+CPI = EV / AC = 30.000 / 35.000 = 0,857      (R$ 0,86 de valor para cada R$ 1 gasto)
+SPI = EV / PV = 30.000 / 40.000 = 0,75       (andou a 75% do ritmo planejado)
+
+EAC = BAC / CPI = 100.000 / 0,857 = R$ 116.667
+ETC = EAC - AC  = 116.667 - 35.000 = R$ 81.667
+VAC = BAC - EAC = 100.000 - 116.667 = -R$ 16.667 (vai estourar o orçamento)
+TCPI = (100.000 - 30.000) / (100.000 - 35.000) = 70.000 / 65.000 = 1,077  (precisa render mais que o planejado)
+</code></pre>
+<p>Conclusão: o projeto está <strong>atrasado e acima do custo</strong>.</p>
+<h2 id="4-7-riscos-em-projetos">4.7 Riscos em projetos</h2>
+<ul>
+<li><strong>Risco</strong>: evento ou condição <strong>incerta</strong> que, se ocorrer, afeta os objetivos (<strong>negativo = ameaça</strong>, <strong>positivo = oportunidade</strong>).</li>
+<li>Processos: <strong>planejar, identificar, analisar (qualitativa e quantitativa), planejar respostas, implementar, monitorar</strong>.</li>
+<li><strong>Análise qualitativa</strong>: <strong>matriz de probabilidade e impacto</strong>.</li>
+<li><strong>Análise quantitativa</strong>: simulação de <strong>Monte Carlo</strong>, <strong>árvore de decisão</strong>, <strong>valor monetário esperado (VME / EMV)</strong>.</li>
+</ul>
+<p><code>EMV = probabilidade x impacto</code>. Exemplo: 30% de chance de perda de R$ 100.000 = EMV de <strong>-R$ 30.000</strong>.</p>
+<p><strong>Respostas</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Para <strong>ameaças</strong></th>
+<th>Para <strong>oportunidades</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Evitar</strong></td>
+<td><strong>Explorar</strong></td>
+</tr>
+<tr>
+<td><strong>Mitigar</strong></td>
+<td><strong>Melhorar (intensificar)</strong></td>
+</tr>
+<tr>
+<td><strong>Transferir</strong></td>
+<td><strong>Compartilhar</strong></td>
+</tr>
+<tr>
+<td><strong>Aceitar</strong></td>
+<td><strong>Aceitar</strong></td>
+</tr>
+<tr>
+<td>(Escalar)</td>
+<td>(Escalar)</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Risco residual</strong>: o que <strong>permanece</strong> após a resposta. <strong>Risco secundário</strong>: <strong>novo risco</strong> causado pela resposta.</li>
+<li><strong>Reserva de contingência</strong>: para <strong>riscos conhecidos (identificados)</strong> (<em>known unknowns</em>). <strong>Reserva gerencial</strong>: para <strong>riscos desconhecidos</strong> (<em>unknown unknowns</em>).</li>
+<li><strong>Plano B (fallback)</strong>: ação se a resposta principal falhar.</li>
+</ul>
+<h2 id="4-8-partes-interessadas-e-comunicacao">4.8 Partes interessadas e comunicação</h2>
+<ul>
+<li><strong>Stakeholder</strong>: qualquer pessoa ou grupo que <strong>afeta ou é afetado</strong> pelo projeto.</li>
+<li><strong>Matriz poder x interesse</strong>: <strong>alto poder e alto interesse</strong> = <strong>gerenciar de perto</strong>. Alto poder, baixo interesse = manter satisfeito. Baixo poder, alto interesse = manter informado. Baixo e baixo = monitorar.</li>
+<li><strong>Matriz RACI</strong>: define <strong>R</strong>esponsável (executa), <strong>A</strong>provador (responde pelo resultado, <strong>um só</strong> por tarefa), <strong>C</strong>onsultado, <strong>I</strong>nformado.</li>
+<li><strong>Canais de comunicação</strong> = <code>n(n-1)/2</code>. Equipe de 5 pessoas = 10 canais. De 10 pessoas = <strong>45</strong> canais.</li>
+</ul>
+<h2 id="4-9-qualidade-em-projetos">4.9 Qualidade em projetos</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Qualidade x grau</strong></td>
+<td><strong>Qualidade</strong> = conformidade com requisitos. <strong>Grau</strong> = categoria (um hotel simples e um de luxo podem ter ambos qualidade)</td>
+</tr>
+<tr>
+<td><strong>Prevenção x inspeção</strong></td>
+<td><strong>Prevenir</strong> é melhor e mais barato que <strong>inspecionar</strong></td>
+</tr>
+<tr>
+<td><strong>Custo da qualidade</strong></td>
+<td><strong>Conformidade</strong> (prevenção + avaliação) e <strong>não conformidade</strong> (falhas internas e externas)</td>
+</tr>
+<tr>
+<td><strong>Garantia da qualidade</strong></td>
+<td>Processo (<strong>prevenção</strong>, auditorias)</td>
+</tr>
+<tr>
+<td><strong>Controle da qualidade</strong></td>
+<td>Produto (<strong>inspeção</strong>, testes)</td>
+</tr>
+<tr>
+<td><strong>PDCA</strong> (Deming)</td>
+<td>Planejar, Fazer, Verificar, Agir</td>
+</tr>
+<tr>
+<td><strong>Ferramentas da qualidade</strong></td>
+<td><strong>Ishikawa</strong>, <strong>Pareto (80/20)</strong>, <strong>histograma</strong>, <strong>diagrama de dispersão</strong>, <strong>folha de verificação</strong>, <strong>fluxograma</strong>, <strong>carta de controle</strong></td>
+</tr>
+<tr>
+<td><strong>Six Sigma</strong></td>
+<td>Reduzir <strong>variação e defeitos</strong> (DMAIC: <strong>D</strong>efinir, <strong>M</strong>edir, <strong>A</strong>nalisar, <strong>I</strong>mprovar, <strong>C</strong>ontrolar)</td>
+</tr>
+<tr>
+<td><strong>Lean</strong></td>
+<td>Eliminar <strong>desperdícios</strong> (os 7 mudas)</td>
+</tr>
+<tr>
+<td><strong>Kaizen</strong></td>
+<td>Melhoria <strong>contínua e incremental</strong></td>
+</tr>
+<tr>
+<td><strong>5S</strong></td>
+<td>Seiri (utilização), Seiton (organização), Seiso (limpeza), Seiketsu (padronização), Shitsuke (disciplina)</td>
+</tr>
+</tbody></table></div>
+<p><strong>Pareto</strong>: <strong>80% dos efeitos vêm de 20% das causas</strong>. <strong>Carta de controle</strong>: mostra se o processo está <strong>sob controle</strong> (dentro dos limites superior e inferior).</p>
+<h2 id="4-10-como-isso-cai-em-prova">4.10 Como isso cai em prova</h2>
+<ul>
+<li>Projeto: temporário, único. 5 grupos de processos, 10 áreas (PMBOK 6). PMBOK 7: 12 princípios e 8 domínios.</li>
+<li>Caminho crítico: sequência mais longa, folga zero.</li>
+<li>Crashing (recursos, custo sobe) x fast tracking (paralelo, risco sobe).</li>
+<li>EVM: CPI = EV/AC. SPI = EV/PV. CV = EV - AC. SV = EV - PV. EAC = BAC/CPI.</li>
+<li>Respostas a ameaças: evitar, mitigar, transferir, aceitar.</li>
+<li>Matriz RACI. Canais n(n-1)/2.</li>
+</ul>
+<hr>
+<h1 id="5-gestao-de-processos-de-negocio-bpm-e-bpmn">5. Gestão de processos de negócio (BPM) e BPMN</h1>
+<h2 id="5-1-o-que-e-bpm">5.1 O que é BPM</h2>
+<p><strong>BPM</strong> (<em>Business Process Management</em>) é a disciplina de <strong>gerenciar os processos de negócio</strong> de ponta a ponta para <strong>melhorá-los continuamente</strong>. Um <strong>processo</strong> é um conjunto de <strong>atividades</strong> encadeadas que <strong>transformam entradas em saídas</strong> de valor para um cliente.</p>
+<p><strong>Ciclo BPM</strong>: <strong>Modelar (as-is) -&gt; Analisar -&gt; Redesenhar (to-be) -&gt; Implantar -&gt; Monitorar -&gt; Otimizar</strong> (e repete).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>As-is</strong></td>
+<td>Como o processo <strong>é hoje</strong></td>
+</tr>
+<tr>
+<td><strong>To-be</strong></td>
+<td>Como <strong>deverá ser</strong></td>
+</tr>
+<tr>
+<td><strong>Mapeamento</strong></td>
+<td>Representação gráfica do processo</td>
+</tr>
+<tr>
+<td><strong>BPMS</strong></td>
+<td>Sistema para <strong>modelar, executar e monitorar</strong> processos</td>
+</tr>
+<tr>
+<td><strong>Gargalo</strong></td>
+<td>Etapa que <strong>limita</strong> a capacidade total</td>
+</tr>
+<tr>
+<td><strong>Indicadores</strong></td>
+<td>KPI (desempenho), SLA, tempo de ciclo</td>
+</tr>
+<tr>
+<td><strong>Dono do processo</strong></td>
+<td>Responsável pelo <strong>desempenho</strong> do processo</td>
+</tr>
+<tr>
+<td><strong>Cadeia de valor</strong></td>
+<td>Visão das atividades <strong>que agregam valor</strong> (Porter)</td>
+</tr>
+<tr>
+<td><strong>Reengenharia</strong></td>
+<td><strong>Redesenho radical</strong> (mudança drástica)</td>
+</tr>
+<tr>
+<td><strong>Melhoria incremental</strong></td>
+<td>Ajustes <strong>graduais</strong> (Kaizen)</td>
+</tr>
+</tbody></table></div>
+<h2 id="5-2-bpmn-2-0">5.2 BPMN 2.0</h2>
+<p><strong>BPMN</strong> (<em>Business Process Model and Notation</em>) é o <strong>padrão gráfico</strong> (OMG) para <strong>modelar processos</strong>, legível por negócio e TI.</p>
+<h3 id="elementos-de-fluxo">Elementos de fluxo</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Símbolo</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Evento de início</strong></td>
+<td><strong>Círculo</strong> com borda <strong>fina</strong></td>
+<td>Onde o processo <strong>começa</strong></td>
+</tr>
+<tr>
+<td><strong>Evento intermediário</strong></td>
+<td>Círculo com borda <strong>dupla</strong></td>
+<td>Algo que <strong>acontece durante</strong> o processo (espera, mensagem, tempo)</td>
+</tr>
+<tr>
+<td><strong>Evento de fim</strong></td>
+<td>Círculo com borda <strong>grossa</strong></td>
+<td>Onde o processo <strong>termina</strong></td>
+</tr>
+<tr>
+<td><strong>Atividade (tarefa)</strong></td>
+<td><strong>Retângulo de cantos arredondados</strong></td>
+<td>Trabalho realizado. <strong>Subprocesso</strong> tem um <strong>&quot;+&quot;</strong></td>
+</tr>
+<tr>
+<td><strong>Gateway (decisão/sincronização)</strong></td>
+<td><strong>Losango</strong></td>
+<td><strong>Divide ou junta</strong> o fluxo</td>
+</tr>
+</tbody></table></div>
+<p>Tipos de gateway:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Gateway</th>
+<th>Símbolo</th>
+<th>Comportamento</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Exclusivo (XOR)</strong></td>
+<td>Losango com <strong>X</strong> (ou vazio)</td>
+<td><strong>Só um</strong> caminho é seguido</td>
+</tr>
+<tr>
+<td><strong>Paralelo (AND)</strong></td>
+<td>Losango com <strong>+</strong></td>
+<td><strong>Todos</strong> os caminhos, <strong>ao mesmo tempo</strong></td>
+</tr>
+<tr>
+<td><strong>Inclusivo (OR)</strong></td>
+<td>Losango com <strong>O</strong></td>
+<td><strong>Um ou mais</strong> caminhos (conforme as condições)</td>
+</tr>
+<tr>
+<td><strong>Baseado em evento</strong></td>
+<td>Losango com pentágono</td>
+<td>Segue o caminho do <strong>primeiro evento</strong> que ocorrer</td>
+</tr>
+<tr>
+<td><strong>Complexo</strong></td>
+<td>Losango com asterisco</td>
+<td>Lógicas especiais</td>
+</tr>
+</tbody></table></div>
+<h3 id="tipos-de-tarefa">Tipos de tarefa</h3>
+<p><strong>Tarefa de usuário</strong> (pessoa usando um sistema), <strong>manual</strong> (pessoa <strong>sem</strong> sistema), <strong>de serviço</strong> (automática, chama um serviço), <strong>script</strong>, <strong>regra de negócio</strong>, <strong>enviar</strong> e <strong>receber</strong> (mensagens).</p>
+<h3 id="conectores">Conectores</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conector</th>
+<th>Linha</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Fluxo de sequência</strong></td>
+<td><strong>Sólida com seta</strong></td>
+<td>Ordem <strong>dentro de um mesmo</strong> processo (pool)</td>
+</tr>
+<tr>
+<td><strong>Fluxo de mensagem</strong></td>
+<td><strong>Tracejada</strong>, círculo na origem e seta aberta</td>
+<td>Comunicação <strong>entre pools diferentes</strong> (participantes)</td>
+</tr>
+<tr>
+<td><strong>Associação</strong></td>
+<td><strong>Pontilhada</strong></td>
+<td>Liga <strong>artefatos</strong> (anotações)</td>
+</tr>
+</tbody></table></div>
+<h3 id="participantes">Participantes</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Pool (piscina)</strong></td>
+<td>Representa um <strong>participante</strong> (organização, papel)</td>
+</tr>
+<tr>
+<td><strong>Lane (raia)</strong></td>
+<td><strong>Subdivisão</strong> da pool (departamento, função)</td>
+</tr>
+</tbody></table></div>
+<h3 id="artefatos">Artefatos</h3>
+<p><strong>Objeto de dados</strong> (documento), <strong>anotação de texto</strong>, <strong>grupo</strong>.</p>
+<p>Regras:</p>
+<ul>
+<li>Um <strong>fluxo de sequência não cruza</strong> a fronteira de uma pool. Entre pools, usa-se <strong>fluxo de mensagem</strong>.</li>
+<li>Gateways <strong>dividem</strong> (<em>split</em>) e <strong>juntam</strong> (<em>merge</em>).</li>
+<li>Um processo tem <strong>ao menos um início e um fim</strong>.</li>
+</ul>
+<p>Exemplo textual: <strong>Início</strong> (pedido recebido) -&gt; <strong>Verificar estoque</strong> -&gt; <strong>Gateway exclusivo</strong> (&quot;Tem estoque?&quot;): <strong>Sim</strong> -&gt; Faturar -&gt; Enviar -&gt; <strong>Fim</strong>; <strong>Não</strong> -&gt; Notificar cliente -&gt; <strong>Fim</strong>.</p>
+<h3 id="outras-notacoes">Outras notações</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Notação</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Fluxograma</strong></td>
+<td>Representação simples de <strong>fluxos de trabalho</strong></td>
+</tr>
+<tr>
+<td><strong>EPC</strong> (Event-driven Process Chain)</td>
+<td>Processos orientados a eventos (ARIS)</td>
+</tr>
+<tr>
+<td><strong>Diagrama de atividades UML</strong></td>
+<td>Fluxos de atividades</td>
+</tr>
+<tr>
+<td><strong>SIPOC</strong></td>
+<td>Visão de alto nível: <strong>S</strong>uppliers, <strong>I</strong>nputs, <strong>P</strong>rocess, <strong>O</strong>utputs, <strong>C</strong>ustomers</td>
+</tr>
+<tr>
+<td><strong>Canvas / BMC</strong></td>
+<td>Modelo de negócio</td>
+</tr>
+</tbody></table></div>
+<h2 id="5-3-como-isso-cai-em-prova">5.3 Como isso cai em prova</h2>
+<ul>
+<li>BPMN: eventos (círculos), atividades (retângulo arredondado), gateways (losango).</li>
+<li>XOR (um), AND (todos, paralelo), OR (um ou mais).</li>
+<li>Fluxo de sequência dentro da pool. Fluxo de mensagem <strong>entre</strong> pools.</li>
+<li>As-is x to-be. Ciclo BPM.</li>
+</ul>
+<hr>
+<h1 id="6-planejamento-estrategico-e-ferramentas-de-gestao">6. Planejamento estratégico e ferramentas de gestão</h1>
+<h2 id="6-1-planejamento-estrategico">6.1 Planejamento estratégico</h2>
+<p>Define <strong>onde a organização quer chegar</strong> e <strong>como</strong>. Elementos:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Responde</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Missão</strong></td>
+<td><strong>Por que existimos?</strong> (razão de ser)</td>
+</tr>
+<tr>
+<td><strong>Visão</strong></td>
+<td><strong>Aonde queremos chegar?</strong> (futuro desejado)</td>
+</tr>
+<tr>
+<td><strong>Valores</strong></td>
+<td><strong>No que acreditamos?</strong> (princípios)</td>
+</tr>
+<tr>
+<td><strong>Objetivos estratégicos</strong></td>
+<td>O que queremos alcançar</td>
+</tr>
+<tr>
+<td><strong>Estratégias</strong></td>
+<td><strong>Como</strong> vamos alcançar</td>
+</tr>
+<tr>
+<td><strong>Metas</strong></td>
+<td><strong>Quanto e quando</strong> (mensurável)</td>
+</tr>
+<tr>
+<td><strong>Indicadores</strong></td>
+<td><strong>Como medir</strong></td>
+</tr>
+<tr>
+<td><strong>Plano de ação</strong> (5W2H)</td>
+<td><strong>Quem faz o quê, quando, como</strong></td>
+</tr>
+</tbody></table></div>
+<p>Níveis: <strong>estratégico</strong> (longo prazo, alta direção), <strong>tático</strong> (médio, departamentos), <strong>operacional</strong> (curto, execução).</p>
+<h2 id="6-2-analise-swot-fofa">6.2 Análise SWOT (FOFA)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Fatores <strong>positivos</strong></th>
+<th>Fatores <strong>negativos</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Internos</strong> (controláveis)</td>
+<td><strong>Forças</strong> (<em>Strengths</em>)</td>
+<td><strong>Fraquezas</strong> (<em>Weaknesses</em>)</td>
+</tr>
+<tr>
+<td><strong>Externos</strong> (não controláveis)</td>
+<td><strong>Oportunidades</strong> (<em>Opportunities</em>)</td>
+<td><strong>Ameaças</strong> (<em>Threats</em>)</td>
+</tr>
+</tbody></table></div>
+<p>Forças e fraquezas são do <strong>ambiente interno</strong>. Oportunidades e ameaças vêm do <strong>ambiente externo</strong>.</p>
+<h2 id="6-3-bsc-balanced-scorecard">6.3 BSC (Balanced Scorecard)</h2>
+<p><strong>Kaplan e Norton</strong>. Traduz a estratégia em <strong>objetivos, indicadores e metas</strong> em <strong>quatro perspectivas</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Perspectiva</th>
+<th>Pergunta</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Financeira</strong></td>
+<td>Como somos vistos pelos <strong>acionistas</strong>?</td>
+</tr>
+<tr>
+<td><strong>Clientes</strong></td>
+<td>Como os <strong>clientes</strong> nos veem?</td>
+</tr>
+<tr>
+<td><strong>Processos internos</strong></td>
+<td>Em que devemos <strong>ser excelentes</strong>?</td>
+</tr>
+<tr>
+<td><strong>Aprendizado e crescimento</strong></td>
+<td>Como <strong>sustentar</strong> a capacidade de mudar e melhorar?</td>
+</tr>
+</tbody></table></div>
+<p><strong>Mapa estratégico</strong>: relações de <strong>causa e efeito</strong> entre os objetivos. Aprendizado e crescimento sustentam processos, que geram valor para clientes, que gera resultado financeiro.</p>
+<p>No setor público, a perspectiva financeira pode vir <strong>depois</strong> da de clientes/sociedade (a <strong>sociedade</strong> no topo).</p>
+<h2 id="6-4-outras-ferramentas">6.4 Outras ferramentas</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ferramenta</th>
+<th>Para quê</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>PDCA</strong></td>
+<td>Melhoria contínua</td>
+</tr>
+<tr>
+<td><strong>5W2H</strong></td>
+<td>Plano de ação: <strong>What, Why, Where, When, Who, How, How much</strong></td>
+</tr>
+<tr>
+<td><strong>Cinco forças de Porter</strong></td>
+<td>Análise da <strong>concorrência</strong> do setor: <strong>rivalidade entre concorrentes, ameaça de novos entrantes, ameaça de substitutos, poder de negociação dos clientes e dos fornecedores</strong></td>
+</tr>
+<tr>
+<td><strong>Matriz BCG</strong></td>
+<td><strong>Portfólio</strong> de produtos: <strong>Estrela, Vaca leiteira, Interrogação, Abacaxi</strong> (cachorro) por <strong>crescimento do mercado x participação relativa</strong></td>
+</tr>
+<tr>
+<td><strong>Matriz GUT</strong></td>
+<td><strong>Priorizar</strong> problemas por <strong>Gravidade, Urgência, Tendência</strong></td>
+</tr>
+<tr>
+<td><strong>OKR</strong></td>
+<td><strong>Objectives and Key Results</strong>: objetivos ambiciosos e resultados-chave mensuráveis</td>
+</tr>
+<tr>
+<td><strong>KPI</strong></td>
+<td>Indicador-chave de <strong>desempenho</strong></td>
+</tr>
+<tr>
+<td><strong>Canvas</strong></td>
+<td>Modelo de negócios em 9 blocos</td>
+</tr>
+<tr>
+<td><strong>Benchmarking</strong></td>
+<td><strong>Comparar-se</strong> com as melhores práticas</td>
+</tr>
+<tr>
+<td><strong>Gestão por processos / por objetivos (APO/MBO)</strong></td>
+<td>Foco em <strong>resultados</strong></td>
+</tr>
+</tbody></table></div>
+<p>Indicadores: <strong>eficiência</strong> (fazer <strong>certo</strong>, usar bem os recursos), <strong>eficácia</strong> (atingir o <strong>resultado</strong> pretendido), <strong>efetividade</strong> (<strong>impacto</strong> duradouro e transformador). Resumo: <strong>eficiência = fazer as coisas direito. Eficácia = fazer as coisas certas. Efetividade = o resultado que realmente importa.</strong> Na administração pública, o <strong>TCU</strong> usa as dimensões <strong>economicidade, eficiência, eficácia e efetividade</strong>.</p>
+<h2 id="6-5-como-isso-cai-em-prova">6.5 Como isso cai em prova</h2>
+<ul>
+<li>Missão (por quê), visão (aonde), valores (no que acredita).</li>
+<li>SWOT: forças e fraquezas internas, oportunidades e ameaças externas.</li>
+<li>BSC: 4 perspectivas (financeira, clientes, processos internos, aprendizado e crescimento).</li>
+<li>5W2H, GUT, Porter, BCG.</li>
+<li>Eficiência, eficácia, efetividade.</li>
+</ul>
+<hr>
+<h1 id="7-gestao-de-riscos-corporativos-e-controles">7. Gestão de riscos corporativos e controles</h1>
+<h2 id="7-1-gestao-de-riscos-iso-31000">7.1 Gestão de riscos (ISO 31000)</h2>
+<p><strong>Princípios</strong> (resumo): <strong>integrada</strong>, <strong>estruturada e abrangente</strong>, <strong>personalizada</strong>, <strong>inclusiva</strong>, <strong>dinâmica</strong>, <strong>melhor informação disponível</strong>, <strong>fatores humanos e culturais</strong>, <strong>melhoria contínua</strong>. Cria e protege <strong>valor</strong>.</p>
+<p><strong>Estrutura</strong>: liderança e comprometimento, integração, concepção, implementação, avaliação, melhoria.</p>
+<p><strong>Processo de gestão de riscos</strong>:</p>
+<ol>
+<li><strong>Comunicação e consulta</strong> (contínua).</li>
+<li><strong>Monitoramento e análise crítica</strong> (contínuo).</li>
+<li><strong>Estabelecimento do escopo, contexto e critérios</strong>.</li>
+<li><strong>Avaliação de riscos</strong>: <strong>identificação, análise, avaliação</strong>.</li>
+<li><strong>Tratamento de riscos</strong>.</li>
+<li><strong>Registro e relato</strong>.</li>
+</ol>
+<h2 id="7-2-coso-e-as-tres-linhas">7.2 COSO e as três linhas</h2>
+<p><strong>COSO ERM / COSO IC</strong>: referência de <strong>controle interno</strong> e <strong>gestão de riscos corporativos</strong>. O COSO de controle interno tem <strong>5 componentes</strong>: <strong>ambiente de controle, avaliação de riscos, atividades de controle, informação e comunicação, atividades de monitoramento</strong>.</p>
+<p><strong>Modelo das Três Linhas (IIA, 2020)</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Linha</th>
+<th>Quem</th>
+<th>Papel</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1ª linha</strong></td>
+<td><strong>Gestão operacional</strong> (donos dos processos)</td>
+<td><strong>Gerencia riscos e controles</strong> no dia a dia</td>
+</tr>
+<tr>
+<td><strong>2ª linha</strong></td>
+<td><strong>Gestão de riscos, compliance, controles internos</strong></td>
+<td><strong>Apoia e monitora</strong> a primeira</td>
+</tr>
+<tr>
+<td><strong>3ª linha</strong></td>
+<td><strong>Auditoria interna</strong></td>
+<td><strong>Avaliação independente</strong></td>
+</tr>
+</tbody></table></div>
+<p>O <strong>órgão de governança</strong> (conselho) <strong>supervisiona</strong>. <strong>Auditoria externa</strong> e reguladores fora das linhas.</p>
+<h2 id="7-3-auditoria-e-conformidade">7.3 Auditoria e conformidade</h2>
+<ul>
+<li><strong>Auditoria interna</strong>: <strong>independente</strong>, <strong>avalia e consulta</strong>, <strong>agrega valor</strong> (apoia a governança, riscos e controles).</li>
+<li><strong>Auditoria externa</strong>: <strong>independente da organização</strong> (contas, conformidade).</li>
+<li><strong>Compliance (conformidade)</strong>: <strong>cumprir leis, normas e políticas internas</strong>.</li>
+<li><strong>Auditoria de TI</strong>: avalia <strong>controles gerais</strong> (acesso, mudanças, operações, continuidade) e <strong>controles de aplicação</strong>.</li>
+<li><strong>TCU</strong>: controle externo (Acórdãos sobre <strong>governança de TI</strong>, <strong>contratações</strong>, <strong>segurança</strong>). <strong>CGU</strong>: controle interno do Executivo federal.</li>
+</ul>
+<h2 id="7-4-como-isso-cai-em-prova">7.4 Como isso cai em prova</h2>
+<ul>
+<li>ISO 31000: processo (contexto, avaliação, tratamento, monitoramento, comunicação).</li>
+<li>COSO: 5 componentes. Três linhas: gestão operacional, riscos e compliance, auditoria interna.</li>
+</ul>
+<hr>
+<h1 id="8-planejamento-de-ti-no-setor-publico">8. Planejamento de TI no setor público</h1>
+<h2 id="8-1-peti-pdti-e-documentos-relacionados">8.1 PETI, PDTI e documentos relacionados</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Documento</th>
+<th>Alcance</th>
+<th>Prazo (típico)</th>
+<th>Conteúdo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>PEI</strong> (Planejamento Estratégico Institucional)</td>
+<td>Organização</td>
+<td>Longo</td>
+<td>Missão, visão, objetivos da <strong>organização</strong></td>
+</tr>
+<tr>
+<td><strong>PETI</strong> (Plano <strong>Estratégico</strong> de TI)</td>
+<td><strong>TI</strong></td>
+<td><strong>Longo</strong> (em geral 4 a 5 anos)</td>
+<td>Estratégia de TI <strong>alinhada ao PEI</strong></td>
+</tr>
+<tr>
+<td><strong>PDTI</strong> (Plano <strong>Diretor</strong> de TI)</td>
+<td><strong>TI</strong></td>
+<td><strong>Curto/médio</strong> (em geral <strong>2 anos</strong>, ou de acordo com o PPA)</td>
+<td><strong>Plano de ação</strong>: necessidades, <strong>metas, ações, prazos, responsáveis, orçamento, riscos</strong></td>
+</tr>
+<tr>
+<td><strong>Plano de contratações</strong></td>
+<td>Contratações de TI</td>
+<td>Anual</td>
+<td>Itens a contratar</td>
+</tr>
+<tr>
+<td><strong>PTD</strong> (Plano de Transformação Digital)</td>
+<td>Serviços</td>
+<td></td>
+<td>Digitalização dos serviços</td>
+</tr>
+<tr>
+<td><strong>POSIC</strong> (Política de Segurança da Informação)</td>
+<td>Segurança</td>
+<td></td>
+<td>Diretrizes</td>
+</tr>
+<tr>
+<td><strong>PDA</strong> (Plano de Dados Abertos)</td>
+<td>Dados abertos</td>
+<td></td>
+<td>Publicação de dados</td>
+</tr>
+</tbody></table></div>
+<p>Relação: <strong>PEI -&gt; PETI -&gt; PDTI -&gt; projetos e contratações</strong>. O <strong>PDTI</strong> é o instrumento para <strong>alinhar as contratações</strong> às necessidades e à estratégia, e é <strong>requisito</strong> para contratar soluções de TIC pelo SISP (a contratação deve estar <strong>prevista no PDTI</strong>). (Confira a IN vigente.)</p>
+<p><strong>Etapas do PDTI</strong> (guia do SISP): <strong>preparação</strong>, <strong>diagnóstico</strong> (referencial estratégico, necessidades, <strong>inventário de necessidades</strong>, <strong>priorização</strong>), <strong>planejamento</strong> (metas e ações, <strong>plano orçamentário</strong>, <strong>plano de gestão de riscos</strong>, <strong>plano de gestão de pessoas</strong>, <strong>plano de investimentos</strong>), <strong>aprovação</strong> e <strong>publicação</strong>.</p>
+<h2 id="8-2-comite-de-ti-e-governanca">8.2 Comitê de TI e governança</h2>
+<ul>
+<li><strong>Comitê de Governança Digital</strong>: decide sobre as <strong>prioridades</strong> da TI e do governo digital no órgão.</li>
+<li><strong>CIO</strong> (Chief Information Officer): <strong>dirigente de TI</strong>. <strong>CISO</strong>: dirigente de <strong>segurança</strong>. <strong>CDO</strong>: dados. <strong>DPO / Encarregado</strong>: proteção de dados.</li>
+<li><strong>Estratégia Federal de Governo Digital</strong>: define <strong>diretrizes, objetivos e metas</strong> (centradas no cidadão, transformação digital, dados, nuvem, segurança, interoperabilidade). (Confira a versão vigente.)</li>
+</ul>
+<h2 id="8-3-gestao-de-portfolio-e-de-demandas-de-ti">8.3 Gestão de portfólio e de demandas de TI</h2>
+<ul>
+<li><strong>Portfólio de projetos de TI</strong>: priorizado por <strong>valor, alinhamento, risco e custo</strong>.</li>
+<li><strong>Gestão de demandas</strong>: receber, <strong>classificar, priorizar e atender</strong> as solicitações.</li>
+<li><strong>Gestão de serviços de TI</strong>: catálogo, SLAs (ITIL).</li>
+<li><strong>Gestão do conhecimento</strong>.</li>
+</ul>
+<h2 id="8-4-governanca-de-dados-e-arquitetura-corporativa">8.4 Governança de dados e arquitetura corporativa</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>DAMA-DMBOK</strong></td>
+<td>Guia de <strong>gestão de dados</strong> (governança, qualidade, metadados, arquitetura, segurança...)</td>
+</tr>
+<tr>
+<td><strong>Governança de dados</strong></td>
+<td><strong>Quem decide</strong> sobre os dados: políticas, papéis (<strong>data owner</strong>, <strong>data steward</strong>), qualidade</td>
+</tr>
+<tr>
+<td><strong>Qualidade de dados</strong></td>
+<td><strong>Exatidão, completude, consistência, atualidade, unicidade, validade</strong></td>
+</tr>
+<tr>
+<td><strong>Metadados / catálogo de dados</strong></td>
+<td>Dados sobre os dados</td>
+</tr>
+<tr>
+<td><strong>Arquitetura corporativa (EA)</strong></td>
+<td>Alinhar <strong>negócio e TI</strong> por meio de <strong>visões</strong> (negócio, informação, aplicações, tecnologia). <strong>TOGAF</strong> (framework, método <strong>ADM</strong>), <strong>Zachman</strong> (taxonomia), <strong>FEAF</strong></td>
+</tr>
+<tr>
+<td><strong>TOGAF ADM</strong></td>
+<td><strong>Preliminar; A visão de arquitetura; B negócios; C sistemas de informação; D tecnologia; E oportunidades e soluções; F planejamento da migração; G governança da implementação; H gerenciamento de mudança de arquitetura</strong> (e <strong>requisitos</strong> no centro)</td>
+</tr>
+<tr>
+<td><strong>Maturidade de dados</strong></td>
+<td>Níveis de capacidade (<strong>DCAM</strong>, DAMA)</td>
+</tr>
+</tbody></table></div>
+<h2 id="8-5-como-isso-cai-em-prova">8.5 Como isso cai em prova</h2>
+<ul>
+<li>PETI (estratégico, longo prazo) x PDTI (tático, plano de ações, ~2 anos). A contratação deve estar prevista no PDTI.</li>
+<li>Comitê de governança digital prioriza.</li>
+<li>TOGAF: ADM. DAMA-DMBOK: dados.</li>
+</ul>
+<hr>
+<h1 id="9-resumao-de-pegadinhas-de-prova">9. Resumão de pegadinhas de prova</h1>
+<ol>
+<li><strong>Governança</strong> = avaliar, dirigir, monitorar (alta direção). <strong>Gestão</strong> = planejar, executar, controlar.</li>
+<li><strong>Decreto 9.203/2017</strong>: liderança, estratégia, controle.</li>
+<li><strong>COBIT</strong>: <strong>EDM</strong> é governança; <strong>APO, BAI, DSS, MEA</strong> são gestão. <strong>5 domínios, 40 objetivos</strong>. <strong>6 princípios</strong> do sistema, <strong>3</strong> do framework. Capacidade <strong>0 a 5</strong>.</li>
+<li><strong>ITIL</strong>: <strong>utilidade</strong> (o que faz) + <strong>garantia</strong> (como se comporta) = valor. <strong>SVS</strong> com 5 componentes, <strong>7 princípios</strong>, <strong>4 dimensões</strong>, cadeia de valor com <strong>6 atividades</strong>, <strong>34 práticas</strong>.</li>
+<li><strong>Incidente</strong> (restaurar o serviço) x <strong>problema</strong> (causa raiz) x <strong>erro conhecido</strong> (causa conhecida, sem solução definitiva) x <strong>requisição</strong> (pedido padrão).</li>
+<li><strong>Prioridade = impacto x urgência</strong>.</li>
+<li>Mudança <strong>padrão</strong> (pré-autorizada), <strong>normal</strong>, <strong>emergencial</strong>.</li>
+<li><strong>SLA</strong> (cliente), <strong>OLA</strong> (interno), <strong>UC</strong> (fornecedor).</li>
+<li><strong>CMDB</strong> guarda os itens de configuração e seus relacionamentos.</li>
+<li><strong>ITIL v3</strong>: estratégia, desenho, transição, operação, melhoria contínua.</li>
+<li><strong>Projeto</strong> é temporário e único. <strong>PMBOK 6</strong>: 5 grupos e 10 áreas. <strong>PMBOK 7</strong>: 12 princípios e 8 domínios.</li>
+<li><strong>Caminho crítico</strong> = sequência mais longa, folga zero. <strong>Crashing</strong> adiciona recursos (custo sobe). <strong>Fast tracking</strong> paraleliza (risco sobe).</li>
+<li><strong>EVM</strong>: <code>CV = EV - AC</code>, <code>SV = EV - PV</code>, <code>CPI = EV/AC</code>, <code>SPI = EV/PV</code>, <code>EAC = BAC/CPI</code>.</li>
+<li><strong>Respostas a ameaças</strong>: evitar, mitigar, transferir, aceitar. <strong>Oportunidades</strong>: explorar, melhorar, compartilhar, aceitar.</li>
+<li><strong>Reserva de contingência</strong> (riscos conhecidos) x <strong>reserva gerencial</strong> (desconhecidos).</li>
+<li><strong>BPMN</strong>: evento (círculo), atividade (retângulo arredondado), gateway (losango). <strong>XOR</strong> um caminho, <strong>AND</strong> todos, <strong>OR</strong> um ou mais. <strong>Fluxo de mensagem</strong> entre pools.</li>
+<li><strong>SWOT</strong>: forças e fraquezas (internas), oportunidades e ameaças (externas).</li>
+<li><strong>BSC</strong>: financeira, clientes, processos internos, aprendizado e crescimento.</li>
+<li><strong>Eficiência</strong> (fazer direito), <strong>eficácia</strong> (fazer o certo), <strong>efetividade</strong> (impacto).</li>
+<li><strong>Três linhas</strong>: gestão operacional, riscos e compliance, auditoria interna.</li>
+<li><strong>PETI</strong> (estratégico) x <strong>PDTI</strong> (diretor, ações, curto prazo).</li>
+<li><strong>ISO 38500</strong> é a norma de governança de TI. <strong>ISO 20000</strong> de serviços. <strong>ISO 31000</strong> de riscos.</li>
+</ol>
+</article>
+<div class="pn"><a href="/docs/estrutura-de-dados-e-algoritmo.html"><span>Anterior</span>1. Programação orientada a objetos (POO)</a><a href="/docs/ia-e-ciencia-de-dados.html" style="text-align:right"><span>Próximo</span>1. Visão geral: IA, aprendizado de máquina e ciência de dados</a></div></div>
+<script>
+(function(){var K='bib-fs',P='bib-pos:governanca-e-gestao-de-ti',fs=parseInt(localStorage.getItem(K)||'18',10),r=document.documentElement;
+function set(n){fs=Math.min(26,Math.max(14,n));r.style.setProperty('--fs',fs+'px');try{localStorage.setItem(K,fs)}catch(e){}}
+set(fs);document.getElementById('am').onclick=function(){set(fs-1)};document.getElementById('ap').onclick=function(){set(fs+1)};
+try{localStorage.setItem('bib-last',JSON.stringify({u:'/docs/governanca-e-gestao-de-ti.html',t:"1. Governança x gestão e conceitos de base"}));var y=parseInt(localStorage.getItem(P)||'0',10);if(y&&!location.hash)setTimeout(function(){scrollTo(0,y)},50)}catch(e){}
+var tm;addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){try{localStorage.setItem(P,Math.round(scrollY))}catch(e){}},300)});
+document.querySelectorAll('details.toc a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('details.toc').open=false})});
+// busca dentro do documento (o app instalado na tela inicial não tem Ctrl+F)
+var art=document.getElementById('art'),bar=document.getElementById('sbar'),si=document.getElementById('si'),sn=document.getElementById('sn'),hits=[],cur=-1,t2;
+function nz(c){return c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function clear(){art.querySelectorAll('mark.f').forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()});hits=[];cur=-1}
+function show(i){if(!hits.length){sn.textContent='0/0';return}if(cur>=0)hits[cur].classList.remove('cur');cur=(i+hits.length)%hits.length;hits[cur].classList.add('cur');sn.textContent=(cur+1)+'/'+hits.length;var r=hits[cur].getBoundingClientRect();scrollTo(0,scrollY+r.top-window.innerHeight/3)}
+function find(){clear();var q=si.value.trim();if(q.length<2){sn.textContent='0/0';return}var nq=nz(q),w=document.createTreeWalker(art,NodeFilter.SHOW_TEXT),nodes=[],n;while(n=w.nextNode())nodes.push(n);
+nodes.forEach(function(node){var txt=node.nodeValue,map=[],ns='';for(var i=0;i<txt.length;i++){var c=nz(txt[i]);for(var j=0;j<c.length;j++){ns+=c[j];map.push(i)}}
+var pos=[],k=-1;while((k=ns.indexOf(nq,k+1))>=0)pos.push(k);if(!pos.length)return;
+var frag=document.createDocumentFragment(),last=0;pos.forEach(function(s){var a=map[s],b=map[s+nq.length-1]+1;if(a<last)return;frag.appendChild(document.createTextNode(txt.slice(last,a)));var m=document.createElement('mark');m.className='f';m.textContent=txt.slice(a,b);frag.appendChild(m);hits.push(m);last=b});
+frag.appendChild(document.createTextNode(txt.slice(last)));node.parentNode.replaceChild(frag,node)});show(0)}
+function open(){bar.classList.add('on');si.focus();si.select()}
+function close(){bar.classList.remove('on');clear();si.value='';sn.textContent='0/0'}
+document.getElementById('sb').onclick=function(){bar.classList.contains('on')?close():open()};
+document.getElementById('sc').onclick=close;
+document.getElementById('sx').onclick=function(){show(cur+1)};document.getElementById('sp').onclick=function(){show(cur-1)};
+si.addEventListener('input',function(){clearTimeout(t2);t2=setTimeout(find,250)});
+si.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();show(e.shiftKey?cur-1:cur+1)}else if(e.key==='Escape')close()});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('/sw.js').catch(function(){});})();
+</script></body></html>
