@@ -1,0 +1,635 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0b6b82"><link rel="manifest" href="/manifest.webmanifest"><title>Cronograma de estudo por conteúdo</title><style>
+:root{--bg:#f6f7f9;--surface:#fff;--ink:#1b2430;--muted:#5b6675;--line:#dfe3e9;--accent:#0b6b82;--soft:#e3f1f5;--code:#eef1f4;--fs:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#12161b;--surface:#1a2027;--ink:#e6eaf0;--muted:#9aa6b4;--line:#2b343e;--accent:#58b6cf;--soft:#173038;--code:#222a33}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;padding:8px 12px}
+.bar a.b,.bar button{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;text-decoration:none;cursor:pointer}
+.bar .sp{flex:1;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+h1.t{font-size:24px;margin:8px 0 4px}p.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+article{font-size:var(--fs);line-height:1.65;overflow-wrap:anywhere}
+article h1{font-size:1.5em;line-height:1.25;margin:1.2em 0 .5em}article h2{font-size:1.28em;margin:1.8em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}
+article h3{font-size:1.1em;margin:1.4em 0 .4em}article h4{font-size:1em;margin:1.2em 0 .3em}
+article p,article li{text-wrap:pretty}article img{max-width:100%}
+article code{font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:.1em .35em;border-radius:4px}
+article pre{background:var(--code);border-radius:8px;padding:12px 14px;overflow-x:auto;line-height:1.5}
+article pre code{background:none;padding:0;font-size:.82em;white-space:pre}
+article blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+.tw{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;font-size:.88em;min-width:100%}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--code)}
+details.toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0 6px}
+details.toc summary{cursor:pointer;font-weight:600;font-size:15px}details.toc ol{margin:8px 0 2px;padding-left:0;list-style:none;font-size:15px}
+details.toc li.l3{padding-left:16px;font-size:14px}details.toc li{padding:3px 0}
+.sbar{position:sticky;top:49px;z-index:4;display:none;gap:6px;align-items:center;background:var(--surface);border-bottom:1px solid var(--line);padding:8px 12px}
+.sbar.on{display:flex}.sbar input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.sbar button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}
+.sbar .n{font-size:13px;color:var(--muted);min-width:42px;text-align:center;white-space:nowrap}
+mark.f{background:#ffe38a;color:#000;border-radius:2px}mark.f.cur{background:#ff9f43;outline:2px solid #ff9f43}
+@media(max-width:480px){.bar .sp{font-size:0}}
+.pn{display:flex;gap:10px;justify-content:space-between;margin-top:34px;font-size:15px}.pn a{flex:1;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;text-decoration:none}
+.pn span{display:block;font-size:12px;color:var(--muted)}
+input[type=search]{width:100%;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.g{margin:22px 0 6px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.li{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:7px 0;text-decoration:none;color:var(--ink)}
+.li small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.li mark,.sn mark{background:#ffe38a;color:#000;border-radius:2px}
+.sn{font-size:14px;color:var(--muted);margin-top:4px}
+.cont{display:block;background:var(--soft);border:1px solid var(--accent);border-radius:10px;padding:11px 14px;margin:12px 0;text-decoration:none;color:var(--ink)}
+</style></head><body>
+<div class="bar"><a class="b" href="/docs/">Biblioteca</a><a class="b" href="/">Caderno</a><span class="sp">Cronograma de estudo por conteúdo</span><button id="sb" aria-label="Buscar neste documento">Buscar</button><button id="am" aria-label="Diminuir letra">A-</button><button id="ap" aria-label="Aumentar letra">A+</button></div>
+<div class="sbar" id="sbar"><input id="si" type="search" placeholder="Buscar neste documento" autocomplete="off"><span class="n" id="sn">0/0</span><button id="sp" aria-label="Anterior">&#8249;</button><button id="sx" aria-label="Próximo">&#8250;</button><button id="sc" aria-label="Fechar">&#215;</button></div>
+<div class="wrap"><details class="toc"><summary>Sumário (17)</summary><ol><li class="l2"><a href="#1-banco-de-dados-e-sql-4-sessoes-6-completo">1. Banco de dados e SQL (4 sessões ★, 6 completo)</a></li><li class="l2"><a href="#2-engenharia-de-software-agil-requisitos-e-uml-3-sessoes-4-completo">2. Engenharia de software: ágil, requisitos e UML (3 sessões ★, 4 completo)</a></li><li class="l2"><a href="#3-testes-e-qualidade-1-sessao-2-completo">3. Testes e qualidade (1 sessão ★, 2 completo)</a></li><li class="l2"><a href="#4-devops-ci-cd-git-docker-e-kubernetes-3-sessoes-4-completo">4. DevOps: CI/CD, Git, Docker e Kubernetes (3 sessões ★, 4 completo)</a></li><li class="l2"><a href="#5-arquitetura-microsservicos-apis-mensageria-solid-e-padroes-4-sessoes-6-completo">5. Arquitetura: microsserviços, APIs, mensageria, SOLID e padrões (4 sessões ★, 6 completo)</a></li><li class="l2"><a href="#6-inteligencia-artificial-3-sessoes-4-completo">6. Inteligência artificial (3 sessões ★, 4 completo)</a></li><li class="l2"><a href="#7-desenvolvimento-net-e-front-end-3-sessoes-5-completo">7. Desenvolvimento .NET e front-end (3 sessões ★, 5 completo)</a></li><li class="l2"><a href="#8-seguranca-de-apis-oauth-jwt-e-owasp-1-sessao-2-completo">8. Segurança de APIs: OAuth, JWT e OWASP (1 sessão ★, 2 completo)</a></li><li class="l2"><a href="#9-analise-de-dados-e-python-1-sessao-2-completo">9. Análise de dados e Python (1 sessão ★, 2 completo)</a></li><li class="l2"><a href="#10-poo-estruturas-de-dados-e-algoritmos-1-sessao-2-completo">10. POO, estruturas de dados e algoritmos (1 sessão ★, 2 completo)</a></li><li class="l2"><a href="#11-gestao-bpmn-e-lgpd-1-sessao-2-completo">11. Gestão, BPMN e LGPD (1 sessão ★, 2 completo)</a></li><li class="l2"><a href="#p1-discursiva-tecnica-a-mao-3-sessoes-4-completo">P1. Discursiva técnica à mão (3 sessões ★, 4 completo)</a></li><li class="l2"><a href="#p2-portugues-20-minutos-por-dia">P2. Português, 20 minutos por dia</a></li><li class="l2"><a href="#12-reta-final-do-sarah-5-sessoes-6-completo">12. Reta final do SARAH (5 sessões ★, 6 completo)</a></li><li class="l2"><a href="#13-pacote-dpdf-prova-em-21-02-cerca-de-3-semanas-depois">13. Pacote DPDF (prova em 21/02, cerca de 3 semanas depois)</a></li><li class="l2"><a href="#14-pacote-ses-df-prova-em-02-05-cerca-de-10-semanas-depois-do-dpdf">14. Pacote SES-DF (prova em 02/05, cerca de 10 semanas depois do DPDF)</a></li><li class="l2"><a href="#bacen-e-banco-do-brasil">BACEN e Banco do Brasil</a></li></ol></details><article id="art"><h1 id="cronograma-de-estudo-por-conteudo">Cronograma de estudo por conteúdo</h1>
+<blockquote>
+<p>Criado em 28/12/2026. Ordem pensada para a prova do SARAH (31/01/2027), já aproveitando o que serve também para o DPDF (21/02/2027) e a SES-DF (02/05/2027). Não tem data por conteúdo: você anda pela ordem e só marca como pronto quando bater o critério &quot;Pronto quando&quot;. Onde aparecer <strong>(confira)</strong>, é estimativa minha.
+Pasta sugerida: <code>Concurso/Cronograma de estudo.md</code>.</p>
+</blockquote>
+<hr>
+<h1 id="1-a-decisao-mais-importante-por-que-portugues-nao-vem-primeiro">1. A decisão mais importante: por que Português não vem primeiro</h1>
+<p>Você pediu Português como prioridade. Para o <strong>SARAH</strong>, ele <strong>não cai na prova objetiva</strong>: são 60 questões e todas de TI (Anexo I do edital). Português só aparece na discursiva, como &quot;norma padrão da língua escrita&quot;. Para o <strong>DPDF</strong> ele vale 5 questões, mas no DPDF os conteúdos de TI valem <strong>82% dos pontos</strong> (98 dos 119), com peso 2 em cada questão.</p>
+<p>Então a ordem que mais rende é:</p>
+<ol>
+<li><strong>TI primeiro</strong>, porque é 100% do SARAH e a maior parte do DPDF e da SES-DF.</li>
+<li><strong>Português em dose pequena todo dia</strong> (20 minutos, trilha paralela). Não gasta tempo do SARAH, melhora a discursiva e já vai criando a base do DPDF, onde Português tem <strong>nota mínima obrigatória</strong>.</li>
+<li><strong>Os conteúdos só do DPDF</strong> (leis do DF, Maria da Penha, etc.) ficam para <strong>depois da prova do SARAH</strong>, porque no SARAH eles valem zero.</li>
+</ol>
+<hr>
+<h1 id="2-como-funciona-3-regras">2. Como funciona (3 regras)</h1>
+<p><strong>Regra 1: um conteúdo por vez, na ordem da tabela.</strong> Não pule para o que você gosta mais. Os de que você não gosta estão espalhados de propósito entre os que você gosta.</p>
+<p><strong>Regra 2: todo conteúdo segue o mesmo ciclo.</strong> Assim você não precisa decidir nada, só repetir:</p>
+<ol>
+<li><strong>Questões primeiro.</strong> Faça no caderno as questões do bloco do conteúdo. Anote o que errou.</li>
+<li><strong>Estude só o que errou.</strong> Leia a seção da apostila indicada e veja 1 vídeo (aba Videoaulas do site).</li>
+<li><strong>Refaça as questões erradas.</strong></li>
+<li><strong>Escreva o erro em 1 linha</strong> no campo &quot;por que errei&quot; do caderno.</li>
+<li><strong>Marque como pronto</strong> quando bater o critério &quot;Pronto quando&quot;.</li>
+</ol>
+<p><strong>Regra 3: ★ é o que não pode faltar.</strong> Cada conteúdo tem itens ★ (obrigatórios) e ☆ (se der tempo). Se atrasar, você corta os ☆ e mantém os ★.</p>
+<p><strong>Medida de tempo:</strong> 1 sessão = cerca de 1 hora. Sugestão de dia: uma sessão no ônibus (questões e vídeo no celular) e uma em casa (apostila e discursiva). Ajuste ao seu dia real.</p>
+<hr>
+<h1 id="3-a-ordem-em-uma-tabela">3. A ordem em uma tabela</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Conteúdo</th>
+<th>Sessões (★ / completo)</th>
+<th>Serve para</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Fase 1: o núcleo (cai nos 3 concursos)</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>1</td>
+<td>Banco de dados e SQL</td>
+<td>4 / 6</td>
+<td>SARAH alto, DPDF, SES-DF</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Engenharia de software: ágil, requisitos, UML</td>
+<td>3 / 4</td>
+<td>SARAH alto, DPDF, SES-DF</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Testes e qualidade</td>
+<td>1 / 2</td>
+<td>SARAH, DPDF</td>
+</tr>
+<tr>
+<td>4</td>
+<td>DevOps: CI/CD, Git, Docker, Kubernetes</td>
+<td>3 / 4</td>
+<td>SARAH alto, DPDF</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Arquitetura: microsserviços, APIs, mensageria, SOLID, padrões</td>
+<td>4 / 6</td>
+<td>SARAH alto, DPDF</td>
+</tr>
+<tr>
+<td><strong>Fase 2: o que é do SARAH e novo para você</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Inteligência artificial</td>
+<td>3 / 4</td>
+<td>SARAH</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Desenvolvimento .NET e front-end</td>
+<td>3 / 5</td>
+<td>SARAH, parte no DPDF</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Segurança de APIs: OAuth, JWT, OWASP</td>
+<td>1 / 2</td>
+<td>SARAH, DPDF</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Análise de dados e Python</td>
+<td>1 / 2</td>
+<td>SARAH</td>
+</tr>
+<tr>
+<td>10</td>
+<td>POO, estruturas de dados e algoritmos (revisão)</td>
+<td>1 / 2</td>
+<td>SARAH, DPDF</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Gestão, BPMN e LGPD</td>
+<td>1 / 2</td>
+<td>SARAH, DPDF</td>
+</tr>
+<tr>
+<td><strong>Trilhas paralelas (o tempo todo)</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P1</td>
+<td>Discursiva técnica à mão (1 depois de cada conteúdo grande)</td>
+<td>3 / 4</td>
+<td>SARAH, DPDF</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>Português: 20 minutos por dia</td>
+<td>fora das sessões</td>
+<td>DPDF, SES-DF, discursiva</td>
+</tr>
+<tr>
+<td><strong>Fase 3: reta final do SARAH</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>12</td>
+<td>Simulados, caderno de erros, logística</td>
+<td>5 / 6</td>
+<td>SARAH</td>
+</tr>
+<tr>
+<td><strong>Depois do SARAH</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>13</td>
+<td>Pacote DPDF (básicos, governança, contratos, redação)</td>
+<td></td>
+<td>DPDF</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Pacote SES-DF (saúde digital, SUS, revisão do núcleo)</td>
+<td></td>
+<td>SES-DF</td>
+</tr>
+</tbody></table></div>
+<p><strong>Total até a prova do SARAH:</strong> 33 sessões na versão ★ e 49 na completa.
+<strong>Conta:</strong> restam 33 dias de estudo (de amanhã até 30/01). Com <strong>1 sessão por dia</strong>, você fecha a versão ★. Com <strong>1,5 por dia</strong> (por exemplo, 2 sessões em dia sim e 1 em dia não), fecha a completa. Você sabe seu tempo real: escolha a versão e siga.</p>
+<hr>
+<h1 id="4-fase-1-o-nucleo-cai-nos-3-concursos">4. Fase 1: o núcleo (cai nos 3 concursos)</h1>
+<h2 id="1-banco-de-dados-e-sql-4-sessoes-6-completo">1. Banco de dados e SQL (4 sessões ★, 6 completo)</h2>
+<ul>
+<li><strong>Apostilas:</strong> <code>Banco de dados e SQL</code> (02) e <code>Banco de dados e SQL continuação</code> (02b).</li>
+<li><strong>Questões:</strong> caderno SARAH 1 e 2, bloco &quot;Engenharia de dados e BD&quot; (7 + 7). DPDF, bloco &quot;Banco de dados&quot;.</li>
+<li><strong>Vídeos:</strong> aba Videoaulas, grupo 02. Comece pelo vídeo do Arnaldo Junior &quot;Aula de SQL para concursos de TI&quot;.</li>
+</ul>
+<p>Marque cada item ao terminar:</p>
+<ul>
+<li><input disabled="" type="checkbox"> ★ Modelo relacional, chaves e integridade referencial (02, seções 2.5 a 2.7)</li>
+<li><input disabled="" type="checkbox"> ★ Modelagem MER e normalização 1FN, 2FN e 3FN (02, seções 3 e 4)</li>
+<li><input disabled="" type="checkbox"> ★ DDL e DML, DELETE x TRUNCATE x DROP (02, seções 5 e 6)</li>
+<li><input disabled="" type="checkbox"> ★ SELECT com GROUP BY, HAVING e NULL (02, seção 7)</li>
+<li><input disabled="" type="checkbox"> ★ JOIN e a pegadinha ON x WHERE em OUTER JOIN (02b, seção 8)</li>
+<li><input disabled="" type="checkbox"> ★ Transações, ACID, níveis de isolamento e deadlock (02b, seção 12)</li>
+<li><input disabled="" type="checkbox"> ★ Índices, B-tree e plano de execução (02b, seção 13)</li>
+<li><input disabled="" type="checkbox"> ☆ Subconsultas, EXISTS e CTE (02b, seção 9)</li>
+<li><input disabled="" type="checkbox"> ☆ Window functions (02b, seção 10)</li>
+<li><input disabled="" type="checkbox"> ☆ View, procedure, function e trigger, e PL/SQL Oracle (02b, seção 11) <strong>(confira: PL/SQL aparece pouco nas apostilas)</strong></li>
+<li><input disabled="" type="checkbox"> ☆ NoSQL, banco vetorial, modelagem dimensional, ETL/ELT (02b, seções 14 e 15)</li>
+</ul>
+<p><strong>Pronto quando:</strong> você acerta pelo menos 70% das questões do bloco e consegue explicar sem olhar a diferença entre 2FN e 3FN e o que muda entre <code>ON</code> e <code>WHERE</code> num LEFT JOIN.</p>
+<h2 id="2-engenharia-de-software-agil-requisitos-e-uml-3-sessoes-4-completo">2. Engenharia de software: ágil, requisitos e UML (3 sessões ★, 4 completo)</h2>
+<ul>
+<li><p><strong>Apostila:</strong> <code>Engenharia de software</code> (03).</p>
+</li>
+<li><p><strong>Questões:</strong> caderno SARAH, bloco &quot;Engenharia de software&quot; (8 + 7). DPDF, bloco &quot;Engenharia de software&quot;.</p>
+</li>
+<li><p><strong>Vídeos:</strong> grupo 03.</p>
+</li>
+<li><p><input disabled="" type="checkbox"> 
+★ Scrum, Kanban e XP: papéis, eventos, artefatos (03, seção 3)</p>
+</li>
+<li><p><input disabled="" type="checkbox"> 
+★ Histórias de usuário, critérios de aceitação e MVP (03, seções 3.6 e 3.8)</p>
+</li>
+<li><p><input disabled="" type="checkbox"> 
+★ Requisitos funcionais x não funcionais e técnicas de elicitação (03, seção 4)</p>
+</li>
+<li><p><input disabled="" type="checkbox"> 
+★ UML: diagrama de classes (03, seção 5.3)</p>
+</li>
+<li><p><input disabled="" type="checkbox"> 
+☆ Modelos de ciclo de vida: cascata, incremental, espiral, RUP (03, seção 2)</p>
+</li>
+<li><p><input disabled="" type="checkbox"> 
+☆ Diagramas de sequência e de atividades (03, seções 5.4 e 5.5)</p>
+</li>
+<li><p><input disabled="" type="checkbox"> 
+☆ Prototipação (03, seção 2.4). O edital também cita projeto centrado no usuário e storytelling <strong>(confira: nas apostilas aparecem só de passagem)</strong></p>
+</li>
+</ul>
+<p><strong>Pronto quando:</strong> você acerta 70% do bloco e explica em 3 frases a diferença entre Scrum e Kanban.</p>
+<h2 id="3-testes-e-qualidade-1-sessao-2-completo">3. Testes e qualidade (1 sessão ★, 2 completo)</h2>
+<ul>
+<li><p><strong>Apostila:</strong> <code>Engenharia de software</code> (03), seção 6. Análise estática e SonarQube: 03 e <code>DevOps</code> (06).</p>
+</li>
+<li><p><strong>Questões:</strong> DPDF, bloco &quot;Testes&quot;. O caderno SARAH não tem bloco próprio de testes, as questões estão dentro de Engenharia de software.</p>
+</li>
+<li><p><input disabled="" type="checkbox"> 
+★ Níveis e tipos de teste: unitário, integração, aceitação, carga, desempenho, vulnerabilidade (03, seções 6.2 e 6.3)</p>
+</li>
+<li><p><input disabled="" type="checkbox"> 
+★ Pirâmide de testes, TDD e BDD (03, seções 6.6 e 6.7)</p>
+</li>
+<li><p><input disabled="" type="checkbox"> 
+★ Cobertura e análise estática com SonarQube (03 e 06)</p>
+</li>
+<li><p><input disabled="" type="checkbox"> 
+☆ Dublês de teste (mock, stub, fake) e complexidade ciclomática (03, seções 6.5 e 6.8)</p>
+</li>
+</ul>
+<p><strong>Pronto quando:</strong> você diferencia teste de carga, de estresse e de desempenho sem olhar.</p>
+<h2 id="4-devops-ci-cd-git-docker-e-kubernetes-3-sessoes-4-completo">4. DevOps: CI/CD, Git, Docker e Kubernetes (3 sessões ★, 4 completo)</h2>
+<ul>
+<li><p><strong>Apostila:</strong> <code>DevOps</code> (06). Observabilidade: <code>Arquitetura</code> (05), seção 5.5.</p>
+</li>
+<li><p><strong>Questões:</strong> DPDF, bloco &quot;DevOps&quot;. No SARAH, estão dentro de Engenharia de software.</p>
+</li>
+<li><p><strong>Vídeos:</strong> grupo 06 (Otavio Lemos para CI/CD, LINUXtips para Kubernetes).</p>
+</li>
+<li><p><input disabled="" type="checkbox"> 
+★ CI x entrega contínua x implantação contínua, e o pipeline (06, seção 2)</p>
+</li>
+<li><p><input disabled="" type="checkbox"> 
+★ Docker: imagem x contêiner, Dockerfile, volumes, Compose (06, seção 4). Você já usa no trabalho, então use só para ver o jeito que a banca fala.</p>
+</li>
+<li><p><input disabled="" type="checkbox"> 
+★ Kubernetes: Pod, Deployment, Service e para que serve orquestrar (06, seção 5)</p>
+</li>
+<li><p><input disabled="" type="checkbox"> 
+★ Monitoramento e observabilidade: logs, métricas e traces (05, seção 5.5)</p>
+</li>
+<li><p><input disabled="" type="checkbox"> 
+☆ Git: merge x rebase, desfazer, fluxos de branch (06, seção 3)</p>
+</li>
+<li><p><input disabled="" type="checkbox"> 
+☆ Métricas DORA, DevSecOps, estratégias de implantação (blue/green, canary) (06, seções 1 e 2.5)</p>
+</li>
+<li><p><input disabled="" type="checkbox"> 
+☆ Azure DevOps e TFS (o edital do SARAH cita) <strong>(confira: as apostilas citam pouco)</strong></p>
+</li>
+</ul>
+<p><strong>Pronto quando:</strong> você acerta 70% e explica em 3 frases o que faz um pipeline de CI/CD do commit até o deploy.</p>
+<h2 id="5-arquitetura-microsservicos-apis-mensageria-solid-e-padroes-4-sessoes-6-completo">5. Arquitetura: microsserviços, APIs, mensageria, SOLID e padrões (4 sessões ★, 6 completo)</h2>
+<ul>
+<li><strong>Apostilas:</strong> <code>Arquitetura e integração</code> (05), mais <code>POO, estruturas de dados e algoritmos</code> (04), seções 2 e 3 (SOLID e padrões).</li>
+<li><strong>Questões:</strong> caderno SARAH, bloco &quot;Arquitetura&quot; (6 + 6). DPDF, bloco &quot;Arquitetura&quot;.</li>
+<li><strong>Vídeos:</strong> grupo 05.</li>
+</ul>
+<p>Este é o conteúdo maior. Divida em sessões por assunto:</p>
+<ul>
+<li><input disabled="" type="checkbox"> ★ <strong>Microsserviços x monolito, SOA e arquitetura orientada a eventos</strong> (05, seções 2.3 a 2.6). Faça uma sessão só disso.</li>
+<li><input disabled="" type="checkbox"> ★ Camadas e MVC (05, seções 2.1 e 2.2)</li>
+<li><input disabled="" type="checkbox"> ★ REST, SOAP/WSDL, gRPC e GraphQL: quando usar cada um (05, seção 3)</li>
+<li><input disabled="" type="checkbox"> ★ Mensageria: fila x tópico, Kafka x RabbitMQ, síncrono x assíncrono (05, seção 4)</li>
+<li><input disabled="" type="checkbox"> ★ Cache, balanceamento e resiliência: circuit breaker, retry (05, seção 5)</li>
+<li><input disabled="" type="checkbox"> ★ SOLID (04, seção 2)</li>
+<li><input disabled="" type="checkbox"> ☆ Padrões de projeto: criacionais, estruturais e comportamentais (04, seção 3)</li>
+<li><input disabled="" type="checkbox"> ☆ API Gateway, single sign-on, 12-factor, cloud native (05, seções 4 e 5.6; SSO na apostila 07, seção 4.5)</li>
+<li><input disabled="" type="checkbox"> ☆ DDD, hexagonal e serverless (05, seções 2.7 a 2.9)</li>
+</ul>
+<p><strong>Pronto quando:</strong> você acerta 70% do bloco e desenha no papel um sistema com 3 microsserviços, uma fila e um gateway, explicando por que cada peça existe.</p>
+<h1 id="5-fase-2-o-que-e-do-sarah-e-novo-para-voce">5. Fase 2: o que é do SARAH e novo para você</h1>
+<h2 id="6-inteligencia-artificial-3-sessoes-4-completo">6. Inteligência artificial (3 sessões ★, 4 completo)</h2>
+<ul>
+<li><strong>Apostila:</strong> <code>IA e ciência de dados</code> (10).</li>
+<li><strong>Questões:</strong> caderno SARAH, bloco &quot;Inteligência artificial&quot; (5 + 5).</li>
+<li><strong>Vídeos:</strong> grupo 10.</li>
+</ul>
+<p>O edital do SARAH tem <strong>14 tópicos de IA</strong>, mais do que o normal em concursos. É um bloco novo para a maioria dos candidatos, então estudar bem aqui pode te dar vantagem.</p>
+<ul>
+<li><input disabled="" type="checkbox"> ★ Tipos de aprendizado: supervisionado, não supervisionado e por reforço (10, seção 2)</li>
+<li><input disabled="" type="checkbox"> ★ Avaliação de modelos: overfitting, matriz de confusão, precisão, recall, F1 (10, seção 4)</li>
+<li><input disabled="" type="checkbox"> ★ Redes neurais e deep learning: neurônio, ativação, arquiteturas (10, seção 6)</li>
+<li><input disabled="" type="checkbox"> ★ PLN, transformers, LLM e RAG (10, seção 7)</li>
+<li><input disabled="" type="checkbox"> ★ Ética, viés algorítmico, explicabilidade (10, seção 9)</li>
+<li><input disabled="" type="checkbox"> ★ MLOps e deploy de modelos (10, seção 12.5)</li>
+<li><input disabled="" type="checkbox"> ☆ Algoritmos clássicos: árvore, k-NN, k-means, regressão (10, seção 3)</li>
+<li><input disabled="" type="checkbox"> ☆ Engenharia de prompt, agentes de IA, <strong>MCP</strong> e <strong>A2A</strong> <strong>(lacuna: as apostilas quase não cobrem MCP e A2A, peça o aprofundamento)</strong></li>
+<li><input disabled="" type="checkbox"> ☆ IA no desenvolvimento: gerar testes, revisar código, otimizar SQL, proteger dados (edital, tópico 11)</li>
+</ul>
+<p><strong>Pronto quando:</strong> você acerta 70% e explica a diferença entre treino, validação e teste, e o que é RAG.</p>
+<h2 id="7-desenvolvimento-net-e-front-end-3-sessoes-5-completo">7. Desenvolvimento .NET e front-end (3 sessões ★, 5 completo)</h2>
+<ul>
+<li><strong>Apostila:</strong> <code>TypeScript, front-end e C# .NET</code> (11b).</li>
+<li><strong>Questões:</strong> caderno SARAH, bloco &quot;Desenvolvimento (C#, .NET, front)&quot; (9 + 8). É o maior bloco do caderno.</li>
+<li><strong>Vídeos:</strong> grupo 11b.</li>
+</ul>
+<p>Seu ponto forte é Java, então o atalho é <strong>ver o que muda de Java para C#</strong>, não aprender programação de novo.</p>
+<ul>
+<li><input disabled="" type="checkbox"> ★ Quadro comparativo Java x C# (11b, seção 6)</li>
+<li><input disabled="" type="checkbox"> ★ C# na prática: tipos valor x referência, coleções, LINQ, async/await (11b, seções 5.2 a 5.4)</li>
+<li><input disabled="" type="checkbox"> ★ ASP.NET Core e Entity Framework Core (11b, seções 5.5 e 5.6)</li>
+<li><input disabled="" type="checkbox"> ★ MVC x MVVM e o que é SPA (05, seção 2.2; 11b, seção 4.1)</li>
+<li><input disabled="" type="checkbox"> ☆ JavaScript moderno: closures, promises, async (11b, seção 1)</li>
+<li><input disabled="" type="checkbox"> ☆ HTML5, CSS3, DOM e eventos (11b, seção 3)</li>
+<li><input disabled="" type="checkbox"> ☆ Vue e comparativo com React e Angular (11b, seções 4.2 e 4.5)</li>
+<li><input disabled="" type="checkbox"> ☆ Windows Forms, WPF, Visual Basic e VB.NET, Razor, OData, jQuery, Quasar, Bootstrap, Node.js <strong>(lacuna: o edital cita e as apostilas quase não cobrem, peça o aprofundamento)</strong></li>
+</ul>
+<p><strong>Pronto quando:</strong> você acerta 70% e escreve de cabeça um controller simples em ASP.NET Core que lê dados com EF Core.</p>
+<h2 id="8-seguranca-de-apis-oauth-jwt-e-owasp-1-sessao-2-completo">8. Segurança de APIs: OAuth, JWT e OWASP (1 sessão ★, 2 completo)</h2>
+<ul>
+<li><p><strong>Apostila:</strong> <code>Segurança da informação</code> (07), seções 4.5 e 6. Criptografia básica: seção 3.</p>
+</li>
+<li><p><strong>Questões:</strong> DPDF, bloco &quot;Segurança&quot; (4 + 5).</p>
+</li>
+<li><p><strong>Vídeos:</strong> grupo 07.</p>
+</li>
+<li><p><input disabled="" type="checkbox"> 
+★ OAuth 2.0, OpenID Connect, JWT e SSO (07, seção 4.5)</p>
+</li>
+<li><p><input disabled="" type="checkbox"> 
+★ OWASP Top 10 e codificação segura (07, seções 6.1 a 6.3)</p>
+</li>
+<li><p><input disabled="" type="checkbox"> 
+☆ Criptografia: simétrica x assimétrica, hash, assinatura digital, TLS (07, seção 3)</p>
+</li>
+<li><p><input disabled="" type="checkbox"> 
+☆ CID, AAA e fatores de autenticação (07, seções 1 e 4)</p>
+</li>
+</ul>
+<p><strong>Pronto quando:</strong> você explica em 3 frases a diferença entre autenticação e autorização e o que tem dentro de um JWT.</p>
+<h2 id="9-analise-de-dados-e-python-1-sessao-2-completo">9. Análise de dados e Python (1 sessão ★, 2 completo)</h2>
+<ul>
+<li><p><strong>Apostila:</strong> <code>IA e ciência de dados</code> (10), seções 10 a 12.</p>
+</li>
+<li><p><strong>Questões:</strong> caderno SARAH, bloco &quot;Análise de dados&quot; (4 + 4).</p>
+</li>
+<li><p><input disabled="" type="checkbox"> 
+★ Python e pandas: leitura, filtro, agrupamento (10, seção 11)</p>
+</li>
+<li><p><input disabled="" type="checkbox"> 
+★ Plano de execução, índices, concorrência e transações aplicados à análise (revise o item 1, seções 12 e 13)</p>
+</li>
+<li><p><input disabled="" type="checkbox"> 
+☆ Estatística básica e visualização exploratória de dados (10, seção 10)</p>
+</li>
+<li><p><input disabled="" type="checkbox"> 
+☆ Big Data, ETL/ELT, armazenamento analítico (10, seção 12)</p>
+</li>
+</ul>
+<p><strong>Pronto quando:</strong> você acerta 70% do bloco.</p>
+<h2 id="10-poo-estruturas-de-dados-e-algoritmos-1-sessao-2-completo">10. POO, estruturas de dados e algoritmos (1 sessão ★, 2 completo)</h2>
+<p>Revisão rápida. Você é engenheiro de software, então <strong>faça as questões primeiro e só estude o que errar</strong>.</p>
+<ul>
+<li><p><strong>Apostila:</strong> <code>POO, estruturas de dados e algoritmos</code> (04), seções 1, 4 e 5.</p>
+</li>
+<li><p><strong>Vídeos:</strong> grupo 04.</p>
+</li>
+<li><p><input disabled="" type="checkbox"> 
+★ Pilares da POO e a diferença entre herança, composição e interface (04, seção 1)</p>
+</li>
+<li><p><input disabled="" type="checkbox"> 
+★ Estruturas: pilha, fila, lista, árvore, hash, grafo (04, seção 4)</p>
+</li>
+<li><p><input disabled="" type="checkbox"> 
+★ Complexidade (Big O), ordenação e busca (04, seção 5)</p>
+</li>
+<li><p><input disabled="" type="checkbox"> 
+☆ Paradigmas e conceitos gerais (04, seção 6)</p>
+</li>
+</ul>
+<p><strong>Pronto quando:</strong> você acerta quase tudo das questões e explica o que é O(n log n).</p>
+<h2 id="11-gestao-bpmn-e-lgpd-1-sessao-2-completo">11. Gestão, BPMN e LGPD (1 sessão ★, 2 completo)</h2>
+<ul>
+<li><p><strong>Apostilas:</strong> <code>Governança e gestão de TI</code> (08), seções 4 e 5. <code>LGPD, LAI e contratações</code> (09), seções 1 a 3.</p>
+</li>
+<li><p><strong>Questões:</strong> caderno SARAH, bloco &quot;Gestão e governança&quot; (3 + 3). DPDF, blocos &quot;Governança de TI&quot; e &quot;LGPD e LAI&quot;.</p>
+</li>
+<li><p><strong>Vídeos:</strong> grupos 08 e 09.</p>
+</li>
+<li><p><input disabled="" type="checkbox"> 
+★ LGPD: princípios, bases legais, direitos do titular, ANPD (09, seções 1 a 3)</p>
+</li>
+<li><p><input disabled="" type="checkbox"> 
+★ BPMN: eventos, tarefas, gateways, raias (08, seção 5)</p>
+</li>
+<li><p><input disabled="" type="checkbox"> 
+★ Gestão de projetos: ágil x preditivo (08, seção 4)</p>
+</li>
+<li><p><input disabled="" type="checkbox"> 
+☆ Melhoria contínua: PDCA, Lean, Six Sigma (08, seção 5)</p>
+</li>
+</ul>
+<p><strong>Pronto quando:</strong> você acerta 70% e lista os 10 princípios da LGPD de memória, ou pelo menos 7.</p>
+<hr>
+<h1 id="6-trilhas-paralelas">6. Trilhas paralelas</h1>
+<h2 id="p1-discursiva-tecnica-a-mao-3-sessoes-4-completo">P1. Discursiva técnica à mão (3 sessões ★, 4 completo)</h2>
+<p>O SARAH tem <strong>1 questão técnica de até 30 linhas, manuscrita</strong>, que vale 50 pontos. Só é corrigida se você passar na objetiva. Pratique <strong>à mão</strong>, em <strong>40 minutos</strong>, com a estrutura de 5 passos (posicionamento, diagnóstico, solução, riscos, indicadores) do documento <code>Redação e discursiva</code> (16).</p>
+<p>Escreva <strong>uma depois de terminar cada um destes conteúdos</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Depois do conteúdo</th>
+<th>Tema da discursiva</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Normalização x desnormalização, ou como tratar uma consulta SQL lenta</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Como estruturar um pipeline de CI/CD com testes automatizados e análise estática</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Monolito x microsserviços para um sistema hospitalar, ou REST x gRPC x mensageria</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Uso de IA generativa no desenvolvimento: ganhos, riscos e proteção de dados</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Modernização de um sistema legado em Visual Basic para .NET</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Segurança de APIs com OAuth e JWT</td>
+</tr>
+</tbody></table></div>
+<p>Versão ★: faça as 3 primeiras (1, 4 e 5).</p>
+<p>Marque cada uma ao terminar:</p>
+<ul>
+<li><input disabled="" type="checkbox"> ★ Discursiva 1, depois do conteúdo 1: normalização x desnormalização, ou consulta SQL lenta</li>
+<li><input disabled="" type="checkbox"> ★ Discursiva 2, depois do conteúdo 4: pipeline de CI/CD com testes e análise estática</li>
+<li><input disabled="" type="checkbox"> ★ Discursiva 3, depois do conteúdo 5: monolito x microsserviços, ou REST x gRPC x mensageria</li>
+<li><input disabled="" type="checkbox"> ☆ Discursiva 4, depois do conteúdo 6: IA generativa no desenvolvimento</li>
+<li><input disabled="" type="checkbox"> ☆ Discursiva 5, depois do conteúdo 7: modernização de um sistema legado em Visual Basic para .NET</li>
+<li><input disabled="" type="checkbox"> ☆ Discursiva 6, depois do conteúdo 8: segurança de APIs com OAuth e JWT</li>
+</ul>
+<p><strong>Pronto quando:</strong> você escreveu cada uma à mão, em até 40 minutos, e conferiu se tem os 5 passos (posicionamento, diagnóstico, solução, riscos, indicadores).</p>
+<h2 id="p2-portugues-20-minutos-por-dia">P2. Português, 20 minutos por dia</h2>
+<p>Português não é prova do SARAH, mas entra na nota da discursiva e é base do DPDF e da SES-DF. Todo dia, 1 tópico pequeno da apostila <code>Português para concurso</code> (13) e depois algumas questões do caderno &quot;Língua Portuguesa&quot; (10 questões).</p>
+<p>Ordem (do que mais rende para o que menos):</p>
+<ul>
+<li><input disabled="" type="checkbox"> Pontuação, principalmente a vírgula (13, seção 5)</li>
+<li><input disabled="" type="checkbox"> Concordância, regência e crase (13, seção 4)</li>
+<li><input disabled="" type="checkbox"> Ortografia e acentuação (13, seção 6)</li>
+<li><input disabled="" type="checkbox"> Interpretação de texto (13, seção 1)</li>
+<li><input disabled="" type="checkbox"> Coesão e coerência, conectivos (13, seção 2)</li>
+<li><input disabled="" type="checkbox"> Reescrita de frases e redação oficial (13, seção 7)</li>
+<li><input disabled="" type="checkbox"> Classes de palavras (13, seção 3)</li>
+</ul>
+<p><strong>Dica:</strong> no ônibus de volta, quando estiver cansado. Dá para fazer só no celular.</p>
+<hr>
+<h1 id="7-fase-3-reta-final-do-sarah">7. Fase 3: reta final do SARAH</h1>
+<h2 id="12-reta-final-do-sarah-5-sessoes-6-completo">12. Reta final do SARAH (5 sessões ★, 6 completo)</h2>
+<p>Comece quando terminar os itens ★ da Fase 2, <strong>ou quando faltarem 12 dias</strong>, o que vier primeiro.</p>
+<ul>
+<li><input disabled="" type="checkbox"> ★ <strong>Simulado SARAH 1</strong>, cronometrado e sem consulta (cerca de 2 minutos por questão)</li>
+<li><input disabled="" type="checkbox"> ★ <strong>Simulado SARAH 2</strong>, igual</li>
+<li><input disabled="" type="checkbox"> ★ <strong>Caderno de erros:</strong> refazer só as questões erradas, duas vezes</li>
+<li><input disabled="" type="checkbox"> ★ <strong>2 discursivas completas à mão</strong>, 30 linhas em 40 minutos</li>
+<li><input disabled="" type="checkbox"> ★ <strong>Logística:</strong> ver o local da prova quando sair (17/01), separar documento, caneta preta transparente e água em garrafa transparente (checklist no <code>Guia SARAH</code>, seção 6.1)</li>
+<li><input disabled="" type="checkbox"> ☆ Revisão leve dos ★ em que você mais errou</li>
+</ul>
+<p><strong>Regra de ouro:</strong> nos <strong>últimos 4 dias não começa conteúdo novo</strong>. Só revisa erro e dorme bem.</p>
+<hr>
+<h1 id="8-depois-da-prova-do-sarah">8. Depois da prova do SARAH</h1>
+<h2 id="13-pacote-dpdf-prova-em-21-02-cerca-de-3-semanas-depois">13. Pacote DPDF (prova em 21/02, cerca de 3 semanas depois)</h2>
+<p>A objetiva do DPDF tem <strong>nota mínima nos básicos</strong>: 11 certas das 21 e pelo menos 1 de Português. Por isso os básicos não podem ser abandonados. Ordem pelo que rende mais para o esforço:</p>
+<ul>
+<li><input disabled="" type="checkbox"> <strong>Lei Maria da Penha</strong> (3 questões, lei curta) (apostila 14b, caderno &quot;Lei Maria da Penha&quot;, 8 questões)</li>
+<li><input disabled="" type="checkbox"> <strong>LODF e LC 828/2010</strong> da Defensoria (4 questões) (apostila 14a, caderno &quot;Defensoria&quot;)</li>
+<li><input disabled="" type="checkbox"> <strong>LC 840/2011</strong>, regime jurídico dos servidores do DF (3 questões) (apostila 14a)</li>
+<li><input disabled="" type="checkbox"> <strong>Conhecimentos do DF e política para mulheres</strong> (2 questões) (apostilas 14a e 14b)</li>
+<li><input disabled="" type="checkbox"> <strong>Noções de informática e primeiros socorros</strong> (2 + 2 questões) (apostila 14b)</li>
+<li><input disabled="" type="checkbox"> <strong>Português</strong> continua na trilha P2 (5 questões)</li>
+<li><input disabled="" type="checkbox"> <strong>Governança de TI</strong>: COBIT, ITIL, PMBOK (5 questões) (apostila 08, seções 2 a 4)</li>
+<li><input disabled="" type="checkbox"> <strong>Fiscalização de contratos de TI</strong>: Lei 14.133 e IN SGD 94 (4 questões) (apostila 09, seções 7 a 9)</li>
+<li><input disabled="" type="checkbox"> <strong>Documentação, manutenção e suporte</strong> (4 questões) (apostila 03, seções 7 e 8)</li>
+<li><input disabled="" type="checkbox"> <strong>Java, Spring e TypeScript</strong> (Desenvolvimento, 8 questões): você já domina, só faça as questões do caderno e estude o que errar (apostila 11a)</li>
+<li><input disabled="" type="checkbox"> <strong>Redação:</strong> dissertação de atualidades (30 linhas, 20 pontos) e <strong>3 questões técnicas</strong> de 20 linhas (apostila 16)</li>
+</ul>
+<h2 id="14-pacote-ses-df-prova-em-02-05-cerca-de-10-semanas-depois-do-dpdf">14. Pacote SES-DF (prova em 02/05, cerca de 10 semanas depois do DPDF)</h2>
+<p>Edital da banca Cebraspe. O conteúdo exato está no <code>Guia SES-DF</code> <strong>(confira antes de começar)</strong>. A ideia é:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Refazer o caderno de erros dos itens 1 a 5 (é o que mais vai repetir)</li>
+<li><input disabled="" type="checkbox"> Saúde digital: HL7, FHIR, RNDS e prontuário eletrônico (aba Videoaulas, grupo SES-DF)</li>
+<li><input disabled="" type="checkbox"> SUS e saúde pública</li>
+<li><input disabled="" type="checkbox"> Segurança do paciente, biossegurança e ética (só os conceitos gerais)</li>
+<li><input disabled="" type="checkbox"> Português (a trilha P2 já deve estar em dia)</li>
+</ul>
+<h2 id="bacen-e-banco-do-brasil">BACEN e Banco do Brasil</h2>
+<p>Ainda sem edital. Quando saírem, me mande o PDF que eu encaixo o conteúdo novo no cronograma. Tudo que você estudou no núcleo (itens 1 a 5) já conta.</p>
+<hr>
+<h1 id="9-se-o-tempo-apertar">9. Se o tempo apertar</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Situação</th>
+<th>O que fazer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Está atrasado</td>
+<td>Corte todos os ☆ e fique só com os ★</td>
+</tr>
+<tr>
+<td>Faltam <strong>12 dias</strong> e você ainda não chegou na Fase 3</td>
+<td>O que não foi começado vira só ★. Vá para a Fase 3</td>
+</tr>
+<tr>
+<td>Faltam <strong>4 dias</strong></td>
+<td>Nenhum conteúdo novo. Só caderno de erros, 1 discursiva e descanso</td>
+</tr>
+<tr>
+<td>Um conteúdo não entra de jeito nenhum</td>
+<td>Faça as questões, anote os erros, marque ✔ com ressalva e siga. Volte nele na revisão</td>
+</tr>
+<tr>
+<td>Não consegue estudar em um dia</td>
+<td>Não compensa dobrando no dia seguinte. Só continue de onde parou</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h1 id="10-lacunas-o-que-o-edital-pede-e-as-apostilas-quase-nao-cobrem">10. Lacunas: o que o edital pede e as apostilas quase não cobrem</h1>
+<p>Estes itens estão no edital do SARAH e não têm aprofundamento nas apostilas atuais. Estão marcados com <strong>(lacuna)</strong> acima. Se quiser, me peça e eu escrevo um documento só deles:</p>
+<ul>
+<li>Visual Basic 6 e VB.NET</li>
+<li>Windows Forms e WPF com MVVM</li>
+<li>Razor e OData</li>
+<li>jQuery, Quasar, Bootstrap e Node.js</li>
+<li>MCP (Model Context Protocol) e A2A (Agent2Agent), agentes de IA e engenharia de prompt</li>
+<li>Oracle PL/SQL em mais detalhe e TFS</li>
+</ul>
+<hr>
+<h1 id="11-como-acompanhar">11. Como acompanhar</h1>
+<ol>
+<li><strong>No site, abra a página Planejamento</strong> (botão na biblioteca). Ela lê este arquivo, mostra o próximo passo, conta os dias das provas, guarda o que você marcou e anota seus acertos em cada bloco.</li>
+<li>Cada vídeo da aba <strong>Videoaulas</strong> tem o botão &quot;Visto&quot;.</li>
+<li>No caderno de questões, use o campo &quot;por que errei&quot; em toda questão errada. É dali que sai o seu caderno de erros.</li>
+<li>Para levar o progresso do computador para o celular (ou o contrário), use a aba <strong>Dados</strong> da página Planejamento: exporte de um lado e importe do outro.</li>
+<li>Se você marcar <code>[x]</code> aqui no Obsidian e rodar o build de novo, o item aparece marcado no site também.</li>
+</ol>
+</article>
+<div class="pn"><a href="/docs/banco-de-dados-e-sql.html"><span>Anterior</span>1. Fundamentos de banco de dados</a><a href="/docs/devops.html" style="text-align:right"><span>Próximo</span>1. DevOps: cultura e práticas</a></div></div>
+<script>
+(function(){var K='bib-fs',P='bib-pos:cronograma-de-estudo',fs=parseInt(localStorage.getItem(K)||'18',10),r=document.documentElement;
+function set(n){fs=Math.min(26,Math.max(14,n));r.style.setProperty('--fs',fs+'px');try{localStorage.setItem(K,fs)}catch(e){}}
+set(fs);document.getElementById('am').onclick=function(){set(fs-1)};document.getElementById('ap').onclick=function(){set(fs+1)};
+try{localStorage.setItem('bib-last',JSON.stringify({u:'/docs/cronograma-de-estudo.html',t:"Cronograma de estudo por conteúdo"}));var y=parseInt(localStorage.getItem(P)||'0',10);if(y&&!location.hash)setTimeout(function(){scrollTo(0,y)},50)}catch(e){}
+var tm;addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){try{localStorage.setItem(P,Math.round(scrollY))}catch(e){}},300)});
+document.querySelectorAll('details.toc a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('details.toc').open=false})});
+// busca dentro do documento (o app instalado na tela inicial não tem Ctrl+F)
+var art=document.getElementById('art'),bar=document.getElementById('sbar'),si=document.getElementById('si'),sn=document.getElementById('sn'),hits=[],cur=-1,t2;
+function nz(c){return c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function clear(){art.querySelectorAll('mark.f').forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()});hits=[];cur=-1}
+function show(i){if(!hits.length){sn.textContent='0/0';return}if(cur>=0)hits[cur].classList.remove('cur');cur=(i+hits.length)%hits.length;hits[cur].classList.add('cur');sn.textContent=(cur+1)+'/'+hits.length;var r=hits[cur].getBoundingClientRect();scrollTo(0,scrollY+r.top-window.innerHeight/3)}
+function find(){clear();var q=si.value.trim();if(q.length<2){sn.textContent='0/0';return}var nq=nz(q),w=document.createTreeWalker(art,NodeFilter.SHOW_TEXT),nodes=[],n;while(n=w.nextNode())nodes.push(n);
+nodes.forEach(function(node){var txt=node.nodeValue,map=[],ns='';for(var i=0;i<txt.length;i++){var c=nz(txt[i]);for(var j=0;j<c.length;j++){ns+=c[j];map.push(i)}}
+var pos=[],k=-1;while((k=ns.indexOf(nq,k+1))>=0)pos.push(k);if(!pos.length)return;
+var frag=document.createDocumentFragment(),last=0;pos.forEach(function(s){var a=map[s],b=map[s+nq.length-1]+1;if(a<last)return;frag.appendChild(document.createTextNode(txt.slice(last,a)));var m=document.createElement('mark');m.className='f';m.textContent=txt.slice(a,b);frag.appendChild(m);hits.push(m);last=b});
+frag.appendChild(document.createTextNode(txt.slice(last)));node.parentNode.replaceChild(frag,node)});show(0)}
+function open(){bar.classList.add('on');si.focus();si.select()}
+function close(){bar.classList.remove('on');clear();si.value='';sn.textContent='0/0'}
+document.getElementById('sb').onclick=function(){bar.classList.contains('on')?close():open()};
+document.getElementById('sc').onclick=close;
+document.getElementById('sx').onclick=function(){show(cur+1)};document.getElementById('sp').onclick=function(){show(cur-1)};
+si.addEventListener('input',function(){clearTimeout(t2);t2=setTimeout(find,250)});
+si.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();show(e.shiftKey?cur-1:cur+1)}else if(e.key==='Escape')close()});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('/sw.js').catch(function(){});})();
+</script></body></html>

@@ -199,7 +199,9 @@ fs.writeFileSync(path.join(OUT, 'index.html'), index);
 fs.writeFileSync(path.join(OUT, 'busca.json'), JSON.stringify(ordered.map(d => ({ u: d.url, t: d.title, g: gname(groupKey(d.folder)), x: d.text }))));
 const { default: gerarVideos } = await import('./videos.mjs');
 const urlVideos = gerarVideos({ head, esc, OUT });
-fs.writeFileSync(path.join(OUT, 'lista.json'), JSON.stringify(['/docs/', '/docs/busca.json', urlVideos, ...ordered.map(d => d.url)]));
+const { default: gerarPlanejamento } = await import('./planejamento.mjs');
+const urlPlano = gerarPlanejamento({ head, esc, OUT, SRC, docs: ordered });
+fs.writeFileSync(path.join(OUT, 'lista.json'), JSON.stringify(['/docs/', '/docs/busca.json', urlVideos, urlPlano, ...ordered.map(d => d.url)]));
 
 console.log(`${ordered.length} documentos gerados em ${OUT}`);
 for (const g of groups) console.log(`  ${gname(g)}: ${ordered.filter(d => groupKey(d.folder) === g).map(d => d.name).join(', ')}`);
