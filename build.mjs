@@ -178,7 +178,7 @@ ${SWREG}})();
 // 6) Indice com busca
 const list = groups.map(g => `<h2 class="g">${esc(gname(g))}</h2>` + ordered.filter(d => groupKey(d.folder) === g).map(d => `<a class="li" href="${d.url}">${esc(d.title)}<small>${d.min} min de leitura</small></a>`).join('')).join('');
 const index = `${head('Documentos para estudar')}<body>
-<div class="bar"><a class="b" href="/">Caderno de questões</a><a class="b" href="/docs/videos.html">Videoaulas</a><span class="sp">Documentos para estudar</span></div>
+<div class="bar"><a class="b" href="/">Caderno de questões</a><a class="b" href="/docs/videos.html">Videoaulas</a><a class="b" href="/docs/planejamento.html">Planejamento</a><span class="sp">Documentos para estudar</span></div>
 <div class="wrap"><h1 class="t">Documentos para estudar</h1><p class="sub">${ordered.length} documentos. Funciona sem internet depois de aberto uma vez.</p>
 <div id="cont"></div><input id="q" type="search" placeholder="Buscar em todos os documentos" autocomplete="off">
 <div id="res"></div><div id="all">${list}</div></div>
