@@ -1,4 +1,4 @@
-const CACHE = 'caderno-ti-v2';
+const CACHE = 'caderno-ti-v3';
 const FILES = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg'];
 
 self.addEventListener('install', e => {
@@ -26,6 +26,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  if (new URL(req.url).pathname.startsWith('/videos/') || req.headers.has('range')) return;
   e.respondWith((async () => {
     const c = await caches.open(CACHE);
     const hit = await c.match(req, { ignoreSearch: true });

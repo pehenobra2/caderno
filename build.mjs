@@ -178,7 +178,7 @@ ${SWREG}})();
 // 6) Indice com busca
 const list = groups.map(g => `<h2 class="g">${esc(gname(g))}</h2>` + ordered.filter(d => groupKey(d.folder) === g).map(d => `<a class="li" href="${d.url}">${esc(d.title)}<small>${d.min} min de leitura</small></a>`).join('')).join('');
 const index = `${head('Documentos para estudar')}<body>
-<div class="bar"><a class="b" href="/">Caderno de questões</a><a class="b" href="/docs/videos.html">Videoaulas</a><a class="b" href="/docs/planejamento.html">Planejamento</a><span class="sp">Documentos para estudar</span></div>
+<div class="bar"><a class="b" href="/">Caderno de questões</a><a class="b" href="/docs/videos.html">Videoaulas</a><a class="b" href="/docs/planejamento.html">Planejamento</a><a class="b" href="/docs/resumos.html">Resumos</a><span class="sp">Documentos para estudar</span></div>
 <div class="wrap"><h1 class="t">Documentos para estudar</h1><p class="sub">${ordered.length} documentos. Funciona sem internet depois de aberto uma vez.</p>
 <div id="cont"></div><input id="q" type="search" placeholder="Buscar em todos os documentos" autocomplete="off">
 <div id="res"></div><div id="all">${list}</div></div>
@@ -199,9 +199,11 @@ fs.writeFileSync(path.join(OUT, 'index.html'), index);
 fs.writeFileSync(path.join(OUT, 'busca.json'), JSON.stringify(ordered.map(d => ({ u: d.url, t: d.title, g: gname(groupKey(d.folder)), x: d.text }))));
 const { default: gerarVideos } = await import('./videos.mjs');
 const urlVideos = gerarVideos({ head, esc, OUT });
+const { default: gerarResumos } = await import('./resumos.mjs');
+const resumos = gerarResumos({ head, esc, OUT });
 const { default: gerarPlanejamento } = await import('./planejamento.mjs');
-const urlPlano = gerarPlanejamento({ head, esc, OUT, SRC, docs: ordered });
-fs.writeFileSync(path.join(OUT, 'lista.json'), JSON.stringify(['/docs/', '/docs/busca.json', urlVideos, urlPlano, ...ordered.map(d => d.url)]));
+const urlPlano = gerarPlanejamento({ head, esc, OUT, SRC, docs: ordered, resumos: resumos.lista });
+fs.writeFileSync(path.join(OUT, 'lista.json'), JSON.stringify(['/docs/', '/docs/busca.json', urlVideos, urlPlano, resumos.url, ...ordered.map(d => d.url)]));
 
 console.log(`${ordered.length} documentos gerados em ${OUT}`);
 for (const g of groups) console.log(`  ${gname(g)}: ${ordered.filter(d => groupKey(d.folder) === g).map(d => d.name).join(', ')}`);

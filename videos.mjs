@@ -121,7 +121,7 @@ export default function gerarVideos({ head, esc, OUT }) {
   }).join('');
 
   const page = `${head('Videoaulas')}<body><style>${CSS}</style>
-<div class="bar"><a class="b" href="/docs/">Biblioteca</a><a class="b" href="/">Caderno</a><a class="b" href="/docs/planejamento.html">Planejamento</a><span class="sp">Videoaulas</span></div>
+<div class="bar"><a class="b" href="/docs/">Biblioteca</a><a class="b" href="/">Caderno</a><a class="b" href="/docs/planejamento.html">Planejamento</a><a class="b" href="/docs/resumos.html">Resumos</a><span class="sp">Videoaulas</span></div>
 <div class="wrap"><h1 class="t">Videoaulas</h1><p class="sub">${total} vídeos e playlists, todos gratuitos. Toque na miniatura para assistir aqui mesmo.</p>
 <div class="vn">Precisa de internet para o vídeo tocar. Se aparecer "vídeo indisponível", o dono não deixa tocar fora do YouTube: use o link Abrir no YouTube. Escolhi pelo título, canal e descrição, sem assistir inteiro. Vídeo antigo de lei pode estar desatualizado, confie na sua apostila.</div>
 <div class="vq"><input id="q" type="search" placeholder="Buscar assunto, professor ou canal" autocomplete="off">
