@@ -1,0 +1,857 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0b6b82"><link rel="manifest" href="/manifest.webmanifest"><title>Python para dados, R, análise exploratória e Business Intelligence (Power BI e DAX)</title><style>
+:root{--bg:#f6f7f9;--surface:#fff;--ink:#1b2430;--muted:#5b6675;--line:#dfe3e9;--accent:#0b6b82;--soft:#e3f1f5;--code:#eef1f4;--fs:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#12161b;--surface:#1a2027;--ink:#e6eaf0;--muted:#9aa6b4;--line:#2b343e;--accent:#58b6cf;--soft:#173038;--code:#222a33}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;padding:8px 12px}
+.bar a.b,.bar button{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;text-decoration:none;cursor:pointer}
+.bar .sp{flex:1;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+h1.t{font-size:24px;margin:8px 0 4px}p.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+article{font-size:var(--fs);line-height:1.65;overflow-wrap:anywhere}
+article h1{font-size:1.5em;line-height:1.25;margin:1.2em 0 .5em}article h2{font-size:1.28em;margin:1.8em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}
+article h3{font-size:1.1em;margin:1.4em 0 .4em}article h4{font-size:1em;margin:1.2em 0 .3em}
+article p,article li{text-wrap:pretty}article img{max-width:100%}
+article code{font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:.1em .35em;border-radius:4px}
+article pre{background:var(--code);border-radius:8px;padding:12px 14px;overflow-x:auto;line-height:1.5}
+article pre code{background:none;padding:0;font-size:.82em;white-space:pre}
+article blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+.tw{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;font-size:.88em;min-width:100%}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--code)}
+details.toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0 6px}
+details.toc summary{cursor:pointer;font-weight:600;font-size:15px}details.toc ol{margin:8px 0 2px;padding-left:0;list-style:none;font-size:15px}
+details.toc li.l3{padding-left:16px;font-size:14px}details.toc li{padding:3px 0}
+.sbar{position:sticky;top:49px;z-index:4;display:none;gap:6px;align-items:center;background:var(--surface);border-bottom:1px solid var(--line);padding:8px 12px}
+.sbar.on{display:flex}.sbar input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.sbar button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}
+.sbar .n{font-size:13px;color:var(--muted);min-width:42px;text-align:center;white-space:nowrap}
+mark.f{background:#ffe38a;color:#000;border-radius:2px}mark.f.cur{background:#ff9f43;outline:2px solid #ff9f43}
+@media(max-width:480px){.bar .sp{font-size:0}}
+.pn{display:flex;gap:10px;justify-content:space-between;margin-top:34px;font-size:15px}.pn a{flex:1;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;text-decoration:none}
+.pn span{display:block;font-size:12px;color:var(--muted)}
+input[type=search]{width:100%;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.g{margin:22px 0 6px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.li{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:7px 0;text-decoration:none;color:var(--ink)}
+.li small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.li mark,.sn mark{background:#ffe38a;color:#000;border-radius:2px}
+.sn{font-size:14px;color:var(--muted);margin-top:4px}
+.cont{display:block;background:var(--soft);border:1px solid var(--accent);border-radius:10px;padding:11px 14px;margin:12px 0;text-decoration:none;color:var(--ink)}
+</style></head><body>
+<div class="bar"><a class="b" href="/docs/">Biblioteca</a><a class="b" href="/">Caderno</a><span class="sp">Python para dados, R, análise exploratória e Business Intelligence (Power BI e DAX)</span><button id="sb" aria-label="Buscar neste documento">Buscar</button><button id="am" aria-label="Diminuir letra">A-</button><button id="ap" aria-label="Aumentar letra">A+</button></div>
+<div class="sbar" id="sbar"><input id="si" type="search" placeholder="Buscar neste documento" autocomplete="off"><span class="n" id="sn">0/0</span><button id="sp" aria-label="Anterior">&#8249;</button><button id="sx" aria-label="Próximo">&#8250;</button><button id="sc" aria-label="Fechar">&#215;</button></div>
+<div class="wrap"><details class="toc"><summary>Sumário (21)</summary><ol><li class="l2"><a href="#a-1-ecossistema">A.1 Ecossistema</a></li><li class="l2"><a href="#a-2-numpy">A.2 NumPy</a></li><li class="l2"><a href="#a-3-pandas">A.3 pandas</a></li><li class="l2"><a href="#a-4-scipy-e-statsmodels">A.4 SciPy e statsmodels</a></li><li class="l2"><a href="#a-5-scikit-learn">A.5 scikit-learn</a></li><li class="l2"><a href="#a-6-boas-praticas-de-engenharia-itens-do-edital">A.6 Boas práticas de engenharia (itens do edital)</a></li><li class="l2"><a href="#b-1-visao-geral">B.1 Visão geral</a></li><li class="l2"><a href="#b-2-sintaxe-essencial">B.2 Sintaxe essencial</a></li><li class="l2"><a href="#c-1-roteiro">C.1 Roteiro</a></li><li class="l2"><a href="#c-2-tratamento-de-dados-ausentes">C.2 Tratamento de dados ausentes</a></li><li class="l2"><a href="#c-3-outliers">C.3 Outliers</a></li><li class="l2"><a href="#c-4-engenharia-de-variaveis">C.4 Engenharia de variáveis</a></li><li class="l2"><a href="#c-5-armadilhas">C.5 Armadilhas</a></li><li class="l2"><a href="#d-1-conceitos">D.1 Conceitos</a></li><li class="l2"><a href="#d-2-kpis-e-metricas">D.2 KPIs e métricas</a></li><li class="l2"><a href="#d-3-visualizacao-e-storytelling">D.3 Visualização e storytelling</a></li><li class="l2"><a href="#e-1-visao-geral-do-power-bi">E.1 Visão geral do Power BI</a></li><li class="l2"><a href="#e-2-modos-de-conexao">E.2 Modos de conexão</a></li><li class="l2"><a href="#e-3-modelagem">E.3 Modelagem</a></li><li class="l2"><a href="#e-4-dax">E.4 DAX</a></li><li class="l2"><a href="#e-5-boas-praticas">E.5 Boas práticas</a></li></ol></details><article id="art"><h1 id="python-para-dados-r-analise-exploratoria-e-business-intelligence-power-bi-e-dax">Python para dados, R, análise exploratória e Business Intelligence (Power BI e DAX)</h1>
+<blockquote>
+<p>Criado em 30/12/2026. Atende o <strong>BACEN Perfil 3</strong> (itens 2 e 5: Python, R, Git, testes, EDA, KPIs, Power BI, DAX, storytelling) e a parte de análise de dados do SARAH e da SES-DF. A apostila <code>IA e ciência de dados</code> tem uma introdução a pandas. Aqui entra o que falta. Onde aparecer <strong>(confira)</strong>, vale conferir.
+Pasta sugerida: <code>Concurso/Python, R e BI.md</code>.
+Estratégia: a FGV cobra <strong>ler trecho de código e dizer o resultado</strong> e <strong>escolher a função ou a técnica certa</strong>. Treine lendo código.</p>
+</blockquote>
+<hr>
+<h1 id="parte-a-python-para-analise-de-dados">Parte A. Python para análise de dados</h1>
+<h2 id="a-1-ecossistema">A.1 Ecossistema</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Biblioteca</th>
+<th>Para que serve</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>NumPy</strong></td>
+<td>Arrays <strong>n-dimensionais</strong> homogêneos, operações <strong>vetorizadas</strong>, álgebra linear</td>
+</tr>
+<tr>
+<td><strong>pandas</strong></td>
+<td><strong>DataFrame</strong> e <strong>Series</strong>, limpeza, agregação, séries temporais</td>
+</tr>
+<tr>
+<td><strong>SciPy</strong></td>
+<td>Estatística (<code>scipy.stats</code>), otimização, álgebra, sinais</td>
+</tr>
+<tr>
+<td><strong>statsmodels</strong></td>
+<td>Modelos <strong>estatísticos</strong> com <strong>tabela de inferência</strong> (OLS, GLM, ARIMA, testes)</td>
+</tr>
+<tr>
+<td><strong>scikit-learn</strong></td>
+<td><strong>Machine learning</strong>: pré-processamento, modelos, validação, pipelines</td>
+</tr>
+<tr>
+<td><strong>matplotlib / seaborn / plotly</strong></td>
+<td>Gráficos (estático, estatístico, interativo)</td>
+</tr>
+<tr>
+<td><strong>Jupyter</strong></td>
+<td>Notebooks (código, texto e gráficos)</td>
+</tr>
+<tr>
+<td><strong>PyTorch / TensorFlow</strong></td>
+<td>Deep learning</td>
+</tr>
+</tbody></table></div>
+<p><strong>statsmodels x scikit-learn:</strong> statsmodels foca em <strong>inferência</strong> (coeficientes, p-valores, IC, diagnóstico). scikit-learn foca em <strong>previsão</strong> (treino, validação, métricas).</p>
+<h2 id="a-2-numpy">A.2 NumPy</h2>
+<pre><code class="language-python">import numpy as np
+a = np.array([[1, 2, 3], [4, 5, 6]])
+a.shape            # (2, 3)
+a.mean(axis=0)     # média por coluna: [2.5, 3.5, 4.5]
+a.sum(axis=1)      # soma por linha: [6, 15]
+a * 2              # vetorizado, sem laço
+a[a &gt; 2]           # máscara booleana: [3, 4, 5, 6]
+a.reshape(3, 2)
+</code></pre>
+<ul>
+<li><strong><code>axis=0</code></strong> opera <strong>ao longo das linhas</strong> (resultado por <strong>coluna</strong>). <strong><code>axis=1</code></strong> resulta por <strong>linha</strong>.</li>
+<li><strong>Broadcasting:</strong> operar arrays de formatos diferentes, &quot;esticando&quot; o menor quando as dimensões são compatíveis.</li>
+<li><strong>Vetorização</strong> é muito mais rápida que laço <code>for</code>.</li>
+<li><strong><code>view</code> x <code>copy</code>:</strong> fatiamento básico devolve uma <strong>view</strong> (compartilha memória); indexação com máscara ou lista devolve <strong>cópia</strong>.</li>
+<li><code>np.nan</code> é do tipo float. <strong><code>np.nan == np.nan</code> é <code>False</code></strong>; use <code>np.isnan</code>.</li>
+</ul>
+<h2 id="a-3-pandas">A.3 pandas</h2>
+<pre><code class="language-python">import pandas as pd
+df = pd.read_csv(&quot;vendas.csv&quot;, parse_dates=[&quot;data&quot;])
+
+df.head(); df.info(); df.describe()
+df[&quot;valor&quot;].isna().sum()
+
+df[df[&quot;valor&quot;] &gt; 100]                      # filtro booleano
+df.loc[df[&quot;regiao&quot;] == &quot;Sul&quot;, [&quot;valor&quot;]]   # por rótulo
+df.iloc[0:5, 0:2]                          # por posição
+
+df[&quot;ano&quot;] = df[&quot;data&quot;].dt.year
+df.groupby(&quot;regiao&quot;)[&quot;valor&quot;].agg([&quot;sum&quot;, &quot;mean&quot;, &quot;count&quot;])
+df.groupby([&quot;regiao&quot;, &quot;ano&quot;], as_index=False)[&quot;valor&quot;].sum()
+
+df.merge(clientes, on=&quot;id_cliente&quot;, how=&quot;left&quot;)   # junção (join)
+pd.concat([df1, df2], axis=0)                     # empilha
+df.pivot_table(index=&quot;regiao&quot;, columns=&quot;ano&quot;, values=&quot;valor&quot;, aggfunc=&quot;sum&quot;)
+df.sort_values(&quot;valor&quot;, ascending=False)
+df.drop_duplicates(); df.dropna(); df.fillna(0)
+df[&quot;valor&quot;].apply(lambda x: x * 1.1)
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ponto</th>
+<th>Detalhe</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><code>loc</code> x <code>iloc</code></strong></td>
+<td><code>loc</code> por <strong>rótulo</strong> (fim <strong>inclusivo</strong>). <code>iloc</code> por <strong>posição</strong> (fim <strong>exclusivo</strong>)</td>
+</tr>
+<tr>
+<td><strong><code>merge</code> <code>how</code></strong></td>
+<td><code>inner</code> (interseção), <code>left</code>, <code>right</code>, <code>outer</code> (união), como no SQL</td>
+</tr>
+<tr>
+<td><strong><code>groupby</code></strong></td>
+<td>Divide, aplica, combina (<em>split-apply-combine</em>)</td>
+</tr>
+<tr>
+<td><strong><code>NaN</code></strong></td>
+<td>Dado ausente. <code>isna()</code>, <code>dropna()</code>, <code>fillna()</code>. Média <strong>ignora</strong> NaN por padrão (<code>skipna=True</code>)</td>
+</tr>
+<tr>
+<td><strong><code>SettingWithCopyWarning</code></strong></td>
+<td>Atribuir em uma <strong>cópia</strong> de fatia. Use <code>.loc</code> ou <code>.copy()</code></td>
+</tr>
+<tr>
+<td><strong>Tipos</strong></td>
+<td><code>astype</code>, <code>category</code> (economiza memória), <code>datetime64</code></td>
+</tr>
+<tr>
+<td><strong>Séries temporais</strong></td>
+<td><code>resample(&quot;M&quot;).sum()</code>, <code>rolling(7).mean()</code>, <code>shift(1)</code>, <code>pct_change()</code></td>
+</tr>
+<tr>
+<td><strong><code>apply</code> x vetorizado</strong></td>
+<td>Prefira operações vetorizadas, <code>apply</code> com função Python é lento</td>
+</tr>
+</tbody></table></div>
+<h2 id="a-4-scipy-e-statsmodels">A.4 SciPy e statsmodels</h2>
+<pre><code class="language-python">from scipy import stats
+stats.ttest_ind(a, b, equal_var=False)       # Welch
+stats.ttest_rel(antes, depois)               # pareado
+stats.chi2_contingency(tabela)               # qui-quadrado
+stats.shapiro(x)                             # normalidade
+stats.pearsonr(x, y); stats.spearmanr(x, y)
+
+import statsmodels.formula.api as smf
+m = smf.ols(&quot;salario ~ escolaridade + experiencia&quot;, data=df).fit()
+print(m.summary())      # coeficientes, erro padrão, t, p, IC, R², F, Durbin-Watson
+m_rob = smf.ols(&quot;y ~ x&quot;, df).fit(cov_type=&quot;HC3&quot;)   # erros robustos
+logit = smf.logit(&quot;inadimplente ~ renda + idade&quot;, df).fit()
+</code></pre>
+<p><code>summary()</code> mostra <strong>R², R² ajustado, F, AIC, BIC, Durbin-Watson, Omnibus/Jarque-Bera</strong> (normalidade dos resíduos).</p>
+<h2 id="a-5-scikit-learn">A.5 scikit-learn</h2>
+<p>Fluxo padrão:</p>
+<pre><code class="language-python">from sklearn.model_selection import train_test_split, cross_val_score
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import classification_report
+
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)
+pipe = Pipeline([(&quot;scaler&quot;, StandardScaler()),
+                 (&quot;modelo&quot;, RandomForestClassifier(n_estimators=200))])
+pipe.fit(X_tr, y_tr)                  # aprende SÓ no treino
+y_pred = pipe.predict(X_te)
+print(classification_report(y_te, y_pred))
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Detalhe</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>API</strong></td>
+<td><code>fit</code> (aprende), <code>predict</code> (prevê), <code>transform</code> (transforma), <code>fit_transform</code></td>
+</tr>
+<tr>
+<td><strong>Vazamento de dados (data leakage)</strong></td>
+<td>Usar informação do teste no treino (ex.: ajustar o <code>StandardScaler</code> em <strong>todos</strong> os dados). <strong>Use <code>Pipeline</code></strong> e ajuste só no treino</td>
+</tr>
+<tr>
+<td><strong><code>stratify</code></strong></td>
+<td>Mantém a proporção das classes nos conjuntos (dados desbalanceados)</td>
+</tr>
+<tr>
+<td><strong>Validação cruzada</strong></td>
+<td><code>cross_val_score</code>, <code>KFold</code>, <code>StratifiedKFold</code>; para série temporal, <strong><code>TimeSeriesSplit</code></strong></td>
+</tr>
+<tr>
+<td><strong>Busca de hiperparâmetros</strong></td>
+<td><code>GridSearchCV</code> (todas as combinações), <code>RandomizedSearchCV</code></td>
+</tr>
+<tr>
+<td><strong>Pré-processamento</strong></td>
+<td><code>StandardScaler</code> (média 0, desvio 1), <code>MinMaxScaler</code> (0 a 1), <code>OneHotEncoder</code> (categóricas), <code>SimpleImputer</code> (ausentes)</td>
+</tr>
+<tr>
+<td><strong>Dados desbalanceados</strong></td>
+<td>Métricas além da acurácia (precisão, recall, F1, AUC-PR), pesos de classe (<code>class_weight</code>), reamostragem (SMOTE)</td>
+</tr>
+<tr>
+<td><strong>Modelos</strong></td>
+<td>Regressão linear/logística, <strong>árvore</strong>, <strong>Random Forest</strong> (bagging), <strong>Gradient Boosting / XGBoost / LightGBM</strong> (boosting), SVM, k-NN, k-means, <strong>DBSCAN</strong> (clustering por <strong>densidade</strong>, acha ruído), <strong>PCA</strong> (redução de dimensionalidade)</td>
+</tr>
+<tr>
+<td><strong>Explicabilidade</strong></td>
+<td><strong>SHAP</strong> (contribuição de cada variável por previsão), importância por permutação</td>
+</tr>
+</tbody></table></div>
+<p><strong>Bagging x boosting:</strong> bagging treina modelos <strong>em paralelo</strong> em amostras bootstrap e <strong>faz a média</strong> (reduz variância, ex.: Random Forest). Boosting treina <strong>em sequência</strong>, cada modelo <strong>corrige os erros</strong> do anterior (reduz viés, ex.: XGBoost).</p>
+<p><strong>Métricas de classificação:</strong> precisão = VP/(VP+FP). Recall (sensibilidade) = VP/(VP+FN). F1 = média harmônica. Especificidade = VN/(VN+FP). <strong>Para fraude e doença, recall costuma importar mais; para spam, precisão.</strong></p>
+<h2 id="a-6-boas-praticas-de-engenharia-itens-do-edital">A.6 Boas práticas de engenharia (itens do edital)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tema</th>
+<th>Pontos</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Git</strong></td>
+<td><code>clone</code>, <code>add</code>, <code>commit</code>, <code>push</code>, <code>pull</code>, <code>branch</code>, <code>merge</code>, <code>rebase</code>, <code>stash</code>. <strong>Pull request</strong>, revisão de código. <strong><code>.gitignore</code></strong> (nunca versionar dados sensíveis e segredos). Fluxos: <strong>GitFlow</strong>, <strong>trunk-based</strong></td>
+</tr>
+<tr>
+<td><strong>Ambientes virtuais</strong></td>
+<td><code>venv</code>, <code>conda</code>, <code>pip</code>, <code>requirements.txt</code>, <code>poetry</code>. Garantem <strong>reprodutibilidade</strong></td>
+</tr>
+<tr>
+<td><strong>Testes</strong></td>
+<td><strong>pytest</strong>: testes unitários, fixtures, <code>assert</code>. Para dados: testes de <strong>esquema e qualidade</strong> (Great Expectations, pandera)</td>
+</tr>
+<tr>
+<td><strong>Estilo e qualidade</strong></td>
+<td><strong>PEP 8</strong>, <code>black</code>, <code>flake8</code>/<code>ruff</code>, tipagem com <em>type hints</em> e <code>mypy</code></td>
+</tr>
+<tr>
+<td><strong>Docker</strong></td>
+<td><strong>Imagem</strong> (modelo imutável) x <strong>contêiner</strong> (instância em execução). <code>Dockerfile</code>, <code>docker build</code>, <code>docker run</code>. Garante o mesmo ambiente em qualquer lugar</td>
+</tr>
+<tr>
+<td><strong>Kubernetes</strong></td>
+<td>Orquestra contêineres: <strong>pod</strong> (menor unidade), <strong>deployment</strong>, <strong>service</strong>, <strong>namespace</strong>, escalonamento e autocura</td>
+</tr>
+<tr>
+<td><strong>Reprodutibilidade</strong></td>
+<td>Semente aleatória (<code>random_state</code>), versão de pacotes e dados, notebooks vs scripts</td>
+</tr>
+<tr>
+<td><strong>MLOps</strong></td>
+<td>Versionar <strong>dados e modelos</strong>, rastrear experimentos (<strong>MLflow</strong>), CI/CD, monitorar <strong>drift</strong> (de dados e de conceito)</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h1 id="parte-b-linguagem-r">Parte B. Linguagem R</h1>
+<h2 id="b-1-visao-geral">B.1 Visão geral</h2>
+<p>Linguagem <strong>estatística</strong> muito usada em pesquisa, economia e saúde. Ambiente: <strong>RStudio</strong>. Pacotes no <strong>CRAN</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Pacote</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>tidyverse</strong></td>
+<td>Conjunto coerente de pacotes (dplyr, ggplot2, tidyr, readr, purrr, tibble, stringr, forcats)</td>
+</tr>
+<tr>
+<td><strong>dplyr</strong></td>
+<td>Manipulação de dados (verbos)</td>
+</tr>
+<tr>
+<td><strong>tidyr</strong></td>
+<td>Arrumar dados (<code>pivot_longer</code>, <code>pivot_wider</code>)</td>
+</tr>
+<tr>
+<td><strong>ggplot2</strong></td>
+<td>Gráficos pela <strong>gramática dos gráficos</strong></td>
+</tr>
+<tr>
+<td><strong>Shiny</strong></td>
+<td><strong>Aplicações web interativas</strong> em R</td>
+</tr>
+<tr>
+<td><strong>caret / tidymodels</strong></td>
+<td>Modelagem e aprendizado de máquina (pré-processamento, treino, validação)</td>
+</tr>
+<tr>
+<td><strong>forecast</strong></td>
+<td>Séries temporais (<code>auto.arima</code>, <code>ets</code>, <code>forecast</code>)</td>
+</tr>
+<tr>
+<td><strong>survival</strong></td>
+<td>Análise de sobrevivência (<code>Surv</code>, <code>survfit</code>, <code>coxph</code>)</td>
+</tr>
+</tbody></table></div>
+<h2 id="b-2-sintaxe-essencial">B.2 Sintaxe essencial</h2>
+<pre><code class="language-r">library(tidyverse)
+
+dados %&gt;%                       # pipe: passa o resultado adiante
+  filter(ano == 2026) %&gt;%
+  group_by(regiao) %&gt;%
+  summarise(total = sum(valor), media = mean(valor, na.rm = TRUE)) %&gt;%
+  arrange(desc(total))
+
+x &lt;- c(1, 2, 3)                 # atribuição com &lt;-
+df$coluna                       # acessa coluna
+modelo &lt;- lm(y ~ x1 + x2, data = df)
+summary(modelo)
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ponto</th>
+<th>Detalhe</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Atribuição</strong></td>
+<td><code>&lt;-</code> (usual)</td>
+</tr>
+<tr>
+<td><strong>Pipe</strong></td>
+<td><code>%&gt;%</code> (magrittr) ou **`</td>
+</tr>
+<tr>
+<td><strong>Verbos do dplyr</strong></td>
+<td><code>select</code> (colunas), <code>filter</code> (linhas), <code>mutate</code> (cria colunas), <code>summarise</code>, <code>group_by</code>, <code>arrange</code>, <code>join</code></td>
+</tr>
+<tr>
+<td><strong><code>NA</code></strong></td>
+<td>Ausente. Muitas funções exigem <code>na.rm = TRUE</code></td>
+</tr>
+<tr>
+<td><strong>Índices começam em 1</strong> (em Python começam em <strong>0</strong>)</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Vetorização</strong></td>
+<td>Operações em vetores inteiros</td>
+</tr>
+<tr>
+<td><strong>Tipos</strong></td>
+<td>vetor, lista, <strong>data.frame</strong>, <strong>tibble</strong>, matriz, fator</td>
+</tr>
+<tr>
+<td><strong>Fórmula</strong></td>
+<td><code>y ~ x1 + x2</code></td>
+</tr>
+<tr>
+<td><strong>ggplot2</strong></td>
+<td><code>ggplot(dados, aes(x, y)) + geom_point() + facet_wrap(~grupo) + theme_minimal()</code></td>
+</tr>
+</tbody></table></div>
+<p><strong>Python x R:</strong> Python é de <strong>propósito geral</strong> (produção, integração, deep learning). R é focado em <strong>estatística e visualização</strong>, com forte ecossistema acadêmico.</p>
+<hr>
+<h1 id="parte-c-analise-exploratoria-de-dados-eda">Parte C. Análise exploratória de dados (EDA)</h1>
+<h2 id="c-1-roteiro">C.1 Roteiro</h2>
+<ol>
+<li><strong>Entender o problema</strong> e a origem dos dados.</li>
+<li><strong>Estrutura:</strong> linhas, colunas, tipos, dicionário de dados.</li>
+<li><strong>Qualidade:</strong> <strong>ausentes</strong>, duplicados, inconsistências, formatos, unidades, <strong>outliers</strong>.</li>
+<li><strong>Univariada:</strong> distribuição de cada variável (histograma, boxplot, frequências).</li>
+<li><strong>Bivariada e multivariada:</strong> correlações, dispersão, tabelas cruzadas, mapas de calor.</li>
+<li><strong>Hipóteses</strong> e <strong>engenharia de variáveis</strong>.</li>
+<li><strong>Comunicar</strong> achados.</li>
+</ol>
+<h2 id="c-2-tratamento-de-dados-ausentes">C.2 Tratamento de dados ausentes</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Mecanismo</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>MCAR</strong></td>
+<td>Ausência <strong>completamente aleatória</strong> (sem relação com nada)</td>
+</tr>
+<tr>
+<td><strong>MAR</strong></td>
+<td>Aleatória <strong>dada</strong> outras variáveis observadas</td>
+</tr>
+<tr>
+<td><strong>MNAR</strong></td>
+<td><strong>Não aleatória</strong>: ausência depende do <strong>próprio valor</strong> ausente (ex.: renda alta não informada)</td>
+</tr>
+</tbody></table></div>
+<p>Técnicas: <strong>remover</strong> (só se poucos e MCAR), <strong>imputar</strong> por média, mediana, moda, <strong>k-NN</strong>, regressão, <strong>imputação múltipla</strong>; criar um <strong>indicador</strong> de ausência. <strong>Média distorce</strong> a variância. Evite imputar <strong>antes</strong> da divisão treino/teste.</p>
+<h2 id="c-3-outliers">C.3 Outliers</h2>
+<p>Detectar com <strong>IQR (1,5·IQR)</strong>, <strong>z-score</strong> (|z| &gt; 3), boxplot, modelos (Isolation Forest). <strong>Não remova sem entender</strong>: pode ser erro de digitação ou <strong>informação valiosa</strong> (fraude). Alternativas: <strong>winsorização</strong>, transformação logarítmica, modelos robustos.</p>
+<h2 id="c-4-engenharia-de-variaveis">C.4 Engenharia de variáveis</h2>
+<p><strong>Codificação</strong> (one-hot, ordinal, <strong>target encoding</strong> com cuidado de vazamento), <strong>escalonamento</strong>, <strong>log</strong>, <strong>binning</strong>, <strong>variáveis de data</strong> (mês, dia da semana), <strong>interações</strong>, <strong>agregações</strong> por entidade, <strong>textos</strong> (TF-IDF, embeddings).</p>
+<h2 id="c-5-armadilhas">C.5 Armadilhas</h2>
+<ul>
+<li><strong>Paradoxo de Simpson:</strong> a tendência <strong>se inverte</strong> ao agregar grupos.</li>
+<li><strong>Correlação espúria</strong> e <strong>viés de sobrevivência</strong>.</li>
+<li><strong>Média engana</strong> com distribuição assimétrica: use a <strong>mediana</strong>.</li>
+<li><strong>Gráfico enganoso:</strong> eixo cortado, área desproporcional.</li>
+</ul>
+<hr>
+<h1 id="parte-d-business-intelligence">Parte D. Business Intelligence</h1>
+<h2 id="d-1-conceitos">D.1 Conceitos</h2>
+<p><strong>BI</strong> transforma dados em <strong>informação para decisão</strong> por meio de coleta, integração, modelagem, análise e <strong>visualização</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Nível</th>
+<th>Pergunta</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Descritivo</strong></td>
+<td>O que aconteceu?</td>
+<td>Vendas do mês</td>
+</tr>
+<tr>
+<td><strong>Diagnóstico</strong></td>
+<td>Por que aconteceu?</td>
+<td>Queda por região</td>
+</tr>
+<tr>
+<td><strong>Preditivo</strong></td>
+<td>O que vai acontecer?</td>
+<td>Previsão de demanda</td>
+</tr>
+<tr>
+<td><strong>Prescritivo</strong></td>
+<td>O que fazer?</td>
+<td>Estoque ótimo</td>
+</tr>
+</tbody></table></div>
+<p><strong>Self-service BI:</strong> usuários de negócio criam as próprias análises com governança.</p>
+<h2 id="d-2-kpis-e-metricas">D.2 KPIs e métricas</h2>
+<ul>
+<li><strong>KPI (indicador-chave de desempenho):</strong> medida <strong>ligada a um objetivo estratégico</strong>, com meta e prazo. Nem toda métrica é KPI.</li>
+<li><strong>Características de um bom indicador:</strong> <strong>SMART</strong> (específico, mensurável, atingível, relevante, com prazo), comparável, claro.</li>
+<li><strong>Indicadores:</strong> de <strong>resultado</strong> (<em>lagging</em>, mostram o que passou) x de <strong>tendência/direcionadores</strong> (<em>leading</em>, antecipam).</li>
+<li><strong>Tipos:</strong> eficiência, eficácia, efetividade, qualidade, produtividade.</li>
+<li><strong>Metas, baseline, tolerâncias e semáforos.</strong></li>
+<li><strong>BSC (Balanced Scorecard):</strong> quatro perspectivas (financeira, clientes, processos internos, aprendizado e crescimento) com <strong>mapa estratégico</strong>.</li>
+<li><strong>OKR:</strong> objetivos e resultados-chave.</li>
+</ul>
+<h2 id="d-3-visualizacao-e-storytelling">D.3 Visualização e storytelling</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Pergunta</th>
+<th>Gráfico indicado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Comparar categorias</strong></td>
+<td>Barras (horizontal para nomes longos)</td>
+</tr>
+<tr>
+<td><strong>Evolução no tempo</strong></td>
+<td><strong>Linhas</strong></td>
+</tr>
+<tr>
+<td><strong>Distribuição</strong></td>
+<td>Histograma, boxplot, violino</td>
+</tr>
+<tr>
+<td><strong>Relação entre duas variáveis</strong></td>
+<td><strong>Dispersão</strong> (bolhas com 3ª variável)</td>
+</tr>
+<tr>
+<td><strong>Composição</strong></td>
+<td>Pizza (poucas categorias), <strong>barras empilhadas</strong>, treemap</td>
+</tr>
+<tr>
+<td><strong>Cascata</strong></td>
+<td>Waterfall (contribuições positivas e negativas)</td>
+</tr>
+<tr>
+<td><strong>Correlação entre muitas</strong></td>
+<td>Mapa de calor</td>
+</tr>
+<tr>
+<td><strong>Geografia</strong></td>
+<td>Mapa coroplético</td>
+</tr>
+<tr>
+<td><strong>Progresso para meta</strong></td>
+<td>Velocímetro/bullet chart (bullet é melhor)</td>
+</tr>
+</tbody></table></div>
+<p><strong>Princípios:</strong> clareza, <strong>razão dados-tinta</strong> (tirar enfeites), <strong>uma mensagem por gráfico</strong>, escala honesta, cores com propósito (<strong>daltonismo</strong>), rótulos diretos, ordenar barras. <strong>Evite 3D, pizza com muitas fatias e eixo duplo confuso.</strong> <strong>Storytelling com dados:</strong> <strong>contexto → conflito → resolução</strong>, destacar o <strong>insight</strong>, falar a língua do público.</p>
+<p><strong>Dashboard:</strong> painel <strong>resumido</strong> de indicadores para monitorar. <strong>Operacional</strong> (tempo real), <strong>tático</strong>, <strong>estratégico</strong>. Poucas métricas, hierarquia visual, <strong>filtros</strong>, <em>drill-down</em>.</p>
+<hr>
+<h1 id="parte-e-power-bi-e-dax">Parte E. Power BI e DAX</h1>
+<h2 id="e-1-visao-geral-do-power-bi">E.1 Visão geral do Power BI</h2>
+<p>Plataforma de BI da <strong>Microsoft</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Power BI Desktop</strong></td>
+<td>Aplicativo gratuito para <strong>criar</strong> modelos e relatórios</td>
+</tr>
+<tr>
+<td><strong>Power BI Service (nuvem)</strong></td>
+<td><strong>Publicar, compartilhar</strong>, atualizar e colaborar (espaços de trabalho)</td>
+</tr>
+<tr>
+<td><strong>Power BI Mobile</strong></td>
+<td>Consumo no celular</td>
+</tr>
+<tr>
+<td><strong>Power BI Report Server</strong></td>
+<td>Versão <strong>local (on-premises)</strong></td>
+</tr>
+<tr>
+<td><strong>Gateway</strong></td>
+<td>Conecta o serviço em nuvem a <strong>fontes locais</strong> para atualização</td>
+</tr>
+<tr>
+<td><strong>Power Query (linguagem M)</strong></td>
+<td><strong>ETL</strong>: conectar, limpar e transformar dados</td>
+</tr>
+<tr>
+<td><strong>Modelo de dados + DAX</strong></td>
+<td>Relacionamentos e <strong>medidas</strong></td>
+</tr>
+<tr>
+<td><strong>Dataflows</strong></td>
+<td>Preparação de dados reutilizável na nuvem</td>
+</tr>
+<tr>
+<td><strong>Dataset / semantic model</strong></td>
+<td>Modelo de dados publicado</td>
+</tr>
+<tr>
+<td><strong>Row-Level Security (RLS)</strong></td>
+<td>Segurança por <strong>linha</strong>: cada usuário vê só seus dados</td>
+</tr>
+<tr>
+<td><strong>Licenças</strong></td>
+<td>Free, Pro, Premium (por usuário ou capacidade), Fabric <strong>(confira)</strong></td>
+</tr>
+</tbody></table></div>
+<h2 id="e-2-modos-de-conexao">E.2 Modos de conexão</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Modo</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Importação (Import)</strong></td>
+<td>Dados <strong>copiados</strong> para o modelo (motor <strong>VertiPaq</strong>, colunar e comprimido). <strong>Mais rápido</strong>, precisa de <strong>atualização agendada</strong></td>
+</tr>
+<tr>
+<td><strong>DirectQuery</strong></td>
+<td>Consulta a <strong>fonte em tempo real</strong>, sem copiar. Dados sempre atuais, <strong>mais lento</strong>, com limites de DAX</td>
+</tr>
+<tr>
+<td><strong>Composto (composite)</strong></td>
+<td>Mistura os dois</td>
+</tr>
+<tr>
+<td><strong>Live Connection</strong></td>
+<td>Conecta a um modelo já publicado (Analysis Services)</td>
+</tr>
+<tr>
+<td><strong>Direct Lake</strong></td>
+<td>Leitura direta de tabelas do lakehouse no Fabric <strong>(confira)</strong></td>
+</tr>
+</tbody></table></div>
+<h2 id="e-3-modelagem">E.3 Modelagem</h2>
+<ul>
+<li>Use <strong>esquema estrela</strong>: tabelas <strong>fato</strong> no centro e <strong>dimensões</strong> ao redor. <strong>Evite</strong> modelos planos gigantes e relacionamentos muitos-para-muitos.</li>
+<li><strong>Relacionamentos:</strong> <strong>um-para-muitos</strong> (mais comum), <strong>direção do filtro</strong> único ou bidirecional (cuidado com ambiguidade), um relacionamento <strong>ativo</strong> por vez entre duas tabelas (os outros inativos, ativados com <code>USERELATIONSHIP</code>).</li>
+<li><strong>Tabela calendário</strong> própria e marcada como tabela de datas, necessária para <strong>inteligência de tempo</strong>.</li>
+<li><strong>Colunas calculadas x medidas</strong> (veja abaixo).</li>
+</ul>
+<h2 id="e-4-dax">E.4 DAX</h2>
+<p><strong>DAX (Data Analysis Expressions):</strong> linguagem de fórmulas do Power BI, Excel (Power Pivot) e Analysis Services.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ponto</th>
+<th><strong>Coluna calculada</strong></th>
+<th><strong>Medida</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Quando calcula</td>
+<td>Na <strong>atualização</strong>, linha a linha</td>
+<td><strong>Na hora da consulta</strong>, conforme o filtro</td>
+</tr>
+<tr>
+<td>Armazenamento</td>
+<td><strong>Ocupa memória</strong></td>
+<td>Não ocupa (calculada sob demanda)</td>
+</tr>
+<tr>
+<td>Contexto</td>
+<td><strong>Contexto de linha</strong></td>
+<td><strong>Contexto de filtro</strong></td>
+</tr>
+<tr>
+<td>Uso</td>
+<td>Segmentar, filtrar, categorizar</td>
+<td><strong>Agregações</strong> e indicadores</td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-dax">Total Vendas = SUM ( Vendas[Valor] )
+
+Vendas Sul = CALCULATE ( [Total Vendas], Regiao[Nome] = &quot;Sul&quot; )
+
+Vendas Ano Anterior =
+CALCULATE ( [Total Vendas], SAMEPERIODLASTYEAR ( Calendario[Data] ) )
+
+% do Total =
+DIVIDE ( [Total Vendas], CALCULATE ( [Total Vendas], ALL ( Regiao ) ) )
+
+Total Item = SUMX ( Vendas, Vendas[Qtd] * Vendas[Preco] )
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Função</th>
+<th>Para que serve</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><code>CALCULATE</code></strong></td>
+<td><strong>A função mais importante</strong>: <strong>altera o contexto de filtro</strong> e avalia uma expressão</td>
+</tr>
+<tr>
+<td><strong><code>FILTER</code></strong></td>
+<td>Devolve uma <strong>tabela</strong> filtrada (iterador)</td>
+</tr>
+<tr>
+<td><strong><code>ALL</code>, <code>ALLEXCEPT</code>, <code>REMOVEFILTERS</code></strong></td>
+<td><strong>Removem filtros</strong> (úteis para % do total)</td>
+</tr>
+<tr>
+<td><strong><code>SUMX</code>, <code>AVERAGEX</code>, <code>COUNTX</code></strong></td>
+<td><strong>Iteradores</strong>: avaliam uma expressão <strong>linha a linha</strong> e agregam</td>
+</tr>
+<tr>
+<td><strong><code>DIVIDE</code></strong></td>
+<td>Divisão <strong>segura</strong> (trata divisão por zero)</td>
+</tr>
+<tr>
+<td><strong><code>RELATED</code></strong></td>
+<td>Busca valor do lado <strong>&quot;um&quot;</strong> do relacionamento</td>
+</tr>
+<tr>
+<td><strong><code>VALUES</code>, <code>DISTINCT</code></strong></td>
+<td>Valores únicos</td>
+</tr>
+<tr>
+<td><strong><code>IF</code>, <code>SWITCH</code></strong></td>
+<td>Condições</td>
+</tr>
+<tr>
+<td><strong><code>SUM</code>, <code>COUNT</code>, <code>DISTINCTCOUNT</code></strong></td>
+<td>Agregações simples</td>
+</tr>
+<tr>
+<td><strong>Inteligência de tempo</strong></td>
+<td><code>TOTALYTD</code>, <code>SAMEPERIODLASTYEAR</code>, <code>DATEADD</code>, <code>DATESYTD</code></td>
+</tr>
+<tr>
+<td><strong>Variáveis</strong></td>
+<td><code>VAR ... RETURN</code>, melhoram legibilidade e desempenho</td>
+</tr>
+</tbody></table></div>
+<p><strong>Contexto de linha x contexto de filtro:</strong> o <strong>contexto de linha</strong> existe dentro de colunas calculadas e iteradores (olha <strong>uma linha</strong>). O <strong>contexto de filtro</strong> vem de <strong>filtros, segmentações e linhas/colunas do visual</strong> (olha um <strong>subconjunto</strong>). <strong><code>CALCULATE</code> converte contexto de linha em contexto de filtro</strong> (transição de contexto).</p>
+<p><strong>Power Query (M) x DAX:</strong> <strong>Power Query</strong> prepara os dados <strong>antes</strong> de entrarem no modelo (ETL, <strong>dobra de consulta</strong> <em>query folding</em> repassa a transformação à fonte). <strong>DAX</strong> calcula <strong>depois</strong>, dentro do modelo.</p>
+<h2 id="e-5-boas-praticas">E.5 Boas práticas</h2>
+<p>Esquema estrela, <strong>menos colunas e linhas</strong> no modelo, <strong>medidas em vez de colunas calculadas</strong>, tabela de medidas, nomes claros, evitar <strong>bidirecional</strong>, relatórios com <strong>foco em uma pergunta</strong>, <strong>RLS</strong> para segurança, <strong>LGPD</strong> (mascarar dados pessoais), <strong>governança</strong> (espaços de trabalho, certificação de conjuntos de dados).</p>
+<hr>
+<h1 id="parte-f-como-isso-cai-em-prova">Parte F. Como isso cai em prova</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Pergunta típica</th>
+<th>Resposta curta</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Diferença entre <code>loc</code> e <code>iloc</code></td>
+<td>Rótulo (fim inclusivo) x posição (fim exclusivo)</td>
+</tr>
+<tr>
+<td><code>axis=0</code> no NumPy</td>
+<td>Opera <strong>ao longo das linhas</strong>, resultado por coluna</td>
+</tr>
+<tr>
+<td>Vazamento de dados</td>
+<td>Usar info do teste no treino (ajustar escalonador em tudo)</td>
+</tr>
+<tr>
+<td>Bagging x boosting</td>
+<td>Paralelo e variância x sequencial e viés</td>
+</tr>
+<tr>
+<td>DBSCAN</td>
+<td>Clustering por <strong>densidade</strong>, detecta ruído</td>
+</tr>
+<tr>
+<td>PCA</td>
+<td><strong>Redução de dimensionalidade</strong></td>
+</tr>
+<tr>
+<td>SHAP</td>
+<td><strong>Explicabilidade</strong> por previsão</td>
+</tr>
+<tr>
+<td>Imagem x contêiner</td>
+<td><strong>Modelo</strong> x <strong>instância em execução</strong></td>
+</tr>
+<tr>
+<td><code>%&gt;%</code></td>
+<td><strong>Pipe</strong> (passa o resultado adiante)</td>
+</tr>
+<tr>
+<td>Pacote para apps web em R</td>
+<td><strong>Shiny</strong></td>
+</tr>
+<tr>
+<td>Pacote para séries em R</td>
+<td><strong>forecast</strong></td>
+</tr>
+<tr>
+<td>Pacote para sobrevivência em R</td>
+<td><strong>survival</strong></td>
+</tr>
+<tr>
+<td>Coluna calculada x medida</td>
+<td>Na atualização, linha a linha x na consulta, por contexto de filtro</td>
+</tr>
+<tr>
+<td>Função mais importante do DAX</td>
+<td><strong>CALCULATE</strong></td>
+</tr>
+<tr>
+<td>Para que serve DIVIDE</td>
+<td>Divisão segura</td>
+</tr>
+<tr>
+<td>Import x DirectQuery</td>
+<td>Cópia rápida x tempo real mais lento</td>
+</tr>
+<tr>
+<td>Linguagem do Power Query</td>
+<td><strong>M</strong></td>
+</tr>
+<tr>
+<td>Segurança por linha</td>
+<td><strong>RLS</strong></td>
+</tr>
+<tr>
+<td>Gráfico para evolução temporal</td>
+<td><strong>Linhas</strong></td>
+</tr>
+<tr>
+<td>KPI</td>
+<td>Indicador <strong>ligado à estratégia</strong>, com meta</td>
+</tr>
+</tbody></table></div>
+<h1 id="parte-g-pegadinhas">Parte G. Pegadinhas</h1>
+<ol>
+<li><strong>Índice em Python começa em 0. Em R, em 1.</strong></li>
+<li><strong><code>np.nan == np.nan</code> é falso.</strong></li>
+<li><strong><code>fit</code> do escalonador só no treino.</strong></li>
+<li><strong>Acurácia engana em dados desbalanceados.</strong></li>
+<li><strong>statsmodels dá inferência, scikit-learn dá previsão.</strong></li>
+<li><strong>Medida DAX não ocupa memória. Coluna calculada ocupa.</strong></li>
+<li><strong><code>ALL</code> remove filtros, não &quot;seleciona tudo&quot; visualmente.</strong></li>
+<li><strong>DirectQuery nem sempre é &quot;melhor&quot;:</strong> é mais lento.</li>
+<li><strong>Imputar com a média reduz a variância.</strong></li>
+<li><strong>Todo KPI é métrica, mas nem toda métrica é KPI.</strong></li>
+<li><strong>Pizza só com poucas categorias.</strong></li>
+<li><strong>Paradoxo de Simpson:</strong> agregar muda a conclusão.</li>
+</ol>
+<h1 id="parte-h-como-estudar">Parte H. Como estudar</h1>
+<ol>
+<li>Faça as questões do bloco &quot;Análise de dados&quot; do caderno.</li>
+<li>Leia a parte A (A.3 e A.5) e a parte E (E.4).</li>
+<li>Escreva de memória, em papel, um <code>groupby</code> com agregação e uma medida <code>CALCULATE</code>.</li>
+<li>Anote cada erro em uma linha.</li>
+</ol>
+</article>
+<div class="pn"><a href="/docs/portugues.html"><span>Anterior</span>1. Interpretação e compreensão de texto</a><a href="/docs/raciocinio-logico-e-matematica.html" style="text-align:right"><span>Próximo</span>Raciocínio lógico-matemático e matemática financeira</a></div></div>
+<script>
+(function(){var K='bib-fs',P='bib-pos:python-r-e-bi',fs=parseInt(localStorage.getItem(K)||'18',10),r=document.documentElement;
+function set(n){fs=Math.min(26,Math.max(14,n));r.style.setProperty('--fs',fs+'px');try{localStorage.setItem(K,fs)}catch(e){}}
+set(fs);document.getElementById('am').onclick=function(){set(fs-1)};document.getElementById('ap').onclick=function(){set(fs+1)};
+try{localStorage.setItem('bib-last',JSON.stringify({u:'/docs/python-r-e-bi.html',t:"Python para dados, R, análise exploratória e Business Intelligence (Power BI e DAX)"}));var y=parseInt(localStorage.getItem(P)||'0',10);if(y&&!location.hash)setTimeout(function(){scrollTo(0,y)},50)}catch(e){}
+var tm;addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){try{localStorage.setItem(P,Math.round(scrollY))}catch(e){}},300)});
+document.querySelectorAll('details.toc a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('details.toc').open=false})});
+// busca dentro do documento (o app instalado na tela inicial não tem Ctrl+F)
+var art=document.getElementById('art'),bar=document.getElementById('sbar'),si=document.getElementById('si'),sn=document.getElementById('sn'),hits=[],cur=-1,t2;
+function nz(c){return c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function clear(){art.querySelectorAll('mark.f').forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()});hits=[];cur=-1}
+function show(i){if(!hits.length){sn.textContent='0/0';return}if(cur>=0)hits[cur].classList.remove('cur');cur=(i+hits.length)%hits.length;hits[cur].classList.add('cur');sn.textContent=(cur+1)+'/'+hits.length;var r=hits[cur].getBoundingClientRect();scrollTo(0,scrollY+r.top-window.innerHeight/3)}
+function find(){clear();var q=si.value.trim();if(q.length<2){sn.textContent='0/0';return}var nq=nz(q),w=document.createTreeWalker(art,NodeFilter.SHOW_TEXT),nodes=[],n;while(n=w.nextNode())nodes.push(n);
+nodes.forEach(function(node){var txt=node.nodeValue,map=[],ns='';for(var i=0;i<txt.length;i++){var c=nz(txt[i]);for(var j=0;j<c.length;j++){ns+=c[j];map.push(i)}}
+var pos=[],k=-1;while((k=ns.indexOf(nq,k+1))>=0)pos.push(k);if(!pos.length)return;
+var frag=document.createDocumentFragment(),last=0;pos.forEach(function(s){var a=map[s],b=map[s+nq.length-1]+1;if(a<last)return;frag.appendChild(document.createTextNode(txt.slice(last,a)));var m=document.createElement('mark');m.className='f';m.textContent=txt.slice(a,b);frag.appendChild(m);hits.push(m);last=b});
+frag.appendChild(document.createTextNode(txt.slice(last)));node.parentNode.replaceChild(frag,node)});show(0)}
+function open(){bar.classList.add('on');si.focus();si.select()}
+function close(){bar.classList.remove('on');clear();si.value='';sn.textContent='0/0'}
+document.getElementById('sb').onclick=function(){bar.classList.contains('on')?close():open()};
+document.getElementById('sc').onclick=close;
+document.getElementById('sx').onclick=function(){show(cur+1)};document.getElementById('sp').onclick=function(){show(cur-1)};
+si.addEventListener('input',function(){clearTimeout(t2);t2=setTimeout(find,250)});
+si.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();show(e.shiftKey?cur-1:cur+1)}else if(e.key==='Escape')close()});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('/sw.js').catch(function(){});})();
+</script></body></html>

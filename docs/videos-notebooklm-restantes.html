@@ -1,0 +1,1362 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0b6b82"><link rel="manifest" href="/manifest.webmanifest"><title>Vídeos que faltam no NotebookLM: nome, foco, fonte e prompt pronto de cada um</title><style>
+:root{--bg:#f6f7f9;--surface:#fff;--ink:#1b2430;--muted:#5b6675;--line:#dfe3e9;--accent:#0b6b82;--soft:#e3f1f5;--code:#eef1f4;--fs:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#12161b;--surface:#1a2027;--ink:#e6eaf0;--muted:#9aa6b4;--line:#2b343e;--accent:#58b6cf;--soft:#173038;--code:#222a33}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;padding:8px 12px}
+.bar a.b,.bar button{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;text-decoration:none;cursor:pointer}
+.bar .sp{flex:1;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+h1.t{font-size:24px;margin:8px 0 4px}p.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+article{font-size:var(--fs);line-height:1.65;overflow-wrap:anywhere}
+article h1{font-size:1.5em;line-height:1.25;margin:1.2em 0 .5em}article h2{font-size:1.28em;margin:1.8em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}
+article h3{font-size:1.1em;margin:1.4em 0 .4em}article h4{font-size:1em;margin:1.2em 0 .3em}
+article p,article li{text-wrap:pretty}article img{max-width:100%}
+article code{font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:.1em .35em;border-radius:4px}
+article pre{background:var(--code);border-radius:8px;padding:12px 14px;overflow-x:auto;line-height:1.5}
+article pre code{background:none;padding:0;font-size:.82em;white-space:pre}
+article blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+.tw{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;font-size:.88em;min-width:100%}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--code)}
+details.toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0 6px}
+details.toc summary{cursor:pointer;font-weight:600;font-size:15px}details.toc ol{margin:8px 0 2px;padding-left:0;list-style:none;font-size:15px}
+details.toc li.l3{padding-left:16px;font-size:14px}details.toc li{padding:3px 0}
+.sbar{position:sticky;top:49px;z-index:4;display:none;gap:6px;align-items:center;background:var(--surface);border-bottom:1px solid var(--line);padding:8px 12px}
+.sbar.on{display:flex}.sbar input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.sbar button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}
+.sbar .n{font-size:13px;color:var(--muted);min-width:42px;text-align:center;white-space:nowrap}
+mark.f{background:#ffe38a;color:#000;border-radius:2px}mark.f.cur{background:#ff9f43;outline:2px solid #ff9f43}
+@media(max-width:480px){.bar .sp{font-size:0}}
+.pn{display:flex;gap:10px;justify-content:space-between;margin-top:34px;font-size:15px}.pn a{flex:1;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;text-decoration:none}
+.pn span{display:block;font-size:12px;color:var(--muted)}
+input[type=search]{width:100%;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.g{margin:22px 0 6px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.li{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:7px 0;text-decoration:none;color:var(--ink)}
+.li small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.li mark,.sn mark{background:#ffe38a;color:#000;border-radius:2px}
+.sn{font-size:14px;color:var(--muted);margin-top:4px}
+.cont{display:block;background:var(--soft);border:1px solid var(--accent);border-radius:10px;padding:11px 14px;margin:12px 0;text-decoration:none;color:var(--ink)}
+</style></head><body>
+<div class="bar"><a class="b" href="/docs/">Biblioteca</a><a class="b" href="/">Caderno</a><span class="sp">Vídeos que faltam no NotebookLM: nome, foco, fonte e prompt pronto de cada um</span><button id="sb" aria-label="Buscar neste documento">Buscar</button><button id="am" aria-label="Diminuir letra">A-</button><button id="ap" aria-label="Aumentar letra">A+</button></div>
+<div class="sbar" id="sbar"><input id="si" type="search" placeholder="Buscar neste documento" autocomplete="off"><span class="n" id="sn">0/0</span><button id="sp" aria-label="Anterior">&#8249;</button><button id="sx" aria-label="Próximo">&#8250;</button><button id="sc" aria-label="Fechar">&#215;</button></div>
+<div class="wrap"><details class="toc"><summary>Sumário (60)</summary><ol><li class="l2"><a href="#grupo-a-sarah-prova-em-31-01-2027">Grupo A: SARAH (prova em 31/01/2027)</a></li><li class="l3"><a href="#1-dot-1-c-e-net-asp-net-e-entity-framework">1. DOT 1 C# e .NET: ASP.NET e Entity Framework ★</a></li><li class="l3"><a href="#2-dot-2-typescript-e-front-end-componentes">2. DOT 2 TypeScript e front-end: componentes ★</a></li><li class="l3"><a href="#3-dot-3-vb6-e-vb-net-diferencas-sintaxe-e-migracao">3. DOT 3 VB6 e VB.NET: diferenças, sintaxe e migração ★</a></li><li class="l3"><a href="#4-dot-4-windows-forms-wpf-e-mvvm">4. DOT 4 Windows Forms, WPF e MVVM ★</a></li><li class="l3"><a href="#5-dot-5-asp-net-razor-e-odata">5. DOT 5 ASP.NET, Razor e OData ★</a></li><li class="l3"><a href="#6-dot-6-jquery-bootstrap-vue-quasar-e-node-js">6. DOT 6 jQuery, Bootstrap, Vue, Quasar e Node.js ★</a></li><li class="l3"><a href="#7-dev-3-git-tfs-e-azure-devops">7. DEV 3 Git, TFS e Azure DevOps ★</a></li><li class="l3"><a href="#8-ia-3-engenharia-de-prompt-agentes-de-ia-mcp-e-a2a">8. IA 3 Engenharia de prompt, agentes de IA, MCP e A2A ★</a></li><li class="l3"><a href="#9-bd-5-oracle-pl-sql-blocos-cursores-procedures-packages-e-triggers">9. BD 5 Oracle PL/SQL: blocos, cursores, procedures, packages e triggers ★</a></li><li class="l3"><a href="#10-bd-6-modelagem-dimensional-etl-elt-e-bancos-vetoriais">10. BD 6 Modelagem dimensional, ETL/ELT e bancos vetoriais ★</a></li><li class="l2"><a href="#grupo-b-dpdf-prova-em-21-02-2027">Grupo B: DPDF (prova em 21/02/2027)</a></li><li class="l3"><a href="#11-dir-1-lei-maria-da-penha-lei-11-340-2006">11. DIR 1 Lei Maria da Penha (Lei 11.340/2006) ★</a></li><li class="l3"><a href="#12-dir-2-lodf-e-lc-828-2010-da-defensoria-publica-do-df">12. DIR 2 LODF e LC 828/2010 da Defensoria Pública do DF ★</a></li><li class="l3"><a href="#13-dir-3-lc-840-2011-regime-juridico-dos-servidores-do-df">13. DIR 3 LC 840/2011: regime jurídico dos servidores do DF ★</a></li><li class="l3"><a href="#14-dir-4-conhecimentos-do-df-e-politicas-para-mulheres">14. DIR 4 Conhecimentos do DF e políticas para mulheres ☆</a></li><li class="l3"><a href="#15-inf-1-nocoes-de-informatica-e-primeiros-socorros">15. INF 1 Noções de informática e primeiros socorros ☆</a></li><li class="l3"><a href="#16-gov-3-fiscalizacao-de-contratos-de-ti-lei-14-133-e-in-sgd-94">16. GOV 3 Fiscalização de contratos de TI: Lei 14.133 e IN SGD 94 ★</a></li><li class="l3"><a href="#17-gov-4-gestao-de-projetos-pmbok-peti-e-pdti">17. GOV 4 Gestão de projetos: PMBOK, PETI e PDTI ★</a></li><li class="l3"><a href="#18-es-3-qualidade-de-codigo-documentacao-manutencao-e-suporte">18. ES 3 Qualidade de código, documentação, manutenção e suporte ☆</a></li><li class="l3"><a href="#19-seg-2-criptografia-cid-aaa-e-icp-brasil">19. SEG 2 Criptografia, CID, AAA e ICP-Brasil ☆</a></li><li class="l3"><a href="#20-seg-3-desenvolvimento-seguro-ssdlc-asvs-sast-e-dast">20. SEG 3 Desenvolvimento seguro: SSDLC, ASVS, SAST e DAST ★</a></li><li class="l3"><a href="#21-jav-1-java-spring-e-jpa">21. JAV 1 Java, Spring e JPA ☆</a></li><li class="l3"><a href="#22-por-1-portugues-interpretacao-concordancia-crase-e-pontuacao">22. POR 1 Português: interpretação, concordância, crase e pontuação ☆</a></li><li class="l2"><a href="#grupo-c-bacen-perfil-3-inteligencia-de-dados-inscricao-04-01-a-04-02-2027-prova-em-11-04-2027-provavel">Grupo C: BACEN, Perfil 3 Inteligência de Dados (inscrição 04/01 a 04/02/2027, prova em 11/04/2027 provável)</a></li><li class="l3"><a href="#23-est-1-estatistica-descritiva-probabilidade-e-distribuicoes">23. EST 1 Estatística descritiva, probabilidade e distribuições ★</a></li><li class="l3"><a href="#24-est-2-inferencia-estimacao-intervalos-de-confianca-e-testes-de-hipoteses">24. EST 2 Inferência: estimação, intervalos de confiança e testes de hipóteses ★</a></li><li class="l3"><a href="#25-est-3-regressao-linear-mqo-e-modelos-lineares-generalizados">25. EST 3 Regressão linear, MQO e modelos lineares generalizados ★</a></li><li class="l3"><a href="#26-est-4-dados-em-painel-series-temporais-e-sobrevivencia">26. EST 4 Dados em painel, séries temporais e sobrevivência ★</a></li><li class="l3"><a href="#27-est-5-inferencia-causal-teste-a-b-e-valores-extremos">27. EST 5 Inferência causal, teste A/B e valores extremos ★</a></li><li class="l3"><a href="#28-dad-2-python-para-dados-numpy-pandas-scikit-learn-e-statsmodels">28. DAD 2 Python para dados: NumPy, pandas, scikit-learn e statsmodels ★</a></li><li class="l3"><a href="#29-dad-3-r-analise-exploratoria-e-boas-praticas-git-testes-e-docker">29. DAD 3 R, análise exploratória e boas práticas: Git, testes e Docker ☆</a></li><li class="l3"><a href="#30-dad-4-business-intelligence-kpis-power-bi-e-dax">30. DAD 4 Business Intelligence, KPIs, Power BI e DAX ★</a></li><li class="l3"><a href="#31-den-1-engenharia-de-dados-pipelines-kafka-spark-hadoop-e-lakehouse">31. DEN 1 Engenharia de dados: pipelines, Kafka, Spark, Hadoop e lakehouse ★</a></li><li class="l3"><a href="#32-gov-5-governanca-e-qualidade-de-dados-privacidade-e-ia-responsavel">32. GOV 5 Governança e qualidade de dados, privacidade e IA responsável ★</a></li><li class="l3"><a href="#33-dec-1-pesquisa-operacional-programacao-linear-filas-jogos-e-simulacao">33. DEC 1 Pesquisa operacional: programação linear, filas, jogos e simulação ★</a></li><li class="l3"><a href="#34-dec-2-decisao-multicriterio-governo-digital-e-dados-na-supervisao-do-bc">34. DEC 2 Decisão multicritério, governo digital e dados na supervisão do BC ★</a></li><li class="l3"><a href="#35-rlm-1-logica-proposicional-e-argumentos">35. RLM 1 Lógica proposicional e argumentos ★</a></li><li class="l3"><a href="#36-rlm-2-conjuntos-porcentagem-proporcao-e-regra-de-tres">36. RLM 2 Conjuntos, porcentagem, proporção e regra de três ★</a></li><li class="l3"><a href="#37-rlm-3-analise-combinatoria-e-probabilidade">37. RLM 3 Análise combinatória e probabilidade ★</a></li><li class="l3"><a href="#38-mat-1-matematica-financeira-juros-descontos-amortizacao-e-vpl">38. MAT 1 Matemática financeira: juros, descontos, amortização e VPL ★</a></li><li class="l3"><a href="#39-leg-1-lei-8-112-1990-provimento-direitos-e-regime-disciplinar">39. LEG 1 Lei 8.112/1990: provimento, direitos e regime disciplinar ★</a></li><li class="l3"><a href="#40-leg-2-improbidade-lei-8-429-e-lei-anticorrupcao-lei-12-846">40. LEG 2 Improbidade (Lei 8.429) e Lei Anticorrupção (Lei 12.846) ★</a></li><li class="l3"><a href="#41-leg-3-etica-no-servico-publico-decreto-1-171-conflito-de-interesses-e-principios">41. LEG 3 Ética no serviço público: Decreto 1.171, conflito de interesses e princípios ★</a></li><li class="l3"><a href="#42-ing-1-ingles-estrategia-de-leitura-e-vocabulario-de-economia-e-ti">42. ING 1 Inglês: estratégia de leitura e vocabulário de economia e TI ★</a></li><li class="l3"><a href="#43-ing-2-ingles-conectivos-tempos-verbais-e-referencia-de-pronomes">43. ING 2 Inglês: conectivos, tempos verbais e referência de pronomes ☆</a></li><li class="l2"><a href="#grupo-d-ses-df-inscricao-17-02-a-09-03-2027-prova-em-02-05-2027">Grupo D: SES-DF (inscrição 17/02 a 09/03/2027, prova em 02/05/2027)</a></li><li class="l3"><a href="#44-sau-1-hl7-fhir-e-interoperabilidade-em-saude">44. SAU 1 HL7, FHIR e interoperabilidade em saúde ★</a></li><li class="l3"><a href="#45-sau-2-prontuario-eletronico-rnds-e-sistemas-do-sus">45. SAU 2 Prontuário eletrônico, RNDS e sistemas do SUS ★</a></li><li class="l3"><a href="#46-sau-3-sus-e-saude-publica-principios-organizacao-e-vigilancia">46. SAU 3 SUS e saúde pública: princípios, organização e vigilância ★</a></li><li class="l3"><a href="#47-sau-4-seguranca-do-paciente-biosseguranca-etica-e-lgpd-em-saude">47. SAU 4 Segurança do paciente, biossegurança, ética e LGPD em saúde ★</a></li><li class="l3"><a href="#48-ver-1-versoes-java-21-python-3-12-c-12-e-net-8">48. VER 1 Versões: Java 21, Python 3.12, C# 12 e .NET 8 ★</a></li><li class="l3"><a href="#49-ver-2-versoes-cmmi-v3-0-itil-5-e-pmbok-8">49. VER 2 Versões: CMMI V3.0, ITIL 5 e PMBOK 8 ★</a></li><li class="l3"><a href="#50-ver-3-nist-csf-2-0-iso-27005-e-low-code-e-no-code">50. VER 3 NIST CSF 2.0, ISO 27005 e low-code e no-code ☆</a></li><li class="l3"><a href="#51-red-1-redes-osi-tcp-ip-ipv4-ipv6-e-roteamento">51. RED 1 Redes: OSI, TCP/IP, IPv4, IPv6 e roteamento ★</a></li><li class="l3"><a href="#52-red-2-infraestrutura-windows-server-linux-ad-sdn-nac-e-monitoramento">52. RED 2 Infraestrutura: Windows Server, Linux, AD, SDN, NAC e monitoramento ★</a></li><li class="l2"><a href="#grupo-e-banco-do-brasil-edital-ainda-nao-saiu">Grupo E: Banco do Brasil (edital ainda não saiu)</a></li><li class="l3"><a href="#53-ban-1-sistema-financeiro-nacional-cmn-bcb-e-politica-monetaria">53. BAN 1 Sistema Financeiro Nacional, CMN, BCB e política monetária ☆</a></li><li class="l3"><a href="#54-ban-2-produtos-bancarios-pix-credito-e-investimentos">54. BAN 2 Produtos bancários, Pix, crédito e investimentos ☆</a></li><li class="l3"><a href="#55-ban-3-lavagem-de-dinheiro-sigilo-bancario-e-protecao-ao-consumidor">55. BAN 3 Lavagem de dinheiro, sigilo bancário e proteção ao consumidor ☆</a></li></ol></details><article id="art"><h1 id="videos-que-faltam-no-notebooklm-nome-foco-fonte-e-prompt-pronto-de-cada-um">Vídeos que faltam no NotebookLM: nome, foco, fonte e prompt pronto de cada um</h1>
+<blockquote>
+<p>Criado em 30/12/2026. Substitui a lista de pendências do guia <code>Videos NotebookLM passo a passo</code>. Você já fez 19 vídeos (BD 1 a 4, DAD 1, DEV 1 e 2, ES 1 e 2, GOV 1 e 2, IA 1 e 2, POO 1, SEG 1, TST 1, ARQ 1 a 3). Aqui estão os <strong>55 que ainda não existem</strong>, divididos por prova.
+Pasta sugerida: <code>Concurso/Videos NotebookLM restantes.md</code>.</p>
+</blockquote>
+<hr>
+<h1 id="1-como-usar-30-segundos">1. Como usar (30 segundos)</h1>
+<ol>
+<li>Suba no NotebookLM <strong>só o arquivo da fonte</strong> do vídeo (a tabela da seção 3 diz qual).</li>
+<li>Cole o <strong>prompt do vídeo</strong> (cada um está em um bloco de código, é só copiar tudo).</li>
+<li>Gere o <strong>Resumo em vídeo</strong>, baixe e <strong>renomeie</strong> com o código (ex.: <code>DOT_3.mp4</code>). O nome do vídeo no site vem do código.</li>
+<li>Ponha o arquivo em <code>~/Projetos/pessoal/caderno/videos/</code> e publique (seção 7).</li>
+</ol>
+<p>Os códigos e títulos abaixo <strong>já estão no site</strong> (no <code>resumos.mjs</code> desta entrega). Se o vídeo ainda não existir, ele não aparece como pendente, só como não encontrado.</p>
+<p><strong>Legenda:</strong> ★ essencial, ☆ opcional (só se sobrar tempo).</p>
+<p><strong>Aviso honesto sobre os vídeos de lei:</strong> vídeo serve para <strong>entender a lógica</strong> e ter uma visão geral. <strong>Prazos, números e artigos você fixa lendo a apostila e fazendo questões.</strong> Não confie só no vídeo para lei seca.</p>
+<hr>
+<h1 id="2-ordem-recomendada-e-quantidade-minima">2. Ordem recomendada e quantidade mínima</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Grupo</th>
+<th>Prova</th>
+<th>Vídeos</th>
+<th>★ essenciais</th>
+<th>Quando fazer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td>SARAH</td>
+<td>10</td>
+<td>10</td>
+<td><strong>Esta semana</strong></td>
+</tr>
+<tr>
+<td>B</td>
+<td>DPDF</td>
+<td>12</td>
+<td>6</td>
+<td>Depois do SARAH (a partir de 01/02)</td>
+</tr>
+<tr>
+<td>C</td>
+<td>BACEN, Perfil 3 Inteligência de Dados</td>
+<td>21</td>
+<td>19</td>
+<td><strong>Antes de 04/02</strong> se for se inscrever</td>
+</tr>
+<tr>
+<td>D</td>
+<td>SES-DF</td>
+<td>9</td>
+<td>8</td>
+<td>Depois do DPDF</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Banco do Brasil</td>
+<td>3</td>
+<td>0</td>
+<td>Só quando o edital sair</td>
+</tr>
+</tbody></table></div>
+<p>Se faltar tempo, <strong>faça só os ★ do grupo A</strong>. Eles cobrem o que o edital do SARAH cita e você ainda não viu.</p>
+<hr>
+<h1 id="3-cadernos-do-notebooklm-e-fontes-a-subir">3. Cadernos do NotebookLM e fontes a subir</h1>
+<p>Um caderno por arquivo evita misturar assuntos. Você pode <strong>reusar o mesmo caderno</strong> para vários vídeos da mesma fonte (o NotebookLM gera um vídeo por vez).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Caderno</th>
+<th>Fonte(s) a subir</th>
+<th>Vídeos que saem dele</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>.NET legado e web</td>
+<td><code>DotNet legado e web.md</code></td>
+<td>DOT 3, DOT 4, DOT 5, DOT 6, DEV 3</td>
+</tr>
+<tr>
+<td>.NET moderno e front-end</td>
+<td><code>TS front, csharp e dontnet.md</code></td>
+<td>DOT 1, DOT 2</td>
+</tr>
+<tr>
+<td>IA e agentes</td>
+<td><code>Agentes de IA, MCP, A2A e prompts.md</code></td>
+<td>IA 3</td>
+</tr>
+<tr>
+<td>PL/SQL e engenharia de dados</td>
+<td><code>PLSQL e engenharia de dados.md</code></td>
+<td>BD 5, BD 6, DEN 1</td>
+</tr>
+<tr>
+<td>Direito e DF (DPDF)</td>
+<td><code>Direitos Administrativos.md</code> e <code>Maria da Penha, Política para Mulheres no DF, Informática Básica e Primeiros Socorros.md</code></td>
+<td>DIR 1, DIR 2, DIR 3, DIR 4, INF 1</td>
+</tr>
+<tr>
+<td>Governança, projetos e contratos</td>
+<td><code>Governança e gestão de TI.md</code> e <code>LGPD.md</code></td>
+<td>GOV 3, GOV 4</td>
+</tr>
+<tr>
+<td>Governança de dados e decisão</td>
+<td><code>Governança de dados e inteligência de decisão.md</code></td>
+<td>GOV 5, DEC 1, DEC 2</td>
+</tr>
+<tr>
+<td>Engenharia e qualidade</td>
+<td><code>Engenharia de Software.md</code></td>
+<td>ES 3</td>
+</tr>
+<tr>
+<td>Segurança</td>
+<td><code>Segurança da informação.md</code></td>
+<td>SEG 2, SEG 3</td>
+</tr>
+<tr>
+<td>Java e Português (opcionais)</td>
+<td><code>Java.md</code> e <code>Português.md</code></td>
+<td>JAV 1, POR 1</td>
+</tr>
+<tr>
+<td>Saúde digital e SUS</td>
+<td><code>Saúde digital e SUS.md</code></td>
+<td>SAU 1, SAU 2, SAU 3, SAU 4</td>
+</tr>
+<tr>
+<td>Versões e normas</td>
+<td><code>Atualizações de versões e normas.md</code></td>
+<td>VER 1, VER 2, VER 3</td>
+</tr>
+<tr>
+<td>Redes e infraestrutura</td>
+<td><code>Redes e SO.md</code> e <code>Atualizações de versões e normas.md</code></td>
+<td>RED 1, RED 2</td>
+</tr>
+<tr>
+<td>Estatística e econometria</td>
+<td><code>Estatística e econometria.md</code></td>
+<td>EST 1, EST 2, EST 3, EST 4, EST 5</td>
+</tr>
+<tr>
+<td>Python, R e BI</td>
+<td><code>Python, R e BI.md</code></td>
+<td>DAD 2, DAD 3, DAD 4</td>
+</tr>
+<tr>
+<td>Raciocínio lógico e matemática</td>
+<td><code>Raciocínio lógico e matemática.md</code></td>
+<td>RLM 1, RLM 2, RLM 3, MAT 1</td>
+</tr>
+<tr>
+<td>Legislação federal</td>
+<td><code>Legislação e ética federal.md</code></td>
+<td>LEG 1, LEG 2, LEG 3</td>
+</tr>
+<tr>
+<td>Inglês</td>
+<td><code>Inglês para concursos.md</code></td>
+<td>ING 1, ING 2</td>
+</tr>
+<tr>
+<td>Bancário (BB)</td>
+<td><code>Conhecimentos bancários e mercado financeiro.md</code></td>
+<td>BAN 1, BAN 2, BAN 3</td>
+</tr>
+</tbody></table></div>
+<p>Observações sobre as fontes:</p>
+<ul>
+<li>Os <strong>12 documentos novos</strong> vieram nesta entrega, um por arquivo. Copie todos para <code>~/Documents/pessoal/Concurso/</code> <strong>antes</strong> de publicar o site, para eles aparecerem na Biblioteca.</li>
+<li>Os arquivos <strong>antigos</strong> (Direitos Administrativos, Governança, etc.) são os que você já tem na pasta <code>Concurso</code>.</li>
+<li><strong>GOV 5</strong> pode ganhar mais contexto se você subir também <code>LGPD.md</code> no mesmo caderno (a base legal está lá).</li>
+<li><strong>RED 2</strong> usa dois arquivos: <code>Redes e SO.md</code> e <code>Atualizações de versões e normas.md</code>.</li>
+<li>O NotebookLM <strong>não permite escolher só uma seção</strong> de uma fonte. Por isso o prompt já diz &quot;use somente as seções X&quot;.</li>
+</ul>
+<hr>
+<h1 id="4-template-para-voce-criar-outros-por-conta-propria">4. Template (para você criar outros por conta própria)</h1>
+<pre><code>Título do vídeo: (CÓDIGO N Título). Use exatamente esse título.
+Explique em português do Brasil, para um desenvolvedor júnior que está construindo uma base sólida em tecnologia.
+FOCO: (o que o vídeo deve cobrir). Use somente (seções).
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<hr>
+<h1 id="5-os-videos-por-prova">5. Os vídeos, por prova</h1>
+<h2 id="grupo-a-sarah-prova-em-31-01-2027">Grupo A: SARAH (prova em 31/01/2027)</h2>
+<p>Faça estes primeiro. Cobrem o que o edital do SARAH cita e as apostilas antigas quase não explicavam.</p>
+<h3 id="1-dot-1-c-e-net-asp-net-e-entity-framework">1. DOT 1 C# e .NET: ASP.NET e Entity Framework ★</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> DOT 1 C# e .NET: ASP.NET e Entity Framework</li>
+<li><strong>Arquivo:</strong> <code>DOT_1.mp4</code></li>
+<li><strong>Prova(s):</strong> SARAH</li>
+<li><strong>Fonte:</strong> Apostila TS front, csharp e dontnet (11b), seções 5.1 a 5.8 e 6</li>
+<li><strong>Foco:</strong> Diferenças entre Java e C#, tipos valor x referência, coleções, LINQ, async/await, ASP.NET Core (pipeline de middleware, injeção de dependência, controllers, model binding, validação) e Entity Framework Core (DbContext, migrations, LINQ para SQL, carregamento tardio x antecipado).</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: DOT 1 C# e .NET: ASP.NET e Entity Framework. Use exatamente esse título.
+Explique em português do Brasil, para um desenvolvedor júnior que está construindo uma base sólida em tecnologia.
+FOCO: diferenças entre Java e C#, tipos valor x referência, coleções, LINQ, async/await, ASP.NET Core (pipeline de middleware, injeção de dependência, controllers, model binding, validação) e Entity Framework Core (DbContext, migrations, LINQ para SQL, carregamento tardio x antecipado). Use somente as seções 5 (C# e .NET) e 6 (Java x C#) do documento &quot;TS front, csharp e dontnet&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="2-dot-2-typescript-e-front-end-componentes">2. DOT 2 TypeScript e front-end: componentes ★</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> DOT 2 TypeScript e front-end: componentes</li>
+<li><strong>Arquivo:</strong> <code>DOT_2.mp4</code></li>
+<li><strong>Prova(s):</strong> SARAH</li>
+<li><strong>Fonte:</strong> Apostila TS front, csharp e dontnet (11b), seções 1 a 4</li>
+<li><strong>Foco:</strong> JavaScript moderno (closures, promises, async), TypeScript (tipos, interfaces, generics), HTML5, CSS3, DOM e eventos, React x Angular x Vue e o que é SPA.</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: DOT 2 TypeScript e front-end: componentes. Use exatamente esse título.
+Explique em português do Brasil, para um desenvolvedor júnior que está construindo uma base sólida em tecnologia.
+FOCO: JavaScript moderno (closures, promises, async), TypeScript (tipos, interfaces, generics), HTML5, CSS3, DOM e eventos, React x Angular x Vue e o que é SPA. Use somente as seções 1 a 4 do documento &quot;TS front, csharp e dontnet&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="3-dot-3-vb6-e-vb-net-diferencas-sintaxe-e-migracao">3. DOT 3 VB6 e VB.NET: diferenças, sintaxe e migração ★</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> DOT 3 VB6 e VB.NET: diferenças, sintaxe e migração</li>
+<li><strong>Arquivo:</strong> <code>DOT_3.mp4</code></li>
+<li><strong>Prova(s):</strong> SARAH</li>
+<li><strong>Fonte:</strong> DotNet legado e web, seção 2</li>
+<li><strong>Foco:</strong> O que é Visual Basic 6 e VB.NET, as diferenças entre os dois (tipo Integer, Variant, ByVal x ByRef, tratamento de erro, POO), palavras-chave do VB.NET e seu equivalente em C#, Option Strict, COM Interop e estratégias de migração.</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: DOT 3 VB6 e VB.NET: diferenças, sintaxe e migração. Use exatamente esse título.
+Explique em português do Brasil, para um desenvolvedor júnior que está construindo uma base sólida em tecnologia.
+FOCO: o que é Visual Basic 6 e VB.NET, as diferenças entre os dois (tipo Integer, Variant, ByVal x ByRef, tratamento de erro, POO), palavras-chave do VB.NET e seu equivalente em C#, Option Strict, COM Interop e estratégias de migração. Use somente a seção 2 do documento &quot;DotNet legado e web&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="4-dot-4-windows-forms-wpf-e-mvvm">4. DOT 4 Windows Forms, WPF e MVVM ★</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> DOT 4 Windows Forms, WPF e MVVM</li>
+<li><strong>Arquivo:</strong> <code>DOT_4.mp4</code></li>
+<li><strong>Prova(s):</strong> SARAH</li>
+<li><strong>Fonte:</strong> DotNet legado e web, seções 3 e 4</li>
+<li><strong>Foco:</strong> Windows Forms (eventos, thread de interface, Invoke x BeginInvoke, BindingSource), WPF (XAML, Dependency Property, eventos roteados, data binding, INotifyPropertyChanged, ObservableCollection, templates) e o padrão MVVM com comandos.</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: DOT 4 Windows Forms, WPF e MVVM. Use exatamente esse título.
+Explique em português do Brasil, para um desenvolvedor júnior que está construindo uma base sólida em tecnologia.
+FOCO: Windows Forms (eventos, thread de interface, Invoke x BeginInvoke, BindingSource), WPF (XAML, Dependency Property, eventos roteados, data binding, INotifyPropertyChanged, ObservableCollection, templates) e o padrão MVVM com comandos. Use somente as seções 3 e 4 do documento &quot;DotNet legado e web&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="5-dot-5-asp-net-razor-e-odata">5. DOT 5 ASP.NET, Razor e OData ★</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> DOT 5 ASP.NET, Razor e OData</li>
+<li><strong>Arquivo:</strong> <code>DOT_5.mp4</code></li>
+<li><strong>Prova(s):</strong> SARAH</li>
+<li><strong>Fonte:</strong> DotNet legado e web, seções 5 e 6 (e a apostila 11b, seção 5.5)</li>
+<li><strong>Foco:</strong> Evolução Web Forms, MVC e ASP.NET Core, sintaxe Razor (view, layout, partial, tag helpers, proteção contra XSS), Razor Pages, injeção de dependência (Transient, Scoped, Singleton), e o OData com suas opções de consulta ($filter, $select, $expand, $top, $skip, $count) e o atributo EnableQuery.</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: DOT 5 ASP.NET, Razor e OData. Use exatamente esse título.
+Explique em português do Brasil, para um desenvolvedor júnior que está construindo uma base sólida em tecnologia.
+FOCO: evolução Web Forms, MVC e ASP.NET Core, sintaxe Razor (view, layout, partial, tag helpers, proteção contra XSS), Razor Pages, injeção de dependência (Transient, Scoped, Singleton), e o OData com suas opções de consulta ($filter, $select, $expand, $top, $skip, $count) e o atributo EnableQuery. Use somente as seções 5 e 6 do documento &quot;DotNet legado e web&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="6-dot-6-jquery-bootstrap-vue-quasar-e-node-js">6. DOT 6 jQuery, Bootstrap, Vue, Quasar e Node.js ★</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> DOT 6 jQuery, Bootstrap, Vue, Quasar e Node.js</li>
+<li><strong>Arquivo:</strong> <code>DOT_6.mp4</code></li>
+<li><strong>Prova(s):</strong> SARAH</li>
+<li><strong>Fonte:</strong> DotNet legado e web, seção 7</li>
+<li><strong>Foco:</strong> O que cada tecnologia resolve e como ela se compara às outras: jQuery (seletores, AJAX, delegação de eventos), Bootstrap (grid de 12 colunas, breakpoints), Vue (v-model, computed, props e eventos, Composition API), Quasar (Vue com Material Design e vários alvos de build) e Node.js (event loop, I/O não bloqueante, npm, Express).</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: DOT 6 jQuery, Bootstrap, Vue, Quasar e Node.js. Use exatamente esse título.
+Explique em português do Brasil, para um desenvolvedor júnior que está construindo uma base sólida em tecnologia.
+FOCO: o que cada tecnologia resolve e como ela se compara às outras: jQuery (seletores, AJAX, delegação de eventos), Bootstrap (grid de 12 colunas, breakpoints), Vue (v-model, computed, props e eventos, Composition API), Quasar (Vue com Material Design e vários alvos de build) e Node.js (event loop, I/O não bloqueante, npm, Express). Use somente a seção 7 do documento &quot;DotNet legado e web&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="7-dev-3-git-tfs-e-azure-devops">7. DEV 3 Git, TFS e Azure DevOps ★</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> DEV 3 Git, TFS e Azure DevOps</li>
+<li><strong>Arquivo:</strong> <code>DEV_3.mp4</code></li>
+<li><strong>Prova(s):</strong> SARAH</li>
+<li><strong>Fonte:</strong> DotNet legado e web, seção 8 (e a parte de Git da apostila DevOps, 06)</li>
+<li><strong>Foco:</strong> Git (clone, commit, branch, merge, rebase, pull request), TFVC centralizado x Git distribuído, work items (Epic, Feature, User Story, Task, Bug), Boards, Repos, Pipelines (build e release, YAML) e branch policies.</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: DEV 3 Git, TFS e Azure DevOps. Use exatamente esse título.
+Explique em português do Brasil, para um desenvolvedor júnior que está construindo uma base sólida em tecnologia.
+FOCO: Git (clone, commit, branch, merge, rebase, pull request), TFVC centralizado x Git distribuído, work items (Epic, Feature, User Story, Task, Bug), Boards, Repos, Pipelines (build e release, YAML) e branch policies. Use somente a seção 8 do documento &quot;DotNet legado e web&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="8-ia-3-engenharia-de-prompt-agentes-de-ia-mcp-e-a2a">8. IA 3 Engenharia de prompt, agentes de IA, MCP e A2A ★</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> IA 3 Engenharia de prompt, agentes de IA, MCP e A2A</li>
+<li><strong>Arquivo:</strong> <code>IA_3.mp4</code></li>
+<li><strong>Prova(s):</strong> SARAH, BACEN, SES-DF</li>
+<li><strong>Fonte:</strong> Agentes de IA, MCP, A2A e prompts (documento inteiro)</li>
+<li><strong>Foco:</strong> Técnicas de prompt (zero-shot, few-shot, chain-of-thought, ReAct), parâmetros (temperature, top-p), diferença entre prompt, RAG e fine-tuning, o que é um agente e seu ciclo, riscos (prompt injection, alucinação, excesso de agência), o protocolo MCP (host, cliente, servidor, tools, resources, prompts, JSON-RPC) e o protocolo A2A (Agent Card, Task, Artifact), e a diferença entre MCP e A2A.</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: IA 3 Engenharia de prompt, agentes de IA, MCP e A2A. Use exatamente esse título.
+Explique em português do Brasil, para um desenvolvedor júnior que está construindo uma base sólida em tecnologia.
+FOCO: técnicas de prompt (zero-shot, few-shot, chain-of-thought, ReAct), parâmetros (temperature, top-p), diferença entre prompt, RAG e fine-tuning, o que é um agente e seu ciclo, riscos (prompt injection, alucinação, excesso de agência), o protocolo MCP (host, cliente, servidor, tools, resources, prompts, JSON-RPC) e o protocolo A2A (Agent Card, Task, Artifact), e a diferença entre MCP e A2A. Use somente o documento &quot;Agentes de IA, MCP, A2A e prompts&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="9-bd-5-oracle-pl-sql-blocos-cursores-procedures-packages-e-triggers">9. BD 5 Oracle PL/SQL: blocos, cursores, procedures, packages e triggers ★</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> BD 5 Oracle PL/SQL: blocos, cursores, procedures, packages e triggers</li>
+<li><strong>Arquivo:</strong> <code>BD_5.mp4</code></li>
+<li><strong>Prova(s):</strong> SARAH, SES-DF</li>
+<li><strong>Fonte:</strong> PLSQL e engenharia de dados, Parte A</li>
+<li><strong>Foco:</strong> Estrutura do bloco PL/SQL, %TYPE e %ROWTYPE, cursores implícitos e explícitos, BULK COLLECT, procedures x functions, packages (especificação e corpo), triggers (BEFORE, AFTER, :OLD e :NEW, tabela mutante), exceções, views e views materializadas, sequences e jobs com DBMS_SCHEDULER.</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: BD 5 Oracle PL/SQL: blocos, cursores, procedures, packages e triggers. Use exatamente esse título.
+Explique em português do Brasil, para um desenvolvedor júnior que está construindo uma base sólida em tecnologia.
+FOCO: estrutura do bloco PL/SQL, %TYPE e %ROWTYPE, cursores implícitos e explícitos, BULK COLLECT, procedures x functions, packages (especificação e corpo), triggers (BEFORE, AFTER, :OLD e :NEW, tabela mutante), exceções, views e views materializadas, sequences e jobs com DBMS_SCHEDULER. Use somente a Parte A do documento &quot;PLSQL e engenharia de dados&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="10-bd-6-modelagem-dimensional-etl-elt-e-bancos-vetoriais">10. BD 6 Modelagem dimensional, ETL/ELT e bancos vetoriais ★</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> BD 6 Modelagem dimensional, ETL/ELT e bancos vetoriais</li>
+<li><strong>Arquivo:</strong> <code>BD_6.mp4</code></li>
+<li><strong>Prova(s):</strong> SARAH, BACEN, SES-DF</li>
+<li><strong>Fonte:</strong> PLSQL e engenharia de dados, Partes B, C (itens C.1 a C.4) e E</li>
+<li><strong>Foco:</strong> OLTP x OLAP, tabela fato e dimensão, grão, esquema estrela x floco de neve, SCD tipos 1, 2 e 3, ETL x ELT, CDC, batch x streaming, formatos Parquet e Avro, data warehouse x data lake x lakehouse, e bancos vetoriais (embeddings, similaridade, índices aproximados, RAG).</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: BD 6 Modelagem dimensional, ETL/ELT e bancos vetoriais. Use exatamente esse título.
+Explique em português do Brasil, para um desenvolvedor júnior que está construindo uma base sólida em tecnologia.
+FOCO: OLTP x OLAP, tabela fato e dimensão, grão, esquema estrela x floco de neve, SCD tipos 1, 2 e 3, ETL x ELT, CDC, batch x streaming, formatos Parquet e Avro, data warehouse x data lake x lakehouse, e bancos vetoriais (embeddings, similaridade, índices aproximados, RAG). Use somente as Partes B, C e E do documento &quot;PLSQL e engenharia de dados&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h2 id="grupo-b-dpdf-prova-em-21-02-2027">Grupo B: DPDF (prova em 21/02/2027)</h2>
+<p>Depois do SARAH. Os conteúdos de lei são para entender a lógica, a decoreba está nas apostilas e nas questões.</p>
+<h3 id="11-dir-1-lei-maria-da-penha-lei-11-340-2006">11. DIR 1 Lei Maria da Penha (Lei 11.340/2006) ★</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> DIR 1 Lei Maria da Penha (Lei 11.340/2006)</li>
+<li><strong>Arquivo:</strong> <code>DIR_1.mp4</code></li>
+<li><strong>Prova(s):</strong> DPDF, SES-DF</li>
+<li><strong>Fonte:</strong> Apostila Maria da Penha, informática e primeiros socorros (14b), parte da Lei Maria da Penha</li>
+<li><strong>Foco:</strong> Conceito de violência doméstica e familiar, formas de violência (física, psicológica, sexual, patrimonial e moral), medidas protetivas de urgência, atuação da autoridade policial, competência dos juizados e as principais regras e prazos.</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: DIR 1 Lei Maria da Penha (Lei 11.340/2006). Use exatamente esse título.
+Explique em português do Brasil, para um candidato de concurso que está estudando este assunto com foco em prova.
+FOCO: conceito de violência doméstica e familiar, formas de violência (física, psicológica, sexual, patrimonial e moral), medidas protetivas de urgência, atuação da autoridade policial, competência dos juizados e as principais regras e prazos. Use somente a parte da Lei Maria da Penha do documento &quot;Maria da Penha, Política para Mulheres no DF, Informática Básica e Primeiros Socorros&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Destaque em uma lista no final todos os prazos, números e percentuais. Cite o artigo ou a lei quando houver.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="12-dir-2-lodf-e-lc-828-2010-da-defensoria-publica-do-df">12. DIR 2 LODF e LC 828/2010 da Defensoria Pública do DF ★</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> DIR 2 LODF e LC 828/2010 da Defensoria Pública do DF</li>
+<li><strong>Arquivo:</strong> <code>DIR_2.mp4</code></li>
+<li><strong>Prova(s):</strong> DPDF, SES-DF</li>
+<li><strong>Fonte:</strong> Apostila Direitos administrativos e DF (14a), partes da LODF e da LC 828</li>
+<li><strong>Foco:</strong> O que é a Lei Orgânica do Distrito Federal, organização dos poderes do DF, e a Lei Complementar 828/2010 da Defensoria Pública: funções institucionais, princípios, estrutura e carreira.</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: DIR 2 LODF e LC 828/2010 da Defensoria Pública do DF. Use exatamente esse título.
+Explique em português do Brasil, para um candidato de concurso que está estudando este assunto com foco em prova.
+FOCO: o que é a Lei Orgânica do Distrito Federal, organização dos poderes do DF, e a Lei Complementar 828/2010 da Defensoria Pública: funções institucionais, princípios, estrutura e carreira. Use somente as partes da LODF e da LC 828/2010 do documento &quot;Direitos Administrativos&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Destaque em uma lista no final todos os prazos, números e percentuais. Cite o artigo ou a lei quando houver.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="13-dir-3-lc-840-2011-regime-juridico-dos-servidores-do-df">13. DIR 3 LC 840/2011: regime jurídico dos servidores do DF ★</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> DIR 3 LC 840/2011: regime jurídico dos servidores do DF</li>
+<li><strong>Arquivo:</strong> <code>DIR_3.mp4</code></li>
+<li><strong>Prova(s):</strong> DPDF, SES-DF</li>
+<li><strong>Fonte:</strong> Apostila Direitos administrativos e DF (14a), parte da LC 840</li>
+<li><strong>Foco:</strong> Provimento, posse e exercício, estágio probatório e estabilidade, direitos e vantagens, deveres e proibições, regime disciplinar e penalidades, com comparação com a Lei 8.112.</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: DIR 3 LC 840/2011: regime jurídico dos servidores do DF. Use exatamente esse título.
+Explique em português do Brasil, para um candidato de concurso que está estudando este assunto com foco em prova.
+FOCO: provimento, posse e exercício, estágio probatório e estabilidade, direitos e vantagens, deveres e proibições, regime disciplinar e penalidades, com comparação com a Lei 8.112. Use somente a parte da LC 840/2011 do documento &quot;Direitos Administrativos&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Destaque em uma lista no final todos os prazos, números e percentuais. Cite o artigo ou a lei quando houver.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="14-dir-4-conhecimentos-do-df-e-politicas-para-mulheres">14. DIR 4 Conhecimentos do DF e políticas para mulheres ☆</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> DIR 4 Conhecimentos do DF e políticas para mulheres</li>
+<li><strong>Arquivo:</strong> <code>DIR_4.mp4</code></li>
+<li><strong>Prova(s):</strong> DPDF, SES-DF</li>
+<li><strong>Fonte:</strong> Apostilas 14a e 14b, partes de Conhecimentos do DF e Política para Mulheres</li>
+<li><strong>Foco:</strong> História e organização do Distrito Federal, regiões administrativas, aspectos geográficos e econômicos e as políticas públicas de proteção às mulheres no DF.</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: DIR 4 Conhecimentos do DF e políticas para mulheres. Use exatamente esse título.
+Explique em português do Brasil, para um candidato de concurso que está estudando este assunto com foco em prova.
+FOCO: história e organização do Distrito Federal, regiões administrativas, aspectos geográficos e econômicos e as políticas públicas de proteção às mulheres no DF. Use somente as partes de Conhecimentos do DF e de Política para Mulheres dos documentos &quot;Direitos Administrativos&quot; e &quot;Maria da Penha, Política para Mulheres no DF, Informática Básica e Primeiros Socorros&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="15-inf-1-nocoes-de-informatica-e-primeiros-socorros">15. INF 1 Noções de informática e primeiros socorros ☆</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> INF 1 Noções de informática e primeiros socorros</li>
+<li><strong>Arquivo:</strong> <code>INF_1.mp4</code></li>
+<li><strong>Prova(s):</strong> DPDF, SES-DF</li>
+<li><strong>Fonte:</strong> Apostila 14b, partes de Informática e Primeiros Socorros</li>
+<li><strong>Foco:</strong> Conceitos básicos de informática cobrados em concurso (sistema operacional, pacote de escritório, internet, segurança básica) e as regras de primeiros socorros (avaliação da cena, RCP, engasgo, hemorragia, queimaduras, fraturas).</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: INF 1 Noções de informática e primeiros socorros. Use exatamente esse título.
+Explique em português do Brasil, para um candidato de concurso que está estudando este assunto com foco em prova.
+FOCO: conceitos básicos de informática cobrados em concurso (sistema operacional, pacote de escritório, internet, segurança básica) e as regras de primeiros socorros (avaliação da cena, RCP, engasgo, hemorragia, queimaduras, fraturas). Use somente as partes de Informática Básica e Primeiros Socorros do documento &quot;Maria da Penha, Política para Mulheres no DF, Informática Básica e Primeiros Socorros&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="16-gov-3-fiscalizacao-de-contratos-de-ti-lei-14-133-e-in-sgd-94">16. GOV 3 Fiscalização de contratos de TI: Lei 14.133 e IN SGD 94 ★</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> GOV 3 Fiscalização de contratos de TI: Lei 14.133 e IN SGD 94</li>
+<li><strong>Arquivo:</strong> <code>GOV_3.mp4</code></li>
+<li><strong>Prova(s):</strong> DPDF, SES-DF</li>
+<li><strong>Fonte:</strong> Apostila LGPD, LAI e contratações (09), seções 7 a 9</li>
+<li><strong>Foco:</strong> A Lei 14.133/2021 (fases da licitação, modalidades, contratação direta), contratos de TI, remuneração por esforço ou por produto, SLA, papéis do gestor, do fiscal e do preposto, penalidades e a IN SGD/ME 94.</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: GOV 3 Fiscalização de contratos de TI: Lei 14.133 e IN SGD 94. Use exatamente esse título.
+Explique em português do Brasil, para um candidato de concurso que está estudando este assunto com foco em prova.
+FOCO: a Lei 14.133/2021 (fases da licitação, modalidades, contratação direta), contratos de TI, remuneração por esforço ou por produto, SLA, papéis do gestor, do fiscal e do preposto, penalidades e a IN SGD/ME 94. Use somente as seções 7 a 9 do documento &quot;LGPD&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Destaque em uma lista no final todos os prazos, números e percentuais. Cite o artigo ou a lei quando houver.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="17-gov-4-gestao-de-projetos-pmbok-peti-e-pdti">17. GOV 4 Gestão de projetos: PMBOK, PETI e PDTI ★</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> GOV 4 Gestão de projetos: PMBOK, PETI e PDTI</li>
+<li><strong>Arquivo:</strong> <code>GOV_4.mp4</code></li>
+<li><strong>Prova(s):</strong> DPDF, SES-DF</li>
+<li><strong>Fonte:</strong> Apostila Governança e gestão de TI (08), seções 2 a 4 (PMBOK, PETI e PDTI)</li>
+<li><strong>Foco:</strong> Projeto x processo, ciclo de vida preditivo x ágil, áreas de conhecimento do PMBOK, EAP, caminho crítico, valor agregado (EV, PV, AC, CPI, SPI), riscos, e o que são o PETI e o PDTI.</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: GOV 4 Gestão de projetos: PMBOK, PETI e PDTI. Use exatamente esse título.
+Explique em português do Brasil, para um candidato de concurso que está estudando este assunto com foco em prova.
+FOCO: projeto x processo, ciclo de vida preditivo x ágil, áreas de conhecimento do PMBOK, EAP, caminho crítico, valor agregado (EV, PV, AC, CPI, SPI), riscos, e o que são o PETI e o PDTI. Use somente as seções sobre PMBOK, PETI e PDTI do documento &quot;Governança e gestão de TI&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Resolva um exemplo numérico curto de valor agregado.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="18-es-3-qualidade-de-codigo-documentacao-manutencao-e-suporte">18. ES 3 Qualidade de código, documentação, manutenção e suporte ☆</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> ES 3 Qualidade de código, documentação, manutenção e suporte</li>
+<li><strong>Arquivo:</strong> <code>ES_3.mp4</code></li>
+<li><strong>Prova(s):</strong> DPDF</li>
+<li><strong>Fonte:</strong> Apostila Engenharia de software (03), seções 7 e 8</li>
+<li><strong>Foco:</strong> Tipos de manutenção (corretiva, adaptativa, perfectiva, preventiva), documentação de software, qualidade de código (Clean Code, code smells, SonarQube), refatoração, gestão de incidentes e suporte em níveis.</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: ES 3 Qualidade de código, documentação, manutenção e suporte. Use exatamente esse título.
+Explique em português do Brasil, para um desenvolvedor júnior que está construindo uma base sólida em tecnologia.
+FOCO: tipos de manutenção (corretiva, adaptativa, perfectiva, preventiva), documentação de software, qualidade de código (Clean Code, code smells, SonarQube), refatoração, gestão de incidentes e suporte em níveis. Use somente as seções 7 e 8 do documento &quot;Engenharia de Software&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="19-seg-2-criptografia-cid-aaa-e-icp-brasil">19. SEG 2 Criptografia, CID, AAA e ICP-Brasil ☆</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> SEG 2 Criptografia, CID, AAA e ICP-Brasil</li>
+<li><strong>Arquivo:</strong> <code>SEG_2.mp4</code></li>
+<li><strong>Prova(s):</strong> DPDF, SES-DF</li>
+<li><strong>Fonte:</strong> Apostila Segurança da informação (07), seções 1, 3 e 4</li>
+<li><strong>Foco:</strong> Tríade CID (confidencialidade, integridade, disponibilidade), AAA, fatores de autenticação, criptografia simétrica x assimétrica, hash, assinatura digital, certificado digital, ICP-Brasil e TLS.</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: SEG 2 Criptografia, CID, AAA e ICP-Brasil. Use exatamente esse título.
+Explique em português do Brasil, para um desenvolvedor júnior que está construindo uma base sólida em tecnologia.
+FOCO: tríade CID (confidencialidade, integridade, disponibilidade), AAA, fatores de autenticação, criptografia simétrica x assimétrica, hash, assinatura digital, certificado digital, ICP-Brasil e TLS. Use somente as seções 1, 3 e 4 do documento &quot;Segurança da informação&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="20-seg-3-desenvolvimento-seguro-ssdlc-asvs-sast-e-dast">20. SEG 3 Desenvolvimento seguro: SSDLC, ASVS, SAST e DAST ★</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> SEG 3 Desenvolvimento seguro: SSDLC, ASVS, SAST e DAST</li>
+<li><strong>Arquivo:</strong> <code>SEG_3.mp4</code></li>
+<li><strong>Prova(s):</strong> DPDF, SES-DF</li>
+<li><strong>Fonte:</strong> Apostila Segurança da informação (07), seção 6</li>
+<li><strong>Foco:</strong> Ciclo de desenvolvimento seguro, OWASP ASVS e SAMM, análise estática (SAST) x dinâmica (DAST) x IAST, SCA, revisão de código, modelagem de ameaças e testes de segurança.</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: SEG 3 Desenvolvimento seguro: SSDLC, ASVS, SAST e DAST. Use exatamente esse título.
+Explique em português do Brasil, para um desenvolvedor júnior que está construindo uma base sólida em tecnologia.
+FOCO: ciclo de desenvolvimento seguro, OWASP ASVS e SAMM, análise estática (SAST) x dinâmica (DAST) x IAST, SCA, revisão de código, modelagem de ameaças e testes de segurança. Use somente a seção 6 do documento &quot;Segurança da informação&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="21-jav-1-java-spring-e-jpa">21. JAV 1 Java, Spring e JPA ☆</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> JAV 1 Java, Spring e JPA</li>
+<li><strong>Arquivo:</strong> <code>JAV_1.mp4</code></li>
+<li><strong>Prova(s):</strong> DPDF</li>
+<li><strong>Fonte:</strong> Apostila Java (11a)</li>
+<li><strong>Foco:</strong> Revisão rápida de Java moderno, Spring Boot (injeção de dependência, camadas, REST), JPA e Hibernate (entidades, relacionamentos, carregamento, transações).</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: JAV 1 Java, Spring e JPA. Use exatamente esse título.
+Explique em português do Brasil, para um desenvolvedor júnior que está construindo uma base sólida em tecnologia.
+FOCO: revisão rápida de Java moderno, Spring Boot (injeção de dependência, camadas, REST), JPA e Hibernate (entidades, relacionamentos, carregamento, transações). Use somente o documento &quot;Java&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Como o ouvinte já conhece Java, foque no que costuma ser cobrado e nas pegadinhas.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="22-por-1-portugues-interpretacao-concordancia-crase-e-pontuacao">22. POR 1 Português: interpretação, concordância, crase e pontuação ☆</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> POR 1 Português: interpretação, concordância, crase e pontuação</li>
+<li><strong>Arquivo:</strong> <code>POR_1.mp4</code></li>
+<li><strong>Prova(s):</strong> DPDF, SES-DF, BACEN, BB</li>
+<li><strong>Fonte:</strong> Apostila Português (13)</li>
+<li><strong>Foco:</strong> Os pontos de Português que mais caem em concurso: interpretação e tipologia, coesão e coerência, concordância, regência, crase, pontuação, pronomes e reescrita de frases.</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: POR 1 Português: interpretação, concordância, crase e pontuação. Use exatamente esse título.
+Explique em português do Brasil, para um candidato de concurso que está estudando este assunto com foco em prova.
+FOCO: os pontos de Português que mais caem em concurso: interpretação e tipologia, coesão e coerência, concordância, regência, crase, pontuação, pronomes e reescrita de frases. Use somente o documento &quot;Português&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h2 id="grupo-c-bacen-perfil-3-inteligencia-de-dados-inscricao-04-01-a-04-02-2027-prova-em-11-04-2027-provavel">Grupo C: BACEN, Perfil 3 Inteligência de Dados (inscrição 04/01 a 04/02/2027, prova em 11/04/2027 provável)</h2>
+<p>Só faça se decidir se inscrever no BACEN. Estes vídeos também servem para o SARAH (IA e dados) e para a SES-DF (BD e big data).</p>
+<h3 id="23-est-1-estatistica-descritiva-probabilidade-e-distribuicoes">23. EST 1 Estatística descritiva, probabilidade e distribuições ★</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> EST 1 Estatística descritiva, probabilidade e distribuições</li>
+<li><strong>Arquivo:</strong> <code>EST_1.mp4</code></li>
+<li><strong>Prova(s):</strong> BACEN, BB</li>
+<li><strong>Fonte:</strong> Estatística e econometria, seções 1 e 2</li>
+<li><strong>Foco:</strong> Tipos de variável, média, mediana, moda, variância, desvio padrão, assimetria, correlação, regras de probabilidade, Bayes, distribuições (binomial, Poisson, exponencial, normal, t, qui-quadrado, F), Lei dos Grandes Números e Teorema Central do Limite.</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: EST 1 Estatística descritiva, probabilidade e distribuições. Use exatamente esse título.
+Explique em português do Brasil, para um desenvolvedor júnior que está construindo uma base sólida em tecnologia.
+FOCO: tipos de variável, média, mediana, moda, variância, desvio padrão, assimetria, correlação, regras de probabilidade, Bayes, distribuições (binomial, Poisson, exponencial, normal, t, qui-quadrado, F), Lei dos Grandes Números e Teorema Central do Limite. Use somente as seções 1 e 2 do documento &quot;Estatística e econometria&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Resolva um exemplo numérico curto e mostre a fórmula usada.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="24-est-2-inferencia-estimacao-intervalos-de-confianca-e-testes-de-hipoteses">24. EST 2 Inferência: estimação, intervalos de confiança e testes de hipóteses ★</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> EST 2 Inferência: estimação, intervalos de confiança e testes de hipóteses</li>
+<li><strong>Arquivo:</strong> <code>EST_2.mp4</code></li>
+<li><strong>Prova(s):</strong> BACEN</li>
+<li><strong>Fonte:</strong> Estatística e econometria, seções 3 e 11</li>
+<li><strong>Foco:</strong> Estimadores e suas propriedades, máxima verossimilhança, intervalo de confiança e sua interpretação correta, hipótese nula e alternativa, erros tipo I e II, poder, p-valor, escolha do teste (t, Z, ANOVA, qui-quadrado, não paramétricos), comparações múltiplas, bootstrap e amostragem.</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: EST 2 Inferência: estimação, intervalos de confiança e testes de hipóteses. Use exatamente esse título.
+Explique em português do Brasil, para um desenvolvedor júnior que está construindo uma base sólida em tecnologia.
+FOCO: estimadores e suas propriedades, máxima verossimilhança, intervalo de confiança e sua interpretação correta, hipótese nula e alternativa, erros tipo I e II, poder, p-valor, escolha do teste (t, Z, ANOVA, qui-quadrado, não paramétricos), comparações múltiplas, bootstrap e amostragem. Use somente as seções 3 e 11 do documento &quot;Estatística e econometria&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Resolva um exemplo numérico curto e mostre a fórmula usada.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="25-est-3-regressao-linear-mqo-e-modelos-lineares-generalizados">25. EST 3 Regressão linear, MQO e modelos lineares generalizados ★</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> EST 3 Regressão linear, MQO e modelos lineares generalizados</li>
+<li><strong>Arquivo:</strong> <code>EST_3.mp4</code></li>
+<li><strong>Prova(s):</strong> BACEN</li>
+<li><strong>Fonte:</strong> Estatística e econometria, seções 4 e 5</li>
+<li><strong>Foco:</strong> Regressão linear (MQO, R², testes t e F), hipóteses de Gauss-Markov, multicolinearidade, heterocedasticidade, autocorrelação, endogeneidade, regularização (Ridge e Lasso), AIC e BIC, e os modelos lineares generalizados (logística, Poisson, probit, odds ratio, ROC e AUC).</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: EST 3 Regressão linear, MQO e modelos lineares generalizados. Use exatamente esse título.
+Explique em português do Brasil, para um desenvolvedor júnior que está construindo uma base sólida em tecnologia.
+FOCO: regressão linear (MQO, R², testes t e F), hipóteses de Gauss-Markov, multicolinearidade, heterocedasticidade, autocorrelação, endogeneidade, regularização (Ridge e Lasso), AIC e BIC, e os modelos lineares generalizados (logística, Poisson, probit, odds ratio, ROC e AUC). Use somente as seções 4 e 5 do documento &quot;Estatística e econometria&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Resolva um exemplo numérico curto e mostre a fórmula usada.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="26-est-4-dados-em-painel-series-temporais-e-sobrevivencia">26. EST 4 Dados em painel, séries temporais e sobrevivência ★</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> EST 4 Dados em painel, séries temporais e sobrevivência</li>
+<li><strong>Arquivo:</strong> <code>EST_4.mp4</code></li>
+<li><strong>Prova(s):</strong> BACEN</li>
+<li><strong>Fonte:</strong> Estatística e econometria, seções 6, 7 e 8</li>
+<li><strong>Foco:</strong> Dados em painel (efeitos fixos x aleatórios, teste de Hausman), séries temporais (estacionariedade, raiz unitária, ADF, ACF e PACF, AR, MA, ARIMA, SARIMA, VAR, GARCH, cointegração) e análise de sobrevivência (censura, Kaplan-Meier, modelo de Cox).</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: EST 4 Dados em painel, séries temporais e sobrevivência. Use exatamente esse título.
+Explique em português do Brasil, para um desenvolvedor júnior que está construindo uma base sólida em tecnologia.
+FOCO: dados em painel (efeitos fixos x aleatórios, teste de Hausman), séries temporais (estacionariedade, raiz unitária, ADF, ACF e PACF, AR, MA, ARIMA, SARIMA, VAR, GARCH, cointegração) e análise de sobrevivência (censura, Kaplan-Meier, modelo de Cox). Use somente as seções 6, 7 e 8 do documento &quot;Estatística e econometria&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="27-est-5-inferencia-causal-teste-a-b-e-valores-extremos">27. EST 5 Inferência causal, teste A/B e valores extremos ★</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> EST 5 Inferência causal, teste A/B e valores extremos</li>
+<li><strong>Arquivo:</strong> <code>EST_5.mp4</code></li>
+<li><strong>Prova(s):</strong> BACEN</li>
+<li><strong>Fonte:</strong> Estatística e econometria, seções 9 e 10</li>
+<li><strong>Foco:</strong> Resultados potenciais, viés de seleção, confundidor e colisor, experimento aleatório, teste A/B, propensity score, diferenças em diferenças, regressão descontínua, variáveis instrumentais, controle sintético e teoria de valores extremos (GEV, GPD, VaR e Expected Shortfall).</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: EST 5 Inferência causal, teste A/B e valores extremos. Use exatamente esse título.
+Explique em português do Brasil, para um desenvolvedor júnior que está construindo uma base sólida em tecnologia.
+FOCO: resultados potenciais, viés de seleção, confundidor e colisor, experimento aleatório, teste A/B, propensity score, diferenças em diferenças, regressão descontínua, variáveis instrumentais, controle sintético e teoria de valores extremos (GEV, GPD, VaR e Expected Shortfall). Use somente as seções 9 e 10 do documento &quot;Estatística e econometria&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="28-dad-2-python-para-dados-numpy-pandas-scikit-learn-e-statsmodels">28. DAD 2 Python para dados: NumPy, pandas, scikit-learn e statsmodels ★</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> DAD 2 Python para dados: NumPy, pandas, scikit-learn e statsmodels</li>
+<li><strong>Arquivo:</strong> <code>DAD_2.mp4</code></li>
+<li><strong>Prova(s):</strong> BACEN, SARAH</li>
+<li><strong>Fonte:</strong> Python, R e BI, Parte A</li>
+<li><strong>Foco:</strong> NumPy (axis, broadcasting, vetorização), pandas (loc x iloc, groupby, merge, valores ausentes, séries temporais), SciPy e statsmodels, fluxo do scikit-learn com Pipeline, vazamento de dados, validação cruzada, bagging x boosting, métricas e SHAP.</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: DAD 2 Python para dados: NumPy, pandas, scikit-learn e statsmodels. Use exatamente esse título.
+Explique em português do Brasil, para um desenvolvedor júnior que está construindo uma base sólida em tecnologia.
+FOCO: NumPy (axis, broadcasting, vetorização), pandas (loc x iloc, groupby, merge, valores ausentes, séries temporais), SciPy e statsmodels, fluxo do scikit-learn com Pipeline, vazamento de dados, validação cruzada, bagging x boosting, métricas e SHAP. Use somente a Parte A do documento &quot;Python, R e BI&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="29-dad-3-r-analise-exploratoria-e-boas-praticas-git-testes-e-docker">29. DAD 3 R, análise exploratória e boas práticas: Git, testes e Docker ☆</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> DAD 3 R, análise exploratória e boas práticas: Git, testes e Docker</li>
+<li><strong>Arquivo:</strong> <code>DAD_3.mp4</code></li>
+<li><strong>Prova(s):</strong> BACEN</li>
+<li><strong>Fonte:</strong> Python, R e BI, Partes A.6, B e C</li>
+<li><strong>Foco:</strong> Linguagem R (tidyverse, dplyr, ggplot2, Shiny, forecast, survival), roteiro de análise exploratória, dados ausentes (MCAR, MAR, MNAR), outliers, engenharia de variáveis, e boas práticas de engenharia (Git, pytest, Docker, Kubernetes, MLOps).</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: DAD 3 R, análise exploratória e boas práticas: Git, testes e Docker. Use exatamente esse título.
+Explique em português do Brasil, para um desenvolvedor júnior que está construindo uma base sólida em tecnologia.
+FOCO: linguagem R (tidyverse, dplyr, ggplot2, Shiny, forecast, survival), roteiro de análise exploratória, dados ausentes (MCAR, MAR, MNAR), outliers, engenharia de variáveis, e boas práticas de engenharia (Git, pytest, Docker, Kubernetes, MLOps). Use somente as Partes B e C e o item A.6 do documento &quot;Python, R e BI&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="30-dad-4-business-intelligence-kpis-power-bi-e-dax">30. DAD 4 Business Intelligence, KPIs, Power BI e DAX ★</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> DAD 4 Business Intelligence, KPIs, Power BI e DAX</li>
+<li><strong>Arquivo:</strong> <code>DAD_4.mp4</code></li>
+<li><strong>Prova(s):</strong> BACEN</li>
+<li><strong>Fonte:</strong> Python, R e BI, Partes D e E</li>
+<li><strong>Foco:</strong> Níveis de análise (descritiva a prescritiva), KPIs e indicadores, escolha do gráfico, storytelling com dados, Power BI (Desktop, Service, Power Query), modos Import e DirectQuery, modelagem em estrela, coluna calculada x medida, CALCULATE, contexto de filtro x contexto de linha e RLS.</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: DAD 4 Business Intelligence, KPIs, Power BI e DAX. Use exatamente esse título.
+Explique em português do Brasil, para um desenvolvedor júnior que está construindo uma base sólida em tecnologia.
+FOCO: níveis de análise (descritiva a prescritiva), KPIs e indicadores, escolha do gráfico, storytelling com dados, Power BI (Desktop, Service, Power Query), modos Import e DirectQuery, modelagem em estrela, coluna calculada x medida, CALCULATE, contexto de filtro x contexto de linha e RLS. Use somente as Partes D e E do documento &quot;Python, R e BI&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="31-den-1-engenharia-de-dados-pipelines-kafka-spark-hadoop-e-lakehouse">31. DEN 1 Engenharia de dados: pipelines, Kafka, Spark, Hadoop e lakehouse ★</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> DEN 1 Engenharia de dados: pipelines, Kafka, Spark, Hadoop e lakehouse</li>
+<li><strong>Arquivo:</strong> <code>DEN_1.mp4</code></li>
+<li><strong>Prova(s):</strong> BACEN, SES-DF</li>
+<li><strong>Fonte:</strong> PLSQL e engenharia de dados, Partes C, D e E (itens E.1 e E.2)</li>
+<li><strong>Foco:</strong> ETL x ELT, CDC, batch x streaming, Airflow e DAGs, DataOps, formatos Parquet e Avro, Kafka (tópico, partição, offset), Hadoop (HDFS, MapReduce, YARN, Hive), Spark (RDD, DataFrame, lazy evaluation, shuffle) e lakehouse com arquitetura medalhão.</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: DEN 1 Engenharia de dados: pipelines, Kafka, Spark, Hadoop e lakehouse. Use exatamente esse título.
+Explique em português do Brasil, para um desenvolvedor júnior que está construindo uma base sólida em tecnologia.
+FOCO: ETL x ELT, CDC, batch x streaming, Airflow e DAGs, DataOps, formatos Parquet e Avro, Kafka (tópico, partição, offset), Hadoop (HDFS, MapReduce, YARN, Hive), Spark (RDD, DataFrame, lazy evaluation, shuffle) e lakehouse com arquitetura medalhão. Use somente as Partes C, D e E do documento &quot;PLSQL e engenharia de dados&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="32-gov-5-governanca-e-qualidade-de-dados-privacidade-e-ia-responsavel">32. GOV 5 Governança e qualidade de dados, privacidade e IA responsável ★</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> GOV 5 Governança e qualidade de dados, privacidade e IA responsável</li>
+<li><strong>Arquivo:</strong> <code>GOV_5.mp4</code></li>
+<li><strong>Prova(s):</strong> BACEN, SARAH, SES-DF</li>
+<li><strong>Fonte:</strong> Governança de dados e inteligência de decisão, Parte A (e a LGPD da apostila 09, seções 1 a 3)</li>
+<li><strong>Foco:</strong> Governança x gestão de dados, DAMA-DMBOK (11 áreas e papéis), dados mestres, metadados, catálogo e linhagem, dimensões de qualidade de dados, anonimização x pseudonimização, RBAC x ABAC, Zero Trust, IA responsável (viés, explicabilidade, métricas de justiça, NIST AI RMF) e riscos de agentes de IA.</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: GOV 5 Governança e qualidade de dados, privacidade e IA responsável. Use exatamente esse título.
+Explique em português do Brasil, para um desenvolvedor júnior que está construindo uma base sólida em tecnologia.
+FOCO: governança x gestão de dados, DAMA-DMBOK (11 áreas e papéis), dados mestres, metadados, catálogo e linhagem, dimensões de qualidade de dados, anonimização x pseudonimização, RBAC x ABAC, Zero Trust, IA responsável (viés, explicabilidade, métricas de justiça, NIST AI RMF) e riscos de agentes de IA. Use somente a Parte A do documento &quot;Governança de dados e inteligência de decisão&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="33-dec-1-pesquisa-operacional-programacao-linear-filas-jogos-e-simulacao">33. DEC 1 Pesquisa operacional: programação linear, filas, jogos e simulação ★</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> DEC 1 Pesquisa operacional: programação linear, filas, jogos e simulação</li>
+<li><strong>Arquivo:</strong> <code>DEC_1.mp4</code></li>
+<li><strong>Prova(s):</strong> BACEN</li>
+<li><strong>Fonte:</strong> Governança de dados e inteligência de decisão, Partes B e C (itens C.1 e C.2)</li>
+<li><strong>Foco:</strong> Programação linear (função objetivo, restrições, região viável, simplex, dualidade, preço-sombra), programação inteira e binária, heurísticas e metaheurísticas, caminho mínimo, fluxo máximo, teoria das filas (M/M/1, Lei de Little), teoria dos jogos (equilíbrio de Nash) e simulação de Monte Carlo.</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: DEC 1 Pesquisa operacional: programação linear, filas, jogos e simulação. Use exatamente esse título.
+Explique em português do Brasil, para um desenvolvedor júnior que está construindo uma base sólida em tecnologia.
+FOCO: programação linear (função objetivo, restrições, região viável, simplex, dualidade, preço-sombra), programação inteira e binária, heurísticas e metaheurísticas, caminho mínimo, fluxo máximo, teoria das filas (M/M/1, Lei de Little), teoria dos jogos (equilíbrio de Nash) e simulação de Monte Carlo. Use somente as Partes B e C do documento &quot;Governança de dados e inteligência de decisão&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Resolva um exemplo numérico curto.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="34-dec-2-decisao-multicriterio-governo-digital-e-dados-na-supervisao-do-bc">34. DEC 2 Decisão multicritério, governo digital e dados na supervisão do BC ★</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> DEC 2 Decisão multicritério, governo digital e dados na supervisão do BC</li>
+<li><strong>Arquivo:</strong> <code>DEC_2.mp4</code></li>
+<li><strong>Prova(s):</strong> BACEN</li>
+<li><strong>Fonte:</strong> Governança de dados e inteligência de decisão, Partes C (item C.3), D e E</li>
+<li><strong>Foco:</strong> Decisão multicritério (AHP, TOPSIS, DEA, eficiência de Pareto), ciclo de políticas públicas e avaliação de impacto, Lei do Governo Digital, dados abertos, e o uso de dados e IA em supervisão e estabilidade financeira (SupTech, RegTech, teste de estresse, detecção de anomalias, nowcasting).</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: DEC 2 Decisão multicritério, governo digital e dados na supervisão do BC. Use exatamente esse título.
+Explique em português do Brasil, para um candidato de concurso que está estudando este assunto com foco em prova.
+FOCO: decisão multicritério (AHP, TOPSIS, DEA, eficiência de Pareto), ciclo de políticas públicas e avaliação de impacto, Lei do Governo Digital, dados abertos, e o uso de dados e IA em supervisão e estabilidade financeira (SupTech, RegTech, teste de estresse, detecção de anomalias, nowcasting). Use somente as Partes C (item C.3), D e E do documento &quot;Governança de dados e inteligência de decisão&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="35-rlm-1-logica-proposicional-e-argumentos">35. RLM 1 Lógica proposicional e argumentos ★</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> RLM 1 Lógica proposicional e argumentos</li>
+<li><strong>Arquivo:</strong> <code>RLM_1.mp4</code></li>
+<li><strong>Prova(s):</strong> BACEN, BB</li>
+<li><strong>Fonte:</strong> Raciocínio lógico e matemática, seção 1</li>
+<li><strong>Foco:</strong> Conectivos e tabelas-verdade, negação de proposições (De Morgan e do condicional), equivalências, contrapositiva, tautologia e contradição, argumentos válidos (modus ponens e tollens), falácias e questões de verdade e mentira.</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: RLM 1 Lógica proposicional e argumentos. Use exatamente esse título.
+Explique em português do Brasil, para um candidato de concurso que está estudando este assunto com foco em prova.
+FOCO: conectivos e tabelas-verdade, negação de proposições (De Morgan e do condicional), equivalências, contrapositiva, tautologia e contradição, argumentos válidos (modus ponens e tollens), falácias e questões de verdade e mentira. Use somente a seção 1 do documento &quot;Raciocínio lógico e matemática&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Resolva um exemplo numérico curto e mostre a fórmula usada.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="36-rlm-2-conjuntos-porcentagem-proporcao-e-regra-de-tres">36. RLM 2 Conjuntos, porcentagem, proporção e regra de três ★</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> RLM 2 Conjuntos, porcentagem, proporção e regra de três</li>
+<li><strong>Arquivo:</strong> <code>RLM_2.mp4</code></li>
+<li><strong>Prova(s):</strong> BACEN, BB</li>
+<li><strong>Fonte:</strong> Raciocínio lógico e matemática, seções 2 e 3</li>
+<li><strong>Foco:</strong> Conjuntos e diagrama de Venn, porcentagem e variações sucessivas, pontos percentuais, razão e proporção, regra de três simples e composta, divisão proporcional, médias, MMC e MDC, velocidade e trabalho.</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: RLM 2 Conjuntos, porcentagem, proporção e regra de três. Use exatamente esse título.
+Explique em português do Brasil, para um candidato de concurso que está estudando este assunto com foco em prova.
+FOCO: conjuntos e diagrama de Venn, porcentagem e variações sucessivas, pontos percentuais, razão e proporção, regra de três simples e composta, divisão proporcional, médias, MMC e MDC, velocidade e trabalho. Use somente as seções 2 e 3 do documento &quot;Raciocínio lógico e matemática&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Resolva um exemplo numérico curto e mostre a fórmula usada.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="37-rlm-3-analise-combinatoria-e-probabilidade">37. RLM 3 Análise combinatória e probabilidade ★</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> RLM 3 Análise combinatória e probabilidade</li>
+<li><strong>Arquivo:</strong> <code>RLM_3.mp4</code></li>
+<li><strong>Prova(s):</strong> BACEN, BB</li>
+<li><strong>Fonte:</strong> Raciocínio lógico e matemática, seções 4 e 7</li>
+<li><strong>Foco:</strong> Princípios aditivo e multiplicativo, permutação, arranjo e combinação, permutação com repetição e circular, &quot;pelo menos um&quot; pelo complementar, probabilidade condicional, eventos independentes e binomial, e sequências (PA e PG).</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: RLM 3 Análise combinatória e probabilidade. Use exatamente esse título.
+Explique em português do Brasil, para um candidato de concurso que está estudando este assunto com foco em prova.
+FOCO: princípios aditivo e multiplicativo, permutação, arranjo e combinação, permutação com repetição e circular, &quot;pelo menos um&quot; pelo complementar, probabilidade condicional, eventos independentes e binomial, e sequências (PA e PG). Use somente as seções 4 e 7 do documento &quot;Raciocínio lógico e matemática&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Resolva um exemplo numérico curto e mostre a fórmula usada.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="38-mat-1-matematica-financeira-juros-descontos-amortizacao-e-vpl">38. MAT 1 Matemática financeira: juros, descontos, amortização e VPL ★</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> MAT 1 Matemática financeira: juros, descontos, amortização e VPL</li>
+<li><strong>Arquivo:</strong> <code>MAT_1.mp4</code></li>
+<li><strong>Prova(s):</strong> BACEN, BB</li>
+<li><strong>Fonte:</strong> Raciocínio lógico e matemática, seção 5</li>
+<li><strong>Foco:</strong> Juros simples e compostos, taxas equivalentes, nominal e efetiva, taxa real, desconto comercial e racional, séries de pagamentos, sistemas SAC e Price, VPL, TIR e payback.</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: MAT 1 Matemática financeira: juros, descontos, amortização e VPL. Use exatamente esse título.
+Explique em português do Brasil, para um candidato de concurso que está estudando este assunto com foco em prova.
+FOCO: juros simples e compostos, taxas equivalentes, nominal e efetiva, taxa real, desconto comercial e racional, séries de pagamentos, sistemas SAC e Price, VPL, TIR e payback. Use somente a seção 5 do documento &quot;Raciocínio lógico e matemática&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Resolva um exemplo numérico curto e mostre a fórmula usada.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="39-leg-1-lei-8-112-1990-provimento-direitos-e-regime-disciplinar">39. LEG 1 Lei 8.112/1990: provimento, direitos e regime disciplinar ★</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> LEG 1 Lei 8.112/1990: provimento, direitos e regime disciplinar</li>
+<li><strong>Arquivo:</strong> <code>LEG_1.mp4</code></li>
+<li><strong>Prova(s):</strong> BACEN, DPDF</li>
+<li><strong>Fonte:</strong> Legislação e ética federal, Parte A</li>
+<li><strong>Foco:</strong> Provimento e vacância, posse e exercício, estágio probatório e estabilidade, vantagens, licenças, deveres e proibições, acumulação, penalidades, sindicância e processo administrativo disciplinar, prescrição e o quadro de prazos.</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: LEG 1 Lei 8.112/1990: provimento, direitos e regime disciplinar. Use exatamente esse título.
+Explique em português do Brasil, para um candidato de concurso que está estudando este assunto com foco em prova.
+FOCO: provimento e vacância, posse e exercício, estágio probatório e estabilidade, vantagens, licenças, deveres e proibições, acumulação, penalidades, sindicância e processo administrativo disciplinar, prescrição e o quadro de prazos. Use somente a Parte A do documento &quot;Legislação e ética federal&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Destaque em uma lista no final todos os prazos, números e percentuais. Cite o artigo ou a lei quando houver.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="40-leg-2-improbidade-lei-8-429-e-lei-anticorrupcao-lei-12-846">40. LEG 2 Improbidade (Lei 8.429) e Lei Anticorrupção (Lei 12.846) ★</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> LEG 2 Improbidade (Lei 8.429) e Lei Anticorrupção (Lei 12.846)</li>
+<li><strong>Arquivo:</strong> <code>LEG_2.mp4</code></li>
+<li><strong>Prova(s):</strong> BACEN</li>
+<li><strong>Fonte:</strong> Legislação e ética federal, Partes B e C</li>
+<li><strong>Foco:</strong> Improbidade administrativa depois da Lei 14.230 (dolo, tipos, sanções, prescrição), e a Lei Anticorrupção (responsabilidade objetiva da pessoa jurídica, atos lesivos, multa, acordo de leniência, programa de integridade), com a comparação entre as duas leis e a Lei 8.112.</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: LEG 2 Improbidade (Lei 8.429) e Lei Anticorrupção (Lei 12.846). Use exatamente esse título.
+Explique em português do Brasil, para um candidato de concurso que está estudando este assunto com foco em prova.
+FOCO: improbidade administrativa depois da Lei 14.230 (dolo, tipos, sanções, prescrição), e a Lei Anticorrupção (responsabilidade objetiva da pessoa jurídica, atos lesivos, multa, acordo de leniência, programa de integridade), com a comparação entre as duas leis e a Lei 8.112. Use somente as Partes B e C do documento &quot;Legislação e ética federal&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Destaque em uma lista no final todos os prazos, números e percentuais. Cite o artigo ou a lei quando houver.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="41-leg-3-etica-no-servico-publico-decreto-1-171-conflito-de-interesses-e-principios">41. LEG 3 Ética no serviço público: Decreto 1.171, conflito de interesses e princípios ★</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> LEG 3 Ética no serviço público: Decreto 1.171, conflito de interesses e princípios</li>
+<li><strong>Arquivo:</strong> <code>LEG_3.mp4</code></li>
+<li><strong>Prova(s):</strong> BACEN</li>
+<li><strong>Fonte:</strong> Legislação e ética federal, Parte D</li>
+<li><strong>Foco:</strong> Código de Ética (Decreto 1.171), comissões de ética e a sanção de censura, Lei 12.813 (conflito de interesses, quarentena, presentes), princípios da administração (LIMPE), nepotismo e Súmula Vinculante 13, integridade pública e canais de denúncia.</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: LEG 3 Ética no serviço público: Decreto 1.171, conflito de interesses e princípios. Use exatamente esse título.
+Explique em português do Brasil, para um candidato de concurso que está estudando este assunto com foco em prova.
+FOCO: Código de Ética (Decreto 1.171), comissões de ética e a sanção de censura, Lei 12.813 (conflito de interesses, quarentena, presentes), princípios da administração (LIMPE), nepotismo e Súmula Vinculante 13, integridade pública e canais de denúncia. Use somente a Parte D do documento &quot;Legislação e ética federal&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Destaque em uma lista no final todos os prazos, números e percentuais. Cite o artigo ou a lei quando houver.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="42-ing-1-ingles-estrategia-de-leitura-e-vocabulario-de-economia-e-ti">42. ING 1 Inglês: estratégia de leitura e vocabulário de economia e TI ★</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> ING 1 Inglês: estratégia de leitura e vocabulário de economia e TI</li>
+<li><strong>Arquivo:</strong> <code>ING_1.mp4</code></li>
+<li><strong>Prova(s):</strong> BACEN, BB</li>
+<li><strong>Fonte:</strong> Inglês para concursos, seções 1 a 3</li>
+<li><strong>Foco:</strong> Como resolver prova de inglês de concurso (ler as perguntas primeiro, skimming e scanning, tipos de questão e pegadinhas), falsos cognatos, vocabulário de economia, bancos e política monetária (hawkish, dovish, hike, tightening) e vocabulário de TI e IA.</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: ING 1 Inglês: estratégia de leitura e vocabulário de economia e TI. Use exatamente esse título.
+Explique em português do Brasil, para um candidato de concurso que está estudando este assunto com foco em prova.
+FOCO: como resolver prova de inglês de concurso (ler as perguntas primeiro, skimming e scanning, tipos de questão e pegadinhas), falsos cognatos, vocabulário de economia, bancos e política monetária (hawkish, dovish, hike, tightening) e vocabulário de TI e IA. Use somente as seções 1 a 3 do documento &quot;Inglês para concursos&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Explique em português, citando as palavras em inglês entre aspas.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="43-ing-2-ingles-conectivos-tempos-verbais-e-referencia-de-pronomes">43. ING 2 Inglês: conectivos, tempos verbais e referência de pronomes ☆</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> ING 2 Inglês: conectivos, tempos verbais e referência de pronomes</li>
+<li><strong>Arquivo:</strong> <code>ING_2.mp4</code></li>
+<li><strong>Prova(s):</strong> BACEN, BB</li>
+<li><strong>Fonte:</strong> Inglês para concursos, seções 4 e 5</li>
+<li><strong>Foco:</strong> Conectivos e marcadores do discurso (contraste, causa, consequência, condição), tempos verbais para reconhecer na leitura (present perfect, passiva, condicionais), modais e grau de certeza, pronomes e referência, comparativos, quantificadores e prefixos e sufixos.</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: ING 2 Inglês: conectivos, tempos verbais e referência de pronomes. Use exatamente esse título.
+Explique em português do Brasil, para um candidato de concurso que está estudando este assunto com foco em prova.
+FOCO: conectivos e marcadores do discurso (contraste, causa, consequência, condição), tempos verbais para reconhecer na leitura (present perfect, passiva, condicionais), modais e grau de certeza, pronomes e referência, comparativos, quantificadores e prefixos e sufixos. Use somente as seções 4 e 5 do documento &quot;Inglês para concursos&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Explique em português, citando as palavras em inglês entre aspas.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h2 id="grupo-d-ses-df-inscricao-17-02-a-09-03-2027-prova-em-02-05-2027">Grupo D: SES-DF (inscrição 17/02 a 09/03/2027, prova em 02/05/2027)</h2>
+<p>Faça depois do DPDF, antes de abrir as inscrições.</p>
+<h3 id="44-sau-1-hl7-fhir-e-interoperabilidade-em-saude">44. SAU 1 HL7, FHIR e interoperabilidade em saúde ★</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> SAU 1 HL7, FHIR e interoperabilidade em saúde</li>
+<li><strong>Arquivo:</strong> <code>SAU_1.mp4</code></li>
+<li><strong>Prova(s):</strong> SES-DF</li>
+<li><strong>Fonte:</strong> Saúde digital e SUS, Partes A e B</li>
+<li><strong>Foco:</strong> Níveis de interoperabilidade (técnica, sintática, semântica, organizacional), terminologias (CID, CIAP-2, SNOMED CT, LOINC, DICOM), HL7 v2 (segmentos e pipe), CDA, FHIR (recursos, API REST, Bundle, perfis, SMART on FHIR) e a comparação HL7 v2 x FHIR.</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: SAU 1 HL7, FHIR e interoperabilidade em saúde. Use exatamente esse título.
+Explique em português do Brasil, para um desenvolvedor júnior que está construindo uma base sólida em tecnologia.
+FOCO: níveis de interoperabilidade (técnica, sintática, semântica, organizacional), terminologias (CID, CIAP-2, SNOMED CT, LOINC, DICOM), HL7 v2 (segmentos e pipe), CDA, FHIR (recursos, API REST, Bundle, perfis, SMART on FHIR) e a comparação HL7 v2 x FHIR. Use somente as Partes A e B do documento &quot;Saúde digital e SUS&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="45-sau-2-prontuario-eletronico-rnds-e-sistemas-do-sus">45. SAU 2 Prontuário eletrônico, RNDS e sistemas do SUS ★</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> SAU 2 Prontuário eletrônico, RNDS e sistemas do SUS</li>
+<li><strong>Arquivo:</strong> <code>SAU_2.mp4</code></li>
+<li><strong>Prova(s):</strong> SES-DF</li>
+<li><strong>Fonte:</strong> Saúde digital e SUS, Partes C e D</li>
+<li><strong>Foco:</strong> Prontuário eletrônico (PEP, PEC, RES), guarda de 20 anos e Lei 13.787, certificação NGS1 e NGS2, ICP-Brasil, a RNDS (padrão FHIR, terminologias, segurança) e os sistemas do SUS: e-SUS APS, CNES, SIA, SIH, SINAN, SINASC, SIM, SI-PNI e SISREG.</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: SAU 2 Prontuário eletrônico, RNDS e sistemas do SUS. Use exatamente esse título.
+Explique em português do Brasil, para um desenvolvedor júnior que está construindo uma base sólida em tecnologia.
+FOCO: prontuário eletrônico (PEP, PEC, RES), guarda de 20 anos e Lei 13.787, certificação NGS1 e NGS2, ICP-Brasil, a RNDS (padrão FHIR, terminologias, segurança) e os sistemas do SUS: e-SUS APS, CNES, SIA, SIH, SINAN, SINASC, SIM, SI-PNI e SISREG. Use somente as Partes C e D do documento &quot;Saúde digital e SUS&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="46-sau-3-sus-e-saude-publica-principios-organizacao-e-vigilancia">46. SAU 3 SUS e saúde pública: princípios, organização e vigilância ★</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> SAU 3 SUS e saúde pública: princípios, organização e vigilância</li>
+<li><strong>Arquivo:</strong> <code>SAU_3.mp4</code></li>
+<li><strong>Prova(s):</strong> SES-DF</li>
+<li><strong>Fonte:</strong> Saúde digital e SUS, Parte E</li>
+<li><strong>Foco:</strong> Constituição (arts. 196 a 200), Lei 8.080 e Lei 8.142, princípios doutrinários (universalidade, integralidade, equidade) e organizativos, gestão tripartite, conselhos e conferências, níveis de atenção, redes de atenção, vigilância em saúde e indicadores (incidência, prevalência, letalidade).</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: SAU 3 SUS e saúde pública: princípios, organização e vigilância. Use exatamente esse título.
+Explique em português do Brasil, para um candidato de concurso que está estudando este assunto com foco em prova.
+FOCO: Constituição (arts. 196 a 200), Lei 8.080 e Lei 8.142, princípios doutrinários (universalidade, integralidade, equidade) e organizativos, gestão tripartite, conselhos e conferências, níveis de atenção, redes de atenção, vigilância em saúde e indicadores (incidência, prevalência, letalidade). Use somente a Parte E do documento &quot;Saúde digital e SUS&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Destaque em uma lista no final todos os prazos, números e percentuais. Cite o artigo ou a lei quando houver.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="47-sau-4-seguranca-do-paciente-biosseguranca-etica-e-lgpd-em-saude">47. SAU 4 Segurança do paciente, biossegurança, ética e LGPD em saúde ★</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> SAU 4 Segurança do paciente, biossegurança, ética e LGPD em saúde</li>
+<li><strong>Arquivo:</strong> <code>SAU_4.mp4</code></li>
+<li><strong>Prova(s):</strong> SES-DF</li>
+<li><strong>Fonte:</strong> Saúde digital e SUS, Parte F</li>
+<li><strong>Foco:</strong> Segurança do paciente (PNSP, evento adverso, near miss, seis metas), biossegurança (precauções-padrão, 5 momentos de higiene das mãos, resíduos), ética e sigilo em saúde, e a LGPD aplicada a dados de saúde (dado sensível, bases legais, tutela da saúde).</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: SAU 4 Segurança do paciente, biossegurança, ética e LGPD em saúde. Use exatamente esse título.
+Explique em português do Brasil, para um candidato de concurso que está estudando este assunto com foco em prova.
+FOCO: segurança do paciente (PNSP, evento adverso, near miss, seis metas), biossegurança (precauções-padrão, 5 momentos de higiene das mãos, resíduos), ética e sigilo em saúde, e a LGPD aplicada a dados de saúde (dado sensível, bases legais, tutela da saúde). Use somente a Parte F do documento &quot;Saúde digital e SUS&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="48-ver-1-versoes-java-21-python-3-12-c-12-e-net-8">48. VER 1 Versões: Java 21, Python 3.12, C# 12 e .NET 8 ★</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> VER 1 Versões: Java 21, Python 3.12, C# 12 e .NET 8</li>
+<li><strong>Arquivo:</strong> <code>VER_1.mp4</code></li>
+<li><strong>Prova(s):</strong> SES-DF</li>
+<li><strong>Fonte:</strong> Atualizações de versões e normas, seções 1 a 3</li>
+<li><strong>Foco:</strong> O que cada versão trouxe de novo: virtual threads, record patterns e sequenced collections no Java 21, f-strings e genéricos no Python 3.12, primary constructors e collection expressions no C# 12, Native AOT e LTS no .NET 8, e a evolução das versões anteriores.</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: VER 1 Versões: Java 21, Python 3.12, C# 12 e .NET 8. Use exatamente esse título.
+Explique em português do Brasil, para um desenvolvedor júnior que está construindo uma base sólida em tecnologia.
+FOCO: o que cada versão trouxe de novo: virtual threads, record patterns e sequenced collections no Java 21, f-strings e genéricos no Python 3.12, primary constructors e collection expressions no C# 12, Native AOT e LTS no .NET 8, e a evolução das versões anteriores. Use somente as seções 1 a 3 do documento &quot;Atualizações de versões e normas&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="49-ver-2-versoes-cmmi-v3-0-itil-5-e-pmbok-8">49. VER 2 Versões: CMMI V3.0, ITIL 5 e PMBOK 8 ★</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> VER 2 Versões: CMMI V3.0, ITIL 5 e PMBOK 8</li>
+<li><strong>Arquivo:</strong> <code>VER_2.mp4</code></li>
+<li><strong>Prova(s):</strong> SES-DF</li>
+<li><strong>Fonte:</strong> Atualizações de versões e normas, seções 4 a 6</li>
+<li><strong>Foco:</strong> CMMI (níveis de maturidade e novidades da V3.0), ITIL 4 e o que se sabe do ITIL 5, conceitos de incidente, problema, mudança e SLA, e a evolução do PMBOK da 6ª para a 7ª e a 8ª edição.</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: VER 2 Versões: CMMI V3.0, ITIL 5 e PMBOK 8. Use exatamente esse título.
+Explique em português do Brasil, para um desenvolvedor júnior que está construindo uma base sólida em tecnologia.
+FOCO: CMMI (níveis de maturidade e novidades da V3.0), ITIL 4 e o que se sabe do ITIL 5, conceitos de incidente, problema, mudança e SLA, e a evolução do PMBOK da 6ª para a 7ª e a 8ª edição. Use somente as seções 4 a 6 do documento &quot;Atualizações de versões e normas&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="50-ver-3-nist-csf-2-0-iso-27005-e-low-code-e-no-code">50. VER 3 NIST CSF 2.0, ISO 27005 e low-code e no-code ☆</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> VER 3 NIST CSF 2.0, ISO 27005 e low-code e no-code</li>
+<li><strong>Arquivo:</strong> <code>VER_3.mp4</code></li>
+<li><strong>Prova(s):</strong> SES-DF</li>
+<li><strong>Fonte:</strong> Atualizações de versões e normas, seções 7 a 9</li>
+<li><strong>Foco:</strong> As seis funções do NIST CSF 2.0 (com a nova função Governar), a ISO 27005 e o processo de gestão de riscos, ISO 27001 x 27002 x 27005, e low-code x no-code com vantagens e riscos.</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: VER 3 NIST CSF 2.0, ISO 27005 e low-code e no-code. Use exatamente esse título.
+Explique em português do Brasil, para um desenvolvedor júnior que está construindo uma base sólida em tecnologia.
+FOCO: as seis funções do NIST CSF 2.0 (com a nova função Governar), a ISO 27005 e o processo de gestão de riscos, ISO 27001 x 27002 x 27005, e low-code x no-code com vantagens e riscos. Use somente as seções 7 a 9 do documento &quot;Atualizações de versões e normas&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="51-red-1-redes-osi-tcp-ip-ipv4-ipv6-e-roteamento">51. RED 1 Redes: OSI, TCP/IP, IPv4, IPv6 e roteamento ★</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> RED 1 Redes: OSI, TCP/IP, IPv4, IPv6 e roteamento</li>
+<li><strong>Arquivo:</strong> <code>RED_1.mp4</code></li>
+<li><strong>Prova(s):</strong> SES-DF</li>
+<li><strong>Fonte:</strong> Apostila Redes e sistemas operacionais (12), parte de Redes</li>
+<li><strong>Foco:</strong> Modelo OSI x TCP/IP, endereçamento IPv4 e IPv6, máscara e sub-rede, roteamento estático e dinâmico, protocolos de camada de transporte e aplicação, QoS e VoIP.</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: RED 1 Redes: OSI, TCP/IP, IPv4, IPv6 e roteamento. Use exatamente esse título.
+Explique em português do Brasil, para um desenvolvedor júnior que está construindo uma base sólida em tecnologia.
+FOCO: modelo OSI x TCP/IP, endereçamento IPv4 e IPv6, máscara e sub-rede, roteamento estático e dinâmico, protocolos de camada de transporte e aplicação, QoS e VoIP. Use somente a parte de Redes do documento &quot;Redes e SO&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="52-red-2-infraestrutura-windows-server-linux-ad-sdn-nac-e-monitoramento">52. RED 2 Infraestrutura: Windows Server, Linux, AD, SDN, NAC e monitoramento ★</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> RED 2 Infraestrutura: Windows Server, Linux, AD, SDN, NAC e monitoramento</li>
+<li><strong>Arquivo:</strong> <code>RED_2.mp4</code></li>
+<li><strong>Prova(s):</strong> SES-DF</li>
+<li><strong>Fonte:</strong> Apostila Redes e SO (12), parte de Sistemas Operacionais, e Atualizações de versões e normas, seção 10</li>
+<li><strong>Foco:</strong> Windows Server e Linux, Active Directory e LDAP, virtualização, armazenamento, firewall e VPN, SDN, NAC com 802.1X, e monitoramento com SNMP, Zabbix e Grafana.</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: RED 2 Infraestrutura: Windows Server, Linux, AD, SDN, NAC e monitoramento. Use exatamente esse título.
+Explique em português do Brasil, para um desenvolvedor júnior que está construindo uma base sólida em tecnologia.
+FOCO: Windows Server e Linux, Active Directory e LDAP, virtualização, armazenamento, firewall e VPN, SDN, NAC com 802.1X, e monitoramento com SNMP, Zabbix e Grafana. Use somente a parte de Sistemas Operacionais do documento &quot;Redes e SO&quot; e a seção 10 do documento &quot;Atualizações de versões e normas&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h2 id="grupo-e-banco-do-brasil-edital-ainda-nao-saiu">Grupo E: Banco do Brasil (edital ainda não saiu)</h2>
+<p>Deixe para quando o edital sair. A matemática, o inglês, o raciocínio lógico e o Português dos grupos B e C já servem.</p>
+<h3 id="53-ban-1-sistema-financeiro-nacional-cmn-bcb-e-politica-monetaria">53. BAN 1 Sistema Financeiro Nacional, CMN, BCB e política monetária ☆</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> BAN 1 Sistema Financeiro Nacional, CMN, BCB e política monetária</li>
+<li><strong>Arquivo:</strong> <code>BAN_1.mp4</code></li>
+<li><strong>Prova(s):</strong> BB, BACEN</li>
+<li><strong>Fonte:</strong> Conhecimentos bancários e mercado financeiro, seções 1 e 2</li>
+<li><strong>Foco:</strong> Estrutura do SFN (normativo, supervisão, operadores), papel do CMN e do Banco Central, autonomia do BCB, Copom, Selic, CDI, meta de inflação, compulsório, mercado aberto, câmbio, Basileia e FGC.</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: BAN 1 Sistema Financeiro Nacional, CMN, BCB e política monetária. Use exatamente esse título.
+Explique em português do Brasil, para um candidato de concurso que está estudando este assunto com foco em prova.
+FOCO: estrutura do SFN (normativo, supervisão, operadores), papel do CMN e do Banco Central, autonomia do BCB, Copom, Selic, CDI, meta de inflação, compulsório, mercado aberto, câmbio, Basileia e FGC. Use somente as seções 1 e 2 do documento &quot;Conhecimentos bancários e mercado financeiro&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="54-ban-2-produtos-bancarios-pix-credito-e-investimentos">54. BAN 2 Produtos bancários, Pix, crédito e investimentos ☆</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> BAN 2 Produtos bancários, Pix, crédito e investimentos</li>
+<li><strong>Arquivo:</strong> <code>BAN_2.mp4</code></li>
+<li><strong>Prova(s):</strong> BB</li>
+<li><strong>Fonte:</strong> Conhecimentos bancários e mercado financeiro, seções 3, 4 e 5</li>
+<li><strong>Foco:</strong> Contas e tarifas, Pix, TED, boleto e cartões, modalidades de crédito (consignado, cheque especial, rotativo), open finance, renda fixa (Tesouro, CDB, LCI, LCA, debêntures), renda variável, fundos, tributação, previdência (PGBL e VGBL) e consórcio.</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: BAN 2 Produtos bancários, Pix, crédito e investimentos. Use exatamente esse título.
+Explique em português do Brasil, para um candidato de concurso que está estudando este assunto com foco em prova.
+FOCO: contas e tarifas, Pix, TED, boleto e cartões, modalidades de crédito (consignado, cheque especial, rotativo), open finance, renda fixa (Tesouro, CDB, LCI, LCA, debêntures), renda variável, fundos, tributação, previdência (PGBL e VGBL) e consórcio. Use somente as seções 3, 4 e 5 do documento &quot;Conhecimentos bancários e mercado financeiro&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<h3 id="55-ban-3-lavagem-de-dinheiro-sigilo-bancario-e-protecao-ao-consumidor">55. BAN 3 Lavagem de dinheiro, sigilo bancário e proteção ao consumidor ☆</h3>
+<ul>
+<li><strong>Nome do vídeo:</strong> BAN 3 Lavagem de dinheiro, sigilo bancário e proteção ao consumidor</li>
+<li><strong>Arquivo:</strong> <code>BAN_3.mp4</code></li>
+<li><strong>Prova(s):</strong> BB</li>
+<li><strong>Fonte:</strong> Conhecimentos bancários e mercado financeiro, seções 6 e 7</li>
+<li><strong>Foco:</strong> Fases da lavagem de dinheiro, Lei 9.613, COAF, conheça seu cliente, pessoas expostas politicamente, comunicação de operações suspeitas, sigilo bancário (LC 105), CDC aplicado aos bancos, venda casada, ouvidoria, Registrato e golpes bancários.</li>
+</ul>
+<p>Prompt para colar:</p>
+<pre><code>Título do vídeo: BAN 3 Lavagem de dinheiro, sigilo bancário e proteção ao consumidor. Use exatamente esse título.
+Explique em português do Brasil, para um candidato de concurso que está estudando este assunto com foco em prova.
+FOCO: fases da lavagem de dinheiro, Lei 9.613, COAF, conheça seu cliente, pessoas expostas politicamente, comunicação de operações suspeitas, sigilo bancário (LC 105), CDC aplicado aos bancos, venda casada, ouvidoria, Registrato e golpes bancários. Use somente as seções 6 e 7 do documento &quot;Conhecimentos bancários e mercado financeiro&quot;.
+Fale só do que está nas fontes. Para cada conceito, dê a definição curta que costuma ser cobrada em prova, uma comparação com o conceito parecido (A x B), a pegadinha mais comum e um exemplo curto.
+Destaque em uma lista no final todos os prazos, números e percentuais. Cite o artigo ou a lei quando houver.
+Termine com 5 pontos para memorizar.
+</code></pre>
+<hr>
+<h1 id="6-pacote-minimo-se-voce-tiver-pouco-tempo">6. Pacote mínimo se você tiver pouco tempo</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Prioridade</th>
+<th>Vídeos</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1. Esta semana (SARAH)</strong></td>
+<td>DOT 1, DOT 3, DOT 4, DOT 5, DOT 6, DEV 3, IA 3, BD 5, BD 6 (DOT 2 se sentir fraqueza em front-end)</td>
+</tr>
+<tr>
+<td><strong>2. Até 04/02 (decidir BACEN)</strong></td>
+<td>EST 1, EST 2, EST 3, EST 5, DAD 2, DAD 4, DEN 1, GOV 5, DEC 1, LEG 1, LEG 2, RLM 1, RLM 2, MAT 1, ING 1</td>
+</tr>
+<tr>
+<td><strong>3. DPDF</strong></td>
+<td>DIR 1, DIR 2, DIR 3, GOV 3, GOV 4, SEG 3</td>
+</tr>
+<tr>
+<td><strong>4. SES-DF</strong></td>
+<td>SAU 1, SAU 2, SAU 3, SAU 4, VER 1, VER 2, RED 1, RED 2</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h1 id="7-colocar-no-site">7. Colocar no site</h1>
+<ol>
+<li>Baixe os vídeos e renomeie para o código (<code>DOT_3.mp4</code>, <code>IA_3.mp4</code>, etc.).</li>
+<li>Copie para a pasta de vídeos do projeto:</li>
+</ol>
+<pre><code class="language-bash">cp ~/Downloads/DOT_3.mp4 ~/Projetos/pessoal/caderno/videos/
+</code></pre>
+<ol start="3">
+<li>Publique:</li>
+</ol>
+<pre><code class="language-bash">cd ~/Projetos/pessoal/caderno &amp;&amp; node build.mjs &amp;&amp; git add . &amp;&amp; git commit -m &quot;novos resumos em video&quot; &amp;&amp; git push &amp;&amp; vercel --prod
+</code></pre>
+<p><strong>Limite da Vercel:</strong> cada arquivo até 100 MB. Se algum vídeo passar de 95 MB, me avise que eu mostro como reduzir.</p>
+<p><strong>Sem vídeo ainda?</strong> O item aparece na página <strong>Resumos</strong> como não encontrado e tudo continua funcionando.</p>
+<hr>
+<h1 id="8-conferencia-do-que-cada-concurso-cobra-e-quem-cobre">8. Conferência do que cada concurso cobra e quem cobre</h1>
+<p>Esta tabela responde à pergunta &quot;está faltando algum conteúdo?&quot; para <strong>todas</strong> as provas. <strong>Documento</strong> = apostila (a antiga ou a nova). <strong>Vídeo</strong> = código dos vídeos acima. Onde diz <strong>(só estudo)</strong>, não há vídeo porque o assunto é para treinar com questões.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conteúdo do edital</th>
+<th>Provas</th>
+<th>Documento</th>
+<th>Vídeo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Banco de dados relacional, SQL, normalização, transações</td>
+<td>SARAH, DPDF, SES-DF, BB</td>
+<td>Banco de dados e SQL (02 e 02b)</td>
+<td>BD 1 a 4</td>
+</tr>
+<tr>
+<td>Oracle PL/SQL</td>
+<td>SARAH, SES-DF</td>
+<td><strong>PLSQL e engenharia de dados</strong> (novo)</td>
+<td>BD 5</td>
+</tr>
+<tr>
+<td>Modelagem dimensional, ETL/ELT, big data, bancos vetoriais</td>
+<td>SARAH, BACEN, SES-DF</td>
+<td><strong>PLSQL e engenharia de dados</strong> (novo)</td>
+<td>BD 6, DEN 1</td>
+</tr>
+<tr>
+<td>Engenharia de software, requisitos, UML, ágil, testes</td>
+<td>SARAH, DPDF, SES-DF, BB</td>
+<td>Engenharia de Software (03)</td>
+<td>ES 1 a 3, TST 1</td>
+</tr>
+<tr>
+<td>Arquitetura, APIs, microsserviços, padrões</td>
+<td>SARAH, DPDF, SES-DF, BB</td>
+<td>Arquitetura e integração (05), POO (04)</td>
+<td>ARQ 1 a 3, POO 1</td>
+</tr>
+<tr>
+<td>DevOps, CI/CD, Docker, Kubernetes</td>
+<td>SARAH, DPDF, SES-DF, BACEN</td>
+<td>DevOps (06)</td>
+<td>DEV 1 e 2</td>
+</tr>
+<tr>
+<td>Git, TFS, Azure DevOps</td>
+<td>SARAH</td>
+<td><strong>DotNet legado e web</strong> (novo)</td>
+<td>DEV 3</td>
+</tr>
+<tr>
+<td>C#, .NET, ASP.NET, Entity Framework</td>
+<td>SARAH, SES-DF</td>
+<td>TS front, csharp e dotnet (11b)</td>
+<td>DOT 1</td>
+</tr>
+<tr>
+<td>VB6, VB.NET, WinForms, WPF, MVVM</td>
+<td>SARAH</td>
+<td><strong>DotNet legado e web</strong> (novo)</td>
+<td>DOT 3, DOT 4</td>
+</tr>
+<tr>
+<td>Razor, OData</td>
+<td>SARAH</td>
+<td><strong>DotNet legado e web</strong> (novo)</td>
+<td>DOT 5</td>
+</tr>
+<tr>
+<td>TypeScript, front-end, Vue, jQuery, Quasar, Bootstrap, Node.js</td>
+<td>SARAH</td>
+<td>11b e <strong>DotNet legado e web</strong> (novo)</td>
+<td>DOT 2, DOT 6</td>
+</tr>
+<tr>
+<td>Segurança da informação, criptografia, OAuth, JWT, OWASP</td>
+<td>SARAH, DPDF, SES-DF, BACEN</td>
+<td>Segurança da informação (07)</td>
+<td>SEG 1 a 3</td>
+</tr>
+<tr>
+<td>Machine learning, LLM, RAG, ética em IA</td>
+<td>SARAH, BACEN, SES-DF</td>
+<td>IA e ciência de dados (10)</td>
+<td>IA 1 e 2</td>
+</tr>
+<tr>
+<td>Engenharia de prompt, agentes, MCP, A2A</td>
+<td>SARAH, BACEN</td>
+<td><strong>Agentes de IA, MCP, A2A e prompts</strong> (novo)</td>
+<td>IA 3</td>
+</tr>
+<tr>
+<td>Governança de TI (COBIT, ITIL, BPMN, PETI, PDTI, PMBOK)</td>
+<td>SARAH, DPDF, SES-DF</td>
+<td>Governança e gestão de TI (08)</td>
+<td>GOV 1, GOV 4, VER 2</td>
+</tr>
+<tr>
+<td>LGPD, LAI, contratações públicas de TI, fiscalização de contratos</td>
+<td>SARAH, DPDF, SES-DF</td>
+<td>LGPD, LAI e contratações (09)</td>
+<td>GOV 2, GOV 3</td>
+</tr>
+<tr>
+<td>Versões: Java 21, Python 3.12, C# 12, .NET 8, CMMI 3.0, ITIL 5, PMBOK 8, NIST CSF 2.0, ISO 27005, low-code</td>
+<td>SES-DF</td>
+<td><strong>Atualizações de versões e normas</strong> (novo)</td>
+<td>VER 1 a 3</td>
+</tr>
+<tr>
+<td>Redes, sistemas operacionais, AD, SDN, NAC, SNMP, Zabbix</td>
+<td>SES-DF, DPDF</td>
+<td>Redes e SO (12) e <strong>Atualizações de versões e normas</strong> (novo, seção 10)</td>
+<td>RED 1 e 2</td>
+</tr>
+<tr>
+<td>Saúde digital: HL7, FHIR, prontuário eletrônico, RNDS, sistemas do SUS</td>
+<td>SES-DF</td>
+<td><strong>Saúde digital e SUS</strong> (novo)</td>
+<td>SAU 1 e 2</td>
+</tr>
+<tr>
+<td>SUS, saúde pública, segurança do paciente, biossegurança</td>
+<td>SES-DF</td>
+<td><strong>Saúde digital e SUS</strong> (novo)</td>
+<td>SAU 3 e 4</td>
+</tr>
+<tr>
+<td>Estatística, probabilidade, regressão, séries temporais, causalidade</td>
+<td>BACEN, BB</td>
+<td><strong>Estatística e econometria</strong> (novo)</td>
+<td>EST 1 a 5</td>
+</tr>
+<tr>
+<td>Python, R, pandas, scikit-learn, Power BI, DAX, KPIs</td>
+<td>BACEN, SARAH</td>
+<td><strong>Python, R e BI</strong> (novo) e IA e ciência de dados (10)</td>
+<td>DAD 1 a 4</td>
+</tr>
+<tr>
+<td>Raciocínio lógico, matemática, matemática financeira</td>
+<td>BACEN, BB</td>
+<td><strong>Raciocínio lógico e matemática</strong> (novo)</td>
+<td>RLM 1 a 3, MAT 1</td>
+</tr>
+<tr>
+<td>Governança de dados (DAMA), qualidade, IA responsável</td>
+<td>BACEN</td>
+<td><strong>Governança de dados e inteligência de decisão</strong> (novo)</td>
+<td>GOV 5</td>
+</tr>
+<tr>
+<td>Pesquisa operacional, simulação, decisão multicritério, governo digital, dados na supervisão</td>
+<td>BACEN</td>
+<td><strong>Governança de dados e inteligência de decisão</strong> (novo)</td>
+<td>DEC 1 e 2</td>
+</tr>
+<tr>
+<td>Lei 8.112, improbidade, Lei Anticorrupção, ética</td>
+<td>BACEN, DPDF</td>
+<td><strong>Legislação e ética federal</strong> (novo)</td>
+<td>LEG 1 a 3</td>
+</tr>
+<tr>
+<td>Inglês</td>
+<td>BACEN, BB</td>
+<td><strong>Inglês para concursos</strong> (novo)</td>
+<td>ING 1 e 2</td>
+</tr>
+<tr>
+<td>Conhecimentos bancários, SFN, Pix, investimentos, PLD</td>
+<td>BB (BACEN contexto)</td>
+<td><strong>Conhecimentos bancários e mercado financeiro</strong> (novo)</td>
+<td>BAN 1 a 3</td>
+</tr>
+<tr>
+<td>Lei Maria da Penha, LODF, LC 828, LC 840, DF, informática, primeiros socorros</td>
+<td>DPDF, SES-DF</td>
+<td>Direitos Administrativos (14a), Maria da Penha (14b)</td>
+<td>DIR 1 a 4, INF 1</td>
+</tr>
+<tr>
+<td>Português e redação</td>
+<td>DPDF, SES-DF, BACEN, BB</td>
+<td>Português (13), Redação (16)</td>
+<td>POR 1 (só estudo para o resto)</td>
+</tr>
+<tr>
+<td>Java, Spring, JPA</td>
+<td>DPDF</td>
+<td>Java (11a)</td>
+<td>JAV 1</td>
+</tr>
+</tbody></table></div>
+<p><strong>O que ainda NÃO tem cobertura (e por quê):</strong></p>
+<ul>
+<li><strong>Perfil 4 (Segurança Cibernética) do BACEN:</strong> SOC/SIEM, MITRE ATT&amp;CK, criptografia pós-quântica, HSM, PAM, continuidade (BIA, RTO, RPO), PPSI. A apostila 07 cobre a base. Se você escolher esse perfil, me avise que eu escrevo o documento.</li>
+<li><strong>Banco do Brasil:</strong> o edital não saiu. Quando sair, eu comparo o programa com os documentos acima.</li>
+<li><strong>SES-DF:</strong> o <code>Guia SES-DF</code> que você já tem continua valendo. Os novos documentos preenchem as lacunas que ele apontava.</li>
+<li><strong>Questões do caderno:</strong> os cadernos BACEN e BB foram feitos no formato antigo. Posso refazer o BACEN no estilo FGV do Perfil 3 se você quiser.</li>
+</ul>
+</article>
+<div class="pn"><a href="/docs/ts-front-csharp-e-dontnet.html"><span>Anterior</span>1. JavaScript moderno: o que sustenta o TypeScript e o front-end</a><i></i></div></div>
+<script>
+(function(){var K='bib-fs',P='bib-pos:videos-notebooklm-restantes',fs=parseInt(localStorage.getItem(K)||'18',10),r=document.documentElement;
+function set(n){fs=Math.min(26,Math.max(14,n));r.style.setProperty('--fs',fs+'px');try{localStorage.setItem(K,fs)}catch(e){}}
+set(fs);document.getElementById('am').onclick=function(){set(fs-1)};document.getElementById('ap').onclick=function(){set(fs+1)};
+try{localStorage.setItem('bib-last',JSON.stringify({u:'/docs/videos-notebooklm-restantes.html',t:"Vídeos que faltam no NotebookLM: nome, foco, fonte e prompt pronto de cada um"}));var y=parseInt(localStorage.getItem(P)||'0',10);if(y&&!location.hash)setTimeout(function(){scrollTo(0,y)},50)}catch(e){}
+var tm;addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){try{localStorage.setItem(P,Math.round(scrollY))}catch(e){}},300)});
+document.querySelectorAll('details.toc a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('details.toc').open=false})});
+// busca dentro do documento (o app instalado na tela inicial não tem Ctrl+F)
+var art=document.getElementById('art'),bar=document.getElementById('sbar'),si=document.getElementById('si'),sn=document.getElementById('sn'),hits=[],cur=-1,t2;
+function nz(c){return c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function clear(){art.querySelectorAll('mark.f').forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()});hits=[];cur=-1}
+function show(i){if(!hits.length){sn.textContent='0/0';return}if(cur>=0)hits[cur].classList.remove('cur');cur=(i+hits.length)%hits.length;hits[cur].classList.add('cur');sn.textContent=(cur+1)+'/'+hits.length;var r=hits[cur].getBoundingClientRect();scrollTo(0,scrollY+r.top-window.innerHeight/3)}
+function find(){clear();var q=si.value.trim();if(q.length<2){sn.textContent='0/0';return}var nq=nz(q),w=document.createTreeWalker(art,NodeFilter.SHOW_TEXT),nodes=[],n;while(n=w.nextNode())nodes.push(n);
+nodes.forEach(function(node){var txt=node.nodeValue,map=[],ns='';for(var i=0;i<txt.length;i++){var c=nz(txt[i]);for(var j=0;j<c.length;j++){ns+=c[j];map.push(i)}}
+var pos=[],k=-1;while((k=ns.indexOf(nq,k+1))>=0)pos.push(k);if(!pos.length)return;
+var frag=document.createDocumentFragment(),last=0;pos.forEach(function(s){var a=map[s],b=map[s+nq.length-1]+1;if(a<last)return;frag.appendChild(document.createTextNode(txt.slice(last,a)));var m=document.createElement('mark');m.className='f';m.textContent=txt.slice(a,b);frag.appendChild(m);hits.push(m);last=b});
+frag.appendChild(document.createTextNode(txt.slice(last)));node.parentNode.replaceChild(frag,node)});show(0)}
+function open(){bar.classList.add('on');si.focus();si.select()}
+function close(){bar.classList.remove('on');clear();si.value='';sn.textContent='0/0'}
+document.getElementById('sb').onclick=function(){bar.classList.contains('on')?close():open()};
+document.getElementById('sc').onclick=close;
+document.getElementById('sx').onclick=function(){show(cur+1)};document.getElementById('sp').onclick=function(){show(cur-1)};
+si.addEventListener('input',function(){clearTimeout(t2);t2=setTimeout(find,250)});
+si.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();show(e.shiftKey?cur-1:cur+1)}else if(e.key==='Escape')close()});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('/sw.js').catch(function(){});})();
+</script></body></html>

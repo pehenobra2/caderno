@@ -1,0 +1,930 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0b6b82"><link rel="manifest" href="/manifest.webmanifest"><title>.NET legado e web: VB.NET, Windows Forms, WPF, Razor, OData, jQuery, Vue, Quasar, Bootstrap, Node.js e TFS</title><style>
+:root{--bg:#f6f7f9;--surface:#fff;--ink:#1b2430;--muted:#5b6675;--line:#dfe3e9;--accent:#0b6b82;--soft:#e3f1f5;--code:#eef1f4;--fs:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#12161b;--surface:#1a2027;--ink:#e6eaf0;--muted:#9aa6b4;--line:#2b343e;--accent:#58b6cf;--soft:#173038;--code:#222a33}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;padding:8px 12px}
+.bar a.b,.bar button{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;text-decoration:none;cursor:pointer}
+.bar .sp{flex:1;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+h1.t{font-size:24px;margin:8px 0 4px}p.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+article{font-size:var(--fs);line-height:1.65;overflow-wrap:anywhere}
+article h1{font-size:1.5em;line-height:1.25;margin:1.2em 0 .5em}article h2{font-size:1.28em;margin:1.8em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}
+article h3{font-size:1.1em;margin:1.4em 0 .4em}article h4{font-size:1em;margin:1.2em 0 .3em}
+article p,article li{text-wrap:pretty}article img{max-width:100%}
+article code{font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:.1em .35em;border-radius:4px}
+article pre{background:var(--code);border-radius:8px;padding:12px 14px;overflow-x:auto;line-height:1.5}
+article pre code{background:none;padding:0;font-size:.82em;white-space:pre}
+article blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+.tw{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;font-size:.88em;min-width:100%}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--code)}
+details.toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0 6px}
+details.toc summary{cursor:pointer;font-weight:600;font-size:15px}details.toc ol{margin:8px 0 2px;padding-left:0;list-style:none;font-size:15px}
+details.toc li.l3{padding-left:16px;font-size:14px}details.toc li{padding:3px 0}
+.sbar{position:sticky;top:49px;z-index:4;display:none;gap:6px;align-items:center;background:var(--surface);border-bottom:1px solid var(--line);padding:8px 12px}
+.sbar.on{display:flex}.sbar input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.sbar button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}
+.sbar .n{font-size:13px;color:var(--muted);min-width:42px;text-align:center;white-space:nowrap}
+mark.f{background:#ffe38a;color:#000;border-radius:2px}mark.f.cur{background:#ff9f43;outline:2px solid #ff9f43}
+@media(max-width:480px){.bar .sp{font-size:0}}
+.pn{display:flex;gap:10px;justify-content:space-between;margin-top:34px;font-size:15px}.pn a{flex:1;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;text-decoration:none}
+.pn span{display:block;font-size:12px;color:var(--muted)}
+input[type=search]{width:100%;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.g{margin:22px 0 6px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.li{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:7px 0;text-decoration:none;color:var(--ink)}
+.li small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.li mark,.sn mark{background:#ffe38a;color:#000;border-radius:2px}
+.sn{font-size:14px;color:var(--muted);margin-top:4px}
+.cont{display:block;background:var(--soft);border:1px solid var(--accent);border-radius:10px;padding:11px 14px;margin:12px 0;text-decoration:none;color:var(--ink)}
+</style></head><body>
+<div class="bar"><a class="b" href="/docs/">Biblioteca</a><a class="b" href="/">Caderno</a><span class="sp">.NET legado e web: VB.NET, Windows Forms, WPF, Razor, OData, jQuery, Vue, Quasar, Bootstrap, Node.js e TFS</span><button id="sb" aria-label="Buscar neste documento">Buscar</button><button id="am" aria-label="Diminuir letra">A-</button><button id="ap" aria-label="Aumentar letra">A+</button></div>
+<div class="sbar" id="sbar"><input id="si" type="search" placeholder="Buscar neste documento" autocomplete="off"><span class="n" id="sn">0/0</span><button id="sp" aria-label="Anterior">&#8249;</button><button id="sx" aria-label="Próximo">&#8250;</button><button id="sc" aria-label="Fechar">&#215;</button></div>
+<div class="wrap"><details class="toc"><summary>Sumário (28)</summary><ol><li class="l2"><a href="#2-1-o-que-e-cada-um">2.1 O que é cada um</a></li><li class="l2"><a href="#2-2-diferencas-que-caem-em-prova">2.2 Diferenças que caem em prova</a></li><li class="l2"><a href="#2-3-sintaxe-basica-do-vb-net">2.3 Sintaxe básica do VB.NET</a></li><li class="l2"><a href="#2-4-migracao-de-vb6">2.4 Migração de VB6</a></li><li class="l2"><a href="#3-1-o-que-e">3.1 O que é</a></li><li class="l2"><a href="#3-2-conceitos-principais">3.2 Conceitos principais</a></li><li class="l2"><a href="#3-3-thread-de-interface-cai-muito">3.3 Thread de interface (cai muito)</a></li><li class="l2"><a href="#3-4-implantacao">3.4 Implantação</a></li><li class="l2"><a href="#4-1-o-que-e-wpf">4.1 O que é WPF</a></li><li class="l2"><a href="#4-2-conceitos-do-wpf">4.2 Conceitos do WPF</a></li><li class="l2"><a href="#4-3-data-binding">4.3 Data binding</a></li><li class="l2"><a href="#4-4-mvvm">4.4 MVVM</a></li><li class="l2"><a href="#5-1-evolucao-da-pilha-web-da-microsoft">5.1 Evolução da pilha web da Microsoft</a></li><li class="l2"><a href="#5-2-razor">5.2 Razor</a></li><li class="l2"><a href="#5-3-pontos-de-asp-net-core-que-caem">5.3 Pontos de ASP.NET Core que caem</a></li><li class="l2"><a href="#6-1-o-que-e">6.1 O que é</a></li><li class="l2"><a href="#6-2-opcoes-de-consulta-query-options">6.2 Opções de consulta (query options)</a></li><li class="l2"><a href="#6-3-recursos-do-servico">6.3 Recursos do serviço</a></li><li class="l2"><a href="#6-4-no-asp-net-core">6.4 No ASP.NET Core</a></li><li class="l2"><a href="#7-1-jquery">7.1 jQuery</a></li><li class="l2"><a href="#7-2-bootstrap">7.2 Bootstrap</a></li><li class="l2"><a href="#7-3-vue-js">7.3 Vue.js</a></li><li class="l2"><a href="#7-4-quasar">7.4 Quasar</a></li><li class="l2"><a href="#7-5-node-js">7.5 Node.js</a></li><li class="l2"><a href="#8-1-o-que-sao">8.1 O que são</a></li><li class="l2"><a href="#8-2-servicos-do-azure-devops">8.2 Serviços do Azure DevOps</a></li><li class="l2"><a href="#8-3-tfvc-x-git">8.3 TFVC x Git</a></li><li class="l2"><a href="#8-4-work-items-e-processos">8.4 Work items e processos</a></li></ol></details><article id="art"><h1 id="net-legado-e-web-vb-net-windows-forms-wpf-razor-odata-jquery-vue-quasar-bootstrap-node-js-e-tfs">.NET legado e web: VB.NET, Windows Forms, WPF, Razor, OData, jQuery, Vue, Quasar, Bootstrap, Node.js e TFS</h1>
+<blockquote>
+<p>Criado em 30/12/2026 para cobrir o que o edital do SARAH (Desenvolvimento) cita e as apostilas <code>TS front, csharp e dontnet</code> e <code>Arquitetura e integração</code> quase não explicam. Serve também para a SES-DF (C# e .NET) e para o item &quot;Desenvolvimento&quot; de outros editais. Onde aparecer <strong>(confira)</strong>, é algo que vale conferir na documentação oficial.
+Pasta sugerida: <code>Concurso/DotNet legado e web.md</code>.
+Pré-requisito: você já sabe C#, ASP.NET Core e EF Core pela apostila 11b. Aqui entra só o que falta.</p>
+</blockquote>
+<hr>
+<h1 id="1-o-que-o-edital-pede-e-quanto-estudar">1. O que o edital pede e quanto estudar</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tema</th>
+<th>Peso estimado</th>
+<th>Nível de profundidade</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Visual Basic 6 e VB.NET</td>
+<td>Médio</td>
+<td>Diferenças VB6 x VB.NET e sintaxe básica</td>
+</tr>
+<tr>
+<td>Windows Forms</td>
+<td>Médio</td>
+<td>Modelo de eventos, controles, threads</td>
+</tr>
+<tr>
+<td>WPF e MVVM</td>
+<td>Alto</td>
+<td>XAML, binding, comandos, MVVM</td>
+</tr>
+<tr>
+<td>ASP.NET (MVC, Web API) e Razor</td>
+<td>Alto</td>
+<td>Ciclo, Razor, model binding</td>
+</tr>
+<tr>
+<td>OData</td>
+<td>Médio</td>
+<td>Opções de consulta (<code>$filter</code> etc.)</td>
+</tr>
+<tr>
+<td>jQuery, Bootstrap, Vue, Quasar, Node.js</td>
+<td>Médio</td>
+<td>Conceito e o que cada um resolve</td>
+</tr>
+<tr>
+<td>TFS e Azure DevOps</td>
+<td>Médio</td>
+<td>Ferramentas, TFVC x Git, work items</td>
+</tr>
+</tbody></table></div>
+<p><strong>Estratégia:</strong> as bancas cobram <strong>conceito e comparação</strong>, quase nunca código longo. Foque em &quot;o que é&quot;, &quot;para que serve&quot;, &quot;qual a diferença entre A e B&quot;.</p>
+<hr>
+<h1 id="2-visual-basic-6-e-vb-net">2. Visual Basic 6 e VB.NET</h1>
+<h2 id="2-1-o-que-e-cada-um">2.1 O que é cada um</h2>
+<ul>
+<li><strong>VB6</strong> (1998): linguagem baseada em eventos, compilada para código nativo ou p-code, rodando sobre o runtime do VB (<code>msvbvm60.dll</code>). <strong>Descontinuado</strong> (suporte do IDE terminou em 2008). Orientação a objetos limitada (sem herança de implementação).</li>
+<li><strong>VB.NET</strong> (2002 em diante): reescrita da linguagem para a plataforma <strong>.NET</strong> (CLR). É orientada a objetos completa, usa a mesma BCL do C# e compila para <strong>IL</strong>. <strong>Não é compatível por binário</strong> com VB6, por isso a migração exige reescrita ou ferramentas de upgrade.</li>
+</ul>
+<h2 id="2-2-diferencas-que-caem-em-prova">2.2 Diferenças que caem em prova</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ponto</th>
+<th>VB6</th>
+<th>VB.NET</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Plataforma</td>
+<td>Runtime próprio do VB</td>
+<td>CLR do .NET</td>
+</tr>
+<tr>
+<td>POO</td>
+<td>Só interfaces (sem herança)</td>
+<td>Herança, polimorfismo, sobrecarga, interfaces</td>
+</tr>
+<tr>
+<td>Tipo <code>Integer</code></td>
+<td>16 bits</td>
+<td>32 bits (<code>Short</code> é 16 bits, <code>Long</code> é 64 bits)</td>
+</tr>
+<tr>
+<td>Tipo <code>Variant</code></td>
+<td>Existe</td>
+<td>Removido (usa-se <code>Object</code>)</td>
+</tr>
+<tr>
+<td>Passagem de parâmetro padrão</td>
+<td><code>ByRef</code></td>
+<td><code>ByVal</code></td>
+</tr>
+<tr>
+<td>Tratamento de erro</td>
+<td><code>On Error GoTo</code></td>
+<td><code>Try ... Catch ... Finally</code></td>
+</tr>
+<tr>
+<td>Atribuição de objetos</td>
+<td><code>Set obj = ...</code></td>
+<td>Sem <code>Set</code></td>
+</tr>
+<tr>
+<td>Threads</td>
+<td>Apartamento único, sem threads reais</td>
+<td>Multithread nativo</td>
+</tr>
+<tr>
+<td>Strings</td>
+<td>Tamanho fixo ou variável</td>
+<td>Imutáveis (<code>System.String</code>)</td>
+</tr>
+<tr>
+<td>Início de arrays</td>
+<td><code>Option Base</code> (0 ou 1)</td>
+<td>Sempre base 0</td>
+</tr>
+<tr>
+<td>Chamada de procedimento</td>
+<td>Parênteses opcionais</td>
+<td>Parênteses obrigatórios</td>
+</tr>
+</tbody></table></div>
+<h2 id="2-3-sintaxe-basica-do-vb-net">2.3 Sintaxe básica do VB.NET</h2>
+<pre><code class="language-vb">Imports System
+
+Public Class Conta
+    Private _saldo As Decimal
+
+    Public Property Saldo As Decimal
+        Get
+            Return _saldo
+        End Get
+        Private Set(value As Decimal)
+            _saldo = value
+        End Set
+    End Property
+
+    Public Sub Depositar(valor As Decimal)
+        If valor &lt;= 0 Then
+            Throw New ArgumentException(&quot;Valor inválido&quot;)
+        End If
+        _saldo += valor
+    End Sub
+End Class
+
+Public Class ContaPoupanca
+    Inherits Conta
+    Public Overrides Function ToString() As String
+        Return $&quot;Poupança: {Saldo}&quot;
+    End Function
+End Class
+</code></pre>
+<p>Palavras-chave que caem:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>VB.NET</th>
+<th>Equivalente em C#</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Dim x As Integer</code></td>
+<td><code>int x;</code></td>
+</tr>
+<tr>
+<td><code>Sub</code> / <code>Function</code></td>
+<td><code>void</code> / método com retorno</td>
+</tr>
+<tr>
+<td><code>Inherits</code> / <code>Implements</code></td>
+<td><code>:</code> herança / <code>:</code> interface</td>
+</tr>
+<tr>
+<td><code>MustInherit</code> / <code>NotInheritable</code></td>
+<td><code>abstract</code> / <code>sealed</code></td>
+</tr>
+<tr>
+<td><code>Overridable</code> / <code>Overrides</code></td>
+<td><code>virtual</code> / <code>override</code></td>
+</tr>
+<tr>
+<td><code>MustOverride</code></td>
+<td><code>abstract</code> (método)</td>
+</tr>
+<tr>
+<td><code>Shared</code></td>
+<td><code>static</code></td>
+</tr>
+<tr>
+<td><code>Me</code> / <code>MyBase</code></td>
+<td><code>this</code> / <code>base</code></td>
+</tr>
+<tr>
+<td><code>Nothing</code></td>
+<td><code>null</code></td>
+</tr>
+<tr>
+<td><code>AndAlso</code> / <code>OrElse</code></td>
+<td><code>&amp;&amp;</code> / <code>||</code> (curto-circuito)</td>
+</tr>
+<tr>
+<td><code>And</code> / <code>Or</code></td>
+<td><code>&amp;</code> / <code>|</code> (sem curto-circuito, são bit a bit ou lógicos)</td>
+</tr>
+<tr>
+<td><code>&amp;</code></td>
+<td>concatenação de strings</td>
+</tr>
+<tr>
+<td><code>Is</code> / <code>IsNot</code></td>
+<td><code>==</code> / <code>!=</code> entre referências</td>
+</tr>
+<tr>
+<td><code>Imports</code></td>
+<td><code>using</code></td>
+</tr>
+<tr>
+<td><code>Module</code></td>
+<td>classe estática</td>
+</tr>
+<tr>
+<td><code>Handles</code> / <code>WithEvents</code></td>
+<td>ligação de eventos</td>
+</tr>
+<tr>
+<td><code>Select Case</code></td>
+<td><code>switch</code></td>
+</tr>
+<tr>
+<td><code>For Each ... Next</code></td>
+<td><code>foreach</code></td>
+</tr>
+</tbody></table></div>
+<p><strong>Opções de compilação:</strong> <code>Option Explicit On</code> (obriga declarar variáveis), <code>Option Strict On</code> (proíbe conversões implícitas que perdem dados e late binding) e <code>Option Infer</code>. Boa prática: sempre <code>Option Strict On</code>.</p>
+<p><strong>Pegadinha:</strong> VB.NET <strong>não é sensível a maiúsculas e minúsculas</strong>; C# é.</p>
+<h2 id="2-4-migracao-de-vb6">2.4 Migração de VB6</h2>
+<ul>
+<li>Ferramenta antiga: Upgrade Wizard (removida do Visual Studio a partir do 2010).</li>
+<li>Estratégias: <strong>reescrever</strong>, <strong>migrar por partes</strong> (convivência via COM Interop) ou <strong>manter</strong> em suporte restrito.</li>
+<li><strong>COM Interop</strong> permite o .NET chamar componentes COM do VB6 (RCW, Runtime Callable Wrapper) e o contrário (CCW, COM Callable Wrapper).</li>
+</ul>
+<hr>
+<h1 id="3-windows-forms-winforms">3. Windows Forms (WinForms)</h1>
+<h2 id="3-1-o-que-e">3.1 O que é</h2>
+<p>Framework de interface <strong>desktop</strong> do .NET, baseado em <strong>GDI+</strong> (renderização por CPU) e em <strong>eventos</strong>. Está disponível em .NET Framework e no .NET moderno (somente Windows).</p>
+<h2 id="3-2-conceitos-principais">3.2 Conceitos principais</h2>
+<ul>
+<li><strong>Form</strong>: janela. <strong>Controles</strong>: <code>Button</code>, <code>TextBox</code>, <code>Label</code>, <code>ComboBox</code>, <code>DataGridView</code>, <code>ListBox</code> etc.</li>
+<li>A classe do formulário é <code>partial</code>: o arquivo <code>Form1.Designer.cs</code> (gerado pelo designer, com <code>InitializeComponent</code>) e o <code>Form1.cs</code> (seu código).</li>
+<li><strong>Programa</strong>: <code>Application.Run(new Form1())</code> inicia o <strong>loop de mensagens</strong> (message pump) da thread de interface.</li>
+<li><strong>Eventos do ciclo de vida do form (ordem):</strong> <code>Load</code> → <code>Shown</code> → (uso) → <code>FormClosing</code> → <code>FormClosed</code>.</li>
+<li><strong>Validação:</strong> evento <code>Validating</code> do controle, propriedade <code>CausesValidation</code>.</li>
+<li><strong>Dados:</strong> <code>BindingSource</code> liga controles a objetos ou tabelas. <code>DataGridView</code> exibe listas.</li>
+<li><strong>Containers e layout:</strong> <code>Anchor</code>, <code>Dock</code>, <code>TableLayoutPanel</code>, <code>FlowLayoutPanel</code>.</li>
+<li><strong>MDI:</strong> um formulário pai com vários filhos (<code>IsMdiContainer</code>).</li>
+</ul>
+<h2 id="3-3-thread-de-interface-cai-muito">3.3 Thread de interface (cai muito)</h2>
+<p>Só a <strong>thread de UI</strong> pode mexer nos controles. Em outra thread, usar:</p>
+<pre><code class="language-csharp">if (lblStatus.InvokeRequired)
+    lblStatus.Invoke(() =&gt; lblStatus.Text = &quot;Pronto&quot;);
+</code></pre>
+<ul>
+<li><code>Invoke</code>: <strong>síncrono</strong> (espera). <code>BeginInvoke</code>: <strong>assíncrono</strong>.</li>
+<li>Com <code>async/await</code>, o código após o <code>await</code> volta para a thread de UI (contexto de sincronização). <strong>Nunca</strong> chame <code>.Result</code> ou <code>.Wait()</code> na UI: causa <strong>deadlock</strong>.</li>
+<li><code>BackgroundWorker</code> é o jeito antigo (eventos <code>DoWork</code>, <code>ProgressChanged</code>, <code>RunWorkerCompleted</code>).</li>
+</ul>
+<h2 id="3-4-implantacao">3.4 Implantação</h2>
+<p><strong>ClickOnce</strong> (publicação com atualização automática), <strong>MSI/MSIX</strong> (instaladores).</p>
+<hr>
+<h1 id="4-wpf-e-mvvm">4. WPF e MVVM</h1>
+<h2 id="4-1-o-que-e-wpf">4.1 O que é WPF</h2>
+<p><strong>Windows Presentation Foundation</strong>: framework desktop (.NET Framework e .NET moderno, só Windows) com interface descrita em <strong>XAML</strong> e renderizada por <strong>DirectX</strong> (aceleração por GPU).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ponto</th>
+<th>WinForms</th>
+<th>WPF</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Interface</td>
+<td>Código e designer</td>
+<td><strong>XAML</strong> (declarativa)</td>
+</tr>
+<tr>
+<td>Renderização</td>
+<td>GDI+ (CPU)</td>
+<td><strong>DirectX</strong> (GPU)</td>
+</tr>
+<tr>
+<td>Dados</td>
+<td><code>BindingSource</code></td>
+<td><strong>Data binding</strong> poderoso</td>
+</tr>
+<tr>
+<td>Estilo</td>
+<td>Limitado</td>
+<td><strong>Styles, templates e temas</strong></td>
+</tr>
+<tr>
+<td>Escalabilidade (DPI)</td>
+<td>Fraca</td>
+<td><strong>Vetorial</strong>, escala bem</td>
+</tr>
+<tr>
+<td>Padrão típico</td>
+<td>Code-behind</td>
+<td><strong>MVVM</strong></td>
+</tr>
+</tbody></table></div>
+<h2 id="4-2-conceitos-do-wpf">4.2 Conceitos do WPF</h2>
+<ul>
+<li><strong>XAML</strong>: XML que cria objetos. Cada elemento é uma classe; atributos são propriedades.</li>
+<li><strong>Layouts:</strong> <code>Grid</code> (linhas e colunas, o mais usado), <code>StackPanel</code> (empilha), <code>DockPanel</code>, <code>WrapPanel</code>, <code>Canvas</code> (posição absoluta), <code>UniformGrid</code>.</li>
+<li><strong>Dependency Property:</strong> propriedade especial que suporta <strong>binding, estilos, animações e herança de valor</strong>. Registrada com <code>DependencyProperty.Register</code>.</li>
+<li><strong>Árvores:</strong> <strong>Logical tree</strong> (hierarquia dos elementos declarados) e <strong>Visual tree</strong> (inclui o que o template cria).</li>
+<li><strong>Eventos roteados (routed events):</strong> <strong>Bubbling</strong> (sobe do filho ao pai), <strong>Tunneling</strong> (desce do pai ao filho, nomes começam com <code>Preview</code>) e <strong>Direct</strong> (só no elemento).</li>
+<li><strong>Recursos (<code>Resources</code>)</strong> e <strong>Styles</strong>: reutilizar aparência. <code>StaticResource</code> (resolve uma vez) x <code>DynamicResource</code> (atualiza em tempo de execução).</li>
+<li><strong>Templates:</strong> <code>ControlTemplate</code> muda a aparência de um controle. <code>DataTemplate</code> define como <strong>um dado</strong> é exibido (usado em <code>ListBox</code>, <code>ItemsControl</code>).</li>
+<li><strong>Triggers:</strong> mudam propriedades quando uma condição ocorre (<code>Trigger</code>, <code>DataTrigger</code>, <code>EventTrigger</code>).</li>
+<li><strong>Dispatcher:</strong> fila de trabalho da thread de UI (<code>Dispatcher.Invoke</code>), equivalente ao <code>Invoke</code> do WinForms.</li>
+</ul>
+<h2 id="4-3-data-binding">4.3 Data binding</h2>
+<pre><code class="language-xml">&lt;TextBox Text=&quot;{Binding Nome, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}&quot; /&gt;
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Modo</th>
+<th>Direção</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>OneWay</code></td>
+<td>Fonte → destino</td>
+</tr>
+<tr>
+<td><code>TwoWay</code></td>
+<td>Fonte ↔ destino</td>
+</tr>
+<tr>
+<td><code>OneTime</code></td>
+<td>Só na primeira vez</td>
+</tr>
+<tr>
+<td><code>OneWayToSource</code></td>
+<td>Destino → fonte</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong><code>DataContext</code></strong>: objeto-fonte padrão do binding (herdado pelos filhos).</li>
+<li>Para a interface <strong>atualizar</strong> quando o objeto muda, a classe implementa <strong><code>INotifyPropertyChanged</code></strong> (evento <code>PropertyChanged</code>). Para <strong>coleções</strong>, usa-se <strong><code>ObservableCollection&lt;T&gt;</code></strong> (implementa <code>INotifyCollectionChanged</code>). Uma <code>List&lt;T&gt;</code> comum <strong>não</strong> atualiza a tela.</li>
+<li><strong><code>IValueConverter</code></strong>: converte valor entre fonte e destino (ex.: <code>bool</code> para <code>Visibility</code>).</li>
+<li><code>UpdateSourceTrigger</code>: quando o valor volta para a fonte (<code>LostFocus</code> é o padrão do <code>TextBox</code>, <code>PropertyChanged</code> é a cada tecla).</li>
+</ul>
+<h2 id="4-4-mvvm">4.4 MVVM</h2>
+<p><strong>Model-View-ViewModel</strong>, padrão criado para WPF e muito usado em Xamarin/MAUI, Silverlight e Avalonia.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Camada</th>
+<th>Responsabilidade</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Model</strong></td>
+<td>Dados e regras de negócio</td>
+<td><code>Cliente</code>, serviços, repositórios</td>
+</tr>
+<tr>
+<td><strong>View</strong></td>
+<td>Interface (XAML), <strong>sem lógica</strong></td>
+<td><code>ClienteView.xaml</code></td>
+</tr>
+<tr>
+<td><strong>ViewModel</strong></td>
+<td>Estado da tela e comandos, <strong>não conhece a View</strong></td>
+<td><code>ClienteViewModel</code></td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>A <strong>View</strong> liga-se à <strong>ViewModel</strong> por <strong>binding</strong> (e por comandos).</li>
+<li><strong>Comandos:</strong> <code>ICommand</code> (<code>Execute</code>, <code>CanExecute</code>, evento <code>CanExecuteChanged</code>). Implementações comuns: <code>RelayCommand</code> / <code>DelegateCommand</code>. O botão usa <code>Command=&quot;{Binding SalvarCommand}&quot;</code>.</li>
+<li><strong>Vantagens:</strong> testabilidade (testa-se a ViewModel sem tela), separação de responsabilidades, reaproveitamento.</li>
+<li><strong>Frameworks:</strong> Prism, MVVM Toolkit (CommunityToolkit.Mvvm), ReactiveUI, Caliburn.Micro.</li>
+</ul>
+<pre><code class="language-csharp">public class ClienteViewModel : INotifyPropertyChanged
+{
+    private string _nome;
+    public string Nome
+    {
+        get =&gt; _nome;
+        set { _nome = value; PropertyChanged?.Invoke(this, new(nameof(Nome))); }
+    }
+    public ICommand SalvarCommand { get; }
+    public event PropertyChangedEventHandler PropertyChanged;
+}
+</code></pre>
+<p><strong>MVC x MVP x MVVM (resumo):</strong> no <strong>MVC</strong> o controller recebe a entrada; no <strong>MVP</strong> o presenter conversa com a view por interface; no <strong>MVVM</strong> o <strong>binding</strong> sincroniza View e ViewModel.</p>
+<hr>
+<h1 id="5-asp-net-e-razor">5. ASP.NET e Razor</h1>
+<h2 id="5-1-evolucao-da-pilha-web-da-microsoft">5.1 Evolução da pilha web da Microsoft</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tecnologia</th>
+<th>Característica</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>ASP.NET Web Forms</strong> (2002)</td>
+<td>Páginas <code>.aspx</code>, controles de servidor, <strong>ViewState</strong>, <strong>postback</strong>, eventos estilo desktop. Legado</td>
+</tr>
+<tr>
+<td><strong>ASP.NET MVC</strong> (2009)</td>
+<td>Padrão MVC, controle total do HTML, rotas, testável</td>
+</tr>
+<tr>
+<td><strong>ASP.NET Web API</strong></td>
+<td>APIs REST sobre HTTP</td>
+</tr>
+<tr>
+<td><strong>ASP.NET Core</strong> (2016)</td>
+<td>Reescrita <strong>multiplataforma</strong>, modular, de alto desempenho, unifica MVC e Web API, injeção de dependência nativa</td>
+</tr>
+</tbody></table></div>
+<p><strong>Web Forms em prova:</strong> ViewState (estado da página guardado em campo oculto), ciclo de vida da página (<code>Init</code>, <code>Load</code>, eventos de controle, <code>PreRender</code>, <code>Render</code>), <code>IsPostBack</code>.</p>
+<h2 id="5-2-razor">5.2 Razor</h2>
+<p><strong>Razor</strong> é a sintaxe que mistura <strong>HTML e C#</strong> (ou VB) nas views. Arquivos <code>.cshtml</code>.</p>
+<pre><code class="language-cshtml">@model IEnumerable&lt;Produto&gt;
+@{
+    ViewData[&quot;Title&quot;] = &quot;Produtos&quot;;
+}
+&lt;h1&gt;@ViewData[&quot;Title&quot;]&lt;/h1&gt;
+&lt;ul&gt;
+@foreach (var p in Model)
+{
+    &lt;li&gt;@p.Nome custa @p.Preco.ToString(&quot;C&quot;)&lt;/li&gt;
+}
+&lt;/ul&gt;
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>@expressao</code></td>
+<td>Escreve valor (com <strong>encode HTML</strong> automático, protege de XSS)</td>
+</tr>
+<tr>
+<td><code>@{ ... }</code></td>
+<td>Bloco de código</td>
+</tr>
+<tr>
+<td><code>@model</code></td>
+<td>Tipo do modelo da view</td>
+</tr>
+<tr>
+<td><code>@Html.Raw(x)</code></td>
+<td>Escreve <strong>sem</strong> encode (perigoso)</td>
+</tr>
+<tr>
+<td><code>@Html.TextBoxFor(...)</code></td>
+<td>HTML helpers</td>
+</tr>
+<tr>
+<td><strong>Tag Helpers</strong></td>
+<td><code>&lt;input asp-for=&quot;Nome&quot; /&gt;</code>, <code>&lt;a asp-action=&quot;Index&quot;&gt;</code> (parecem HTML)</td>
+</tr>
+<tr>
+<td><code>@section</code></td>
+<td>Região preenchida para o layout (<code>RenderSection</code>)</td>
+</tr>
+<tr>
+<td><code>_Layout.cshtml</code></td>
+<td>Layout (template da página)</td>
+</tr>
+<tr>
+<td><code>_ViewStart.cshtml</code></td>
+<td>Código executado antes de cada view (define o layout)</td>
+</tr>
+<tr>
+<td><code>_ViewImports.cshtml</code></td>
+<td><code>@using</code> e Tag Helpers comuns</td>
+</tr>
+<tr>
+<td><strong>Partial view</strong></td>
+<td>Fragmento reutilizável</td>
+</tr>
+<tr>
+<td><strong>View Component</strong></td>
+<td>Parte da interface com lógica própria (não precisa de controller)</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Razor Pages</strong>: modelo orientado a <strong>página</strong> (<code>.cshtml</code> + <code>PageModel</code>), com métodos <code>OnGet</code> e <code>OnPost</code>. Mais simples que MVC para telas CRUD.</li>
+<li><strong>Blazor</strong>: interface em C# com Razor components. <strong>Blazor Server</strong> (executa no servidor, usa SignalR) e <strong>Blazor WebAssembly</strong> (executa no navegador). <strong>(confira)</strong> nas versões recentes foram unificados em um modelo com renderização interativa por componente.</li>
+</ul>
+<h2 id="5-3-pontos-de-asp-net-core-que-caem">5.3 Pontos de ASP.NET Core que caem</h2>
+<ul>
+<li><strong>Pipeline de middleware</strong> configurado em <code>Program.cs</code>: a ordem importa (<code>UseRouting</code>, <code>UseAuthentication</code>, <code>UseAuthorization</code>, <code>MapControllers</code>).</li>
+<li><strong>Injeção de dependência</strong> nativa: <code>AddTransient</code> (nova a cada uso), <code>AddScoped</code> (uma por requisição), <code>AddSingleton</code> (uma para a aplicação).</li>
+<li><strong>Model binding</strong> (preenche parâmetros a partir de rota, query, corpo e formulário) e <strong>validação</strong> com <em>Data Annotations</em> (<code>[Required]</code>, <code>[StringLength]</code>, <code>[Range]</code>) e <code>ModelState.IsValid</code>.</li>
+<li><strong>Anti-forgery token</strong> (<code>[ValidateAntiForgeryToken]</code>) protege de <strong>CSRF</strong>.</li>
+<li><strong>Kestrel</strong>: servidor web embutido. Costuma ficar atrás de um proxy reverso (IIS, Nginx).</li>
+<li><strong>Configuração:</strong> <code>appsettings.json</code>, variáveis de ambiente, User Secrets.</li>
+</ul>
+<hr>
+<h1 id="6-odata">6. OData</h1>
+<h2 id="6-1-o-que-e">6.1 O que é</h2>
+<p><strong>Open Data Protocol</strong>: padrão <strong>aberto</strong> (OASIS/ISO) para criar e consumir <strong>APIs REST</strong> com convenções comuns de <strong>consulta, formato e metadados</strong>. O cliente monta consultas pela URL, sem o servidor criar um endpoint para cada filtro.</p>
+<h2 id="6-2-opcoes-de-consulta-query-options">6.2 Opções de consulta (query options)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Opção</th>
+<th>O que faz</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>$filter</code></td>
+<td>Filtra</td>
+<td><code>/Produtos?$filter=Preco gt 100 and Categoria eq &#39;Livros&#39;</code></td>
+</tr>
+<tr>
+<td><code>$select</code></td>
+<td>Escolhe campos</td>
+<td><code>/Produtos?$select=Nome,Preco</code></td>
+</tr>
+<tr>
+<td><code>$orderby</code></td>
+<td>Ordena</td>
+<td><code>/Produtos?$orderby=Preco desc</code></td>
+</tr>
+<tr>
+<td><code>$top</code></td>
+<td>Limita quantidade</td>
+<td><code>/Produtos?$top=10</code></td>
+</tr>
+<tr>
+<td><code>$skip</code></td>
+<td>Pula registros (paginação)</td>
+<td><code>/Produtos?$top=10&amp;$skip=20</code></td>
+</tr>
+<tr>
+<td><code>$count</code></td>
+<td>Total de itens</td>
+<td><code>/Produtos?$count=true</code></td>
+</tr>
+<tr>
+<td><code>$expand</code></td>
+<td>Inclui entidade relacionada</td>
+<td><code>/Pedidos?$expand=Itens</code></td>
+</tr>
+<tr>
+<td><code>$search</code></td>
+<td>Busca textual livre</td>
+<td><code>/Produtos?$search=caneta</code></td>
+</tr>
+<tr>
+<td><code>$apply</code></td>
+<td>Agregações e agrupamentos</td>
+<td><code>/Produtos?$apply=groupby((Categoria))</code></td>
+</tr>
+</tbody></table></div>
+<p><strong>Operadores:</strong> <code>eq</code>, <code>ne</code>, <code>gt</code>, <code>ge</code>, <code>lt</code>, <code>le</code>, <code>and</code>, <code>or</code>, <code>not</code>, <code>in</code>. <strong>Funções:</strong> <code>contains</code>, <code>startswith</code>, <code>endswith</code>, <code>length</code>, <code>year</code>, <code>month</code>, <code>tolower</code>.</p>
+<h2 id="6-3-recursos-do-servico">6.3 Recursos do serviço</h2>
+<ul>
+<li><strong>Service document</strong> (raiz): lista os conjuntos de entidades.</li>
+<li><strong><code>$metadata</code></strong>: descreve o modelo (<strong>EDM</strong>, Entity Data Model) em XML (CSDL).</li>
+<li>Formatos: <strong>JSON</strong> (padrão atual) e Atom/XML (histórico).</li>
+<li>Operações: <code>GET</code> (ler), <code>POST</code> (criar), <code>PATCH</code> (alterar parte), <code>PUT</code> (substituir), <code>DELETE</code>. Também <strong>ações</strong> e <strong>funções</strong>.</li>
+</ul>
+<h2 id="6-4-no-asp-net-core">6.4 No ASP.NET Core</h2>
+<ul>
+<li>Pacote <code>Microsoft.AspNetCore.OData</code>.</li>
+<li>Atributo <strong><code>[EnableQuery]</code></strong> no método do controller que retorna <strong><code>IQueryable&lt;T&gt;</code></strong>: o filtro é traduzido para SQL pelo EF, ou seja, <strong>a filtragem acontece no banco</strong>.</li>
+<li><strong>Riscos:</strong> consultas muito caras. Mitigação: limitar <code>MaxTop</code>, <code>PageSize</code>, restringir propriedades filtráveis (<code>[Filter]</code>, <code>AllowedQueryOptions</code>), proteger por autenticação.</li>
+<li><strong>OData x REST puro x GraphQL:</strong> OData padroniza filtros na URL; REST puro exige endpoints e parâmetros próprios; GraphQL usa um único endpoint com consulta no corpo.</li>
+</ul>
+<hr>
+<h1 id="7-front-end-jquery-bootstrap-vue-quasar-e-node-js">7. Front-end: jQuery, Bootstrap, Vue, Quasar e Node.js</h1>
+<h2 id="7-1-jquery">7.1 jQuery</h2>
+<p>Biblioteca JavaScript (2006) que simplifica <strong>seleção do DOM, eventos, animações e AJAX</strong>, com lema &quot;escreva menos, faça mais&quot; e compatibilidade entre navegadores.</p>
+<pre><code class="language-javascript">$(document).ready(function () {
+  $(&#39;#btn&#39;).on(&#39;click&#39;, function () {
+    $.ajax({ url: &#39;/api/produtos&#39;, method: &#39;GET&#39; })
+      .done(function (dados) { $(&#39;#lista&#39;).text(dados.length); });
+  });
+});
+</code></pre>
+<ul>
+<li>Função central <strong><code>$</code></strong> (alias de <code>jQuery</code>): <code>$(&#39;#id&#39;)</code>, <code>$(&#39;.classe&#39;)</code>, <code>$(&#39;div p&#39;)</code>.</li>
+<li><strong>Encadeamento</strong> (<em>chaining</em>): <code>$(&#39;#x&#39;).addClass(&#39;a&#39;).fadeIn()</code>.</li>
+<li><strong>AJAX:</strong> <code>$.ajax</code>, <code>$.get</code>, <code>$.post</code>, <code>$.getJSON</code>; usa o padrão <strong>Deferred/Promise</strong> (<code>.done</code>, <code>.fail</code>, <code>.always</code>).</li>
+<li><strong>Delegação de eventos:</strong> <code>$(pai).on(&#39;click&#39;, &#39;.filho&#39;, fn)</code> funciona para elementos criados depois.</li>
+<li><strong>Hoje:</strong> os recursos nativos (<code>querySelector</code>, <code>fetch</code>, <code>classList</code>) e os frameworks (React, Vue, Angular) reduziram a necessidade. Ainda é comum em sistemas legados e acompanha o Bootstrap 3 e 4.</li>
+</ul>
+<h2 id="7-2-bootstrap">7.2 Bootstrap</h2>
+<p>Framework <strong>CSS e JS</strong> de componentes responsivos.</p>
+<ul>
+<li><strong>Grid de 12 colunas</strong> (<code>container</code>, <code>row</code>, <code>col-md-6</code>), <strong>mobile-first</strong>.</li>
+<li><strong>Breakpoints:</strong> <code>sm</code> (576 px), <code>md</code> (768 px), <code>lg</code> (992 px), <code>xl</code> (1200 px), <code>xxl</code> (1400 px).</li>
+<li><strong>Componentes:</strong> botões, formulários, navbar, cards, modal, alertas, carrossel.</li>
+<li><strong>Utilitários:</strong> <code>m-3</code>, <code>p-2</code>, <code>d-flex</code>, <code>text-center</code>.</li>
+<li>Bootstrap 3 e 4 dependiam de <strong>jQuery</strong>. O <strong>Bootstrap 5</strong> removeu essa dependência (usa JavaScript puro) <strong>(confira)</strong>.</li>
+</ul>
+<h2 id="7-3-vue-js">7.3 Vue.js</h2>
+<p>Framework JavaScript <strong>progressivo</strong> para interfaces, foco na camada de visão. Reatividade, componentes e <em>single-file components</em> (<code>.vue</code>: <code>&lt;template&gt;</code>, <code>&lt;script&gt;</code>, <code>&lt;style&gt;</code>).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Para que serve</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>v-bind</code> (<code>:</code>)</td>
+<td>Liga atributo a dado</td>
+</tr>
+<tr>
+<td><code>v-model</code></td>
+<td>Binding <strong>bidirecional</strong> em formulários</td>
+</tr>
+<tr>
+<td><code>v-if</code> / <code>v-show</code></td>
+<td>Renderização condicional (<code>v-if</code> cria/destrói, <code>v-show</code> só esconde por CSS)</td>
+</tr>
+<tr>
+<td><code>v-for</code></td>
+<td>Listas (com <code>:key</code>)</td>
+</tr>
+<tr>
+<td><code>v-on</code> (<code>@</code>)</td>
+<td>Eventos</td>
+</tr>
+<tr>
+<td><code>computed</code></td>
+<td>Valor derivado, <strong>com cache</strong></td>
+</tr>
+<tr>
+<td><code>watch</code></td>
+<td>Reage a mudança (efeitos colaterais)</td>
+</tr>
+<tr>
+<td>Props e eventos</td>
+<td>Pai → filho por <strong>props</strong>; filho → pai por <strong>eventos</strong> (<code>emit</code>)</td>
+</tr>
+<tr>
+<td><strong>Options API</strong> x <strong>Composition API</strong></td>
+<td>Estilo clássico (<code>data</code>, <code>methods</code>) x funções reativas (<code>ref</code>, <code>reactive</code>, <code>setup</code>)</td>
+</tr>
+<tr>
+<td><strong>Vue Router</strong></td>
+<td>Rotas da SPA</td>
+</tr>
+<tr>
+<td><strong>Pinia</strong> (e Vuex, o antigo)</td>
+<td>Estado global</td>
+</tr>
+</tbody></table></div>
+<h2 id="7-4-quasar">7.4 Quasar</h2>
+<p>Framework baseado em <strong>Vue</strong> (e Vite), com biblioteca de componentes no estilo <strong>Material Design</strong> (<code>q-btn</code>, <code>q-table</code>, <code>q-dialog</code>). Um <strong>único código-base</strong> gera: <strong>SPA</strong>, <strong>SSR</strong>, <strong>PWA</strong>, <strong>aplicativo mobile</strong> (Cordova ou Capacitor), <strong>desktop</strong> (Electron) e extensão de navegador. Tem CLI própria.</p>
+<h2 id="7-5-node-js">7.5 Node.js</h2>
+<p>Ambiente de execução de <strong>JavaScript fora do navegador</strong>, sobre o motor <strong>V8</strong>.</p>
+<ul>
+<li><strong>Single-thread</strong> com <strong>event loop</strong> e <strong>I/O não bloqueante</strong> (libuv). Ótimo para muitas conexões e I/O; ruim para cálculo pesado de CPU (bloqueia o loop). Para CPU, usa-se <em>worker threads</em> ou processos.</li>
+<li><strong>npm</strong>: gerenciador de pacotes (<code>package.json</code>, <code>package-lock.json</code>, <code>node_modules</code>).</li>
+<li><strong>Módulos:</strong> CommonJS (<code>require</code>) x <strong>ES Modules</strong> (<code>import</code>).</li>
+<li><strong>Express</strong>: framework web mínimo mais comum (middlewares e rotas).</li>
+<li>Usos: APIs, ferramentas de build, servidores em tempo real (WebSocket).</li>
+</ul>
+<hr>
+<h1 id="8-tfs-e-azure-devops">8. TFS e Azure DevOps</h1>
+<h2 id="8-1-o-que-sao">8.1 O que são</h2>
+<ul>
+<li><strong>TFS (Team Foundation Server)</strong>: plataforma <strong>ALM</strong> (gestão do ciclo de vida da aplicação) da Microsoft, <strong>instalada no servidor da empresa</strong>. Reúne controle de versão, planejamento, build e testes.</li>
+<li>A partir de 2019 o TFS passou a se chamar <strong>Azure DevOps Server</strong>. A versão em nuvem é o <strong>Azure DevOps Services</strong> (antes Visual Studio Team Services, VSTS).</li>
+</ul>
+<h2 id="8-2-servicos-do-azure-devops">8.2 Serviços do Azure DevOps</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Serviço</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Boards</strong></td>
+<td>Work items, quadros Kanban, backlog, sprints</td>
+</tr>
+<tr>
+<td><strong>Repos</strong></td>
+<td>Controle de versão (Git <strong>ou</strong> TFVC)</td>
+</tr>
+<tr>
+<td><strong>Pipelines</strong></td>
+<td>CI/CD (YAML ou editor clássico)</td>
+</tr>
+<tr>
+<td><strong>Test Plans</strong></td>
+<td>Planos e casos de teste manuais</td>
+</tr>
+<tr>
+<td><strong>Artifacts</strong></td>
+<td>Pacotes (NuGet, npm, Maven)</td>
+</tr>
+</tbody></table></div>
+<h2 id="8-3-tfvc-x-git">8.3 TFVC x Git</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ponto</th>
+<th><strong>TFVC</strong></th>
+<th><strong>Git</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Modelo</td>
+<td><strong>Centralizado</strong></td>
+<td><strong>Distribuído</strong></td>
+</tr>
+<tr>
+<td>Histórico local</td>
+<td>Não, consulta o servidor</td>
+<td>Sim, repositório completo local</td>
+</tr>
+<tr>
+<td>Fluxo</td>
+<td><em>Get latest</em> → <em>check out</em> → <em>check in</em></td>
+<td><em>clone</em> → <em>commit</em> → <em>push</em></td>
+</tr>
+<tr>
+<td>Unidade de mudança</td>
+<td><strong>Changeset</strong> (número sequencial)</td>
+<td>Commit (hash)</td>
+</tr>
+<tr>
+<td>Trabalho offline</td>
+<td>Limitado</td>
+<td>Total</td>
+</tr>
+<tr>
+<td>Bloqueio</td>
+<td>Check-out pode ser exclusivo</td>
+<td>Não há bloqueio, resolve-se por merge</td>
+</tr>
+<tr>
+<td>Guardar trabalho sem enviar</td>
+<td><strong>Shelve</strong> (shelveset)</td>
+<td><code>stash</code> ou branch</td>
+</tr>
+<tr>
+<td>Branches</td>
+<td>Pastas pesadas no servidor</td>
+<td>Leves</td>
+</tr>
+</tbody></table></div>
+<h2 id="8-4-work-items-e-processos">8.4 Work items e processos</h2>
+<ul>
+<li>Tipos comuns: <strong>Epic → Feature → User Story → Task</strong>, além de <strong>Bug</strong> e <strong>Issue</strong>.</li>
+<li><strong>Processos (templates):</strong> <strong>Agile</strong>, <strong>Scrum</strong>, <strong>CMMI</strong> e <strong>Basic</strong>. No Scrum o item é <em>Product Backlog Item</em>; no Agile é <em>User Story</em>.</li>
+<li><strong>Pipelines:</strong> <em>build pipeline</em> (compila e testa, gera artefato) e <em>release pipeline</em> (publica em ambientes com aprovações). Hoje se prefere <strong>YAML</strong> (pipeline como código).</li>
+<li><strong>Branch policies:</strong> exigem <em>pull request</em>, revisores e build verde antes do merge.</li>
+</ul>
+<hr>
+<h1 id="9-como-isso-cai-em-prova">9. Como isso cai em prova</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo de questão</th>
+<th>O que lembrar</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>VB6 x VB.NET</td>
+<td><code>Integer</code> 16 x 32 bits, sem <code>Variant</code>, <code>ByVal</code> padrão, <code>Try/Catch</code>, herança só no .NET</td>
+</tr>
+<tr>
+<td>VB.NET x C#</td>
+<td>Mesma plataforma, mesmo IL. VB não diferencia maiúsculas. <code>AndAlso</code>/<code>OrElse</code> fazem curto-circuito</td>
+</tr>
+<tr>
+<td>WinForms</td>
+<td>Eventos, thread de UI, <code>Invoke</code> x <code>BeginInvoke</code>, <code>BindingSource</code>, GDI+</td>
+</tr>
+<tr>
+<td>WPF</td>
+<td>XAML, DirectX, <em>Dependency Property</em>, binding, <code>INotifyPropertyChanged</code>, <code>ObservableCollection</code></td>
+</tr>
+<tr>
+<td>MVVM</td>
+<td>ViewModel não conhece a View. Comando usa <code>ICommand</code>. Binding é o &quot;cola&quot;</td>
+</tr>
+<tr>
+<td>Razor</td>
+<td><code>@</code> com encode automático. <code>Html.Raw</code> não. Partial, layout, Tag Helpers</td>
+</tr>
+<tr>
+<td>OData</td>
+<td><code>$filter</code>, <code>$select</code>, <code>$expand</code>, <code>$top</code>, <code>$skip</code>, <code>$count</code>. <code>[EnableQuery]</code> com <code>IQueryable</code></td>
+</tr>
+<tr>
+<td>jQuery</td>
+<td><code>$</code>, seletores, AJAX, delegação de eventos. Hoje substituível por JS nativo</td>
+</tr>
+<tr>
+<td>Bootstrap</td>
+<td>Grid de 12 colunas, mobile-first, breakpoints</td>
+</tr>
+<tr>
+<td>Vue</td>
+<td><code>v-model</code> bidirecional, <code>computed</code> com cache, props para baixo e eventos para cima</td>
+</tr>
+<tr>
+<td>Quasar</td>
+<td>Vue + Material, um código para web, mobile e desktop</td>
+</tr>
+<tr>
+<td>Node.js</td>
+<td>Single-thread, event loop, I/O não bloqueante. Ruim para CPU pesada</td>
+</tr>
+<tr>
+<td>TFS / Azure DevOps</td>
+<td>TFVC centralizado x Git distribuído. Work items. YAML pipelines</td>
+</tr>
+</tbody></table></div>
+<h1 id="10-resumao-de-pegadinhas">10. Resumão de pegadinhas</h1>
+<ol>
+<li><strong><code>List&lt;T&gt;</code> não notifica a tela no WPF.</strong> Precisa de <code>ObservableCollection&lt;T&gt;</code>.</li>
+<li><strong><code>INotifyPropertyChanged</code> é da classe de dados</strong>, não da View.</li>
+<li><strong>Tunneling</strong> (<code>Preview...</code>) acontece <strong>antes</strong> do <strong>bubbling</strong>.</li>
+<li><strong><code>Invoke</code> espera, <code>BeginInvoke</code> não espera.</strong></li>
+<li><strong>No MVVM a View conhece a ViewModel (por binding), mas a ViewModel não conhece a View.</strong></li>
+<li><strong><code>@Html.Raw</code> desativa a proteção contra XSS do Razor.</strong></li>
+<li><strong><code>AddScoped</code> = uma instância por requisição HTTP.</strong></li>
+<li><strong><code>$expand</code> traz relacionados, <code>$select</code> reduz campos.</strong> Não confunda.</li>
+<li><strong><code>$skip</code> e <code>$top</code> juntos fazem paginação.</strong></li>
+<li><strong>Bootstrap 5 não usa jQuery.</strong> Bootstrap 4 usa.</li>
+<li><strong>Quasar não é um concorrente do Vue</strong>, é construído <strong>sobre</strong> o Vue.</li>
+<li><strong>Node.js não é um framework</strong>, é um ambiente de execução.</li>
+<li><strong>TFS e Azure DevOps Server são a mesma linhagem.</strong> Azure DevOps Services é o serviço em nuvem.</li>
+<li><strong>Shelve (TFVC) guarda mudanças pendentes no servidor sem fazer check-in.</strong></li>
+<li><strong>VB.NET não é compatível por binário com VB6.</strong></li>
+</ol>
+<h1 id="11-como-estudar-este-documento-com-questoes">11. Como estudar este documento com questões</h1>
+<ol>
+<li>Leia a seção 9 e o resumão.</li>
+<li>Faça as questões do caderno SARAH, bloco &quot;Desenvolvimento (C#, .NET, front)&quot;.</li>
+<li>Para cada erro, leia só a seção correspondente e escreva uma linha no campo &quot;por que errei&quot;.</li>
+<li>Se sobrar tempo, escreva à mão, de memória, o quadro comparativo <strong>WinForms x WPF</strong> e o desenho das camadas do <strong>MVVM</strong>.</li>
+</ol>
+</article>
+<div class="pn"><a href="/docs/direitos-administrativos.html"><span>Anterior</span>14a. LODF, Defensoria Pública, LC 840/2011 e Conhecimentos do DF</a><a href="/docs/engenharia-de-software.html" style="text-align:right"><span>Próximo</span>1. Fundamentos da engenharia de software</a></div></div>
+<script>
+(function(){var K='bib-fs',P='bib-pos:dotnet-legado-e-web',fs=parseInt(localStorage.getItem(K)||'18',10),r=document.documentElement;
+function set(n){fs=Math.min(26,Math.max(14,n));r.style.setProperty('--fs',fs+'px');try{localStorage.setItem(K,fs)}catch(e){}}
+set(fs);document.getElementById('am').onclick=function(){set(fs-1)};document.getElementById('ap').onclick=function(){set(fs+1)};
+try{localStorage.setItem('bib-last',JSON.stringify({u:'/docs/dotnet-legado-e-web.html',t:".NET legado e web: VB.NET, Windows Forms, WPF, Razor, OData, jQuery, Vue, Quasar, Bootstrap, Node.js e TFS"}));var y=parseInt(localStorage.getItem(P)||'0',10);if(y&&!location.hash)setTimeout(function(){scrollTo(0,y)},50)}catch(e){}
+var tm;addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){try{localStorage.setItem(P,Math.round(scrollY))}catch(e){}},300)});
+document.querySelectorAll('details.toc a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('details.toc').open=false})});
+// busca dentro do documento (o app instalado na tela inicial não tem Ctrl+F)
+var art=document.getElementById('art'),bar=document.getElementById('sbar'),si=document.getElementById('si'),sn=document.getElementById('sn'),hits=[],cur=-1,t2;
+function nz(c){return c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function clear(){art.querySelectorAll('mark.f').forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()});hits=[];cur=-1}
+function show(i){if(!hits.length){sn.textContent='0/0';return}if(cur>=0)hits[cur].classList.remove('cur');cur=(i+hits.length)%hits.length;hits[cur].classList.add('cur');sn.textContent=(cur+1)+'/'+hits.length;var r=hits[cur].getBoundingClientRect();scrollTo(0,scrollY+r.top-window.innerHeight/3)}
+function find(){clear();var q=si.value.trim();if(q.length<2){sn.textContent='0/0';return}var nq=nz(q),w=document.createTreeWalker(art,NodeFilter.SHOW_TEXT),nodes=[],n;while(n=w.nextNode())nodes.push(n);
+nodes.forEach(function(node){var txt=node.nodeValue,map=[],ns='';for(var i=0;i<txt.length;i++){var c=nz(txt[i]);for(var j=0;j<c.length;j++){ns+=c[j];map.push(i)}}
+var pos=[],k=-1;while((k=ns.indexOf(nq,k+1))>=0)pos.push(k);if(!pos.length)return;
+var frag=document.createDocumentFragment(),last=0;pos.forEach(function(s){var a=map[s],b=map[s+nq.length-1]+1;if(a<last)return;frag.appendChild(document.createTextNode(txt.slice(last,a)));var m=document.createElement('mark');m.className='f';m.textContent=txt.slice(a,b);frag.appendChild(m);hits.push(m);last=b});
+frag.appendChild(document.createTextNode(txt.slice(last)));node.parentNode.replaceChild(frag,node)});show(0)}
+function open(){bar.classList.add('on');si.focus();si.select()}
+function close(){bar.classList.remove('on');clear();si.value='';sn.textContent='0/0'}
+document.getElementById('sb').onclick=function(){bar.classList.contains('on')?close():open()};
+document.getElementById('sc').onclick=close;
+document.getElementById('sx').onclick=function(){show(cur+1)};document.getElementById('sp').onclick=function(){show(cur-1)};
+si.addEventListener('input',function(){clearTimeout(t2);t2=setTimeout(find,250)});
+si.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();show(e.shiftKey?cur-1:cur+1)}else if(e.key==='Escape')close()});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('/sw.js').catch(function(){});})();
+</script></body></html>

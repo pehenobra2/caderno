@@ -1,0 +1,1052 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0b6b82"><link rel="manifest" href="/manifest.webmanifest"><title>Estatística, probabilidade e econometria para concursos</title><style>
+:root{--bg:#f6f7f9;--surface:#fff;--ink:#1b2430;--muted:#5b6675;--line:#dfe3e9;--accent:#0b6b82;--soft:#e3f1f5;--code:#eef1f4;--fs:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#12161b;--surface:#1a2027;--ink:#e6eaf0;--muted:#9aa6b4;--line:#2b343e;--accent:#58b6cf;--soft:#173038;--code:#222a33}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;padding:8px 12px}
+.bar a.b,.bar button{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;text-decoration:none;cursor:pointer}
+.bar .sp{flex:1;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+h1.t{font-size:24px;margin:8px 0 4px}p.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+article{font-size:var(--fs);line-height:1.65;overflow-wrap:anywhere}
+article h1{font-size:1.5em;line-height:1.25;margin:1.2em 0 .5em}article h2{font-size:1.28em;margin:1.8em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}
+article h3{font-size:1.1em;margin:1.4em 0 .4em}article h4{font-size:1em;margin:1.2em 0 .3em}
+article p,article li{text-wrap:pretty}article img{max-width:100%}
+article code{font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:.1em .35em;border-radius:4px}
+article pre{background:var(--code);border-radius:8px;padding:12px 14px;overflow-x:auto;line-height:1.5}
+article pre code{background:none;padding:0;font-size:.82em;white-space:pre}
+article blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+.tw{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;font-size:.88em;min-width:100%}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--code)}
+details.toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0 6px}
+details.toc summary{cursor:pointer;font-weight:600;font-size:15px}details.toc ol{margin:8px 0 2px;padding-left:0;list-style:none;font-size:15px}
+details.toc li.l3{padding-left:16px;font-size:14px}details.toc li{padding:3px 0}
+.sbar{position:sticky;top:49px;z-index:4;display:none;gap:6px;align-items:center;background:var(--surface);border-bottom:1px solid var(--line);padding:8px 12px}
+.sbar.on{display:flex}.sbar input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.sbar button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}
+.sbar .n{font-size:13px;color:var(--muted);min-width:42px;text-align:center;white-space:nowrap}
+mark.f{background:#ffe38a;color:#000;border-radius:2px}mark.f.cur{background:#ff9f43;outline:2px solid #ff9f43}
+@media(max-width:480px){.bar .sp{font-size:0}}
+.pn{display:flex;gap:10px;justify-content:space-between;margin-top:34px;font-size:15px}.pn a{flex:1;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;text-decoration:none}
+.pn span{display:block;font-size:12px;color:var(--muted)}
+input[type=search]{width:100%;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.g{margin:22px 0 6px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.li{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:7px 0;text-decoration:none;color:var(--ink)}
+.li small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.li mark,.sn mark{background:#ffe38a;color:#000;border-radius:2px}
+.sn{font-size:14px;color:var(--muted);margin-top:4px}
+.cont{display:block;background:var(--soft);border:1px solid var(--accent);border-radius:10px;padding:11px 14px;margin:12px 0;text-decoration:none;color:var(--ink)}
+</style></head><body>
+<div class="bar"><a class="b" href="/docs/">Biblioteca</a><a class="b" href="/">Caderno</a><span class="sp">Estatística, probabilidade e econometria para concursos</span><button id="sb" aria-label="Buscar neste documento">Buscar</button><button id="am" aria-label="Diminuir letra">A-</button><button id="ap" aria-label="Aumentar letra">A+</button></div>
+<div class="sbar" id="sbar"><input id="si" type="search" placeholder="Buscar neste documento" autocomplete="off"><span class="n" id="sn">0/0</span><button id="sp" aria-label="Anterior">&#8249;</button><button id="sx" aria-label="Próximo">&#8250;</button><button id="sc" aria-label="Fechar">&#215;</button></div>
+<div class="wrap"><details class="toc"><summary>Sumário (20)</summary><ol><li class="l2"><a href="#1-1-tipos-de-variavel">1.1 Tipos de variável</a></li><li class="l2"><a href="#1-2-medidas">1.2 Medidas</a></li><li class="l2"><a href="#2-1-regras-basicas">2.1 Regras básicas</a></li><li class="l2"><a href="#2-2-variavel-aleatoria">2.2 Variável aleatória</a></li><li class="l2"><a href="#2-3-distribuicoes">2.3 Distribuições</a></li><li class="l2"><a href="#2-4-teoremas">2.4 Teoremas</a></li><li class="l2"><a href="#3-1-estimacao">3.1 Estimação</a></li><li class="l2"><a href="#3-2-intervalo-de-confianca">3.2 Intervalo de confiança</a></li><li class="l2"><a href="#3-3-testes-de-hipoteses">3.3 Testes de hipóteses</a></li><li class="l2"><a href="#3-4-reamostragem">3.4 Reamostragem</a></li><li class="l2"><a href="#4-1-modelo">4.1 Modelo</a></li><li class="l2"><a href="#4-2-hipoteses-de-gauss-markov-mqo-e-blue">4.2 Hipóteses de Gauss-Markov (MQO é BLUE)</a></li><li class="l2"><a href="#4-3-problemas-e-remedios">4.3 Problemas e remédios</a></li><li class="l2"><a href="#4-4-regularizacao-e-selecao">4.4 Regularização e seleção</a></li><li class="l2"><a href="#7-1-componentes">7.1 Componentes</a></li><li class="l2"><a href="#7-2-estacionariedade">7.2 Estacionariedade</a></li><li class="l2"><a href="#7-3-funcoes-de-autocorrelacao">7.3 Funções de autocorrelação</a></li><li class="l2"><a href="#7-4-modelos">7.4 Modelos</a></li><li class="l2"><a href="#9-1-metodos">9.1 Métodos</a></li><li class="l2"><a href="#9-2-teste-a-b">9.2 Teste A/B</a></li></ol></details><article id="art"><h1 id="estatistica-probabilidade-e-econometria-para-concursos">Estatística, probabilidade e econometria para concursos</h1>
+<blockquote>
+<p>Criado em 30/12/2026. Atende o <strong>BACEN Perfil 3</strong> (item 4: probabilidade, estatística, econometria e inferência, o item de maior peso, com 10 questões) e o Banco do Brasil (probabilidade e estatística). A apostila <code>IA e ciência de dados</code> só cobre o básico (descritiva, probabilidade e testes simples). Onde aparecer <strong>(confira)</strong>, vale conferir na fonte.
+Pasta sugerida: <code>Concurso/Estatística e econometria.md</code>.
+Estratégia: a FGV cobra <strong>interpretação e conceito</strong> mais que conta. Saiba <strong>o que cada técnica faz, quando usar, quais as suposições e como interpretar o resultado</strong>.</p>
+</blockquote>
+<hr>
+<h1 id="1-estatistica-descritiva">1. Estatística descritiva</h1>
+<h2 id="1-1-tipos-de-variavel">1.1 Tipos de variável</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Exemplos</th>
+<th>Pode calcular média?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Qualitativa nominal</strong></td>
+<td>Cor, estado</td>
+<td>Não (só moda)</td>
+</tr>
+<tr>
+<td><strong>Qualitativa ordinal</strong></td>
+<td>Escolaridade, satisfação</td>
+<td>Não (mediana e moda)</td>
+</tr>
+<tr>
+<td><strong>Quantitativa discreta</strong></td>
+<td>Nº de filhos</td>
+<td>Sim</td>
+</tr>
+<tr>
+<td><strong>Quantitativa contínua</strong></td>
+<td>Altura, renda</td>
+<td>Sim</td>
+</tr>
+</tbody></table></div>
+<p>Escalas: <strong>nominal, ordinal, intervalar</strong> (zero arbitrário, ex.: °C) e <strong>razão</strong> (zero absoluto, ex.: renda).</p>
+<h2 id="1-2-medidas">1.2 Medidas</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Medida</th>
+<th>Fórmula ou ideia</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Média</strong></td>
+<td>Σx / n</td>
+<td>Sensível a <strong>outliers</strong></td>
+</tr>
+<tr>
+<td><strong>Mediana</strong></td>
+<td>Valor central</td>
+<td><strong>Robusta</strong> a outliers</td>
+</tr>
+<tr>
+<td><strong>Moda</strong></td>
+<td>Mais frequente</td>
+<td>Pode não existir ou ser várias</td>
+</tr>
+<tr>
+<td><strong>Variância</strong></td>
+<td>Σ(x − média)² / n (população) ou / (n − 1) (amostra)</td>
+<td>Unidade ao quadrado</td>
+</tr>
+<tr>
+<td><strong>Desvio padrão</strong></td>
+<td>√variância</td>
+<td>Mesma unidade dos dados</td>
+</tr>
+<tr>
+<td><strong>Coeficiente de variação</strong></td>
+<td>desvio / média</td>
+<td>Compara dispersão de variáveis de <strong>escalas diferentes</strong></td>
+</tr>
+<tr>
+<td><strong>Amplitude</strong></td>
+<td>máx − mín</td>
+<td>Muito sensível a extremos</td>
+</tr>
+<tr>
+<td><strong>Quartis, IQR</strong></td>
+<td>Q3 − Q1</td>
+<td><strong>Outlier</strong> costuma ser &lt; Q1 − 1,5·IQR ou &gt; Q3 + 1,5·IQR</td>
+</tr>
+<tr>
+<td><strong>Assimetria</strong></td>
+<td>Positiva (cauda à direita): <strong>média &gt; mediana &gt; moda</strong>. Negativa: média &lt; mediana &lt; moda</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Curtose</strong></td>
+<td>Peso das caudas</td>
+<td>Mesocúrtica (normal), leptocúrtica (caudas pesadas), platicúrtica</td>
+</tr>
+</tbody></table></div>
+<p><strong>Propriedades:</strong> somar constante c a todos os dados soma c à média e <strong>não muda</strong> a variância. Multiplicar por c multiplica a média por c e a variância por <strong>c²</strong> (desvio por |c|).</p>
+<p><strong>Correlação (Pearson):</strong> r de −1 a +1, mede associação <strong>linear</strong>. <strong>Correlação não implica causalidade.</strong> Spearman usa <strong>postos</strong> (monotônica, robusta a outliers). <strong>Covariância</strong> tem unidade, <strong>r</strong> não.</p>
+<p><strong>Gráficos:</strong> histograma (contínua), boxplot (mediana, quartis, outliers), dispersão (duas variáveis), barras (categorias), Q-Q plot (normalidade).</p>
+<hr>
+<h1 id="2-probabilidade">2. Probabilidade</h1>
+<h2 id="2-1-regras-basicas">2.1 Regras básicas</h2>
+<ul>
+<li>0 ≤ P(A) ≤ 1. P(Ω) = 1. <strong>P(Aᶜ) = 1 − P(A)</strong>.</li>
+<li><strong>União:</strong> P(A ∪ B) = P(A) + P(B) − P(A ∩ B).</li>
+<li><strong>Condicional:</strong> P(A|B) = P(A ∩ B) / P(B).</li>
+<li><strong>Independência:</strong> P(A ∩ B) = P(A)·P(B). <strong>Eventos mutuamente exclusivos</strong> têm P(A ∩ B) = 0. <strong>Exclusivos com probabilidade positiva não são independentes.</strong></li>
+<li><strong>Probabilidade total:</strong> P(B) = Σ P(B|Aᵢ)·P(Aᵢ).</li>
+<li><strong>Teorema de Bayes:</strong> P(A|B) = P(B|A)·P(A) / P(B).</li>
+</ul>
+<p><strong>Exemplo clássico (teste diagnóstico):</strong> doença com prevalência 1%, sensibilidade 90%, especificidade 95%. P(doente | positivo) = (0,9·0,01) / (0,9·0,01 + 0,05·0,99) = 0,009 / 0,0585 ≈ <strong>15,4%</strong>. Prevalência baixa deixa o <strong>valor preditivo positivo</strong> baixo.</p>
+<h2 id="2-2-variavel-aleatoria">2.2 Variável aleatória</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Medida</th>
+<th>Discreta</th>
+<th>Propriedades</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Esperança E(X)</strong></td>
+<td>Σ x·P(x)</td>
+<td>E(aX + b) = aE(X) + b. Linear: E(X+Y) = E(X) + E(Y)</td>
+</tr>
+<tr>
+<td><strong>Variância Var(X)</strong></td>
+<td>E(X²) − [E(X)]²</td>
+<td>Var(aX + b) = a²·Var(X). Se independentes, Var(X+Y) = Var(X) + Var(Y)</td>
+</tr>
+</tbody></table></div>
+<h2 id="2-3-distribuicoes">2.3 Distribuições</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Distribuição</th>
+<th>Quando</th>
+<th>Média</th>
+<th>Variância</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Bernoulli(p)</strong></td>
+<td>Um ensaio sucesso/fracasso</td>
+<td>p</td>
+<td>p(1−p)</td>
+</tr>
+<tr>
+<td><strong>Binomial(n, p)</strong></td>
+<td>Nº de sucessos em n ensaios independentes</td>
+<td>np</td>
+<td>np(1−p)</td>
+</tr>
+<tr>
+<td><strong>Poisson(λ)</strong></td>
+<td>Nº de eventos em intervalo (eventos raros)</td>
+<td>λ</td>
+<td>λ</td>
+</tr>
+<tr>
+<td><strong>Geométrica(p)</strong></td>
+<td>Nº de tentativas até o 1º sucesso</td>
+<td>1/p</td>
+<td>(1−p)/p²</td>
+</tr>
+<tr>
+<td><strong>Uniforme(a, b)</strong></td>
+<td>Todos igualmente prováveis</td>
+<td>(a+b)/2</td>
+<td>(b−a)²/12</td>
+</tr>
+<tr>
+<td><strong>Exponencial(λ)</strong></td>
+<td><strong>Tempo entre eventos</strong> de Poisson. <strong>Sem memória</strong></td>
+<td>1/λ</td>
+<td>1/λ²</td>
+</tr>
+<tr>
+<td><strong>Normal(μ, σ²)</strong></td>
+<td>Fenômenos com muitas causas pequenas</td>
+<td>μ</td>
+<td>σ²</td>
+</tr>
+<tr>
+<td><strong>t de Student</strong></td>
+<td>Média com σ desconhecido, amostra pequena. Caudas <strong>mais pesadas</strong> que a normal. Tende à normal com n grande</td>
+<td>0</td>
+<td>ν/(ν−2)</td>
+</tr>
+<tr>
+<td><strong>Qui-quadrado (χ²)</strong></td>
+<td>Soma de quadrados de normais padrão. Variância, ajuste e independência. <strong>Só valores positivos</strong>, assimétrica à direita</td>
+<td>ν</td>
+<td>2ν</td>
+</tr>
+<tr>
+<td><strong>F</strong></td>
+<td>Razão de dois χ² (ANOVA, comparar variâncias, significância da regressão)</td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p><strong>Normal:</strong> simétrica em torno de μ. <strong>Regra empírica:</strong> ≈ <strong>68%</strong> em ±1σ, ≈ <strong>95%</strong> em ±2σ (1,96σ para exatos 95%), ≈ <strong>99,7%</strong> em ±3σ. <strong>Padronização:</strong> Z = (X − μ) / σ. Soma de normais independentes é normal. <strong>Poisson ≈ aproximação da binomial</strong> quando n grande e p pequeno (λ = np).</p>
+<h2 id="2-4-teoremas">2.4 Teoremas</h2>
+<ul>
+<li><strong>Lei dos Grandes Números:</strong> a média amostral <strong>converge</strong> para a média populacional quando n cresce.</li>
+<li><strong>Teorema Central do Limite (TCL):</strong> a distribuição da <strong>média amostral</strong> tende a uma <strong>normal</strong> quando n é grande, <strong>qualquer que seja</strong> a distribuição original (com variância finita). Média = μ e erro padrão = σ/√n.</li>
+<li><strong>Desigualdade de Chebyshev:</strong> pelo menos 1 − 1/k² dos dados ficam em ±kσ da média, para <strong>qualquer</strong> distribuição.</li>
+</ul>
+<hr>
+<h1 id="3-inferencia-estatistica">3. Inferência estatística</h1>
+<h2 id="3-1-estimacao">3.1 Estimação</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Parâmetro x estatística</strong></td>
+<td>Característica da população x calculada da amostra</td>
+</tr>
+<tr>
+<td><strong>Estimador</strong></td>
+<td>Regra para estimar o parâmetro</td>
+</tr>
+<tr>
+<td><strong>Propriedades desejáveis</strong></td>
+<td><strong>Não viesado</strong> (E(θ̂) = θ), <strong>consistente</strong> (converge com n), <strong>eficiente</strong> (menor variância), <strong>suficiente</strong></td>
+</tr>
+<tr>
+<td><strong>Média amostral</strong></td>
+<td>Estimador não viesado de μ</td>
+</tr>
+<tr>
+<td><strong>Variância amostral com n − 1</strong></td>
+<td>Estimador <strong>não viesado</strong> de σ² (com n é viesado)</td>
+</tr>
+<tr>
+<td><strong>Erro padrão</strong></td>
+<td>Desvio padrão do estimador (σ/√n para a média)</td>
+</tr>
+<tr>
+<td><strong>Métodos</strong></td>
+<td><strong>Máxima verossimilhança (MV)</strong>: escolhe o θ que <strong>maximiza a probabilidade de observar</strong> a amostra. <strong>Momentos</strong></td>
+</tr>
+</tbody></table></div>
+<h2 id="3-2-intervalo-de-confianca">3.2 Intervalo de confiança</h2>
+<p>IC da média (σ conhecido): <strong>x̄ ± z·σ/√n</strong>. Com σ desconhecido: <strong>x̄ ± t·s/√n</strong>.</p>
+<ul>
+<li>IC 95%: z = <strong>1,96</strong>. IC 90%: 1,645. IC 99%: 2,576.</li>
+<li><strong>Interpretação correta:</strong> se repetirmos o procedimento muitas vezes, <strong>95% dos intervalos</strong> construídos conterão o parâmetro. <strong>Não</strong> é &quot;95% de chance de o parâmetro estar neste intervalo&quot; (o parâmetro é fixo).</li>
+<li><strong>Maior n</strong> → intervalo <strong>mais estreito</strong>. <strong>Maior confiança</strong> → intervalo <strong>mais largo</strong>.</li>
+<li>Tamanho de amostra: n = (z·σ / E)², com E a margem de erro.</li>
+</ul>
+<h2 id="3-3-testes-de-hipoteses">3.3 Testes de hipóteses</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>H₀</strong></td>
+<td>Hipótese nula (ausência de efeito, igualdade)</td>
+</tr>
+<tr>
+<td><strong>H₁</strong></td>
+<td>Alternativa (o que se quer evidenciar)</td>
+</tr>
+<tr>
+<td><strong>Erro tipo I (α)</strong></td>
+<td><strong>Rejeitar H₀ verdadeira</strong> (falso positivo). α = <strong>nível de significância</strong></td>
+</tr>
+<tr>
+<td><strong>Erro tipo II (β)</strong></td>
+<td><strong>Não rejeitar H₀ falsa</strong> (falso negativo)</td>
+</tr>
+<tr>
+<td><strong>Poder (1 − β)</strong></td>
+<td>Probabilidade de <strong>detectar</strong> efeito real. Cresce com n, tamanho do efeito e α</td>
+</tr>
+<tr>
+<td><strong>p-valor</strong></td>
+<td>Probabilidade de obter resultado <strong>tão extremo ou mais</strong>, <strong>supondo H₀ verdadeira</strong>. <strong>Rejeita-se H₀ se p &lt; α</strong></td>
+</tr>
+<tr>
+<td><strong>Bilateral x unilateral</strong></td>
+<td>H₁ com ≠ x H₁ com &gt; ou &lt;</td>
+</tr>
+</tbody></table></div>
+<p><strong>p-valor NÃO é</strong> a probabilidade de H₀ ser verdadeira, nem a probabilidade de o resultado ter ocorrido por acaso. Reduzir α <strong>aumenta β</strong> (para n fixo).</p>
+<p><strong>Escolha do teste:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Situação</th>
+<th>Teste</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Média, σ conhecido ou n grande</td>
+<td><strong>Z</strong></td>
+</tr>
+<tr>
+<td>Média, σ desconhecido, amostra pequena</td>
+<td><strong>t</strong></td>
+</tr>
+<tr>
+<td>Duas médias independentes</td>
+<td><strong>t para duas amostras</strong></td>
+</tr>
+<tr>
+<td>Antes e depois, mesmos indivíduos</td>
+<td><strong>t pareado</strong></td>
+</tr>
+<tr>
+<td>Três ou mais médias</td>
+<td><strong>ANOVA (F)</strong>, depois <strong>testes post hoc</strong> (Tukey)</td>
+</tr>
+<tr>
+<td>Proporção</td>
+<td><strong>Z para proporções</strong></td>
+</tr>
+<tr>
+<td>Associação entre duas <strong>categóricas</strong></td>
+<td><strong>Qui-quadrado de independência</strong></td>
+</tr>
+<tr>
+<td>Ajuste a uma distribuição</td>
+<td><strong>Qui-quadrado de aderência</strong>, <strong>Kolmogorov-Smirnov</strong>, <strong>Shapiro-Wilk</strong> (normalidade)</td>
+</tr>
+<tr>
+<td>Variâncias</td>
+<td><strong>F</strong> (duas), Levene, Bartlett</td>
+</tr>
+<tr>
+<td>Sem supor normalidade (<strong>não paramétricos</strong>)</td>
+<td><strong>Mann-Whitney</strong> (2 independentes), <strong>Wilcoxon</strong> (pareado), <strong>Kruskal-Wallis</strong> (3+), <strong>Spearman</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>Comparações múltiplas:</strong> muitos testes aumentam o risco de falso positivo. Correções: <strong>Bonferroni</strong> (α/m), Holm, <strong>FDR (Benjamini-Hochberg)</strong>.</p>
+<p><strong>Significância estatística ≠ relevância prática.</strong> Com n enorme, efeitos minúsculos ficam &quot;significativos&quot;. Reporte <strong>tamanho do efeito</strong> (d de Cohen, R²).</p>
+<h2 id="3-4-reamostragem">3.4 Reamostragem</h2>
+<ul>
+<li><strong>Bootstrap:</strong> amostragem <strong>com reposição</strong> da própria amostra, repetida milhares de vezes, para estimar a <strong>distribuição do estimador</strong>, o erro padrão e IC <strong>sem fórmula</strong>.</li>
+<li><strong>Jackknife:</strong> deixa <strong>uma observação de fora</strong> por vez.</li>
+<li><strong>Teste de permutação:</strong> embaralha rótulos para construir a distribuição sob H₀.</li>
+<li><strong>Validação cruzada (k-fold):</strong> avalia modelos dividindo os dados em k partes.</li>
+</ul>
+<hr>
+<h1 id="4-regressao-linear">4. Regressão linear</h1>
+<h2 id="4-1-modelo">4.1 Modelo</h2>
+<p>Regressão linear simples: <strong>y = β₀ + β₁x + ε</strong>. Múltipla: y = β₀ + β₁x₁ + … + βₖxₖ + ε.</p>
+<ul>
+<li><strong>MQO (OLS)</strong>: escolhe os β que <strong>minimizam a soma dos quadrados dos resíduos</strong>.</li>
+<li><strong>β₁</strong>: variação esperada em y para <strong>+1 unidade</strong> em x, <strong>mantidas as demais constantes</strong> (<em>ceteris paribus</em>).</li>
+<li><strong>R²</strong>: fração da variância de y explicada pelo modelo (0 a 1). <strong>Sempre cresce</strong> ao adicionar variáveis. <strong>R² ajustado</strong> penaliza variáveis inúteis.</li>
+<li><strong>Teste t</strong> em cada coeficiente (H₀: β = 0). <strong>Teste F</strong> global (H₀: todos os β de inclinação = 0).</li>
+<li><strong>Previsão x IC:</strong> o intervalo de <strong>previsão</strong> de um valor individual é <strong>mais largo</strong> que o IC da média.</li>
+</ul>
+<h2 id="4-2-hipoteses-de-gauss-markov-mqo-e-blue">4.2 Hipóteses de Gauss-Markov (MQO é <strong>BLUE</strong>)</h2>
+<p><strong>BLUE</strong> = melhor estimador linear não viesado (<em>Best Linear Unbiased Estimator</em>).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Hipótese</th>
+<th>Se violada</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Linearidade</strong> nos parâmetros</td>
+<td>Viés</td>
+</tr>
+<tr>
+<td><strong>Amostragem aleatória</strong></td>
+<td>Viés</td>
+</tr>
+<tr>
+<td><strong>Sem multicolinearidade perfeita</strong></td>
+<td>Não estima</td>
+</tr>
+<tr>
+<td><strong>Exogeneidade:</strong> E(ε | x) = 0</td>
+<td><strong>Viés e inconsistência</strong> (variável omitida, endogeneidade, erro de medida, simultaneidade)</td>
+</tr>
+<tr>
+<td><strong>Homocedasticidade:</strong> variância do erro constante</td>
+<td>MQO segue <strong>não viesado</strong>, mas <strong>erro padrão errado</strong> e deixa de ser eficiente</td>
+</tr>
+<tr>
+<td><strong>Sem autocorrelação</strong> dos erros</td>
+<td>Idem (comum em série temporal)</td>
+</tr>
+<tr>
+<td><strong>Normalidade dos erros</strong> (para inferência exata em amostra pequena)</td>
+<td>Em amostra grande o TCL ajuda</td>
+</tr>
+</tbody></table></div>
+<h2 id="4-3-problemas-e-remedios">4.3 Problemas e remédios</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Problema</th>
+<th>Sintomas e testes</th>
+<th>Remédio</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Multicolinearidade</strong> (variáveis explicativas muito correlacionadas)</td>
+<td><strong>VIF alto</strong> (&gt; 10 como regra de bolso), coeficientes instáveis, R² alto com t baixos</td>
+<td>Remover/combinar variáveis, <strong>Ridge</strong>, PCA</td>
+</tr>
+<tr>
+<td><strong>Heterocedasticidade</strong></td>
+<td><strong>Breusch-Pagan</strong>, <strong>White</strong>, gráfico dos resíduos em funil</td>
+<td><strong>Erros padrão robustos</strong> (White), <strong>MQG/MQP</strong> (mínimos quadrados ponderados), transformação (log)</td>
+</tr>
+<tr>
+<td><strong>Autocorrelação</strong></td>
+<td><strong>Durbin-Watson</strong> (≈ 2 = sem autocorrelação), Breusch-Godfrey, Ljung-Box</td>
+<td><strong>Newey-West</strong>, modelos ARMA nos erros</td>
+</tr>
+<tr>
+<td><strong>Variável omitida</strong></td>
+<td>Viés</td>
+<td>Incluir variável, <strong>variável instrumental</strong></td>
+</tr>
+<tr>
+<td><strong>Endogeneidade</strong></td>
+<td>Correlação entre x e ε</td>
+<td><strong>VI / MQ2E (2SLS)</strong>, <strong>teste de Hausman</strong></td>
+</tr>
+<tr>
+<td><strong>Outliers e alavancagem</strong></td>
+<td><strong>Distância de Cook</strong>, leverage</td>
+<td>Investigar, estimação robusta</td>
+</tr>
+<tr>
+<td><strong>Não linearidade</strong></td>
+<td>Padrão nos resíduos</td>
+<td>Termos quadráticos, log, splines</td>
+</tr>
+</tbody></table></div>
+<p><strong>Variáveis dummy:</strong> categorias viram 0/1; use <strong>k − 1</strong> dummies (evita a <strong>armadilha da variável dummy</strong>, multicolinearidade perfeita com o intercepto). <strong>Interação:</strong> efeito de x₁ depende de x₂. <strong>Logaritmos:</strong> em <strong>log-log</strong>, β é uma <strong>elasticidade</strong>. Em <strong>log-lin</strong>, 100·β ≈ variação percentual em y por unidade de x.</p>
+<h2 id="4-4-regularizacao-e-selecao">4.4 Regularização e seleção</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Técnica</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Ridge (L2)</strong></td>
+<td><strong>Encolhe</strong> coeficientes, não zera. Bom com multicolinearidade</td>
+</tr>
+<tr>
+<td><strong>Lasso (L1)</strong></td>
+<td><strong>Zera</strong> coeficientes, faz <strong>seleção de variáveis</strong></td>
+</tr>
+<tr>
+<td><strong>Elastic Net</strong></td>
+<td>Combina L1 e L2</td>
+</tr>
+<tr>
+<td><strong>AIC / BIC</strong></td>
+<td>Critérios de seleção: <strong>menor é melhor</strong>. <strong>BIC penaliza mais</strong> a complexidade</td>
+</tr>
+<tr>
+<td><strong>Viés x variância</strong></td>
+<td>Modelo simples: alto viés, baixa variância (underfitting). Complexo: baixo viés, alta variância (<strong>overfitting</strong>)</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h1 id="5-modelos-lineares-generalizados-glm">5. Modelos lineares generalizados (GLM)</h1>
+<p>Generalizam a regressão linear para respostas <strong>não normais</strong>. Componentes: <strong>distribuição</strong> da resposta (família exponencial), <strong>preditor linear</strong> e <strong>função de ligação</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Resposta</th>
+<th>Modelo</th>
+<th>Ligação</th>
+<th>Interpretação do coeficiente</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Binária</strong> (0/1)</td>
+<td><strong>Regressão logística</strong></td>
+<td><strong>logit</strong>: ln(p/(1−p))</td>
+<td><strong>exp(β) = razão de chances (odds ratio)</strong></td>
+</tr>
+<tr>
+<td><strong>Contagem</strong></td>
+<td><strong>Poisson</strong> (e binomial negativa se há <strong>superdispersão</strong>)</td>
+<td>log</td>
+<td>exp(β) = razão de taxas</td>
+</tr>
+<tr>
+<td><strong>Contínua positiva</strong></td>
+<td>Gama</td>
+<td>log ou inversa</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Normal</strong></td>
+<td>Linear</td>
+<td>identidade</td>
+<td>β direto</td>
+</tr>
+<tr>
+<td><strong>Binária com ligação normal</strong></td>
+<td><strong>Probit</strong></td>
+<td>Φ⁻¹</td>
+<td>Efeito no escore z</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>Estimação por <strong>máxima verossimilhança</strong>, não por MQO.</li>
+<li><strong>Logística:</strong> prevê <strong>probabilidade</strong>, depois se escolhe um <strong>ponto de corte</strong>. Avaliação: <strong>matriz de confusão, curva ROC e AUC</strong>, KS, log-loss. <strong>AUC = 0,5</strong> equivale a chute, <strong>1</strong> é perfeito.</li>
+<li><strong>Odds</strong> = p/(1−p). <strong>Odds ratio</strong> = razão de odds entre dois grupos. Não confundir com <strong>risco relativo</strong>.</li>
+<li><strong>Desvio (deviance)</strong>, <strong>pseudo-R²</strong> (McFadden), teste da <strong>razão de verossimilhança</strong>.</li>
+<li><strong>Superdispersão</strong> em Poisson (variância &gt; média): usar binomial negativa ou quasi-Poisson.</li>
+<li><strong>Zero-inflated</strong> quando há excesso de zeros.</li>
+</ul>
+<hr>
+<h1 id="6-dados-em-painel">6. Dados em painel</h1>
+<p>Mesmas unidades (indivíduos, empresas, países) observadas em <strong>vários períodos</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Ideia</th>
+<th>Quando</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>MQO agrupado (pooled)</strong></td>
+<td>Ignora a estrutura de painel</td>
+<td>Sem heterogeneidade não observada</td>
+</tr>
+<tr>
+<td><strong>Efeitos fixos (EF / within)</strong></td>
+<td>Controla a heterogeneidade <strong>constante no tempo</strong> de cada unidade (por dummies ou <strong>diferenças em relação à média</strong>). <strong>Não estima</strong> variáveis que não variam no tempo</td>
+<td>Heterogeneidade <strong>correlacionada</strong> com os regressores</td>
+</tr>
+<tr>
+<td><strong>Efeitos aleatórios (EA)</strong></td>
+<td>Heterogeneidade tratada como <strong>aleatória e não correlacionada</strong> com os regressores. Mais eficiente</td>
+<td>Efeito individual <strong>não correlacionado</strong> com x</td>
+</tr>
+<tr>
+<td><strong>Primeira diferença</strong></td>
+<td>Diferencia no tempo, elimina o efeito fixo</td>
+<td>Alternativa ao EF</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Teste de Hausman:</strong> H₀: EA é consistente (efeitos não correlacionados). <strong>Rejeitar H₀ → usar EF.</strong></li>
+<li><strong>Teste de Breusch-Pagan (LM)</strong> para EA x agrupado. <strong>Teste F</strong> para EF x agrupado.</li>
+<li><strong>Painel balanceado x desbalanceado.</strong> <strong>Painel curto</strong> (N grande, T pequeno) x <strong>longo</strong>.</li>
+<li><strong>Erros padrão clusterizados</strong> corrigem correlação dentro da unidade.</li>
+<li><strong>Painel dinâmico:</strong> inclui y defasado. <strong>Arellano-Bond (GMM)</strong> trata o viés.</li>
+</ul>
+<hr>
+<h1 id="7-series-temporais">7. Séries temporais</h1>
+<h2 id="7-1-componentes">7.1 Componentes</h2>
+<p><strong>Tendência</strong>, <strong>sazonalidade</strong>, <strong>ciclo</strong> e <strong>ruído (irregular)</strong>. Modelo <strong>aditivo</strong> (y = T + S + ε) x <strong>multiplicativo</strong> (y = T·S·ε, quando a sazonalidade cresce com o nível).</p>
+<h2 id="7-2-estacionariedade">7.2 Estacionariedade</h2>
+<p>Série <strong>estacionária (fraca)</strong>: <strong>média e variância constantes</strong> e autocovariância que depende só da <strong>defasagem</strong>. A maioria dos modelos clássicos exige estacionariedade.</p>
+<ul>
+<li><strong>Passeio aleatório:</strong> y_t = y_{t−1} + ε_t. <strong>Não estacionário</strong> (raiz unitária). <strong>Diferenciar</strong> (Δy) o torna estacionário. Série <strong>I(1)</strong> precisa de 1 diferença.</li>
+<li><strong>Testes de raiz unitária:</strong> <strong>ADF (Dickey-Fuller aumentado)</strong> e <strong>Phillips-Perron</strong>: <strong>H₀ = há raiz unitária</strong> (não estacionária). <strong>KPSS</strong>: <strong>H₀ = estacionária</strong> (hipótese invertida).</li>
+<li><strong>Regressão espúria:</strong> regredir duas séries I(1) independentes pode dar R² alto e t significativo sem relação real. Cuidado!</li>
+<li><strong>Cointegração:</strong> combinação linear de séries I(1) que é <strong>estacionária</strong> (equilíbrio de longo prazo). Testes de <strong>Engle-Granger</strong> e <strong>Johansen</strong>. Modelo de correção de erros (<strong>VECM</strong>).</li>
+</ul>
+<h2 id="7-3-funcoes-de-autocorrelacao">7.3 Funções de autocorrelação</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Função</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>FAC (ACF)</strong></td>
+<td>Correlação da série com suas defasagens</td>
+</tr>
+<tr>
+<td><strong>FACP (PACF)</strong></td>
+<td>Correlação com a defasagem <strong>controlando as intermediárias</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>Identificação:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>FAC</th>
+<th>FACP</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>AR(p)</strong></td>
+<td>Decai gradualmente</td>
+<td><strong>Corta após p</strong></td>
+</tr>
+<tr>
+<td><strong>MA(q)</strong></td>
+<td><strong>Corta após q</strong></td>
+<td>Decai gradualmente</td>
+</tr>
+<tr>
+<td><strong>ARMA(p, q)</strong></td>
+<td>Decai</td>
+<td>Decai</td>
+</tr>
+</tbody></table></div>
+<h2 id="7-4-modelos">7.4 Modelos</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>AR(p)</strong></td>
+<td>Autorregressivo: depende dos <strong>p valores passados</strong></td>
+</tr>
+<tr>
+<td><strong>MA(q)</strong></td>
+<td>Média móvel: depende dos <strong>q erros passados</strong></td>
+</tr>
+<tr>
+<td><strong>ARMA(p, q)</strong></td>
+<td>Combina os dois (série estacionária)</td>
+</tr>
+<tr>
+<td><strong>ARIMA(p, d, q)</strong></td>
+<td><strong>d</strong> = nº de <strong>diferenças</strong> para estacionarizar</td>
+</tr>
+<tr>
+<td><strong>SARIMA</strong></td>
+<td>ARIMA com parte <strong>sazonal</strong> (P, D, Q)s</td>
+</tr>
+<tr>
+<td><strong>ARIMAX / SARIMAX</strong></td>
+<td>Com variáveis exógenas</td>
+</tr>
+<tr>
+<td><strong>Suavização exponencial (SES, Holt, Holt-Winters)</strong></td>
+<td>Pesos que <strong>decaem exponencialmente</strong>. Holt-Winters inclui tendência e sazonalidade</td>
+</tr>
+<tr>
+<td><strong>VAR</strong></td>
+<td><strong>Vetor autorregressivo</strong>: várias séries se explicando mutuamente. Usa <strong>função resposta a impulso</strong> e decomposição da variância. <strong>Causalidade de Granger</strong>: x ajuda a <strong>prever</strong> y (não é causalidade real)</td>
+</tr>
+<tr>
+<td><strong>ARCH / GARCH</strong></td>
+<td>Modelam <strong>variância condicional</strong> (volatilidade que varia no tempo, típico em finanças)</td>
+</tr>
+<tr>
+<td><strong>Modelo de espaço de estados / Filtro de Kalman</strong></td>
+<td>Componentes não observados</td>
+</tr>
+<tr>
+<td><strong>Prophet</strong></td>
+<td>Biblioteca de previsão com tendência e sazonalidade <strong>(confira)</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>Diagnóstico dos resíduos:</strong> devem parecer <strong>ruído branco</strong> (sem autocorrelação: <strong>Ljung-Box</strong>, FAC dos resíduos). <strong>Seleção:</strong> AIC, BIC. <strong>Metodologia Box-Jenkins:</strong> identificação → estimação → diagnóstico → previsão.</p>
+<p><strong>Métricas de previsão:</strong> <strong>MAE</strong>, <strong>RMSE</strong> (penaliza erros grandes), <strong>MAPE</strong> (percentual, falha com zeros), <strong>sMAPE</strong>. <strong>Validação em série temporal:</strong> respeite a ordem do tempo (<em>walk-forward</em>), <strong>nunca embaralhe</strong>.</p>
+<hr>
+<h1 id="8-analise-de-sobrevivencia">8. Análise de sobrevivência</h1>
+<p>Estuda o <strong>tempo até um evento</strong> (óbito, falha, cancelamento, inadimplência).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Censura</strong></td>
+<td>O evento <strong>não foi observado</strong> para alguns indivíduos. <strong>À direita</strong> (o mais comum): saiu do estudo ou o evento ainda não ocorreu</td>
+</tr>
+<tr>
+<td><strong>Função de sobrevivência S(t)</strong></td>
+<td>P(T &gt; t)</td>
+</tr>
+<tr>
+<td><strong>Função de risco (hazard) h(t)</strong></td>
+<td>Risco <strong>instantâneo</strong> de o evento ocorrer em t, dado que sobreviveu até t</td>
+</tr>
+<tr>
+<td><strong>Kaplan-Meier</strong></td>
+<td>Estimador <strong>não paramétrico</strong> de S(t), <strong>curva em degraus</strong>, trata censura. Compara grupos com o teste <strong>log-rank</strong></td>
+</tr>
+<tr>
+<td><strong>Modelo de Cox (riscos proporcionais)</strong></td>
+<td><strong>Semiparamétrico</strong>: h(t | x) = h₀(t)·exp(β·x). <strong>exp(β) = razão de riscos (hazard ratio)</strong>. HR &gt; 1 aumenta o risco. <strong>Hipótese:</strong> riscos <strong>proporcionais</strong> ao longo do tempo</td>
+</tr>
+<tr>
+<td><strong>Modelos paramétricos</strong></td>
+<td>Weibull, exponencial, log-normal (AFT)</td>
+</tr>
+<tr>
+<td><strong>Riscos competitivos</strong></td>
+<td>Mais de um tipo de evento</td>
+</tr>
+</tbody></table></div>
+<p><strong>Por que não usar regressão comum?</strong> Ela ignora a <strong>censura</strong> e viesaria o resultado.</p>
+<hr>
+<h1 id="9-inferencia-causal">9. Inferência causal</h1>
+<p><strong>Correlação não é causalidade.</strong> O objetivo é estimar o <strong>efeito causal</strong> de um tratamento. Estrutura de <strong>resultados potenciais:</strong> cada unidade tem Y(1) e Y(0), mas só se <strong>observa um</strong> deles (o <strong>problema fundamental da inferência causal</strong>).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>ATE</strong></td>
+<td>Efeito médio do tratamento na população</td>
+</tr>
+<tr>
+<td><strong>ATT</strong></td>
+<td>Efeito médio <strong>nos tratados</strong></td>
+</tr>
+<tr>
+<td><strong>Viés de seleção</strong></td>
+<td>Tratados e controles diferem em características que afetam o resultado</td>
+</tr>
+<tr>
+<td><strong>Confundidor</strong></td>
+<td>Variável que afeta <strong>tratamento e resultado</strong></td>
+</tr>
+<tr>
+<td><strong>Colisor</strong></td>
+<td>Variável <strong>causada</strong> por dois fatores. <strong>Controlar por colisor cria viés</strong></td>
+</tr>
+</tbody></table></div>
+<h2 id="9-1-metodos">9.1 Métodos</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Ideia</th>
+<th>Hipótese-chave</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Experimento aleatório (RCT) / Teste A/B</strong></td>
+<td><strong>Sorteio</strong> do tratamento elimina o viés de seleção</td>
+<td>Aleatorização correta, sem interferência entre unidades</td>
+</tr>
+<tr>
+<td><strong>Matching e Propensity Score (PSM)</strong></td>
+<td>Pareia tratados e controles com <strong>mesma probabilidade de receber o tratamento</strong> (escore de propensão, estimado por logit)</td>
+<td><strong>Ignorabilidade</strong> (todos os confundidores observados) e <strong>sobreposição (suporte comum)</strong></td>
+</tr>
+<tr>
+<td><strong>Diferenças em diferenças (DiD)</strong></td>
+<td>Compara a <strong>variação</strong> antes e depois nos tratados com a <strong>variação</strong> nos controles</td>
+<td><strong>Tendências paralelas</strong> na ausência do tratamento</td>
+</tr>
+<tr>
+<td><strong>Regressão descontínua (RDD)</strong></td>
+<td>Tratamento depende de um <strong>corte</strong> em uma variável (nota ≥ 7). Compara quem está <strong>logo acima e logo abaixo</strong></td>
+<td>Sem manipulação do corte, continuidade. <strong>Efeito local</strong></td>
+</tr>
+<tr>
+<td><strong>Variáveis instrumentais (VI)</strong></td>
+<td>Usa um <strong>instrumento Z</strong> que afeta o tratamento mas <strong>só afeta Y por meio dele</strong></td>
+<td><strong>Relevância</strong> (Z correlacionado com X) e <strong>exclusão/exogeneidade</strong>. Estima o <strong>LATE</strong></td>
+</tr>
+<tr>
+<td><strong>Controle sintético</strong></td>
+<td>Cria um &quot;controle&quot; como <strong>média ponderada de unidades não tratadas</strong> que reproduz o tratado antes da intervenção (ex.: um estado ou país)</td>
+<td>Bom ajuste pré-tratamento</td>
+</tr>
+<tr>
+<td><strong>Efeitos fixos</strong></td>
+<td>Controla heterogeneidade constante no tempo</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Event study</strong></td>
+<td>Efeitos dinâmicos antes e depois</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p><strong>Validade:</strong> <strong>interna</strong> (o efeito é causal para a amostra) x <strong>externa</strong> (generaliza). <strong>SUTVA:</strong> sem interferência entre unidades e sem versões ocultas do tratamento.</p>
+<h2 id="9-2-teste-a-b">9.2 Teste A/B</h2>
+<ul>
+<li>Divide usuários <strong>aleatoriamente</strong> em A (controle) e B (variante), compara uma <strong>métrica</strong> com teste de hipóteses.</li>
+<li>Cuidados: <strong>tamanho de amostra</strong> (poder) definido <strong>antes</strong>, <strong>não olhar e parar cedo</strong> (<em>peeking</em>), <strong>múltiplas comparações</strong>, <strong>efeito de novidade</strong>, <strong>interferência entre grupos</strong>, métrica certa.</li>
+</ul>
+<hr>
+<h1 id="10-valores-extremos">10. Valores extremos</h1>
+<p><strong>Teoria de valores extremos (EVT)</strong> estuda <strong>caudas</strong> e eventos raros (perdas financeiras, enchentes).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Abordagem</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Máximos em blocos</strong></td>
+<td>Distribuição dos máximos de blocos converge para a <strong>GEV</strong> (Generalizada de Valores Extremos). Casos: <strong>Gumbel</strong> (cauda leve), <strong>Fréchet</strong> (cauda pesada), <strong>Weibull</strong> (cauda limitada)</td>
+</tr>
+<tr>
+<td><strong>Excessos acima de limiar (POT)</strong></td>
+<td>Os excessos acima de um limiar alto seguem a <strong>Pareto Generalizada (GPD)</strong></td>
+</tr>
+<tr>
+<td><strong>Parâmetro de forma ξ</strong></td>
+<td><strong>ξ &gt; 0</strong>: cauda <strong>pesada</strong> (Fréchet). ξ = 0: Gumbel. ξ &lt; 0: cauda limitada</td>
+</tr>
+<tr>
+<td><strong>Aplicações</strong></td>
+<td><strong>VaR</strong>, <strong>Expected Shortfall (ES/CVaR)</strong>, nível de retorno, risco de cauda</td>
+</tr>
+</tbody></table></div>
+<p><strong>VaR (Value at Risk):</strong> perda máxima esperada com certo nível de confiança em um horizonte. <strong>ES:</strong> média das perdas <strong>além</strong> do VaR (mais informativa sobre a cauda). A normal <strong>subestima</strong> caudas pesadas.</p>
+<hr>
+<h1 id="11-amostragem-e-pesquisa">11. Amostragem e pesquisa</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Técnica</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Aleatória simples</strong></td>
+<td>Todos com a mesma chance</td>
+</tr>
+<tr>
+<td><strong>Sistemática</strong></td>
+<td>A cada k elementos</td>
+</tr>
+<tr>
+<td><strong>Estratificada</strong></td>
+<td>Divide em <strong>estratos homogêneos</strong> e sorteia em cada um (reduz variância)</td>
+</tr>
+<tr>
+<td><strong>Por conglomerados</strong></td>
+<td>Sorteia <strong>grupos</strong> inteiros (barato, maior variância)</td>
+</tr>
+<tr>
+<td><strong>Não probabilística</strong></td>
+<td>Conveniência, cotas (sem garantia de representatividade)</td>
+</tr>
+</tbody></table></div>
+<p><strong>Viés de seleção, de não resposta, de sobrevivência.</strong> <strong>Erro amostral</strong> (diminui com n) x <strong>erro não amostral</strong> (não diminui com n).</p>
+<hr>
+<h1 id="12-como-isso-cai-em-prova">12. Como isso cai em prova</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Pergunta típica</th>
+<th>Resposta curta</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Média, mediana e assimetria positiva</td>
+<td><strong>Média &gt; mediana &gt; moda</strong></td>
+</tr>
+<tr>
+<td>Por que n − 1 na variância amostral</td>
+<td>Torna o estimador <strong>não viesado</strong></td>
+</tr>
+<tr>
+<td>Interpretar IC de 95%</td>
+<td><strong>95% dos intervalos</strong> construídos contêm o parâmetro</td>
+</tr>
+<tr>
+<td>O que é p-valor</td>
+<td>Probabilidade do resultado <strong>ou mais extremo, dado H₀</strong></td>
+</tr>
+<tr>
+<td>Erro tipo I</td>
+<td><strong>Rejeitar H₀ verdadeira</strong></td>
+</tr>
+<tr>
+<td>TCL</td>
+<td>Média amostral tende à <strong>normal</strong>, qualquer que seja a distribuição</td>
+</tr>
+<tr>
+<td>MQO é BLUE sob quê</td>
+<td><strong>Gauss-Markov</strong> (linearidade, exogeneidade, homocedasticidade, sem autocorrelação)</td>
+</tr>
+<tr>
+<td>Heterocedasticidade afeta o quê</td>
+<td><strong>Erro padrão</strong> (não o viés)</td>
+</tr>
+<tr>
+<td>Variável omitida</td>
+<td>Gera <strong>viés</strong></td>
+</tr>
+<tr>
+<td>Multicolinearidade: detectar</td>
+<td><strong>VIF</strong></td>
+</tr>
+<tr>
+<td>Coeficiente da logística</td>
+<td><strong>exp(β) = odds ratio</strong></td>
+</tr>
+<tr>
+<td>Efeitos fixos x aleatórios</td>
+<td>Hausman: <strong>rejeitar H₀ → EF</strong></td>
+</tr>
+<tr>
+<td>ADF</td>
+<td><strong>H₀: raiz unitária</strong></td>
+</tr>
+<tr>
+<td>AR(p) na FACP</td>
+<td><strong>Corta em p</strong></td>
+</tr>
+<tr>
+<td>ARIMA(p,d,q): o que é d</td>
+<td><strong>Nº de diferenças</strong></td>
+</tr>
+<tr>
+<td>Kaplan-Meier</td>
+<td>Estima <strong>S(t)</strong> com censura</td>
+</tr>
+<tr>
+<td>Cox: HR &gt; 1</td>
+<td><strong>Maior risco</strong></td>
+</tr>
+<tr>
+<td>DiD: hipótese</td>
+<td><strong>Tendências paralelas</strong></td>
+</tr>
+<tr>
+<td>RDD</td>
+<td>Efeito <strong>local</strong> no corte</td>
+</tr>
+<tr>
+<td>Variável instrumental</td>
+<td><strong>Relevante e exógena</strong></td>
+</tr>
+<tr>
+<td>Valores extremos</td>
+<td><strong>GEV / GPD</strong>, caudas pesadas ξ &gt; 0</td>
+</tr>
+</tbody></table></div>
+<h1 id="13-pegadinhas">13. Pegadinhas</h1>
+<ol>
+<li><strong>Correlação não é causalidade.</strong></li>
+<li><strong>&quot;Aceitar H₀&quot; não existe.</strong> Diz-se &quot;não rejeitar H₀&quot;.</li>
+<li><strong>p-valor não é a probabilidade de a hipótese nula ser verdadeira.</strong></li>
+<li><strong>Eventos exclusivos não são independentes</strong> (se ambos têm probabilidade positiva).</li>
+<li><strong>R² sempre aumenta</strong> com mais variáveis. Use o ajustado.</li>
+<li><strong>Heterocedasticidade não gera viés.</strong> Multicolinearidade também não (afeta a variância).</li>
+<li><strong>Variável omitida correlacionada com x gera viés.</strong></li>
+<li><strong>KPSS tem hipótese nula invertida</strong> em relação ao ADF.</li>
+<li><strong>Exponencial é sem memória.</strong> Poisson conta eventos, exponencial mede o tempo entre eles.</li>
+<li><strong>Intervalo de previsão é mais largo que o IC da média.</strong></li>
+<li><strong>Controlar por colisor ou mediador pode atrapalhar</strong> a estimativa do efeito total.</li>
+<li><strong>Em série temporal não se embaralha</strong> a amostra na validação.</li>
+<li><strong>Cox é semiparamétrico</strong>, Kaplan-Meier é não paramétrico.</li>
+<li><strong>Lasso zera coeficientes, Ridge não.</strong></li>
+</ol>
+<h1 id="14-como-estudar">14. Como estudar</h1>
+<ol>
+<li>Comece pelas seções 3, 4 e 9 (maior chance de cair e FGV gosta).</li>
+<li>Faça as questões do caderno BACEN e do bloco de análise de dados.</li>
+<li>Resolva à mão 3 contas de Bayes e 3 de IC.</li>
+<li>Faça um quadro de uma página: <strong>problema → método → hipótese-chave</strong>.</li>
+<li>Anote cada erro em uma linha.</li>
+</ol>
+</article>
+<div class="pn"><a href="/docs/engenharia-de-software.html"><span>Anterior</span>1. Fundamentos da engenharia de software</a><a href="/docs/estrutura-de-dados-e-algoritmo.html" style="text-align:right"><span>Próximo</span>1. Programação orientada a objetos (POO)</a></div></div>
+<script>
+(function(){var K='bib-fs',P='bib-pos:estatistica-e-econometria',fs=parseInt(localStorage.getItem(K)||'18',10),r=document.documentElement;
+function set(n){fs=Math.min(26,Math.max(14,n));r.style.setProperty('--fs',fs+'px');try{localStorage.setItem(K,fs)}catch(e){}}
+set(fs);document.getElementById('am').onclick=function(){set(fs-1)};document.getElementById('ap').onclick=function(){set(fs+1)};
+try{localStorage.setItem('bib-last',JSON.stringify({u:'/docs/estatistica-e-econometria.html',t:"Estatística, probabilidade e econometria para concursos"}));var y=parseInt(localStorage.getItem(P)||'0',10);if(y&&!location.hash)setTimeout(function(){scrollTo(0,y)},50)}catch(e){}
+var tm;addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){try{localStorage.setItem(P,Math.round(scrollY))}catch(e){}},300)});
+document.querySelectorAll('details.toc a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('details.toc').open=false})});
+// busca dentro do documento (o app instalado na tela inicial não tem Ctrl+F)
+var art=document.getElementById('art'),bar=document.getElementById('sbar'),si=document.getElementById('si'),sn=document.getElementById('sn'),hits=[],cur=-1,t2;
+function nz(c){return c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function clear(){art.querySelectorAll('mark.f').forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()});hits=[];cur=-1}
+function show(i){if(!hits.length){sn.textContent='0/0';return}if(cur>=0)hits[cur].classList.remove('cur');cur=(i+hits.length)%hits.length;hits[cur].classList.add('cur');sn.textContent=(cur+1)+'/'+hits.length;var r=hits[cur].getBoundingClientRect();scrollTo(0,scrollY+r.top-window.innerHeight/3)}
+function find(){clear();var q=si.value.trim();if(q.length<2){sn.textContent='0/0';return}var nq=nz(q),w=document.createTreeWalker(art,NodeFilter.SHOW_TEXT),nodes=[],n;while(n=w.nextNode())nodes.push(n);
+nodes.forEach(function(node){var txt=node.nodeValue,map=[],ns='';for(var i=0;i<txt.length;i++){var c=nz(txt[i]);for(var j=0;j<c.length;j++){ns+=c[j];map.push(i)}}
+var pos=[],k=-1;while((k=ns.indexOf(nq,k+1))>=0)pos.push(k);if(!pos.length)return;
+var frag=document.createDocumentFragment(),last=0;pos.forEach(function(s){var a=map[s],b=map[s+nq.length-1]+1;if(a<last)return;frag.appendChild(document.createTextNode(txt.slice(last,a)));var m=document.createElement('mark');m.className='f';m.textContent=txt.slice(a,b);frag.appendChild(m);hits.push(m);last=b});
+frag.appendChild(document.createTextNode(txt.slice(last)));node.parentNode.replaceChild(frag,node)});show(0)}
+function open(){bar.classList.add('on');si.focus();si.select()}
+function close(){bar.classList.remove('on');clear();si.value='';sn.textContent='0/0'}
+document.getElementById('sb').onclick=function(){bar.classList.contains('on')?close():open()};
+document.getElementById('sc').onclick=close;
+document.getElementById('sx').onclick=function(){show(cur+1)};document.getElementById('sp').onclick=function(){show(cur-1)};
+si.addEventListener('input',function(){clearTimeout(t2);t2=setTimeout(find,250)});
+si.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();show(e.shiftKey?cur-1:cur+1)}else if(e.key==='Escape')close()});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('/sw.js').catch(function(){});})();
+</script></body></html>

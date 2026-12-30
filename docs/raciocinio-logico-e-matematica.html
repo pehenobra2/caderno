@@ -1,0 +1,584 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0b6b82"><link rel="manifest" href="/manifest.webmanifest"><title>Raciocínio lógico-matemático e matemática financeira</title><style>
+:root{--bg:#f6f7f9;--surface:#fff;--ink:#1b2430;--muted:#5b6675;--line:#dfe3e9;--accent:#0b6b82;--soft:#e3f1f5;--code:#eef1f4;--fs:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#12161b;--surface:#1a2027;--ink:#e6eaf0;--muted:#9aa6b4;--line:#2b343e;--accent:#58b6cf;--soft:#173038;--code:#222a33}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;padding:8px 12px}
+.bar a.b,.bar button{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;text-decoration:none;cursor:pointer}
+.bar .sp{flex:1;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+h1.t{font-size:24px;margin:8px 0 4px}p.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+article{font-size:var(--fs);line-height:1.65;overflow-wrap:anywhere}
+article h1{font-size:1.5em;line-height:1.25;margin:1.2em 0 .5em}article h2{font-size:1.28em;margin:1.8em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}
+article h3{font-size:1.1em;margin:1.4em 0 .4em}article h4{font-size:1em;margin:1.2em 0 .3em}
+article p,article li{text-wrap:pretty}article img{max-width:100%}
+article code{font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:.1em .35em;border-radius:4px}
+article pre{background:var(--code);border-radius:8px;padding:12px 14px;overflow-x:auto;line-height:1.5}
+article pre code{background:none;padding:0;font-size:.82em;white-space:pre}
+article blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+.tw{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;font-size:.88em;min-width:100%}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--code)}
+details.toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0 6px}
+details.toc summary{cursor:pointer;font-weight:600;font-size:15px}details.toc ol{margin:8px 0 2px;padding-left:0;list-style:none;font-size:15px}
+details.toc li.l3{padding-left:16px;font-size:14px}details.toc li{padding:3px 0}
+.sbar{position:sticky;top:49px;z-index:4;display:none;gap:6px;align-items:center;background:var(--surface);border-bottom:1px solid var(--line);padding:8px 12px}
+.sbar.on{display:flex}.sbar input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.sbar button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}
+.sbar .n{font-size:13px;color:var(--muted);min-width:42px;text-align:center;white-space:nowrap}
+mark.f{background:#ffe38a;color:#000;border-radius:2px}mark.f.cur{background:#ff9f43;outline:2px solid #ff9f43}
+@media(max-width:480px){.bar .sp{font-size:0}}
+.pn{display:flex;gap:10px;justify-content:space-between;margin-top:34px;font-size:15px}.pn a{flex:1;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;text-decoration:none}
+.pn span{display:block;font-size:12px;color:var(--muted)}
+input[type=search]{width:100%;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.g{margin:22px 0 6px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.li{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:7px 0;text-decoration:none;color:var(--ink)}
+.li small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.li mark,.sn mark{background:#ffe38a;color:#000;border-radius:2px}
+.sn{font-size:14px;color:var(--muted);margin-top:4px}
+.cont{display:block;background:var(--soft);border:1px solid var(--accent);border-radius:10px;padding:11px 14px;margin:12px 0;text-decoration:none;color:var(--ink)}
+</style></head><body>
+<div class="bar"><a class="b" href="/docs/">Biblioteca</a><a class="b" href="/">Caderno</a><span class="sp">Raciocínio lógico-matemático e matemática financeira</span><button id="sb" aria-label="Buscar neste documento">Buscar</button><button id="am" aria-label="Diminuir letra">A-</button><button id="ap" aria-label="Aumentar letra">A+</button></div>
+<div class="sbar" id="sbar"><input id="si" type="search" placeholder="Buscar neste documento" autocomplete="off"><span class="n" id="sn">0/0</span><button id="sp" aria-label="Anterior">&#8249;</button><button id="sx" aria-label="Próximo">&#8250;</button><button id="sc" aria-label="Fechar">&#215;</button></div>
+<div class="wrap"><details class="toc"><summary>Sumário (21)</summary><ol><li class="l2"><a href="#1-1-conectivos-e-tabelas-verdade">1.1 Conectivos e tabelas-verdade</a></li><li class="l2"><a href="#1-2-equivalencias-e-negacoes-cai-sempre">1.2 Equivalências e negações (cai sempre)</a></li><li class="l2"><a href="#1-3-tipos-de-proposicao">1.3 Tipos de proposição</a></li><li class="l2"><a href="#1-4-argumentos">1.4 Argumentos</a></li><li class="l2"><a href="#1-5-questoes-de-verdade-e-mentira">1.5 Questões de verdade e mentira</a></li><li class="l2"><a href="#3-1-porcentagem">3.1 Porcentagem</a></li><li class="l2"><a href="#3-2-razao-proporcao-e-regra-de-tres">3.2 Razão, proporção e regra de três</a></li><li class="l2"><a href="#3-3-multiplos-divisores-e-primos">3.3 Múltiplos, divisores e primos</a></li><li class="l2"><a href="#3-4-sistema-de-equacoes-idade-e-mistura">3.4 Sistema de equações, idade e mistura</a></li><li class="l2"><a href="#3-5-velocidade-e-trabalho">3.5 Velocidade e trabalho</a></li><li class="l2"><a href="#4-1-contagem">4.1 Contagem</a></li><li class="l2"><a href="#4-2-probabilidade">4.2 Probabilidade</a></li><li class="l2"><a href="#5-1-juros-simples">5.1 Juros simples</a></li><li class="l2"><a href="#5-2-juros-compostos">5.2 Juros compostos</a></li><li class="l2"><a href="#5-3-desconto">5.3 Desconto</a></li><li class="l2"><a href="#5-4-series-de-pagamentos-anuidades">5.4 Séries de pagamentos (anuidades)</a></li><li class="l2"><a href="#5-5-sistemas-de-amortizacao">5.5 Sistemas de amortização</a></li><li class="l2"><a href="#5-6-avaliacao-de-investimentos">5.6 Avaliação de investimentos</a></li><li class="l2"><a href="#5-7-inflacao-indices-e-rentabilidade">5.7 Inflação, índices e rentabilidade</a></li><li class="l2"><a href="#6-1-areas-e-volumes">6.1 Áreas e volumes</a></li><li class="l2"><a href="#6-2-graficos-e-tabelas">6.2 Gráficos e tabelas</a></li></ol></details><article id="art"><h1 id="raciocinio-logico-matematico-e-matematica-financeira">Raciocínio lógico-matemático e matemática financeira</h1>
+<blockquote>
+<p>Criado em 30/12/2026. Atende o <strong>BACEN</strong> (Raciocínio Lógico-Matemático, 6 questões, FGV), o <strong>Banco do Brasil</strong> (Matemática) e serve de base para qualquer concurso com RLM. Onde aparecer <strong>(confira)</strong>, vale conferir.
+Pasta sugerida: <code>Concurso/Raciocínio lógico e matemática.md</code>.
+Estratégia: RLM é treino. <strong>Resolva muitas questões</strong> e anote os modelos de erro. Aqui estão os conceitos e as fórmulas que mais caem.</p>
+</blockquote>
+<hr>
+<h1 id="1-logica-proposicional">1. Lógica proposicional</h1>
+<h2 id="1-1-conectivos-e-tabelas-verdade">1.1 Conectivos e tabelas-verdade</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Símbolo</th>
+<th>Nome</th>
+<th>Lê-se</th>
+<th>Verdadeira quando</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>~p</td>
+<td><strong>Negação</strong></td>
+<td>não p</td>
+<td>p é falsa</td>
+</tr>
+<tr>
+<td>p ∧ q</td>
+<td><strong>Conjunção</strong></td>
+<td>p <strong>e</strong> q</td>
+<td><strong>as duas</strong> são V</td>
+</tr>
+<tr>
+<td>p ∨ q</td>
+<td><strong>Disjunção</strong></td>
+<td>p <strong>ou</strong> q</td>
+<td><strong>pelo menos uma</strong> é V</td>
+</tr>
+<tr>
+<td>p ⊻ q</td>
+<td><strong>Disjunção exclusiva</strong></td>
+<td>ou p ou q</td>
+<td><strong>uma só</strong> é V</td>
+</tr>
+<tr>
+<td>p → q</td>
+<td><strong>Condicional</strong></td>
+<td>se p, então q</td>
+<td><strong>só é falsa</strong> quando p é V e q é F</td>
+</tr>
+<tr>
+<td>p ↔ q</td>
+<td><strong>Bicondicional</strong></td>
+<td>p se e somente se q</td>
+<td>p e q têm <strong>mesmo valor</strong></td>
+</tr>
+</tbody></table></div>
+<h2 id="1-2-equivalencias-e-negacoes-cai-sempre">1.2 Equivalências e negações (cai sempre)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Proposição</th>
+<th>Negação</th>
+<th>Equivalente</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>p ∧ q</td>
+<td><strong>~p ∨ ~q</strong> (De Morgan)</td>
+<td></td>
+</tr>
+<tr>
+<td>p ∨ q</td>
+<td><strong>~p ∧ ~q</strong> (De Morgan)</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>p → q</strong></td>
+<td><strong>p ∧ ~q</strong></td>
+<td><strong>~q → ~p</strong> (contrapositiva) e <strong>~p ∨ q</strong></td>
+</tr>
+<tr>
+<td>p ↔ q</td>
+<td>p ⊻ q</td>
+<td>(p → q) ∧ (q → p)</td>
+</tr>
+<tr>
+<td><strong>Todo A é B</strong></td>
+<td><strong>Algum A não é B</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Algum A é B</strong></td>
+<td><strong>Nenhum A é B</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Nenhum A é B</strong></td>
+<td><strong>Algum A é B</strong></td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p><strong>Macetes:</strong> &quot;<strong>Se p então q</strong>&quot; = &quot;<strong>não p ou q</strong>&quot;. A <strong>recíproca</strong> (q → p) e a <strong>inversa</strong> (~p → ~q) <strong>não</strong> são equivalentes ao condicional. A <strong>contrapositiva</strong> é.</p>
+<h2 id="1-3-tipos-de-proposicao">1.3 Tipos de proposição</h2>
+<ul>
+<li><strong>Tautologia:</strong> sempre V. <strong>Contradição:</strong> sempre F. <strong>Contingência:</strong> pode ser V ou F.</li>
+<li>Na <strong>negação de &quot;todos&quot;</strong>: basta <strong>um</strong> contraexemplo.</li>
+</ul>
+<h2 id="1-4-argumentos">1.4 Argumentos</h2>
+<ul>
+<li>Argumento <strong>válido</strong>: se as premissas são verdadeiras, a conclusão <strong>necessariamente</strong> é verdadeira. Validade não é verdade das premissas.</li>
+<li><strong>Modus ponens:</strong> p → q, p ⊢ q. <strong>Modus tollens:</strong> p → q, ~q ⊢ ~p. <strong>Silogismo hipotético:</strong> p → q, q → r ⊢ p → r. <strong>Silogismo disjuntivo:</strong> p ∨ q, ~p ⊢ q.</li>
+<li><strong>Falácias:</strong> afirmação do consequente (p → q, q ⊢ p) e negação do antecedente (p → q, ~p ⊢ ~q).</li>
+<li><strong>Método para resolver:</strong> assuma as premissas verdadeiras, comece pela <strong>conjunção, pela negação e pelo &quot;ou&quot; com um lado falso</strong> e propague.</li>
+</ul>
+<h2 id="1-5-questoes-de-verdade-e-mentira">1.5 Questões de verdade e mentira</h2>
+<p>Teste cada hipótese de &quot;quem fala a verdade&quot; e veja qual não gera <strong>contradição</strong>. Comece pela afirmação que <strong>mais restringe</strong> (por exemplo, duas pessoas que se contradizem diretamente: uma delas mente).</p>
+<hr>
+<h1 id="2-conjuntos">2. Conjuntos</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Fórmula</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>n(A ∪ B) = n(A) + n(B) − n(A ∩ B)</strong></td>
+<td>Dois conjuntos</td>
+</tr>
+<tr>
+<td><strong>n(A∪B∪C) = n(A)+n(B)+n(C) − n(A∩B) − n(A∩C) − n(B∩C) + n(A∩B∩C)</strong></td>
+<td>Três conjuntos</td>
+</tr>
+<tr>
+<td>n(Aᶜ) = n(U) − n(A)</td>
+<td>Complementar</td>
+</tr>
+</tbody></table></div>
+<p>Dica: <strong>comece preenchendo a interseção tripla</strong> no diagrama e vá para fora. Atenção a &quot;<strong>só</strong> A&quot;, &quot;<strong>exatamente</strong> dois&quot;, &quot;<strong>pelo menos</strong> um&quot;.</p>
+<p><strong>Subconjuntos:</strong> um conjunto com n elementos tem <strong>2ⁿ</strong> subconjuntos.</p>
+<hr>
+<h1 id="3-aritmetica-e-proporcionalidade">3. Aritmética e proporcionalidade</h1>
+<h2 id="3-1-porcentagem">3.1 Porcentagem</h2>
+<ul>
+<li><strong>x% de y = (x/100)·y</strong>. <strong>Aumento de p%:</strong> multiplica por <strong>(1 + p/100)</strong>. <strong>Desconto de p%:</strong> multiplica por <strong>(1 − p/100)</strong>.</li>
+<li><strong>Aumentos e descontos sucessivos:</strong> multiplique os fatores. Aumento de 20% seguido de desconto de 20% = 1,2 × 0,8 = 0,96 → <strong>queda de 4%</strong>.</li>
+<li><strong>Variação percentual</strong> = (final − inicial) / inicial.</li>
+<li><strong>Pontos percentuais x percentual:</strong> de 10% para 12% são <strong>2 pontos percentuais</strong> e aumento de <strong>20%</strong>.</li>
+<li>Para voltar ao valor original após aumento de p%: divida por (1 + p/100).</li>
+</ul>
+<h2 id="3-2-razao-proporcao-e-regra-de-tres">3.2 Razão, proporção e regra de três</h2>
+<ul>
+<li><strong>Grandezas diretamente proporcionais:</strong> a razão é constante (regra de três <strong>direta</strong>).</li>
+<li><strong>Inversamente proporcionais:</strong> o produto é constante (regra de três <strong>inversa</strong>; mais operários, menos dias).</li>
+<li><strong>Regra de três composta:</strong> compare cada grandeza com a que tem a <strong>incógnita</strong>, direta ou inversa, e multiplique as razões.</li>
+<li><strong>Divisão proporcional:</strong> dividir N em partes proporcionais a a, b, c: cada parte = N · (a / (a+b+c)). Se for <strong>inversamente</strong> proporcional, use 1/a, 1/b, 1/c.</li>
+<li><strong>Média aritmética, ponderada, geométrica e harmônica.</strong> A <strong>harmônica</strong> serve para <strong>velocidades médias</strong> em trechos de mesma distância: V = 2·v₁·v₂ / (v₁ + v₂).</li>
+</ul>
+<h2 id="3-3-multiplos-divisores-e-primos">3.3 Múltiplos, divisores e primos</h2>
+<ul>
+<li><strong>MMC:</strong> menor múltiplo comum (eventos que se repetem, &quot;a cada x e y dias, quando coincidem?&quot;). <strong>MDC:</strong> maior divisor comum (dividir em grupos iguais, maior lado de ladrilho).</li>
+<li><strong>MMC × MDC = produto dos dois números.</strong></li>
+<li><strong>Critérios de divisibilidade:</strong> por 3 (soma dos algarismos), por 9 (soma), por 4 (últimos dois), por 5 (0 ou 5), por 6 (2 e 3), por 11 (diferença entre somas de posições alternadas).</li>
+<li><strong>Número de divisores:</strong> fatore N = aᵖ·bᵠ… → (p+1)(q+1)…</li>
+</ul>
+<h2 id="3-4-sistema-de-equacoes-idade-e-mistura">3.4 Sistema de equações, idade e mistura</h2>
+<p>Monte as equações com cuidado: &quot;x é o triplo de y&quot; → x = 3y. &quot;x excede y em 5&quot; → x = y + 5. Em problemas de <strong>idade</strong>, a diferença de idade <strong>não muda</strong>. Em <strong>mistura</strong>: quantidade × concentração se soma.</p>
+<h2 id="3-5-velocidade-e-trabalho">3.5 Velocidade e trabalho</h2>
+<ul>
+<li><strong>v = d / t</strong>. Velocidade média = distância total / tempo total.</li>
+<li><strong>Encontro:</strong> velocidades se somam (sentidos opostos) ou se subtraem (mesmo sentido).</li>
+<li><strong>Trabalho:</strong> taxa = 1/tempo. Juntos: <strong>1/t = 1/t₁ + 1/t₂</strong>.</li>
+<li><strong>Conversões:</strong> 1 km/h = 1/3,6 m/s.</li>
+</ul>
+<hr>
+<h1 id="4-analise-combinatoria-e-probabilidade">4. Análise combinatória e probabilidade</h1>
+<h2 id="4-1-contagem">4.1 Contagem</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Situação</th>
+<th>Fórmula</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Princípio multiplicativo</strong> (etapas sucessivas)</td>
+<td>multiplica as opções</td>
+</tr>
+<tr>
+<td><strong>Princípio aditivo</strong> (ou uma coisa, ou outra)</td>
+<td>soma</td>
+</tr>
+<tr>
+<td><strong>Permutação simples</strong></td>
+<td><strong>n!</strong></td>
+</tr>
+<tr>
+<td><strong>Permutação com repetição</strong></td>
+<td>n! / (a! b! c!…)</td>
+</tr>
+<tr>
+<td><strong>Permutação circular</strong></td>
+<td><strong>(n − 1)!</strong></td>
+</tr>
+<tr>
+<td><strong>Arranjo</strong> (ordem importa)</td>
+<td><strong>A(n,p) = n! / (n − p)!</strong></td>
+</tr>
+<tr>
+<td><strong>Combinação</strong> (ordem <strong>não</strong> importa)</td>
+<td><strong>C(n,p) = n! / (p!(n − p)!)</strong></td>
+</tr>
+<tr>
+<td><strong>Combinação com repetição</strong></td>
+<td>C(n + p − 1, p)</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Ordem importa?</strong> Se trocar a ordem gera outra situação, é <strong>arranjo</strong> (fila, senha, pódio). Se não gera, é <strong>combinação</strong> (comissão, grupo).</li>
+<li><strong>&quot;Pelo menos um&quot;:</strong> use o <strong>complementar</strong> (total − nenhum).</li>
+<li><strong>Elementos que devem ficar juntos:</strong> trate-os como <strong>um bloco</strong> e permute dentro do bloco.</li>
+<li><strong>Elementos que não podem ficar juntos:</strong> total − juntos.</li>
+<li><strong>Anagramas:</strong> permutação com repetição de letras iguais.</li>
+</ul>
+<h2 id="4-2-probabilidade">4.2 Probabilidade</h2>
+<ul>
+<li><strong>P(A) = casos favoráveis / casos possíveis</strong> (espaço equiprovável).</li>
+<li><strong>Complementar:</strong> P(A) = 1 − P(não A).</li>
+<li><strong>União:</strong> P(A ou B) = P(A) + P(B) − P(A e B).</li>
+<li><strong>Independentes:</strong> P(A e B) = P(A)·P(B).</li>
+<li><strong>Condicional:</strong> P(A|B) = P(A e B)/P(B).</li>
+<li><strong>Sem reposição:</strong> a probabilidade da segunda retirada muda.</li>
+<li><strong>Binomial:</strong> P(k sucessos em n) = C(n,k)·pᵏ·(1−p)ⁿ⁻ᵏ.</li>
+<li><strong>Esperança:</strong> soma de valor × probabilidade.</li>
+</ul>
+<hr>
+<h1 id="5-matematica-financeira">5. Matemática financeira</h1>
+<h2 id="5-1-juros-simples">5.1 Juros simples</h2>
+<p><strong>J = C · i · t</strong>. <strong>M = C(1 + i·t)</strong>. Juros <strong>proporcionais ao tempo</strong>, crescimento linear. Taxa e tempo na <strong>mesma unidade</strong>.</p>
+<h2 id="5-2-juros-compostos">5.2 Juros compostos</h2>
+<p><strong>M = C · (1 + i)ᵗ</strong>. <strong>J = M − C</strong>. Crescimento <strong>exponencial</strong>. Juros <strong>sobre juros</strong>.</p>
+<ul>
+<li>Para t &lt; 1 período, juros compostos rendem **menos** que os simples; para t &gt; 1, <strong>mais</strong>; em t = 1, iguais.</li>
+<li><strong>Taxas equivalentes</strong> (compostos): (1 + i_a) = (1 + i_m)¹² = (1 + i_d)³⁶⁰ (ano comercial: 360 dias).</li>
+<li><strong>Taxas proporcionais</strong> (simples): 12% a.a. ↔ 1% a.m. (<strong>divisão direta</strong>).</li>
+<li><strong>Taxa nominal x efetiva:</strong> <strong>12% a.a. capitalizada mensalmente</strong> é <strong>nominal</strong>. A mensal é 1% e a <strong>efetiva anual</strong> é 1,01¹² − 1 ≈ <strong>12,68%</strong>.</li>
+<li><strong>Taxa real:</strong> (1 + i_nominal) = (1 + i_real)·(1 + inflação). <strong>Não</strong> é só subtração (aproximadamente, sim).</li>
+<li><strong>Taxas acumuladas</strong> multiplicam-se: 10% e depois 20% = 1,1 × 1,2 = 1,32 → <strong>32%</strong>.</li>
+</ul>
+<h2 id="5-3-desconto">5.3 Desconto</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Fórmula</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Comercial (por fora, bancário), simples</strong></td>
+<td><strong>D = N · i · t</strong>; <strong>A = N(1 − i·t)</strong></td>
+<td>Juros sobre o <strong>valor nominal</strong>. <strong>Maior</strong> desconto</td>
+</tr>
+<tr>
+<td><strong>Racional (por dentro), simples</strong></td>
+<td><strong>D = A · i · t</strong>; <strong>A = N / (1 + i·t)</strong></td>
+<td>Juros sobre o <strong>valor atual</strong></td>
+</tr>
+<tr>
+<td><strong>Composto</strong></td>
+<td><strong>A = N / (1 + i)ᵗ</strong></td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p><strong>Relação:</strong> D_comercial = D_racional × (1 + i·t). A <strong>taxa efetiva</strong> do desconto por fora é <strong>maior</strong> que a taxa declarada. N = valor nominal (de face), A = valor atual (líquido).</p>
+<h2 id="5-4-series-de-pagamentos-anuidades">5.4 Séries de pagamentos (anuidades)</h2>
+<ul>
+<li><strong>Postecipada</strong> (primeira parcela no <strong>fim</strong> do 1º período): <strong>PV = PMT · [1 − (1 + i)⁻ⁿ] / i</strong>.</li>
+<li><strong>Antecipada</strong> (entrada, primeira parcela <strong>na data zero</strong>): PV = PMT · (1 + i) · [1 − (1 + i)⁻ⁿ] / i, ou seja, <strong>mais 1 PMT à vista</strong> com n − 1 parcelas postecipadas.</li>
+<li><strong>Valor futuro:</strong> FV = PMT · [(1 + i)ⁿ − 1] / i.</li>
+<li><strong>Perpetuidade:</strong> PV = PMT / i.</li>
+<li><strong>Financiamento com entrada:</strong> financia-se o preço <strong>menos a entrada</strong>.</li>
+</ul>
+<h2 id="5-5-sistemas-de-amortizacao">5.5 Sistemas de amortização</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Sistema</th>
+<th>Amortização</th>
+<th>Parcela</th>
+<th>Juros</th>
+<th>Característica</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>SAC</strong></td>
+<td><strong>Constante</strong> (A = saldo inicial / n)</td>
+<td><strong>Decrescente</strong></td>
+<td>Decrescentes</td>
+<td>Total de juros <strong>menor</strong>, parcela inicial <strong>maior</strong></td>
+</tr>
+<tr>
+<td><strong>Price (Tabela Price, parcelas constantes)</strong></td>
+<td><strong>Crescente</strong></td>
+<td><strong>Constante</strong></td>
+<td>Decrescentes</td>
+<td>Parcela inicial <strong>menor</strong>, mais juros ao total</td>
+</tr>
+<tr>
+<td><strong>SAM (misto)</strong></td>
+<td>Média de SAC e Price</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Americano</strong></td>
+<td>Pagamento do principal <strong>no fim</strong>, juros periódicos</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Saldo devedor</strong> no SAC após k parcelas: S₀ − k·A.</li>
+<li>Em Price: <strong>juros = saldo anterior × i</strong>; <strong>amortização = PMT − juros</strong>.</li>
+<li><strong>Parcela do SAC:</strong> A + juros sobre o saldo anterior (a cada mês cai A·i).</li>
+</ul>
+<h2 id="5-6-avaliacao-de-investimentos">5.6 Avaliação de investimentos</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Fluxo de caixa</strong></td>
+<td>Entradas e saídas no tempo (diagrama)</td>
+</tr>
+<tr>
+<td><strong>VPL (valor presente líquido)</strong></td>
+<td>Soma dos fluxos descontados à <strong>taxa mínima de atratividade (TMA)</strong>. <strong>VPL &gt; 0</strong> → projeto aceito</td>
+</tr>
+<tr>
+<td><strong>TIR (taxa interna de retorno)</strong></td>
+<td>Taxa que <strong>zera o VPL</strong>. <strong>TIR &gt; TMA</strong> → aceitar. Pode ter <strong>múltiplas raízes</strong> com fluxos não convencionais</td>
+</tr>
+<tr>
+<td><strong>Payback simples e descontado</strong></td>
+<td>Tempo para recuperar o investimento (o <strong>descontado</strong> considera o valor do dinheiro no tempo)</td>
+</tr>
+<tr>
+<td><strong>Índice de lucratividade</strong></td>
+<td>VP das entradas / investimento</td>
+</tr>
+</tbody></table></div>
+<h2 id="5-7-inflacao-indices-e-rentabilidade">5.7 Inflação, índices e rentabilidade</h2>
+<ul>
+<li><strong>Rentabilidade real</strong> = (1 + nominal) / (1 + inflação) − 1.</li>
+<li><strong>Índices de preços:</strong> <strong>IPCA</strong> (oficial, IBGE), <strong>INPC</strong>, <strong>IGP-M</strong> (FGV, usado em aluguéis).</li>
+<li><strong>Taxa Selic, CDI:</strong> taxas de referência de juros. <strong>CDI ≈ Selic</strong> (um pouco abaixo).</li>
+<li><strong>Rendimento anual de poupança, CDB, LCI/LCA:</strong> dependem de regras de tributação (<strong>IR regressivo em renda fixa</strong>; <strong>LCI, LCA e poupança</strong> para pessoa física costumam ser <strong>isentas de IR</strong> <strong>(confira)</strong>).</li>
+<li><strong>Juros sobre juros em dívida de cartão e cheque especial:</strong> custo muito alto.</li>
+</ul>
+<hr>
+<h1 id="6-geometria-medidas-e-graficos">6. Geometria, medidas e gráficos</h1>
+<h2 id="6-1-areas-e-volumes">6.1 Áreas e volumes</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Figura</th>
+<th>Fórmula</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Retângulo</td>
+<td>b·h</td>
+</tr>
+<tr>
+<td>Triângulo</td>
+<td>b·h/2</td>
+</tr>
+<tr>
+<td>Paralelogramo</td>
+<td>b·h</td>
+</tr>
+<tr>
+<td>Trapézio</td>
+<td>(B + b)·h/2</td>
+</tr>
+<tr>
+<td>Losango</td>
+<td>D·d/2</td>
+</tr>
+<tr>
+<td>Círculo</td>
+<td><strong>π·r²</strong>; comprimento <strong>2π·r</strong></td>
+</tr>
+<tr>
+<td>Cubo</td>
+<td>volume a³; área 6a²</td>
+</tr>
+<tr>
+<td>Paralelepípedo</td>
+<td>volume a·b·c</td>
+</tr>
+<tr>
+<td>Cilindro</td>
+<td>volume π·r²·h</td>
+</tr>
+<tr>
+<td>Cone</td>
+<td>volume π·r²·h/3</td>
+</tr>
+<tr>
+<td>Esfera</td>
+<td>volume 4/3·π·r³; área 4π·r²</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Pitágoras:</strong> a² = b² + c² (triângulo retângulo). <strong>Teorema de Tales:</strong> retas paralelas cortadas por transversais formam <strong>segmentos proporcionais</strong>. <strong>Semelhança:</strong> razão de áreas = (razão de lados)²; de volumes = (razão)³.</li>
+<li><strong>Conversões:</strong> 1 m³ = 1000 L. 1 L = 1 dm³. 1 ha = 10 000 m². Áreas: 1 m² = 10 000 cm².</li>
+</ul>
+<h2 id="6-2-graficos-e-tabelas">6.2 Gráficos e tabelas</h2>
+<ul>
+<li>Leia <strong>título, unidade, escala e legenda</strong> antes de qualquer conta. Atenção a <strong>eixos que não começam em zero</strong>.</li>
+<li><strong>Média ponderada em tabelas de frequência:</strong> Σ(valor × frequência) / Σ frequência.</li>
+<li><strong>Variação percentual lida do gráfico:</strong> (final − inicial) / inicial.</li>
+</ul>
+<hr>
+<h1 id="7-sequencias-e-padroes">7. Sequências e padrões</h1>
+<ul>
+<li><strong>PA (progressão aritmética):</strong> aₙ = a₁ + (n−1)·r. Soma: <strong>Sₙ = (a₁ + aₙ)·n / 2</strong>.</li>
+<li><strong>PG (progressão geométrica):</strong> aₙ = a₁·qⁿ⁻¹. Soma finita: a₁(qⁿ − 1)/(q − 1). Soma infinita (|q| &lt; 1): <strong>a₁ / (1 − q)</strong>.</li>
+<li><strong>Juros simples = PA. Juros compostos = PG.</strong></li>
+<li><strong>Padrões:</strong> diferenças constantes (PA), razão constante (PG), Fibonacci (soma dos dois anteriores), alternância de operações, posições em ciclos (use o <strong>resto da divisão</strong> pelo tamanho do ciclo).</li>
+<li><strong>Calendário:</strong> 7 dias por semana; &quot;daqui a 100 dias&quot; = resto de 100/7 = 2 → avança 2 dias da semana.</li>
+</ul>
+<hr>
+<h1 id="8-como-isso-cai-em-prova">8. Como isso cai em prova</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo de questão</th>
+<th>Primeiro passo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Negação ou equivalência</td>
+<td>Reescreva em <strong>p → q ≡ ~p ∨ q</strong> e aplique De Morgan</td>
+</tr>
+<tr>
+<td>Verdade e mentira</td>
+<td>Teste a hipótese que cria <strong>contradição</strong> mais cedo</td>
+</tr>
+<tr>
+<td>Conjuntos</td>
+<td>Preencha a <strong>interseção</strong> primeiro</td>
+</tr>
+<tr>
+<td>Porcentagem em sequência</td>
+<td>Multiplique <strong>fatores</strong> (1 ± p)</td>
+</tr>
+<tr>
+<td>Juros</td>
+<td>Veja: simples ou composto? Taxa e tempo na mesma unidade? Nominal ou efetiva?</td>
+</tr>
+<tr>
+<td>Desconto</td>
+<td><strong>Por fora</strong> (comercial) x <strong>por dentro</strong> (racional)</td>
+</tr>
+<tr>
+<td>Financiamento</td>
+<td><strong>SAC</strong> (amortização constante) x <strong>Price</strong> (parcela constante)</td>
+</tr>
+<tr>
+<td>Combinatória</td>
+<td>&quot;Ordem importa?&quot; e &quot;pelo menos um&quot; → complementar</td>
+</tr>
+<tr>
+<td>Probabilidade</td>
+<td>Complementar, independência, sem reposição</td>
+</tr>
+<tr>
+<td>Trabalho em conjunto</td>
+<td>Some as <strong>taxas</strong> (1/t)</td>
+</tr>
+<tr>
+<td>Gráfico</td>
+<td>Conferir a <strong>escala</strong></td>
+</tr>
+</tbody></table></div>
+<h1 id="9-pegadinhas">9. Pegadinhas</h1>
+<ol>
+<li><strong>Aumento de 20% e queda de 20% não voltam ao valor original.</strong></li>
+<li><strong>Pontos percentuais ≠ variação percentual.</strong></li>
+<li><strong>A negação de &quot;p → q&quot; é &quot;p ∧ ~q&quot;</strong>, não &quot;p → ~q&quot;.</li>
+<li><strong>A recíproca do condicional não é equivalente</strong>, a contrapositiva é.</li>
+<li><strong>A negação de &quot;todo&quot; é &quot;algum não&quot;</strong>, não &quot;nenhum&quot;.</li>
+<li><strong>12% a.a. capitalizados mensalmente</strong> não é 12% efetiva.</li>
+<li><strong>Desconto por fora gera taxa efetiva maior.</strong></li>
+<li><strong>No SAC a parcela cai. Na Price ela é constante.</strong></li>
+<li><strong>Arranjo x combinação:</strong> ordem importa?</li>
+<li><strong>Permutação circular é (n − 1)!</strong></li>
+<li><strong>Probabilidade condicional não é a conjunta.</strong></li>
+<li><strong>Velocidade média ≠ média das velocidades</strong> (use a harmônica).</li>
+<li><strong>Em juros compostos com tempo fracionário (&lt; 1 período)</strong>, os juros simples rendem mais.</li>
+</ol>
+<h1 id="10-como-estudar">10. Como estudar</h1>
+<ol>
+<li>Faça as questões de RLM e matemática do caderno BACEN e BB antes de ler.</li>
+<li>Estude só o que errou, por seção.</li>
+<li>Decore: <strong>De Morgan, negação do condicional, fórmulas de juros e de PA/PG, C(n,p) e A(n,p)</strong>.</li>
+<li>Tempo por questão na prova: cerca de 2 a 3 minutos. Pule e volte.</li>
+</ol>
+</article>
+<div class="pn"><a href="/docs/python-r-e-bi.html"><span>Anterior</span>Python para dados, R, análise exploratória e Business Intelligence (Power BI e DAX)</a><a href="/docs/redacao.html" style="text-align:right"><span>Próximo</span>16. Redação e Prova Discursiva para Concurso</a></div></div>
+<script>
+(function(){var K='bib-fs',P='bib-pos:raciocinio-logico-e-matematica',fs=parseInt(localStorage.getItem(K)||'18',10),r=document.documentElement;
+function set(n){fs=Math.min(26,Math.max(14,n));r.style.setProperty('--fs',fs+'px');try{localStorage.setItem(K,fs)}catch(e){}}
+set(fs);document.getElementById('am').onclick=function(){set(fs-1)};document.getElementById('ap').onclick=function(){set(fs+1)};
+try{localStorage.setItem('bib-last',JSON.stringify({u:'/docs/raciocinio-logico-e-matematica.html',t:"Raciocínio lógico-matemático e matemática financeira"}));var y=parseInt(localStorage.getItem(P)||'0',10);if(y&&!location.hash)setTimeout(function(){scrollTo(0,y)},50)}catch(e){}
+var tm;addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){try{localStorage.setItem(P,Math.round(scrollY))}catch(e){}},300)});
+document.querySelectorAll('details.toc a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('details.toc').open=false})});
+// busca dentro do documento (o app instalado na tela inicial não tem Ctrl+F)
+var art=document.getElementById('art'),bar=document.getElementById('sbar'),si=document.getElementById('si'),sn=document.getElementById('sn'),hits=[],cur=-1,t2;
+function nz(c){return c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function clear(){art.querySelectorAll('mark.f').forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()});hits=[];cur=-1}
+function show(i){if(!hits.length){sn.textContent='0/0';return}if(cur>=0)hits[cur].classList.remove('cur');cur=(i+hits.length)%hits.length;hits[cur].classList.add('cur');sn.textContent=(cur+1)+'/'+hits.length;var r=hits[cur].getBoundingClientRect();scrollTo(0,scrollY+r.top-window.innerHeight/3)}
+function find(){clear();var q=si.value.trim();if(q.length<2){sn.textContent='0/0';return}var nq=nz(q),w=document.createTreeWalker(art,NodeFilter.SHOW_TEXT),nodes=[],n;while(n=w.nextNode())nodes.push(n);
+nodes.forEach(function(node){var txt=node.nodeValue,map=[],ns='';for(var i=0;i<txt.length;i++){var c=nz(txt[i]);for(var j=0;j<c.length;j++){ns+=c[j];map.push(i)}}
+var pos=[],k=-1;while((k=ns.indexOf(nq,k+1))>=0)pos.push(k);if(!pos.length)return;
+var frag=document.createDocumentFragment(),last=0;pos.forEach(function(s){var a=map[s],b=map[s+nq.length-1]+1;if(a<last)return;frag.appendChild(document.createTextNode(txt.slice(last,a)));var m=document.createElement('mark');m.className='f';m.textContent=txt.slice(a,b);frag.appendChild(m);hits.push(m);last=b});
+frag.appendChild(document.createTextNode(txt.slice(last)));node.parentNode.replaceChild(frag,node)});show(0)}
+function open(){bar.classList.add('on');si.focus();si.select()}
+function close(){bar.classList.remove('on');clear();si.value='';sn.textContent='0/0'}
+document.getElementById('sb').onclick=function(){bar.classList.contains('on')?close():open()};
+document.getElementById('sc').onclick=close;
+document.getElementById('sx').onclick=function(){show(cur+1)};document.getElementById('sp').onclick=function(){show(cur-1)};
+si.addEventListener('input',function(){clearTimeout(t2);t2=setTimeout(find,250)});
+si.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();show(e.shiftKey?cur-1:cur+1)}else if(e.key==='Escape')close()});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('/sw.js').catch(function(){});})();
+</script></body></html>

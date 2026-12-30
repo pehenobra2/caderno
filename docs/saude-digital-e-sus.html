@@ -1,0 +1,941 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0b6b82"><link rel="manifest" href="/manifest.webmanifest"><title>Saúde digital e SUS: HL7, FHIR, prontuário eletrônico, RNDS, sistemas do SUS, segurança do paciente e ética em saúde</title><style>
+:root{--bg:#f6f7f9;--surface:#fff;--ink:#1b2430;--muted:#5b6675;--line:#dfe3e9;--accent:#0b6b82;--soft:#e3f1f5;--code:#eef1f4;--fs:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#12161b;--surface:#1a2027;--ink:#e6eaf0;--muted:#9aa6b4;--line:#2b343e;--accent:#58b6cf;--soft:#173038;--code:#222a33}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;padding:8px 12px}
+.bar a.b,.bar button{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;text-decoration:none;cursor:pointer}
+.bar .sp{flex:1;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+h1.t{font-size:24px;margin:8px 0 4px}p.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+article{font-size:var(--fs);line-height:1.65;overflow-wrap:anywhere}
+article h1{font-size:1.5em;line-height:1.25;margin:1.2em 0 .5em}article h2{font-size:1.28em;margin:1.8em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}
+article h3{font-size:1.1em;margin:1.4em 0 .4em}article h4{font-size:1em;margin:1.2em 0 .3em}
+article p,article li{text-wrap:pretty}article img{max-width:100%}
+article code{font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:.1em .35em;border-radius:4px}
+article pre{background:var(--code);border-radius:8px;padding:12px 14px;overflow-x:auto;line-height:1.5}
+article pre code{background:none;padding:0;font-size:.82em;white-space:pre}
+article blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+.tw{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;font-size:.88em;min-width:100%}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--code)}
+details.toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0 6px}
+details.toc summary{cursor:pointer;font-weight:600;font-size:15px}details.toc ol{margin:8px 0 2px;padding-left:0;list-style:none;font-size:15px}
+details.toc li.l3{padding-left:16px;font-size:14px}details.toc li{padding:3px 0}
+.sbar{position:sticky;top:49px;z-index:4;display:none;gap:6px;align-items:center;background:var(--surface);border-bottom:1px solid var(--line);padding:8px 12px}
+.sbar.on{display:flex}.sbar input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.sbar button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}
+.sbar .n{font-size:13px;color:var(--muted);min-width:42px;text-align:center;white-space:nowrap}
+mark.f{background:#ffe38a;color:#000;border-radius:2px}mark.f.cur{background:#ff9f43;outline:2px solid #ff9f43}
+@media(max-width:480px){.bar .sp{font-size:0}}
+.pn{display:flex;gap:10px;justify-content:space-between;margin-top:34px;font-size:15px}.pn a{flex:1;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;text-decoration:none}
+.pn span{display:block;font-size:12px;color:var(--muted)}
+input[type=search]{width:100%;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.g{margin:22px 0 6px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.li{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:7px 0;text-decoration:none;color:var(--ink)}
+.li small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.li mark,.sn mark{background:#ffe38a;color:#000;border-radius:2px}
+.sn{font-size:14px;color:var(--muted);margin-top:4px}
+.cont{display:block;background:var(--soft);border:1px solid var(--accent);border-radius:10px;padding:11px 14px;margin:12px 0;text-decoration:none;color:var(--ink)}
+</style></head><body>
+<div class="bar"><a class="b" href="/docs/">Biblioteca</a><a class="b" href="/">Caderno</a><span class="sp">Saúde digital e SUS: HL7, FHIR, prontuário eletrônico, RNDS, sistemas do SUS, segurança do paciente e ética em saúde</span><button id="sb" aria-label="Buscar neste documento">Buscar</button><button id="am" aria-label="Diminuir letra">A-</button><button id="ap" aria-label="Aumentar letra">A+</button></div>
+<div class="sbar" id="sbar"><input id="si" type="search" placeholder="Buscar neste documento" autocomplete="off"><span class="n" id="sn">0/0</span><button id="sp" aria-label="Anterior">&#8249;</button><button id="sx" aria-label="Próximo">&#8250;</button><button id="sc" aria-label="Fechar">&#215;</button></div>
+<div class="wrap"><details class="toc"><summary>Sumário (22)</summary><ol><li class="l2"><a href="#a-1-conceito-e-niveis">A.1 Conceito e níveis</a></li><li class="l2"><a href="#a-2-terminologias-e-classificacoes">A.2 Terminologias e classificações</a></li><li class="l2"><a href="#b-1-hl7-health-level-seven">B.1 HL7 (Health Level Seven)</a></li><li class="l2"><a href="#b-2-fhir-fast-healthcare-interoperability-resources">B.2 FHIR (Fast Healthcare Interoperability Resources)</a></li><li class="l2"><a href="#b-3-outros-padroes-e-conceitos">B.3 Outros padrões e conceitos</a></li><li class="l2"><a href="#c-1-conceitos">C.1 Conceitos</a></li><li class="l2"><a href="#c-2-legislacao-do-prontuario-eletronico">C.2 Legislação do prontuário eletrônico</a></li><li class="l2"><a href="#c-3-requisitos-de-um-bom-prontuario-eletronico">C.3 Requisitos de um bom prontuário eletrônico</a></li><li class="l2"><a href="#c-4-sistemas-hospitalares-comuns">C.4 Sistemas hospitalares comuns</a></li><li class="l2"><a href="#d-1-estrategia-e-legislacao">D.1 Estratégia e legislação</a></li><li class="l2"><a href="#d-2-rnds-rede-nacional-de-dados-em-saude">D.2 RNDS (Rede Nacional de Dados em Saúde)</a></li><li class="l2"><a href="#d-3-sistemas-de-informacao-do-sus-siglas-que-caem">D.3 Sistemas de informação do SUS (siglas que caem)</a></li><li class="l2"><a href="#d-4-tecnologias-de-apoio">D.4 Tecnologias de apoio</a></li><li class="l2"><a href="#e-1-principios-e-diretrizes">E.1 Princípios e diretrizes</a></li><li class="l2"><a href="#e-2-organizacao-e-gestao">E.2 Organização e gestão</a></li><li class="l2"><a href="#e-3-niveis-de-atencao-e-redes">E.3 Níveis de atenção e redes</a></li><li class="l2"><a href="#e-4-vigilancia-em-saude">E.4 Vigilância em saúde</a></li><li class="l2"><a href="#e-5-humanizacao-e-politicas">E.5 Humanização e políticas</a></li><li class="l2"><a href="#f-1-seguranca-do-paciente">F.1 Segurança do paciente</a></li><li class="l2"><a href="#f-2-biosseguranca">F.2 Biossegurança</a></li><li class="l2"><a href="#f-3-etica-em-saude-e-em-ti-de-saude">F.3 Ética em saúde e em TI de saúde</a></li><li class="l2"><a href="#f-4-lgpd-em-saude">F.4 LGPD em saúde</a></li></ol></details><article id="art"><h1 id="saude-digital-e-sus-hl7-fhir-prontuario-eletronico-rnds-sistemas-do-sus-seguranca-do-paciente-e-etica-em-saude">Saúde digital e SUS: HL7, FHIR, prontuário eletrônico, RNDS, sistemas do SUS, segurança do paciente e ética em saúde</h1>
+<blockquote>
+<p>Criado em 30/12/2026. Atende a <strong>SES-DF</strong> (Analista de Sistemas: item 2 &quot;Arquitetura, interoperabilidade e saúde digital&quot; e os <strong>conhecimentos gerais</strong> de SUS e saúde pública, segurança do paciente, ética e LGPD). Nenhuma das apostilas anteriores cobre isso. Onde aparecer <strong>(confira)</strong>, vale conferir na fonte oficial. O edital da SES-DF é Cebraspe, com questões <strong>certo/errado</strong>, e <strong>erro desconta</strong>: marque só o que tem certeza.
+Pasta sugerida: <code>Concurso/Saúde digital e SUS.md</code>.</p>
+</blockquote>
+<hr>
+<h1 id="parte-a-interoperabilidade-em-saude">Parte A. Interoperabilidade em saúde</h1>
+<h2 id="a-1-conceito-e-niveis">A.1 Conceito e níveis</h2>
+<p><strong>Interoperabilidade</strong> é a capacidade de sistemas diferentes <strong>trocarem dados e usarem as informações trocadas</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Nível</th>
+<th>O que garante</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Técnica (básica)</strong></td>
+<td>Transporte dos dados</td>
+<td>HTTP, TLS, filas</td>
+</tr>
+<tr>
+<td><strong>Sintática</strong></td>
+<td><strong>Formato e estrutura</strong></td>
+<td>JSON, XML, HL7 v2, mensagens FHIR</td>
+</tr>
+<tr>
+<td><strong>Semântica</strong></td>
+<td><strong>Significado comum</strong></td>
+<td><strong>Terminologias</strong>: CID-10, <strong>SNOMED CT</strong>, <strong>LOINC</strong>, <strong>CIAP-2</strong></td>
+</tr>
+<tr>
+<td><strong>Organizacional</strong></td>
+<td>Políticas, processos e legislação</td>
+<td>Consentimento, normas de privacidade</td>
+</tr>
+</tbody></table></div>
+<p><strong>Sem semântica</strong>, o dado chega mas não é compreendido: &quot;dor&quot; em um sistema e &quot;algia&quot; em outro são o mesmo conceito, mas só uma terminologia comum resolve.</p>
+<h2 id="a-2-terminologias-e-classificacoes">A.2 Terminologias e classificações</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Padrão</th>
+<th>Para que serve</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>CID-10 / CID-11</strong></td>
+<td><strong>Classificação Internacional de Doenças</strong> (OMS). Diagnósticos e causas de morte. No Brasil, a <strong>CID-10</strong> é de uso oficial e a <strong>CID-11</strong> está em adoção <strong>(confira)</strong></td>
+</tr>
+<tr>
+<td><strong>CIAP-2</strong></td>
+<td>Classificação da <strong>Atenção Primária</strong>: <strong>motivos de consulta, problemas e procedimentos</strong></td>
+</tr>
+<tr>
+<td><strong>SNOMED CT</strong></td>
+<td><strong>Terminologia clínica ampla</strong> (conceitos, relações, hierarquia), a mais completa</td>
+</tr>
+<tr>
+<td><strong>LOINC</strong></td>
+<td>Códigos para <strong>exames laboratoriais e observações clínicas</strong></td>
+</tr>
+<tr>
+<td><strong>TUSS</strong></td>
+<td>Terminologia da <strong>saúde suplementar</strong> (ANS)</td>
+</tr>
+<tr>
+<td><strong>SIGTAP</strong></td>
+<td><strong>Tabela de procedimentos, medicamentos e OPM do SUS</strong></td>
+</tr>
+<tr>
+<td><strong>CBHPM, CBO</strong></td>
+<td>CBHPM: honorários médicos. <strong>CBO</strong>: Classificação <strong>Brasileira de Ocupações</strong></td>
+</tr>
+<tr>
+<td><strong>ATC</strong></td>
+<td>Classificação de medicamentos</td>
+</tr>
+<tr>
+<td><strong>DICOM</strong></td>
+<td>Padrão de <strong>imagens médicas</strong> (radiologia, tomografia) e comunicação com <strong>PACS</strong></td>
+</tr>
+</tbody></table></div>
+<hr>
+<h1 id="parte-b-hl7-e-fhir">Parte B. HL7 e FHIR</h1>
+<h2 id="b-1-hl7-health-level-seven">B.1 HL7 (Health Level Seven)</h2>
+<p>Organização e conjunto de <strong>padrões</strong> para troca de dados em saúde. &quot;Seven&quot; refere-se à <strong>camada 7 (aplicação)</strong> do modelo OSI.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Padrão</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>HL7 v2</strong></td>
+<td>O <strong>mais usado</strong> em hospitais. Mensagens <strong>textuais</strong> com <strong>segmentos</strong> separados por <strong>pipe (<code>|</code>)</strong>. Tipos de mensagem: <strong>ADT</strong> (admissão, alta, transferência), <strong>ORM/ORU</strong> (pedidos e resultados de exames), <strong>SIU</strong> (agendamento)</td>
+</tr>
+<tr>
+<td><strong>HL7 v3 e RIM</strong></td>
+<td>Modelo <strong>orientado a objetos</strong> (<strong>Reference Information Model</strong>), <strong>XML</strong>, muito <strong>complexo</strong>, pouca adoção</td>
+</tr>
+<tr>
+<td><strong>CDA (Clinical Document Architecture)</strong></td>
+<td><strong>Documentos clínicos em XML</strong> (sumário de alta, laudo). Variante <strong>C-CDA</strong></td>
+</tr>
+<tr>
+<td><strong>FHIR</strong></td>
+<td><strong>Padrão moderno</strong> baseado em <strong>web</strong>, descrito abaixo</td>
+</tr>
+</tbody></table></div>
+<p>Exemplo de mensagem HL7 v2 (conceito):</p>
+<pre><code>MSH|^~\&amp;|SISTEMA_A|HOSP|SISTEMA_B|LAB|20261230||ADT^A01|123|P|2.5
+PID|1||12345^^^HOSP||SILVA^MARIA||19800101|F
+</code></pre>
+<p>Cada linha é um <strong>segmento</strong> (MSH = cabeçalho, PID = identificação do paciente). Os campos são separados por <code>|</code> e os componentes por <code>^</code>.</p>
+<h2 id="b-2-fhir-fast-healthcare-interoperability-resources">B.2 FHIR (Fast Healthcare Interoperability Resources)</h2>
+<p>Padrão <strong>moderno e aberto</strong> do HL7, baseado em <strong>APIs RESTful</strong>, <strong>JSON ou XML</strong>, com <strong>recursos</strong> pequenos e reutilizáveis. É o padrão adotado pela <strong>RNDS</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Resource (recurso)</strong></td>
+<td>Unidade de informação: <strong>Patient, Practitioner, Encounter, Observation, Condition, MedicationRequest, Immunization, DiagnosticReport, Organization, Location</strong></td>
+</tr>
+<tr>
+<td><strong>API REST</strong></td>
+<td><code>GET /Patient/123</code>, <code>POST /Observation</code>, <code>PUT</code>, <code>DELETE</code>, busca com parâmetros: <code>GET /Observation?patient=123&amp;code=...</code></td>
+</tr>
+<tr>
+<td><strong>Formatos</strong></td>
+<td><strong>JSON</strong> (o mais usado), XML, RDF</td>
+</tr>
+<tr>
+<td><strong>Referências</strong></td>
+<td>Recursos se ligam por <strong>referências</strong> (<code>&quot;subject&quot;: {&quot;reference&quot;: &quot;Patient/123&quot;}</code>)</td>
+</tr>
+<tr>
+<td><strong>Bundle</strong></td>
+<td><strong>Pacote</strong> de recursos (transação, busca, documento)</td>
+</tr>
+<tr>
+<td><strong>Profile (perfil)</strong></td>
+<td><strong>Restringe e adapta</strong> um recurso a um contexto (ex.: o <strong>perfil brasileiro</strong>, <code>BR Core</code>)</td>
+</tr>
+<tr>
+<td><strong>Extension</strong></td>
+<td>Campos <strong>adicionais</strong> em um recurso</td>
+</tr>
+<tr>
+<td><strong>Terminologias</strong></td>
+<td>Os recursos usam <strong>CodeableConcept</strong> com <strong>sistema + código</strong> (SNOMED, LOINC, CID)</td>
+</tr>
+<tr>
+<td><strong>Operações</strong></td>
+<td>Operações customizadas (<code>$validate</code>, <code>$everything</code>)</td>
+</tr>
+<tr>
+<td><strong>SMART on FHIR</strong></td>
+<td>Camada de <strong>autorização (OAuth 2.0)</strong> e <strong>lançamento de aplicativos</strong> dentro de prontuários</td>
+</tr>
+<tr>
+<td><strong>CapabilityStatement</strong></td>
+<td>Descreve o que o <strong>servidor FHIR</strong> suporta</td>
+</tr>
+<tr>
+<td><strong>Versões</strong></td>
+<td>DSTU2, STU3, <strong>R4</strong> (a mais adotada, com partes <strong>normativas</strong>), <strong>R5</strong></td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-json">{
+  &quot;resourceType&quot;: &quot;Patient&quot;,
+  &quot;id&quot;: &quot;123&quot;,
+  &quot;name&quot;: [{ &quot;family&quot;: &quot;Silva&quot;, &quot;given&quot;: [&quot;Maria&quot;] }],
+  &quot;gender&quot;: &quot;female&quot;,
+  &quot;birthDate&quot;: &quot;1980-01-01&quot;
+}
+</code></pre>
+<p><strong>HL7 v2 x FHIR:</strong> v2 é <strong>textual, orientada a mensagens e eventos</strong> (pipe-delimitada). FHIR é <strong>orientado a recursos e REST</strong>, <strong>mais fácil para desenvolvedores web</strong>, com <strong>JSON</strong>, ótimo para <strong>mobile</strong> e <strong>nuvem</strong>. <strong>FHIR</strong> e <strong>v2</strong> coexistem e há <strong>conversores</strong>.</p>
+<p><strong>HL7 x FHIR x openEHR:</strong> <strong>openEHR</strong> é um padrão de <strong>arquétipos e templates</strong> para <strong>modelagem clínica e persistência</strong> do registro (separa o <strong>modelo de referência</strong> do <strong>modelo de conhecimento</strong>). FHIR é foco em <strong>troca</strong>.</p>
+<h2 id="b-3-outros-padroes-e-conceitos">B.3 Outros padrões e conceitos</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>IHE</strong></td>
+<td>Perfis de integração (<strong>XDS</strong> para compartilhamento de documentos, <strong>PIX</strong> identificação cruzada, <strong>PDQ</strong> consulta demográfica)</td>
+</tr>
+<tr>
+<td><strong>MPI (Master Patient Index)</strong></td>
+<td><strong>Índice mestre de pacientes</strong>: liga os vários cadastros do <strong>mesmo paciente</strong></td>
+</tr>
+<tr>
+<td><strong>Identificação do paciente no Brasil</strong></td>
+<td><strong>CPF</strong> e <strong>CNS (Cartão Nacional de Saúde)</strong>. O <strong>CadSUS</strong> é a base de cadastro</td>
+</tr>
+<tr>
+<td><strong>Linkage / deduplicação</strong></td>
+<td>Resolver registros duplicados</td>
+</tr>
+<tr>
+<td><strong>HIE</strong></td>
+<td><em>Health Information Exchange</em>, troca regional ou nacional</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h1 id="parte-c-prontuario-eletronico-e-registro-em-saude">Parte C. Prontuário eletrônico e registro em saúde</h1>
+<h2 id="c-1-conceitos">C.1 Conceitos</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>Definição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Prontuário do paciente</strong></td>
+<td>Conjunto de <strong>documentos padronizados</strong> com registro da <strong>assistência prestada</strong> (<strong>Resolução CFM 1.638/2002</strong>). Dados <strong>sigilosos</strong></td>
+</tr>
+<tr>
+<td><strong>PEP / PEC</strong></td>
+<td><strong>Prontuário Eletrônico do Paciente</strong> / <strong>Prontuário Eletrônico do Cidadão</strong> (o <strong>PEC</strong> é o do <strong>e-SUS APS</strong>)</td>
+</tr>
+<tr>
+<td><strong>RES (Registro Eletrônico de Saúde)</strong></td>
+<td>Visão <strong>longitudinal e agregada</strong> de várias fontes (a <strong>RNDS</strong> é o RES nacional)</td>
+</tr>
+<tr>
+<td><strong>EHR x EMR</strong></td>
+<td>EMR: prontuário <strong>de uma instituição</strong>. EHR: histórico <strong>do paciente entre instituições</strong></td>
+</tr>
+<tr>
+<td><strong>PHR</strong></td>
+<td>Registro de saúde <strong>pessoal</strong>, controlado pelo <strong>paciente</strong> (ex.: <strong>Meu SUS Digital</strong>)</td>
+</tr>
+<tr>
+<td><strong>SBIS</strong></td>
+<td><strong>Sociedade Brasileira de Informática em Saúde</strong>, publica <strong>requisitos</strong> para <strong>Sistemas de Registro Eletrônico em Saúde (S-RES)</strong> e <strong>certifica</strong> (em parceria com o CFM)</td>
+</tr>
+<tr>
+<td><strong>Certificação NGS1 e NGS2</strong></td>
+<td><strong>Níveis de Garantia de Segurança</strong>: <strong>NGS1</strong> exige requisitos de <strong>segurança</strong> básicos e <strong>NGS2</strong> exige <strong>certificação digital ICP-Brasil</strong>, necessária para <strong>abolir o papel</strong></td>
+</tr>
+</tbody></table></div>
+<h2 id="c-2-legislacao-do-prontuario-eletronico">C.2 Legislação do prontuário eletrônico</h2>
+<ul>
+<li><strong>Lei 13.787/2018:</strong> <strong>digitalização e uso de sistemas informatizados</strong> para <strong>guarda, armazenamento e manuseio</strong> de prontuários. <strong>Prazo mínimo de guarda: 20 anos</strong> a partir do <strong>último registro</strong>. Documento <strong>digitalizado</strong> tem <strong>valor probatório</strong> se feita com <strong>fidelidade</strong>, e o <strong>original em papel pode ser eliminado</strong> depois, conforme as regras. Exige <strong>requisitos de segurança</strong> (<strong>assinatura digital</strong> com certificado <strong>ICP-Brasil</strong>, <strong>autenticidade, integridade e confidencialidade</strong>).</li>
+<li><strong>Resolução CFM 1.821/2007:</strong> <strong>normas</strong> para digitalização e uso de sistemas informatizados (<strong>NGS2</strong> para <strong>eliminar</strong> o papel). A Resolução <strong>2.299/2021</strong> (<strong>confira</strong>) trata de documentos médicos eletrônicos.</li>
+<li><strong>Lei 13.989/2020 e Resolução CFM 2.314/2022:</strong> <strong>telemedicina</strong> (<strong>confira</strong>).</li>
+<li><strong>Medida Provisória 2.200-2/2001:</strong> <strong>ICP-Brasil</strong> e validade jurídica de documentos eletrônicos assinados.</li>
+<li><strong>Lei 14.063/2020:</strong> <strong>assinaturas eletrônicas</strong> em interações com entes públicos (<strong>simples, avançada, qualificada</strong>) e na <strong>saúde</strong>.</li>
+</ul>
+<h2 id="c-3-requisitos-de-um-bom-prontuario-eletronico">C.3 Requisitos de um bom prontuário eletrônico</h2>
+<p>Identificação <strong>única</strong> do paciente, <strong>registro por profissional identificado</strong>, <strong>trilha de auditoria (log)</strong>, <strong>controle de acesso</strong> por perfil (RBAC) e <strong>&quot;quebra de vidro&quot;</strong> (<em>break-the-glass</em>, acesso excepcional <strong>com justificativa e auditoria</strong>), <strong>backup</strong> e <strong>recuperação</strong>, <strong>assinatura digital</strong>, <strong>integração</strong> (HL7/FHIR), <strong>terminologias padronizadas</strong>, <strong>alertas e apoio à decisão</strong> clínica, <strong>usabilidade</strong>, <strong>disponibilidade</strong> (<strong>alta disponibilidade</strong>, contingência para falta de energia e rede), <strong>LGPD</strong>.</p>
+<h2 id="c-4-sistemas-hospitalares-comuns">C.4 Sistemas hospitalares comuns</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Sistema</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>HIS</strong></td>
+<td>Sistema de <strong>informação hospitalar</strong> (administrativo e assistencial)</td>
+</tr>
+<tr>
+<td><strong>LIS</strong></td>
+<td>Sistema de <strong>laboratório</strong></td>
+</tr>
+<tr>
+<td><strong>RIS</strong></td>
+<td>Sistema de <strong>radiologia</strong> (agendamento, laudos)</td>
+</tr>
+<tr>
+<td><strong>PACS</strong></td>
+<td><strong>Armazenamento e visualização de imagens</strong> (padrão <strong>DICOM</strong>)</td>
+</tr>
+<tr>
+<td><strong>CDSS</strong></td>
+<td>Apoio à <strong>decisão clínica</strong> (alertas de interação medicamentosa, protocolos)</td>
+</tr>
+<tr>
+<td><strong>CPOE</strong></td>
+<td><strong>Prescrição eletrônica</strong></td>
+</tr>
+<tr>
+<td><strong>ERP hospitalar</strong></td>
+<td>Gestão financeira, suprimentos, RH</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h1 id="parte-d-saude-digital-no-brasil">Parte D. Saúde digital no Brasil</h1>
+<h2 id="d-1-estrategia-e-legislacao">D.1 Estratégia e legislação</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>ESD28</strong></td>
+<td><strong>Estratégia de Saúde Digital para o Brasil 2020-2028</strong>, define visão, eixos e ações <strong>(confira)</strong></td>
+</tr>
+<tr>
+<td><strong>SEIDIGI</strong></td>
+<td><strong>Secretaria de Informação e Saúde Digital</strong> do Ministério da Saúde <strong>(confira)</strong></td>
+</tr>
+<tr>
+<td><strong>DATASUS</strong></td>
+<td><strong>Departamento de Informática do SUS</strong>, responsável pelos <strong>sistemas nacionais</strong></td>
+</tr>
+<tr>
+<td><strong>Portaria GM/MS 1.434/2020</strong></td>
+<td><strong>Institui o Programa Conecte SUS</strong> e a <strong>RNDS</strong></td>
+</tr>
+<tr>
+<td><strong>Programa SUS Digital</strong></td>
+<td>Programa de <strong>transformação digital</strong> do SUS (2024) <strong>(confira)</strong></td>
+</tr>
+<tr>
+<td><strong>Meu SUS Digital</strong></td>
+<td><strong>Aplicativo e portal</strong> do cidadão (<strong>antigo Conecte SUS Cidadão</strong>) com <strong>histórico de vacinas, exames, atendimentos e medicamentos</strong></td>
+</tr>
+<tr>
+<td><strong>Telessaúde</strong></td>
+<td>Teleconsulta, teleinterconsulta, telediagnóstico, telemonitoramento, teleconsultoria</td>
+</tr>
+</tbody></table></div>
+<h2 id="d-2-rnds-rede-nacional-de-dados-em-saude">D.2 RNDS (Rede Nacional de Dados em Saúde)</h2>
+<p><strong>Plataforma nacional de interoperabilidade</strong> que conecta <strong>estabelecimentos de saúde, gestores e cidadãos</strong>, permitindo a <strong>troca segura</strong> de informações clínicas entre os pontos de atenção, formando o <strong>Registro Eletrônico de Saúde (RES)</strong> do cidadão.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Característica</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Padrão</strong></td>
+<td><strong>HL7 FHIR</strong> (versão <strong>R4</strong>)</td>
+</tr>
+<tr>
+<td><strong>Modelo de informação</strong></td>
+<td><strong>Modelos de Informação (MI)</strong> da RNDS, com <strong>catálogo</strong> nacional de dados</td>
+</tr>
+<tr>
+<td><strong>Terminologias</strong></td>
+<td><strong>SNOMED CT</strong>, <strong>CID-10</strong>, <strong>LOINC</strong>, <strong>CIAP-2</strong>, <strong>terminologias nacionais</strong> (tabelas <strong>TUSS</strong>, <strong>SIGTAP</strong>), <strong>CBO</strong></td>
+</tr>
+<tr>
+<td><strong>Identificação</strong></td>
+<td><strong>CPF e CNS</strong></td>
+</tr>
+<tr>
+<td><strong>Segurança</strong></td>
+<td><strong>TLS</strong>, <strong>autenticação por certificado</strong> e <strong>token de acesso</strong>, <strong>perfis de acesso</strong>, <strong>conformidade LGPD</strong></td>
+</tr>
+<tr>
+<td><strong>Exemplos de dados</strong></td>
+<td><strong>Sumário de alta</strong>, <strong>resultado de exame</strong>, <strong>registro de imunização</strong>, <strong>atendimento ambulatorial</strong>, <strong>medicamentos dispensados</strong>, <strong>COVID-19</strong></td>
+</tr>
+<tr>
+<td><strong>Origem do dado</strong></td>
+<td>Estabelecimento de saúde envia o dado de modo <strong>estruturado</strong> após o atendimento; <strong>o cidadão consulta</strong> pelo <strong>Meu SUS Digital</strong></td>
+</tr>
+<tr>
+<td><strong>Princípio</strong></td>
+<td><strong>Dados descentralizados</strong> na origem, a RNDS <strong>é um barramento/hub</strong> com <strong>repositórios próprios</strong> de registros (<strong>confira</strong> detalhes de arquitetura)</td>
+</tr>
+<tr>
+<td><strong>Portal de serviços</strong></td>
+<td>Documentação, <strong>homologação</strong> e <strong>credenciamento</strong> de sistemas</td>
+</tr>
+</tbody></table></div>
+<h2 id="d-3-sistemas-de-informacao-do-sus-siglas-que-caem">D.3 Sistemas de informação do SUS (siglas que caem)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Sistema</th>
+<th>O que faz</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>e-SUS APS</strong></td>
+<td>Estratégia de <strong>informatização da Atenção Primária</strong>. Reúne o <strong>PEC</strong> e a <strong>coleta de dados simplificada (CDS)</strong>. Substitui o <strong>SIAB</strong> (e o <strong>SISAB</strong> recebe os dados). Alimenta o <strong>SISAB</strong> (Sistema de Informação em Saúde para a Atenção Básica)</td>
+</tr>
+<tr>
+<td><strong>SISAB</strong></td>
+<td>Sistema de informação <strong>nacional</strong> da Atenção Primária (base do <strong>financiamento</strong>, Previne Brasil)</td>
+</tr>
+<tr>
+<td><strong>CNES</strong></td>
+<td><strong>Cadastro Nacional de Estabelecimentos de Saúde</strong>: estabelecimentos, <strong>profissionais, leitos e equipamentos</strong>. <strong>Base</strong> para planejamento, <strong>pagamento</strong> e <strong>regulação</strong></td>
+</tr>
+<tr>
+<td><strong>SIA/SUS</strong></td>
+<td><strong>Sistema de Informações Ambulatoriais</strong> (produção ambulatorial: <strong>BPA, APAC</strong>)</td>
+</tr>
+<tr>
+<td><strong>SIH/SUS</strong></td>
+<td><strong>Sistema de Informações Hospitalares</strong> (<strong>AIH</strong>: Autorização de Internação Hospitalar)</td>
+</tr>
+<tr>
+<td><strong>SIM</strong></td>
+<td><strong>Sistema de Informação sobre Mortalidade</strong> (<strong>Declaração de Óbito</strong>)</td>
+</tr>
+<tr>
+<td><strong>SINASC</strong></td>
+<td><strong>Sistema de Informações sobre Nascidos Vivos</strong> (<strong>Declaração de Nascido Vivo</strong>)</td>
+</tr>
+<tr>
+<td><strong>SINAN</strong></td>
+<td><strong>Sistema de Informação de Agravos de Notificação</strong> (notificação <strong>compulsória</strong>)</td>
+</tr>
+<tr>
+<td><strong>SI-PNI</strong></td>
+<td><strong>Sistema de Informação do Programa Nacional de Imunizações</strong> (hoje integrado à <strong>RNDS</strong>)</td>
+</tr>
+<tr>
+<td><strong>SISREG / Sistema Nacional de Regulação (SISREG III)</strong></td>
+<td><strong>Regulação</strong> de <strong>consultas, exames e internações</strong> (<strong>fila</strong>, agendamento, <strong>leitos</strong>). O <strong>SISREG</strong> é o sistema de <strong>gestão da regulação</strong></td>
+</tr>
+<tr>
+<td><strong>CADSUS</strong></td>
+<td><strong>Cadastro Nacional de Usuários</strong> (<strong>Cartão SUS</strong>/CNS)</td>
+</tr>
+<tr>
+<td><strong>SIOPS</strong></td>
+<td>Sistema de <strong>Informações sobre Orçamentos Públicos em Saúde</strong></td>
+</tr>
+<tr>
+<td><strong>SIGTAP</strong></td>
+<td>Tabela unificada de <strong>procedimentos, medicamentos e OPM</strong></td>
+</tr>
+<tr>
+<td><strong>HÓRUS</strong></td>
+<td>Gestão da <strong>assistência farmacêutica</strong></td>
+</tr>
+<tr>
+<td><strong>SISCAN, SISPRENATAL</strong></td>
+<td>Câncer (colo do útero e mama) e pré-natal</td>
+</tr>
+<tr>
+<td><strong>TabNet / TabWin</strong></td>
+<td><strong>Tabulação</strong> de dados do SUS</td>
+</tr>
+<tr>
+<td><strong>Notificação compulsória</strong></td>
+<td>Lista de <strong>doenças e agravos</strong> de <strong>notificação obrigatória</strong> (<strong>Portaria de Consolidação nº 4/2017</strong> e atualizações <strong>(confira)</strong>)</td>
+</tr>
+</tbody></table></div>
+<p><strong>Regulação:</strong> a <strong>regulação de acesso</strong> organiza o <strong>fluxo</strong> do paciente na <strong>rede</strong> (<strong>central de regulação</strong>), garante <strong>equidade</strong> e uso racional de <strong>recursos</strong>. Funções: <strong>regulação de consultas e exames</strong>, <strong>de leitos</strong> (<strong>CRIH</strong>), e <strong>regulação de urgência (SAMU, 192)</strong>.</p>
+<p><strong>Interoperabilidade no SUS (desafio):</strong> <strong>sistemas legados e fragmentados</strong>, <strong>bases separadas</strong> (<strong>SIA, SIH, CNES, SISAB</strong>), cadastros duplicados, dependência de <strong>digitação</strong>. A <strong>RNDS</strong> busca <strong>integrar</strong>.</p>
+<h2 id="d-4-tecnologias-de-apoio">D.4 Tecnologias de apoio</h2>
+<p><strong>IA em saúde</strong> (apoio ao diagnóstico por imagem, <strong>triagem</strong>, <strong>predição de risco</strong>, <strong>PLN</strong> em texto clínico), <strong>telemedicina</strong>, <strong>IoT médico e wearables</strong>, <strong>big data</strong> (epidemiologia), <strong>chatbots</strong>, <strong>blockchain</strong> (rastreabilidade), <strong>genômica</strong>.</p>
+<p><strong>Cuidados:</strong> <strong>viés</strong>, <strong>explicabilidade</strong>, <strong>validação clínica</strong>, <strong>registro na ANVISA como SaMD</strong> (<em>Software as a Medical Device</em>, <strong>software como dispositivo médico</strong>, <strong>RDC 657/2022</strong> <strong>(confira)</strong>), <strong>responsabilidade</strong> e <strong>supervisão humana</strong>, <strong>LGPD</strong>.</p>
+<hr>
+<h1 id="parte-e-sus-e-saude-publica-conhecimentos-gerais-da-ses-df">Parte E. SUS e saúde pública (conhecimentos gerais da SES-DF)</h1>
+<h2 id="e-1-principios-e-diretrizes">E.1 Princípios e diretrizes</h2>
+<p><strong>Base legal:</strong> <strong>CF/1988, arts. 196 a 200</strong> (&quot;a saúde é <strong>direito de todos e dever do Estado</strong>&quot;), <strong>Lei 8.080/1990</strong> (Lei Orgânica da Saúde) e <strong>Lei 8.142/1990</strong> (<strong>participação da comunidade</strong> e <strong>transferências</strong> intergovernamentais).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Princípios <strong>doutrinários</strong></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Universalidade</strong></td>
+<td>Acesso para <strong>todos</strong>, sem discriminação</td>
+</tr>
+<tr>
+<td><strong>Integralidade</strong></td>
+<td>Atenção <strong>completa</strong> (promoção, prevenção, tratamento, reabilitação), em <strong>todos os níveis</strong></td>
+</tr>
+<tr>
+<td><strong>Equidade</strong></td>
+<td><strong>Tratar desigualmente os desiguais</strong>, na medida de suas necessidades</td>
+</tr>
+</tbody></table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Diretrizes <strong>organizativas</strong></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Descentralização</strong></td>
+<td><strong>Direção única em cada esfera de governo</strong>, com ênfase na <strong>municipalização</strong></td>
+</tr>
+<tr>
+<td><strong>Regionalização e hierarquização</strong></td>
+<td><strong>Rede</strong> organizada em <strong>níveis de complexidade</strong></td>
+</tr>
+<tr>
+<td><strong>Participação da comunidade</strong></td>
+<td><strong>Conselhos</strong> e <strong>conferências</strong> de saúde</td>
+</tr>
+<tr>
+<td><strong>Resolutividade</strong></td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p>Outros princípios (Lei 8.080, art. 7º): <strong>preservação da autonomia</strong>, <strong>igualdade</strong> da assistência, <strong>direito à informação</strong>, <strong>divulgação</strong> de informações, <strong>utilização da epidemiologia</strong>, <strong>organização dos serviços</strong> para evitar <strong>duplicidade</strong>, e <strong>integração</strong> das ações de saúde, meio ambiente e saneamento.</p>
+<h2 id="e-2-organizacao-e-gestao">E.2 Organização e gestão</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Gestão tripartite</strong></td>
+<td><strong>União, estados e municípios</strong> compartilham responsabilidades. <strong>Instâncias de pactuação:</strong> <strong>CIT</strong> (Comissão Intergestores <strong>Tripartite</strong>, nacional), <strong>CIB</strong> (<strong>Bipartite</strong>, estadual) e <strong>CIR</strong> (<strong>Regional</strong>)</td>
+</tr>
+<tr>
+<td><strong>Conselhos</strong></td>
+<td><strong>CNS, CES, CMS</strong> (<strong>controle social</strong>, caráter <strong>permanente e deliberativo</strong>, <strong>paritário</strong>: <strong>50% usuários</strong>, <strong>25% trabalhadores</strong>, <strong>25% gestores e prestadores</strong>)</td>
+</tr>
+<tr>
+<td><strong>Conferências</strong></td>
+<td>A cada <strong>4 anos</strong></td>
+</tr>
+<tr>
+<td><strong>CONASS e CONASEMS</strong></td>
+<td>Entidades de <strong>secretários estaduais</strong> e <strong>municipais</strong></td>
+</tr>
+<tr>
+<td><strong>Fundos de saúde</strong></td>
+<td><strong>Fundo Nacional, estaduais e municipais</strong></td>
+</tr>
+<tr>
+<td><strong>Financiamento</strong></td>
+<td><strong>EC 29/2000</strong> e <strong>LC 141/2012</strong>: <strong>mínimo de 15% da receita</strong> dos <strong>municípios</strong>, <strong>12% dos estados</strong> e <strong>da União</strong>, o valor do ano anterior corrigido pela <strong>variação nominal do PIB</strong> (regra posterior da <strong>EC 86/2015</strong>, <strong>EC 95/2016</strong> e <strong>LC 200/2023</strong> <strong>(confira)</strong>)</td>
+</tr>
+<tr>
+<td><strong>Complementar</strong></td>
+<td><strong>Iniciativa privada</strong> participa de forma <strong>complementar</strong> (<strong>contrato ou convênio</strong>), com <strong>preferência</strong> para <strong>entidades filantrópicas e sem fins lucrativos</strong></td>
+</tr>
+<tr>
+<td><strong>Vedação</strong></td>
+<td><strong>Vedada a destinação de recursos públicos</strong> para <strong>subvenção a instituições com fins lucrativos</strong> (<strong>CF</strong>)</td>
+</tr>
+</tbody></table></div>
+<h2 id="e-3-niveis-de-atencao-e-redes">E.3 Níveis de atenção e redes</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Nível</th>
+<th>Característica</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Atenção Primária (Básica)</strong></td>
+<td><strong>Porta de entrada</strong>, <strong>coordenadora do cuidado</strong> e <strong>ordenadora das redes</strong>. <strong>UBS</strong>, <strong>Estratégia Saúde da Família (ESF)</strong>, <strong>eSF</strong> (médico, enfermeiro, técnico, <strong>ACS</strong>), <strong>eAP</strong>, <strong>NASF-AB</strong> (hoje <strong>eMulti</strong>)</td>
+</tr>
+<tr>
+<td><strong>Atenção Secundária (média complexidade)</strong></td>
+<td>Especialidades, <strong>ambulatórios</strong>, <strong>exames</strong></td>
+</tr>
+<tr>
+<td><strong>Atenção Terciária (alta complexidade)</strong></td>
+<td><strong>Hospitais</strong>, procedimentos de <strong>alto custo</strong></td>
+</tr>
+<tr>
+<td><strong>Redes de Atenção à Saúde (RAS)</strong></td>
+<td><strong>Redes temáticas:</strong> <strong>Rede Cegonha</strong> (materno-infantil), <strong>RUE</strong> (<strong>Urgência e Emergência</strong>, <strong>SAMU 192, UPA 24h</strong>), <strong>RAPS</strong> (Psicossocial, <strong>CAPS</strong>), <strong>Rede de Cuidados à Pessoa com Deficiência</strong>, <strong>Doenças Crônicas</strong></td>
+</tr>
+<tr>
+<td><strong>Princípio da RAS</strong></td>
+<td><strong>Pontos de atenção</strong> ligados por <strong>sistemas de apoio</strong> (diagnóstico, farmácia) e <strong>logística</strong> (regulação, prontuário eletrônico, transporte)</td>
+</tr>
+</tbody></table></div>
+<p><strong>Distrito Federal:</strong> a <strong>SES-DF</strong> organiza a atenção em <strong>Regiões de Saúde</strong> (<strong>Central, Centro-Sul, Leste, Norte, Oeste, Sudoeste, Sul</strong>), <strong>UBS</strong>, <strong>UPA</strong>, <strong>hospitais regionais</strong> e a <strong>Atenção Primária</strong> com <strong>ESF</strong> (<strong>confira</strong> a organização atual).</p>
+<h2 id="e-4-vigilancia-em-saude">E.4 Vigilância em saúde</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Vigilância</th>
+<th>Foco</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Epidemiológica</strong></td>
+<td><strong>Doenças e agravos</strong>, <strong>notificação</strong>, <strong>investigação</strong>, <strong>controle</strong></td>
+</tr>
+<tr>
+<td><strong>Sanitária</strong></td>
+<td><strong>Riscos</strong> de produtos e serviços (<strong>ANVISA</strong>)</td>
+</tr>
+<tr>
+<td><strong>Ambiental</strong></td>
+<td>Fatores ambientais que afetam a saúde</td>
+</tr>
+<tr>
+<td><strong>Saúde do trabalhador</strong></td>
+<td>Condições de trabalho e doenças ocupacionais</td>
+</tr>
+</tbody></table></div>
+<p><strong>Indicadores:</strong> <strong>incidência</strong> (casos <strong>novos</strong> no período), <strong>prevalência</strong> (casos <strong>existentes</strong>), <strong>mortalidade</strong>, <strong>letalidade</strong> (mortes entre os <strong>doentes</strong>), <strong>natalidade</strong>, <strong>morbidade</strong>. <strong>Endemia</strong> (frequência <strong>habitual</strong> em uma região), <strong>epidemia/surto</strong> (<strong>acima do esperado</strong>), <strong>pandemia</strong> (<strong>vários continentes</strong>). <strong>Cadeia epidemiológica:</strong> agente, <strong>reservatório</strong>, <strong>transmissão</strong>, hospedeiro.</p>
+<p><strong>Prevenção:</strong> <strong>primária</strong> (evitar a doença, <strong>vacinação</strong>), <strong>secundária</strong> (<strong>diagnóstico precoce</strong>, <strong>rastreamento</strong>), <strong>terciária</strong> (<strong>reabilitação</strong>), <strong>quaternária</strong> (<strong>evitar excesso de intervenção</strong>).</p>
+<p><strong>Imunização:</strong> <strong>Programa Nacional de Imunizações (PNI)</strong>, <strong>calendário vacinal</strong>, <strong>imunidade coletiva (de rebanho)</strong>.</p>
+<h2 id="e-5-humanizacao-e-politicas">E.5 Humanização e políticas</h2>
+<p><strong>PNH (Política Nacional de Humanização)</strong>, <strong>acolhimento</strong>, <strong>classificação de risco</strong> (<strong>Protocolo de Manchester</strong>: cores <strong>vermelho</strong> (imediato), <strong>laranja</strong> (10 min), <strong>amarelo</strong> (60 min), <strong>verde</strong> (120 min), <strong>azul</strong> (240 min)). <strong>Política Nacional de Atenção Básica (PNAB)</strong>, <strong>PNPIC</strong> (práticas integrativas), <strong>Política da Pessoa Idosa</strong>, <strong>Saúde da Mulher</strong>, <strong>Saúde Mental (Lei 10.216/2001: Reforma Psiquiátrica)</strong>. <strong>Determinantes sociais da saúde.</strong> <strong>Promoção da saúde</strong>, <strong>Carta de Ottawa</strong>.</p>
+<hr>
+<h1 id="parte-f-seguranca-do-paciente-biosseguranca-e-etica">Parte F. Segurança do paciente, biossegurança e ética</h1>
+<h2 id="f-1-seguranca-do-paciente">F.1 Segurança do paciente</h2>
+<p><strong>Definição (OMS):</strong> redução, ao mínimo aceitável, do <strong>risco de dano desnecessário</strong> associado ao cuidado.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Programa Nacional de Segurança do Paciente (PNSP)</strong></td>
+<td><strong>Portaria MS 529/2013</strong>. Cria o <strong>NSP</strong> (<strong>Núcleo de Segurança do Paciente</strong>) nos serviços</td>
+</tr>
+<tr>
+<td><strong>RDC ANVISA 36/2013</strong></td>
+<td><strong>Ações para a segurança do paciente</strong> em <strong>serviços de saúde</strong>, exige <strong>Plano de Segurança do Paciente</strong></td>
+</tr>
+<tr>
+<td><strong>Evento adverso</strong></td>
+<td><strong>Incidente que resulta em dano ao paciente</strong></td>
+</tr>
+<tr>
+<td><strong>Incidente</strong></td>
+<td><strong>Evento ou circunstância</strong> que <strong>poderia ter resultado</strong> ou resultou em dano. <strong>Near miss</strong> (quase falha): <strong>não atinge</strong> o paciente. <strong>Never events</strong> (<strong>eventos que nunca devem ocorrer</strong>: cirurgia em local errado)</td>
+</tr>
+<tr>
+<td><strong>Notificação</strong></td>
+<td><strong>NOTIVISA</strong> (ANVISA). <strong>Não punitiva</strong>, aprendizado</td>
+</tr>
+</tbody></table></div>
+<p><strong>Seis metas internacionais de segurança do paciente:</strong></p>
+<ol>
+<li><strong>Identificar corretamente</strong> o paciente (pulseira, <strong>dois identificadores</strong>, nunca o <strong>número do leito</strong>).</li>
+<li><strong>Melhorar a comunicação</strong> entre profissionais (ordem verbal com <strong>read-back</strong>, <strong>SBAR</strong>).</li>
+<li><strong>Melhorar a segurança de medicamentos de alta vigilância</strong> (eletrólitos concentrados, heparina, insulina).</li>
+<li><strong>Cirurgia segura</strong> (<strong>Lista de Verificação da OMS</strong>: <strong>antes da indução anestésica, antes da incisão, antes de sair da sala</strong>).</li>
+<li><strong>Reduzir o risco de infecções</strong> (higiene das mãos, <strong>os 5 momentos</strong>).</li>
+<li><strong>Reduzir o risco de quedas e lesões por pressão.</strong></li>
+</ol>
+<p><strong>Cultura de segurança:</strong> <strong>justa</strong>, <strong>não punitiva</strong>, <strong>aprendizado</strong>. <strong>Modelo do queijo suíço (James Reason)</strong>: falhas em <strong>camadas de defesa</strong> se alinham e causam o dano. <strong>Erro humano</strong> é consequência de <strong>falhas de sistema</strong>.</p>
+<p><strong>Sistemas de informação e segurança do paciente:</strong> <strong>prescrição eletrônica</strong> (reduz erros de leitura), <strong>alertas de interação medicamentosa e alergia</strong>, <strong>código de barras</strong> na administração de medicamentos (<strong>cinco certos</strong>: <strong>paciente, medicamento, dose, via e hora certos</strong>), <strong>identificação</strong> por pulseira, <strong>checklists</strong> digitais, <strong>registro e análise de incidentes</strong>.</p>
+<h2 id="f-2-biosseguranca">F.2 Biossegurança</h2>
+<p><strong>Conjunto de ações</strong> para <strong>prevenir, controlar, reduzir ou eliminar riscos</strong> inerentes a atividades que possam comprometer a <strong>saúde humana, animal e do ambiente</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tema</th>
+<th>Pontos</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Precauções-padrão</strong></td>
+<td><strong>Higiene das mãos</strong>, uso de <strong>EPI</strong> (luvas, avental, máscara, óculos), manejo de <strong>perfurocortantes</strong> (descartar em <strong>caixa rígida</strong>, <strong>sem reencapar</strong> agulhas), <strong>limpeza e desinfecção</strong></td>
+</tr>
+<tr>
+<td><strong>Precauções por contato, gotículas e aerossóis</strong></td>
+<td>Conforme a <strong>via de transmissão</strong></td>
+</tr>
+<tr>
+<td><strong>Higienização das mãos (OMS)</strong></td>
+<td><strong>5 momentos:</strong> antes de tocar o paciente, <strong>antes de procedimento asséptico</strong>, <strong>após risco de exposição a fluidos</strong>, <strong>após tocar o paciente</strong>, <strong>após tocar superfícies próximas</strong></td>
+</tr>
+<tr>
+<td><strong>Classes de risco biológico</strong></td>
+<td><strong>1 a 4</strong>, <strong>NB-1 a NB-4</strong> (níveis de biossegurança)</td>
+</tr>
+<tr>
+<td><strong>Resíduos de serviços de saúde (RSS)</strong></td>
+<td><strong>RDC 222/2018</strong> (ANVISA) e <strong>CONAMA 358/2005</strong>. <strong>Grupos A</strong> (biológicos), <strong>B</strong> (químicos), <strong>C</strong> (rejeitos radioativos), <strong>D</strong> (comuns), <strong>E</strong> (perfurocortantes)</td>
+</tr>
+<tr>
+<td><strong>Esterilização x desinfecção x antissepsia</strong></td>
+<td><strong>Esterilização:</strong> elimina <strong>todos os microrganismos</strong>, <strong>inclusive esporos</strong> (autoclave). <strong>Desinfecção:</strong> elimina <strong>a maioria</strong>, em <strong>objetos</strong>. <strong>Antissepsia:</strong> em <strong>pele e mucosas</strong></td>
+</tr>
+<tr>
+<td><strong>Infecções relacionadas à assistência à saúde (IRAS)</strong></td>
+<td><strong>CCIH/SCIH</strong> (comissão de controle)</td>
+</tr>
+</tbody></table></div>
+<h2 id="f-3-etica-em-saude-e-em-ti-de-saude">F.3 Ética em saúde e em TI de saúde</h2>
+<ul>
+<li><strong>Sigilo profissional e confidencialidade:</strong> dever do profissional, <strong>mesmo após a morte</strong> do paciente, com exceções legais (<strong>dever legal, justa causa, autorização</strong>).</li>
+<li><strong>Princípios da bioética:</strong> <strong>autonomia, beneficência, não maleficência e justiça</strong>.</li>
+<li><strong>Consentimento livre e esclarecido.</strong></li>
+<li><strong>Direitos do usuário</strong> (Carta dos Direitos dos Usuários da Saúde): <strong>acesso ao prontuário</strong>, <strong>privacidade</strong>, <strong>informação</strong>.</li>
+<li><strong>Pesquisa com seres humanos:</strong> <strong>CEP/CONEP</strong> (<strong>Resolução CNS 466/2012</strong>).</li>
+<li><strong>Código de ética do profissional de TI e responsabilidade em dados de saúde:</strong> <strong>acesso mínimo necessário</strong>, <strong>registro de acessos</strong>, <strong>proibição de consultar dados de pessoas sem necessidade</strong> (<strong>curiosidade</strong> é infração).</li>
+</ul>
+<h2 id="f-4-lgpd-em-saude">F.4 LGPD em saúde</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ponto</th>
+<th>Regra</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Dado pessoal sensível</strong></td>
+<td><strong>Dado de saúde</strong> e <strong>genético</strong> são <strong>sensíveis</strong> (<strong>art. 5º, II</strong>)</td>
+</tr>
+<tr>
+<td><strong>Bases legais para dado sensível (art. 11)</strong></td>
+<td><strong>Consentimento específico e destacado</strong>, <strong>cumprimento de obrigação legal</strong>, <strong>políticas públicas</strong>, <strong>estudos por órgão de pesquisa</strong> (anonimizados sempre que possível), <strong>exercício regular de direitos</strong>, <strong>proteção da vida</strong>, <strong>tutela da saúde</strong>, <strong>procedimento realizado por profissionais de saúde, serviços de saúde ou autoridade sanitária</strong>, <strong>garantia da prevenção à fraude</strong> e <strong>segurança do titular</strong></td>
+</tr>
+<tr>
+<td><strong>Tutela da saúde</strong></td>
+<td>Base <strong>exclusiva</strong> para <strong>procedimentos realizados por profissionais de saúde, serviços de saúde ou autoridade sanitária</strong></td>
+</tr>
+<tr>
+<td><strong>Vedação</strong></td>
+<td><strong>Compartilhamento de dado de saúde</strong> com <strong>objetivo de vantagem econômica</strong> é <strong>vedado</strong> (<strong>art. 11, § 4º</strong>), salvo para <strong>portabilidade</strong> e assistência farmacêutica, assistência à saúde e <strong>serviços auxiliares</strong></td>
+</tr>
+<tr>
+<td><strong>Pesquisa em saúde pública</strong></td>
+<td>Acesso aos dados <strong>só por órgão de pesquisa</strong>, em <strong>ambiente controlado e seguro</strong>, com <strong>anonimização</strong> ou <strong>pseudonimização</strong> sempre que possível</td>
+</tr>
+<tr>
+<td><strong>Encarregado (DPO)</strong></td>
+<td><strong>Canal</strong> entre controlador, titulares e <strong>ANPD</strong></td>
+</tr>
+<tr>
+<td><strong>Incidente</strong></td>
+<td><strong>Comunicação à ANPD e ao titular</strong> em <strong>prazo razoável</strong> (regulamento: <strong>3 dias úteis</strong> <strong>(confira)</strong>)</td>
+</tr>
+<tr>
+<td><strong>Poder público</strong></td>
+<td>Tratamento deve atender <strong>finalidade pública</strong>, <strong>interesse público</strong> (<strong>art. 23</strong>)</td>
+</tr>
+<tr>
+<td><strong>Segurança</strong></td>
+<td><strong>Criptografia</strong>, <strong>controle de acesso</strong>, <strong>trilha de auditoria</strong>, <strong>anonimização</strong>, <strong>minimização</strong>, <strong>backup</strong></td>
+</tr>
+</tbody></table></div>
+<hr>
+<h1 id="parte-g-como-isso-cai-em-prova">Parte G. Como isso cai em prova</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Pergunta típica</th>
+<th>Resposta curta (certo ou errado)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>FHIR</strong> usa o quê</td>
+<td><strong>REST, JSON ou XML, recursos</strong></td>
+</tr>
+<tr>
+<td><strong>HL7 v2</strong></td>
+<td>Mensagens <strong>textuais</strong> com <strong>segmentos</strong> e delimitador <strong>pipe</strong></td>
+</tr>
+<tr>
+<td><strong>CDA</strong></td>
+<td><strong>Documentos clínicos em XML</strong></td>
+</tr>
+<tr>
+<td>Qual padrão é adotado pela <strong>RNDS</strong></td>
+<td><strong>HL7 FHIR</strong></td>
+</tr>
+<tr>
+<td><strong>SNOMED CT</strong></td>
+<td><strong>Terminologia clínica</strong> abrangente</td>
+</tr>
+<tr>
+<td><strong>LOINC</strong></td>
+<td><strong>Exames e observações laboratoriais</strong></td>
+</tr>
+<tr>
+<td><strong>CID</strong></td>
+<td><strong>Classificação de doenças</strong></td>
+</tr>
+<tr>
+<td><strong>CIAP-2</strong></td>
+<td><strong>Atenção primária</strong></td>
+</tr>
+<tr>
+<td><strong>DICOM</strong></td>
+<td><strong>Imagens médicas</strong></td>
+</tr>
+<tr>
+<td><strong>Interoperabilidade semântica</strong></td>
+<td><strong>Mesmo significado</strong> entre sistemas, por terminologias</td>
+</tr>
+<tr>
+<td><strong>Prazo mínimo de guarda do prontuário</strong></td>
+<td><strong>20 anos</strong> (Lei 13.787/2018)</td>
+</tr>
+<tr>
+<td><strong>NGS2</strong></td>
+<td><strong>Certificação digital ICP-Brasil</strong> (permite eliminar o papel)</td>
+</tr>
+<tr>
+<td><strong>e-SUS APS</strong></td>
+<td><strong>Atenção Primária</strong>, <strong>PEC</strong> e <strong>CDS</strong></td>
+</tr>
+<tr>
+<td><strong>CNES</strong></td>
+<td><strong>Cadastro de estabelecimentos e profissionais</strong></td>
+</tr>
+<tr>
+<td><strong>SIH/SUS e SIA/SUS</strong></td>
+<td><strong>Hospitalar (AIH)</strong> e <strong>ambulatorial (BPA, APAC)</strong></td>
+</tr>
+<tr>
+<td><strong>SINAN</strong></td>
+<td><strong>Agravos de notificação</strong></td>
+</tr>
+<tr>
+<td><strong>SISREG</strong></td>
+<td><strong>Regulação</strong> de consultas, exames e leitos</td>
+</tr>
+<tr>
+<td><strong>Princípios do SUS</strong></td>
+<td><strong>Universalidade, integralidade, equidade</strong></td>
+</tr>
+<tr>
+<td><strong>Controle social</strong></td>
+<td><strong>Conselhos e conferências</strong> (<strong>paritário</strong>, <strong>50% usuários</strong>)</td>
+</tr>
+<tr>
+<td><strong>Evento adverso</strong></td>
+<td>Incidente <strong>com dano</strong></td>
+</tr>
+<tr>
+<td><strong>Near miss</strong></td>
+<td>Incidente que <strong>não atingiu</strong> o paciente</td>
+</tr>
+<tr>
+<td><strong>LGPD: dado de saúde</strong></td>
+<td><strong>Sensível</strong></td>
+</tr>
+</tbody></table></div>
+<h1 id="parte-h-pegadinhas">Parte H. Pegadinhas</h1>
+<ol>
+<li><strong>FHIR não é o mesmo que HL7 v2.</strong> FHIR é REST e JSON, v2 é pipe.</li>
+<li><strong>HL7 não é protocolo de rede.</strong> É padrão de <strong>mensagens e dados</strong>.</li>
+<li><strong>Interoperabilidade técnica não garante semântica.</strong></li>
+<li><strong>RNDS não &quot;substitui&quot; os prontuários locais.</strong> Ela <strong>integra</strong> e compartilha.</li>
+<li><strong>PEC não é o mesmo que RES.</strong> PEC é o prontuário da <strong>APS</strong>, RES é a visão <strong>agregada</strong>.</li>
+<li><strong>Prontuário: 20 anos</strong> do <strong>último registro</strong>, não da data de abertura.</li>
+<li><strong>Incidente ≠ evento adverso.</strong> Evento adverso <strong>tem dano</strong>.</li>
+<li><strong>Esterilização ≠ desinfecção.</strong> Esporos só caem na esterilização.</li>
+<li><strong>Incidência ≠ prevalência.</strong> Novos x existentes.</li>
+<li><strong>Letalidade ≠ mortalidade.</strong> Entre os <strong>doentes</strong> x na <strong>população</strong>.</li>
+<li><strong>Quebra de vidro</strong> é <strong>acesso emergencial com auditoria</strong>, não ausência de controle.</li>
+<li><strong>No Cebraspe, afirmações com &quot;sempre&quot;, &quot;nunca&quot;, &quot;somente&quot; costumam estar erradas</strong>, salvo regras absolutas.</li>
+</ol>
+<h1 id="parte-i-como-estudar">Parte I. Como estudar</h1>
+<ol>
+<li>Para a <strong>SES-DF</strong>, faça primeiro as questões de <strong>arquitetura e saúde digital</strong> do caderno SES-DF.</li>
+<li>Priorize <strong>B (HL7/FHIR)</strong>, <strong>D (RNDS e sistemas do SUS)</strong> e <strong>E.1 a E.2 (princípios do SUS)</strong>.</li>
+<li>Escreva de memória o quadro <strong>HL7 v2 x FHIR</strong> e a lista de <strong>sistemas do SUS com uma frase cada</strong>.</li>
+<li>Anote cada erro em uma linha.</li>
+</ol>
+</article>
+<div class="pn"><a href="/docs/redes-e-so.html"><span>Anterior</span>1. Redes de computadores: fundamentos</a><a href="/docs/seguranca-da-informacao.html" style="text-align:right"><span>Próximo</span>1. Fundamentos da segurança da informação</a></div></div>
+<script>
+(function(){var K='bib-fs',P='bib-pos:saude-digital-e-sus',fs=parseInt(localStorage.getItem(K)||'18',10),r=document.documentElement;
+function set(n){fs=Math.min(26,Math.max(14,n));r.style.setProperty('--fs',fs+'px');try{localStorage.setItem(K,fs)}catch(e){}}
+set(fs);document.getElementById('am').onclick=function(){set(fs-1)};document.getElementById('ap').onclick=function(){set(fs+1)};
+try{localStorage.setItem('bib-last',JSON.stringify({u:'/docs/saude-digital-e-sus.html',t:"Saúde digital e SUS: HL7, FHIR, prontuário eletrônico, RNDS, sistemas do SUS, segurança do paciente e ética em saúde"}));var y=parseInt(localStorage.getItem(P)||'0',10);if(y&&!location.hash)setTimeout(function(){scrollTo(0,y)},50)}catch(e){}
+var tm;addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){try{localStorage.setItem(P,Math.round(scrollY))}catch(e){}},300)});
+document.querySelectorAll('details.toc a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('details.toc').open=false})});
+// busca dentro do documento (o app instalado na tela inicial não tem Ctrl+F)
+var art=document.getElementById('art'),bar=document.getElementById('sbar'),si=document.getElementById('si'),sn=document.getElementById('sn'),hits=[],cur=-1,t2;
+function nz(c){return c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function clear(){art.querySelectorAll('mark.f').forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()});hits=[];cur=-1}
+function show(i){if(!hits.length){sn.textContent='0/0';return}if(cur>=0)hits[cur].classList.remove('cur');cur=(i+hits.length)%hits.length;hits[cur].classList.add('cur');sn.textContent=(cur+1)+'/'+hits.length;var r=hits[cur].getBoundingClientRect();scrollTo(0,scrollY+r.top-window.innerHeight/3)}
+function find(){clear();var q=si.value.trim();if(q.length<2){sn.textContent='0/0';return}var nq=nz(q),w=document.createTreeWalker(art,NodeFilter.SHOW_TEXT),nodes=[],n;while(n=w.nextNode())nodes.push(n);
+nodes.forEach(function(node){var txt=node.nodeValue,map=[],ns='';for(var i=0;i<txt.length;i++){var c=nz(txt[i]);for(var j=0;j<c.length;j++){ns+=c[j];map.push(i)}}
+var pos=[],k=-1;while((k=ns.indexOf(nq,k+1))>=0)pos.push(k);if(!pos.length)return;
+var frag=document.createDocumentFragment(),last=0;pos.forEach(function(s){var a=map[s],b=map[s+nq.length-1]+1;if(a<last)return;frag.appendChild(document.createTextNode(txt.slice(last,a)));var m=document.createElement('mark');m.className='f';m.textContent=txt.slice(a,b);frag.appendChild(m);hits.push(m);last=b});
+frag.appendChild(document.createTextNode(txt.slice(last)));node.parentNode.replaceChild(frag,node)});show(0)}
+function open(){bar.classList.add('on');si.focus();si.select()}
+function close(){bar.classList.remove('on');clear();si.value='';sn.textContent='0/0'}
+document.getElementById('sb').onclick=function(){bar.classList.contains('on')?close():open()};
+document.getElementById('sc').onclick=close;
+document.getElementById('sx').onclick=function(){show(cur+1)};document.getElementById('sp').onclick=function(){show(cur-1)};
+si.addEventListener('input',function(){clearTimeout(t2);t2=setTimeout(find,250)});
+si.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();show(e.shiftKey?cur-1:cur+1)}else if(e.key==='Escape')close()});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('/sw.js').catch(function(){});})();
+</script></body></html>

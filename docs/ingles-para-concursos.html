@@ -1,0 +1,822 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0b6b82"><link rel="manifest" href="/manifest.webmanifest"><title>Inglês para concursos de TI: estratégia de leitura, vocabulário técnico e gramática essencial</title><style>
+:root{--bg:#f6f7f9;--surface:#fff;--ink:#1b2430;--muted:#5b6675;--line:#dfe3e9;--accent:#0b6b82;--soft:#e3f1f5;--code:#eef1f4;--fs:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#12161b;--surface:#1a2027;--ink:#e6eaf0;--muted:#9aa6b4;--line:#2b343e;--accent:#58b6cf;--soft:#173038;--code:#222a33}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;padding:8px 12px}
+.bar a.b,.bar button{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;text-decoration:none;cursor:pointer}
+.bar .sp{flex:1;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+h1.t{font-size:24px;margin:8px 0 4px}p.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+article{font-size:var(--fs);line-height:1.65;overflow-wrap:anywhere}
+article h1{font-size:1.5em;line-height:1.25;margin:1.2em 0 .5em}article h2{font-size:1.28em;margin:1.8em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}
+article h3{font-size:1.1em;margin:1.4em 0 .4em}article h4{font-size:1em;margin:1.2em 0 .3em}
+article p,article li{text-wrap:pretty}article img{max-width:100%}
+article code{font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:.1em .35em;border-radius:4px}
+article pre{background:var(--code);border-radius:8px;padding:12px 14px;overflow-x:auto;line-height:1.5}
+article pre code{background:none;padding:0;font-size:.82em;white-space:pre}
+article blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+.tw{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;font-size:.88em;min-width:100%}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--code)}
+details.toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0 6px}
+details.toc summary{cursor:pointer;font-weight:600;font-size:15px}details.toc ol{margin:8px 0 2px;padding-left:0;list-style:none;font-size:15px}
+details.toc li.l3{padding-left:16px;font-size:14px}details.toc li{padding:3px 0}
+.sbar{position:sticky;top:49px;z-index:4;display:none;gap:6px;align-items:center;background:var(--surface);border-bottom:1px solid var(--line);padding:8px 12px}
+.sbar.on{display:flex}.sbar input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.sbar button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}
+.sbar .n{font-size:13px;color:var(--muted);min-width:42px;text-align:center;white-space:nowrap}
+mark.f{background:#ffe38a;color:#000;border-radius:2px}mark.f.cur{background:#ff9f43;outline:2px solid #ff9f43}
+@media(max-width:480px){.bar .sp{font-size:0}}
+.pn{display:flex;gap:10px;justify-content:space-between;margin-top:34px;font-size:15px}.pn a{flex:1;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;text-decoration:none}
+.pn span{display:block;font-size:12px;color:var(--muted)}
+input[type=search]{width:100%;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.g{margin:22px 0 6px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.li{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:7px 0;text-decoration:none;color:var(--ink)}
+.li small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.li mark,.sn mark{background:#ffe38a;color:#000;border-radius:2px}
+.sn{font-size:14px;color:var(--muted);margin-top:4px}
+.cont{display:block;background:var(--soft);border:1px solid var(--accent);border-radius:10px;padding:11px 14px;margin:12px 0;text-decoration:none;color:var(--ink)}
+</style></head><body>
+<div class="bar"><a class="b" href="/docs/">Biblioteca</a><a class="b" href="/">Caderno</a><span class="sp">Inglês para concursos de TI: estratégia de leitura, vocabulário técnico e gramática essencial</span><button id="sb" aria-label="Buscar neste documento">Buscar</button><button id="am" aria-label="Diminuir letra">A-</button><button id="ap" aria-label="Aumentar letra">A+</button></div>
+<div class="sbar" id="sbar"><input id="si" type="search" placeholder="Buscar neste documento" autocomplete="off"><span class="n" id="sn">0/0</span><button id="sp" aria-label="Anterior">&#8249;</button><button id="sx" aria-label="Próximo">&#8250;</button><button id="sc" aria-label="Fechar">&#215;</button></div>
+<div class="wrap"><details class="toc"><summary>Sumário (12)</summary><ol><li class="l2"><a href="#2-1-roteiro-de-4-passos">2.1 Roteiro de 4 passos</a></li><li class="l2"><a href="#2-2-tecnicas">2.2 Técnicas</a></li><li class="l2"><a href="#2-3-tipos-de-pergunta-e-como-atacar">2.3 Tipos de pergunta e como atacar</a></li><li class="l2"><a href="#3-1-vocabulario-de-ti-e-ia-aparece-em-textos-recentes">3.1 Vocabulário de TI e IA (aparece em textos recentes)</a></li><li class="l2"><a href="#4-1-ordem-das-palavras-e-substantivos-compostos">4.1 Ordem das palavras e substantivos compostos</a></li><li class="l2"><a href="#4-2-genitivo-39-s-e-preposicoes">4.2 Genitivo (&#39;s) e preposições</a></li><li class="l2"><a href="#4-3-tempos-verbais-reconhecer-nao-produzir">4.3 Tempos verbais (reconhecer, não produzir)</a></li><li class="l2"><a href="#4-4-pronomes-e-referencia">4.4 Pronomes e referência</a></li><li class="l2"><a href="#4-5-conectivos-e-marcadores-do-discurso-essencial">4.5 Conectivos e marcadores do discurso (essencial)</a></li><li class="l2"><a href="#4-6-comparativos-superlativos-e-quantificadores">4.6 Comparativos, superlativos e quantificadores</a></li><li class="l2"><a href="#4-7-prefixos-e-sufixos-adivinhar-palavras-novas">4.7 Prefixos e sufixos (adivinhar palavras novas)</a></li><li class="l2"><a href="#4-8-falsos-amigos-de-estrutura">4.8 Falsos amigos de estrutura</a></li></ol></details><article id="art"><h1 id="ingles-para-concursos-de-ti-estrategia-de-leitura-vocabulario-tecnico-e-gramatica-essencial">Inglês para concursos de TI: estratégia de leitura, vocabulário técnico e gramática essencial</h1>
+<blockquote>
+<p>Criado em 30/12/2026. Atende o <strong>BACEN</strong> (Inglês, <strong>8 questões</strong>, FGV, 5 alternativas) e o <strong>Banco do Brasil</strong> (Inglês, cerca de 5 questões). Seu nível é B1 e seu ponto fraco é produção, mas <strong>concurso cobra leitura</strong>, e leitura de B1 com técnica já rende muito. Onde aparecer <strong>(confira)</strong>, vale conferir.
+Pasta sugerida: <code>Concurso/Inglês para concursos.md</code>.
+Complementa a rotina de 30 minutos diários de inglês que você já tem.</p>
+</blockquote>
+<hr>
+<h1 id="1-como-a-prova-de-ingles-funciona">1. Como a prova de inglês funciona</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ponto</th>
+<th>Realidade</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Formato</strong></td>
+<td><strong>Texto em inglês</strong> (400 a 700 palavras, jornalístico, econômico ou técnico) com <strong>questões em português</strong> (às vezes em inglês)</td>
+</tr>
+<tr>
+<td><strong>O que mede</strong></td>
+<td><strong>Compreensão de leitura</strong>, <strong>vocabulário em contexto</strong>, <strong>referência de pronomes</strong>, <strong>coesão</strong>, <strong>inferência</strong>, às vezes <strong>gramática</strong></td>
+</tr>
+<tr>
+<td><strong>Não cobra</strong></td>
+<td><strong>Fala e escuta</strong></td>
+</tr>
+<tr>
+<td><strong>Textos típicos (BACEN)</strong></td>
+<td><strong>Economia, banco central, inflação, política monetária, IA, finanças, tecnologia</strong> (artigos de <strong>The Economist, Financial Times, Bloomberg, Reuters, The Guardian, BBC</strong>)</td>
+</tr>
+<tr>
+<td><strong>Tempo</strong></td>
+<td><strong>8 questões</strong> = <strong>12 a 15 minutos</strong> na prova, <strong>no máximo</strong></td>
+</tr>
+<tr>
+<td><strong>Erro</strong></td>
+<td>Sem desconto no BACEN <strong>(confira)</strong></td>
+</tr>
+</tbody></table></div>
+<hr>
+<h1 id="2-estrategia-de-leitura-o-que-mais-da-pontos">2. Estratégia de leitura (o que mais dá pontos)</h1>
+<h2 id="2-1-roteiro-de-4-passos">2.1 Roteiro de 4 passos</h2>
+<ol>
+<li><strong>Leia primeiro as perguntas e alternativas</strong> (só os enunciados), para saber <strong>o que procurar</strong>.</li>
+<li><strong>Leia o título, o primeiro e o último parágrafos</strong>: dão a <strong>ideia central</strong>.</li>
+<li><strong>Leia o texto inteiro</strong> marcando <strong>conectivos</strong> (<em>but, however, although</em>) e <strong>nomes e números</strong>.</li>
+<li><strong>Volte à questão</strong> e <strong>localize o trecho exato</strong>. A resposta está <strong>no texto</strong>, <strong>não no seu conhecimento</strong>.</li>
+</ol>
+<h2 id="2-2-tecnicas">2.2 Técnicas</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Técnica</th>
+<th>Como</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Skimming</strong></td>
+<td><strong>Leitura rápida</strong> para a <strong>ideia geral</strong></td>
+</tr>
+<tr>
+<td><strong>Scanning</strong></td>
+<td><strong>Busca</strong> de <strong>informação específica</strong> (nome, data, número)</td>
+</tr>
+<tr>
+<td><strong>Palavras cognatas</strong></td>
+<td>Parecidas com o português: <em>economy, inflation, interest, central, important</em>. <strong>Ajudam muito</strong></td>
+</tr>
+<tr>
+<td><strong>Falsos cognatos</strong></td>
+<td><strong>Cuidado:</strong> <em>actually</em> (<strong>na verdade</strong>, não &quot;atualmente&quot;), <em>eventually</em> (<strong>por fim</strong>, não &quot;eventualmente&quot;), <em>pretend</em> (<strong>fingir</strong>, não &quot;pretender&quot;), <em>push</em> (empurrar, não &quot;puxar&quot;), <em>library</em> (<strong>biblioteca</strong>, não &quot;livraria&quot;), <em>attend</em> (<strong>assistir/participar</strong>, não &quot;atender&quot;), <em>realize</em> (<strong>perceber</strong>, não &quot;realizar&quot;), <em>support</em> (<strong>apoiar</strong>, não &quot;suportar&quot;), <em>comprehensive</em> (<strong>abrangente</strong>), <em>sensible</em> (<strong>sensato</strong>, não &quot;sensível&quot;), <em>college</em> (faculdade), <em>parents</em> (<strong>pais</strong>, não &quot;parentes&quot;), <em>exquisite</em> (requintado), <em>fabric</em> (<strong>tecido</strong>, não &quot;fábrica&quot;), <em>resume</em> (<strong>retomar</strong>)</td>
+</tr>
+<tr>
+<td><strong>Inferência por contexto</strong></td>
+<td>Palavra desconhecida: veja <strong>a classe</strong> (substantivo, verbo), <strong>prefixos e sufixos</strong> e a <strong>frase em volta</strong></td>
+</tr>
+<tr>
+<td><strong>Marcadores do discurso</strong></td>
+<td><strong>Mudam o sentido</strong>, <strong>guie-se por eles</strong> (veja seção 5)</td>
+</tr>
+</tbody></table></div>
+<h2 id="2-3-tipos-de-pergunta-e-como-atacar">2.3 Tipos de pergunta e como atacar</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Pergunta</th>
+<th>Como resolver</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Ideia principal / título</strong></td>
+<td><strong>Primeiro e último parágrafos</strong>. A alternativa <strong>abrangente</strong>, <strong>nem específica demais, nem genérica demais</strong></td>
+</tr>
+<tr>
+<td><strong>Detalhe</strong></td>
+<td><strong>Scanning</strong>. <strong>Compare palavra por palavra</strong> com o texto</td>
+</tr>
+<tr>
+<td><strong>Inferência (&quot;It can be inferred...&quot;)</strong></td>
+<td>O que o texto <strong>sugere</strong>, <strong>sem dizer explicitamente</strong>. <strong>Não</strong> vá além do texto</td>
+</tr>
+<tr>
+<td><strong>Referência (&quot;What does <em>it/they/this</em> refer to?&quot;)</strong></td>
+<td>Volte à <strong>frase anterior</strong> e procure o <strong>substantivo</strong> que combina em <strong>número</strong> e <strong>gênero</strong></td>
+</tr>
+<tr>
+<td><strong>Vocabulário (&quot;<em>Hike</em> in the text means...&quot;)</strong></td>
+<td>Teste o <strong>sentido na frase</strong>. Troque e veja se <strong>mantém a ideia</strong></td>
+</tr>
+<tr>
+<td><strong>Tom / atitude do autor</strong></td>
+<td><strong>Adjetivos e advérbios</strong> mostram <strong>opinião</strong> (<em>worrying, encouraging, cautious</em>)</td>
+</tr>
+<tr>
+<td><strong>Verdadeiro ou falso (conforme o texto)</strong></td>
+<td>A alternativa errada costuma <strong>trocar</strong> um detalhe, <strong>exagerar</strong> (<em>all, always, never, only</em>) ou <strong>inverter</strong> a relação</td>
+</tr>
+<tr>
+<td><strong>Propósito</strong></td>
+<td>Informar, <strong>criticar</strong>, <strong>argumentar</strong>, <strong>prever</strong>, <strong>comparar</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>Pegadinhas de alternativa:</strong> (1) <strong>verdade fora do texto</strong>, (2) <strong>exagero</strong> com <em>all/only/never</em>, (3) <strong>troca de sujeito</strong>, (4) <strong>inversão de causa e consequência</strong>, (5) <strong>palavra do texto fora de contexto</strong>.</p>
+<hr>
+<h1 id="3-vocabulario-de-economia-financas-e-bancos">3. Vocabulário de economia, finanças e bancos</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Inglês</th>
+<th>Português</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>inflation / deflation / disinflation</strong></td>
+<td>inflação / deflação / desinflação (queda do <strong>ritmo</strong>)</td>
+</tr>
+<tr>
+<td><strong>interest rate</strong></td>
+<td>taxa de juros</td>
+</tr>
+<tr>
+<td><strong>to hike / hike</strong></td>
+<td><strong>subir (juros)</strong> / alta</td>
+</tr>
+<tr>
+<td><strong>to cut / rate cut</strong></td>
+<td><strong>cortar</strong> / corte</td>
+</tr>
+<tr>
+<td><strong>to hold / to keep rates unchanged</strong></td>
+<td><strong>manter</strong></td>
+</tr>
+<tr>
+<td><strong>tightening / easing</strong></td>
+<td><strong>aperto</strong> / <strong>afrouxamento</strong> monetário</td>
+</tr>
+<tr>
+<td><strong>central bank / monetary policy</strong></td>
+<td>banco central / política monetária</td>
+</tr>
+<tr>
+<td><strong>hawkish / dovish</strong></td>
+<td><strong>duro contra inflação</strong> (juros altos) / <strong>brando</strong> (juros baixos)</td>
+</tr>
+<tr>
+<td><strong>target</strong></td>
+<td>meta</td>
+</tr>
+<tr>
+<td><strong>price stability</strong></td>
+<td>estabilidade de preços</td>
+</tr>
+<tr>
+<td><strong>GDP (gross domestic product)</strong></td>
+<td>PIB</td>
+</tr>
+<tr>
+<td><strong>growth / slowdown / downturn / recession</strong></td>
+<td>crescimento / desaceleração / <strong>queda</strong> / recessão</td>
+</tr>
+<tr>
+<td><strong>unemployment / labour market / jobs</strong></td>
+<td>desemprego / mercado de trabalho / empregos</td>
+</tr>
+<tr>
+<td><strong>wages / pay / income</strong></td>
+<td>salários / pagamento / renda</td>
+</tr>
+<tr>
+<td><strong>household / consumer spending</strong></td>
+<td>famílias / consumo</td>
+</tr>
+<tr>
+<td><strong>borrowing / lending / loan / debt</strong></td>
+<td>tomar emprestado / emprestar / empréstimo / dívida</td>
+</tr>
+<tr>
+<td><strong>credit / lender / borrower</strong></td>
+<td>crédito / credor / devedor</td>
+</tr>
+<tr>
+<td><strong>deficit / surplus</strong></td>
+<td>déficit / superávit</td>
+</tr>
+<tr>
+<td><strong>budget / spending / revenue</strong></td>
+<td>orçamento / gastos / receita</td>
+</tr>
+<tr>
+<td><strong>tax / levy / tariff</strong></td>
+<td>imposto / tributo / <strong>tarifa de importação</strong></td>
+</tr>
+<tr>
+<td><strong>exchange rate / currency</strong></td>
+<td>câmbio / moeda</td>
+</tr>
+<tr>
+<td><strong>to appreciate / to depreciate</strong></td>
+<td>valorizar / desvalorizar</td>
+</tr>
+<tr>
+<td><strong>stocks / shares / equities</strong></td>
+<td>ações</td>
+</tr>
+<tr>
+<td><strong>bond / yield</strong></td>
+<td>título / <strong>rendimento</strong> (juros do título)</td>
+</tr>
+<tr>
+<td><strong>bubble / crash / rally / plunge / surge</strong></td>
+<td>bolha / <strong>colapso</strong> / <strong>alta forte</strong> / <strong>queda brusca</strong> / <strong>disparada</strong></td>
+</tr>
+<tr>
+<td><strong>hedge / risk / exposure</strong></td>
+<td>proteção / risco / exposição</td>
+</tr>
+<tr>
+<td><strong>regulator / supervision / compliance</strong></td>
+<td>regulador / supervisão / conformidade</td>
+</tr>
+<tr>
+<td><strong>bailout / rescue</strong></td>
+<td><strong>socorro</strong> financeiro</td>
+</tr>
+<tr>
+<td><strong>fintech / payments / instant payment</strong></td>
+<td>fintech / pagamentos / pagamento instantâneo</td>
+</tr>
+<tr>
+<td><strong>fraud / money laundering</strong></td>
+<td>fraude / lavagem de dinheiro</td>
+</tr>
+<tr>
+<td><strong>sustainable / ESG</strong></td>
+<td>sustentável / ambiental, social e governança</td>
+</tr>
+<tr>
+<td><strong>supply chain / shortage</strong></td>
+<td>cadeia de suprimentos / escassez</td>
+</tr>
+<tr>
+<td><strong>outlook / forecast / projection</strong></td>
+<td>perspectiva / previsão / projeção</td>
+</tr>
+<tr>
+<td><strong>headline inflation / core inflation</strong></td>
+<td>inflação <strong>cheia</strong> / <strong>núcleo</strong> (exclui itens voláteis)</td>
+</tr>
+<tr>
+<td><strong>soft landing / hard landing</strong></td>
+<td><strong>pouso suave</strong> (inflação cai sem recessão) / <strong>pouso forçado</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>Verbos de variação (muito comuns):</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Subir</th>
+<th>Descer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><em>rise, increase, grow, climb, jump, soar, surge, rocket, rally</em></td>
+<td><em>fall, drop, decline, decrease, slide, slump, tumble, plunge, plummet</em></td>
+</tr>
+<tr>
+<td><strong>Estável:</strong> <em>remain, stay, hold, level off, stabilise</em></td>
+<td><strong>Pequena variação:</strong> <em>edge up/down, dip, tick up</em></td>
+</tr>
+</tbody></table></div>
+<h2 id="3-1-vocabulario-de-ti-e-ia-aparece-em-textos-recentes">3.1 Vocabulário de TI e IA (aparece em textos recentes)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Inglês</th>
+<th>Português</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>artificial intelligence (AI), machine learning (ML)</strong></td>
+<td>inteligência artificial, aprendizado de máquina</td>
+</tr>
+<tr>
+<td><strong>large language model (LLM)</strong></td>
+<td>grande modelo de linguagem</td>
+</tr>
+<tr>
+<td><strong>generative AI</strong></td>
+<td>IA generativa</td>
+</tr>
+<tr>
+<td><strong>algorithm / model / training / dataset</strong></td>
+<td>algoritmo / modelo / treinamento / conjunto de dados</td>
+</tr>
+<tr>
+<td><strong>bias / fairness / transparency</strong></td>
+<td>viés / equidade / transparência</td>
+</tr>
+<tr>
+<td><strong>privacy / data protection / data breach</strong></td>
+<td>privacidade / proteção de dados / <strong>vazamento</strong></td>
+</tr>
+<tr>
+<td><strong>cybersecurity / cyberattack / hacker</strong></td>
+<td>segurança cibernética / ataque / invasor</td>
+</tr>
+<tr>
+<td><strong>cloud / server / database / software</strong></td>
+<td>nuvem / servidor / banco de dados</td>
+</tr>
+<tr>
+<td><strong>deployment / release / update / patch</strong></td>
+<td>implantação / lançamento / atualização / <strong>correção</strong></td>
+</tr>
+<tr>
+<td><strong>bug / flaw / vulnerability</strong></td>
+<td>erro / falha / <strong>vulnerabilidade</strong></td>
+</tr>
+<tr>
+<td><strong>to automate / automation</strong></td>
+<td>automatizar / automação</td>
+</tr>
+<tr>
+<td><strong>to scale / scalability</strong></td>
+<td>escalar / escalabilidade</td>
+</tr>
+<tr>
+<td><strong>encryption / password / authentication</strong></td>
+<td>criptografia / senha / autenticação</td>
+</tr>
+<tr>
+<td><strong>open source</strong></td>
+<td>código aberto</td>
+</tr>
+<tr>
+<td><strong>trade-off</strong></td>
+<td><strong>troca</strong> (ganhar em um ponto, perder em outro)</td>
+</tr>
+<tr>
+<td><strong>workforce / jobs displaced</strong></td>
+<td>força de trabalho / empregos <strong>substituídos</strong></td>
+</tr>
+<tr>
+<td><strong>regulation / guardrails / oversight</strong></td>
+<td>regulação / <strong>salvaguardas</strong> / supervisão</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h1 id="4-gramatica-essencial-para-ler-melhor">4. Gramática essencial para <strong>ler</strong> melhor</h1>
+<h2 id="4-1-ordem-das-palavras-e-substantivos-compostos">4.1 Ordem das palavras e substantivos compostos</h2>
+<p>Em inglês, o <strong>núcleo vem por último</strong>, e o que vem antes <strong>modifica</strong>. Leia <strong>da direita para a esquerda</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Inglês</th>
+<th>Leitura</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>interest rate decision</strong></td>
+<td><strong>decisão</strong> sobre <strong>taxa de juros</strong></td>
+</tr>
+<tr>
+<td><strong>central bank governor</strong></td>
+<td><strong>presidente</strong> do <strong>banco central</strong></td>
+</tr>
+<tr>
+<td><strong>consumer price index</strong></td>
+<td><strong>índice</strong> de <strong>preços</strong> ao <strong>consumidor</strong></td>
+</tr>
+<tr>
+<td><strong>data protection law</strong></td>
+<td><strong>lei</strong> de <strong>proteção de dados</strong></td>
+</tr>
+<tr>
+<td><strong>machine learning model</strong></td>
+<td><strong>modelo</strong> de <strong>aprendizado de máquina</strong></td>
+</tr>
+</tbody></table></div>
+<h2 id="4-2-genitivo-39-s-e-preposicoes">4.2 Genitivo (&#39;s) e preposições</h2>
+<ul>
+<li><strong>&#39;s</strong> indica <strong>posse</strong>: <em>the bank&#39;s policy</em> = <strong>a política do banco</strong>. <em>the banks&#39; policy</em> = <strong>dos bancos</strong>.</li>
+<li><strong>of</strong> também: <em>the policy of the bank</em>.</li>
+</ul>
+<h2 id="4-3-tempos-verbais-reconhecer-nao-produzir">4.3 Tempos verbais (reconhecer, não produzir)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tempo</th>
+<th>Forma</th>
+<th>Sentido</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Simple Present</strong></td>
+<td><em>The bank raises rates.</em></td>
+<td>Fato ou hábito</td>
+</tr>
+<tr>
+<td><strong>Present Continuous</strong></td>
+<td><em>Prices are rising.</em></td>
+<td><strong>Está acontecendo</strong></td>
+</tr>
+<tr>
+<td><strong>Simple Past</strong></td>
+<td><em>Inflation fell.</em></td>
+<td>Passado concluído</td>
+</tr>
+<tr>
+<td><strong>Present Perfect</strong></td>
+<td><strong><em>has/have</em> + particípio</strong> (<em>has risen</em>)</td>
+<td>Passado <strong>ligado ao presente</strong>: &quot;tem subido&quot;, &quot;subiu (e ainda importa)&quot;. <strong>Com <em>since</em> e <em>for</em></strong></td>
+</tr>
+<tr>
+<td><strong>Past Perfect</strong></td>
+<td><strong><em>had</em> + particípio</strong></td>
+<td><strong>Antes de outro passado</strong></td>
+</tr>
+<tr>
+<td><strong>Future</strong></td>
+<td><em>will rise</em>, <em>is going to rise</em></td>
+<td>Futuro</td>
+</tr>
+<tr>
+<td><strong>Present Perfect Continuous</strong></td>
+<td><em>has been rising</em></td>
+<td><strong>Vem subindo</strong></td>
+</tr>
+<tr>
+<td><strong>Passive voice</strong></td>
+<td><strong><em>be</em> + particípio</strong> (<em>Rates were raised.</em>)</td>
+<td><strong>Sujeito sofre</strong> a ação. <strong>Quem fez</strong>, com <strong>by</strong></td>
+</tr>
+<tr>
+<td><strong>Conditional (1st)</strong></td>
+<td><em><strong>If* + presente, *will</strong></em> (<em>If inflation rises, the bank will act.</em>)</td>
+<td>Possibilidade real</td>
+</tr>
+<tr>
+<td><strong>Conditional (2nd)</strong></td>
+<td><em><strong>If* + passado, *would</strong></em> (<em>If rates fell, growth would pick up.</em>)</td>
+<td><strong>Hipótese improvável ou irreal</strong></td>
+</tr>
+<tr>
+<td><strong>Conditional (3rd)</strong></td>
+<td><em><strong>If* + past perfect, *would have</strong></em></td>
+<td><strong>Passado irreal</strong>: &quot;se tivesse... teria...&quot;</td>
+</tr>
+<tr>
+<td><strong>Reported speech</strong></td>
+<td><em>He said that rates would rise.</em></td>
+<td><strong>Fala relatada</strong> (verbo &quot;recua&quot; um tempo)</td>
+</tr>
+</tbody></table></div>
+<p><strong>Modais:</strong> <em>can/could</em> (capacidade, possibilidade), <em><strong>may/might</strong></em> (<strong>possibilidade</strong>, <em>might</em> = <strong>mais fraco</strong>), <em>must</em> (<strong>obrigação</strong> ou <strong>dedução forte</strong>), <em><strong>should</strong></em> (<strong>conselho</strong>), <em><strong>would</strong></em> (hipótese), <em>will</em> (futuro), <em><strong>have to</strong></em> (obrigação externa).</p>
+<h2 id="4-4-pronomes-e-referencia">4.4 Pronomes e referência</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Pronome</th>
+<th>Refere-se a</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>it</strong></td>
+<td>Coisa, ideia, <strong>frase anterior</strong></td>
+</tr>
+<tr>
+<td><strong>they / them / their</strong></td>
+<td><strong>Plural</strong> (pessoas ou coisas)</td>
+</tr>
+<tr>
+<td><strong>this / that</strong></td>
+<td><strong>Coisa ou ideia</strong> mencionada (<strong>this</strong> = <strong>mais perto</strong>, <strong>that</strong> = <strong>mais longe</strong>)</td>
+</tr>
+<tr>
+<td><strong>these / those</strong></td>
+<td>Plural</td>
+</tr>
+<tr>
+<td><strong>which</strong></td>
+<td>Refere-se à <strong>frase inteira</strong> ou a um substantivo</td>
+</tr>
+<tr>
+<td><strong>who / whom / whose</strong></td>
+<td><strong>Pessoa</strong> / <strong>objeto</strong> / <strong>posse</strong></td>
+</tr>
+<tr>
+<td><strong>former / latter</strong></td>
+<td><strong>O primeiro</strong> / <strong>o segundo</strong> de dois citados</td>
+</tr>
+<tr>
+<td><strong>the former... the latter</strong></td>
+<td>&quot;este... aquele&quot;</td>
+</tr>
+<tr>
+<td><strong>one(s)</strong></td>
+<td><strong>Substitui</strong> um substantivo (<em>the new ones</em>)</td>
+</tr>
+<tr>
+<td><strong>such</strong></td>
+<td><strong>tal, esse</strong></td>
+</tr>
+</tbody></table></div>
+<h2 id="4-5-conectivos-e-marcadores-do-discurso-essencial">4.5 Conectivos e marcadores do discurso (essencial)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Função</th>
+<th>Palavras</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Contraste</strong></td>
+<td><strong>but, however, yet, although, though, even though, despite, in spite of, whereas, while, nevertheless, nonetheless, on the other hand, instead</strong></td>
+</tr>
+<tr>
+<td><strong>Causa</strong></td>
+<td><strong>because, since, as, due to, owing to, thanks to</strong> (<strong>boa causa</strong>)</td>
+</tr>
+<tr>
+<td><strong>Consequência</strong></td>
+<td><strong>so, therefore, thus, hence, as a result, consequently</strong></td>
+</tr>
+<tr>
+<td><strong>Adição</strong></td>
+<td><strong>and, also, moreover, furthermore, in addition, besides, as well as</strong></td>
+</tr>
+<tr>
+<td><strong>Exemplo</strong></td>
+<td><strong>for example, for instance, such as, like, including</strong></td>
+</tr>
+<tr>
+<td><strong>Condição</strong></td>
+<td><strong>if, unless</strong> (<strong>a menos que</strong>), <strong>provided that, as long as, in case</strong></td>
+</tr>
+<tr>
+<td><strong>Tempo</strong></td>
+<td><strong>when, while, before, after, until, since, once, meanwhile</strong></td>
+</tr>
+<tr>
+<td><strong>Concessão</strong></td>
+<td><strong>even if, no matter</strong></td>
+</tr>
+<tr>
+<td><strong>Ênfase</strong></td>
+<td><strong>indeed, in fact, actually</strong></td>
+</tr>
+<tr>
+<td><strong>Resumo</strong></td>
+<td><strong>in short, overall, in conclusion, to sum up</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>Cuidado:</strong> <em><strong>while</strong></em> pode ser <strong>&quot;enquanto&quot;</strong> (tempo) <strong>ou &quot;embora/ao passo que&quot;</strong> (contraste). <em><strong>since</strong></em> pode ser <strong>&quot;desde&quot;</strong> (tempo) ou <strong>&quot;já que&quot;</strong> (causa). <em><strong>as</strong></em> pode ser <strong>&quot;como&quot;</strong>, <strong>&quot;enquanto&quot;</strong> ou <strong>&quot;já que&quot;</strong>. <em><strong>Despite/in spite of</strong></em> + <strong>substantivo ou -ing</strong>. <em><strong>Although/though</strong></em> + <strong>oração</strong>. <em><strong>Unless</strong></em> = <strong>if not</strong>.</p>
+<h2 id="4-6-comparativos-superlativos-e-quantificadores">4.6 Comparativos, superlativos e quantificadores</h2>
+<ul>
+<li><strong>Comparativo:</strong> <em>-er than / more ... than</em> (<strong>mais... que</strong>). <strong>Igualdade:</strong> <em><strong>as ... as</strong></em>. <strong>Superlativo:</strong> <em>the -est / the most</em>.</li>
+<li><strong>Proporção:</strong> <em><strong>the more..., the more...</strong></em> (<strong>quanto mais..., mais...</strong>).</li>
+<li><strong>Quantificadores:</strong> <em><strong>few / a few</strong></em> (contável: <strong>poucos</strong> / <strong>alguns</strong>), <em><strong>little / a little</strong></em> (incontável: <strong>pouco</strong> / <strong>um pouco</strong>), <em><strong>much / many</strong></em> (incontável / contável), <em><strong>most</strong></em> (a maioria), <em><strong>some / any</strong></em> (<strong>any</strong> em negativas e perguntas), <em><strong>each / every</strong></em> (cada), <em><strong>both / either / neither</strong></em>.</li>
+<li><em><strong>Hardly / barely / scarcely / rarely / seldom</strong></em> têm <strong>sentido negativo</strong> (quase <strong>não</strong>). Ex.: <em>Inflation hardly changed.</em> = <strong>quase não mudou</strong>.</li>
+<li><strong>Negação dupla</strong> não existe: <em>There isn&#39;t any growth</em> = <em>There is no growth</em>.</li>
+</ul>
+<h2 id="4-7-prefixos-e-sufixos-adivinhar-palavras-novas">4.7 Prefixos e sufixos (adivinhar palavras novas)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Afixo</th>
+<th>Sentido</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>un-, in-, im-, dis-, non-</strong></td>
+<td><strong>negação</strong></td>
+<td><em>unstable, inaccurate, disagree, non-profit</em></td>
+</tr>
+<tr>
+<td><strong>re-</strong></td>
+<td><strong>de novo</strong></td>
+<td><em>rebuild, restart</em></td>
+</tr>
+<tr>
+<td><strong>over-</strong></td>
+<td><strong>excesso</strong></td>
+<td><em>overheat, overspend</em></td>
+</tr>
+<tr>
+<td><strong>under-</strong></td>
+<td><strong>falta</strong></td>
+<td><em>underestimate, underfunded</em></td>
+</tr>
+<tr>
+<td><strong>pre- / post-</strong></td>
+<td><strong>antes / depois</strong></td>
+<td><em>pre-crisis, post-pandemic</em></td>
+</tr>
+<tr>
+<td><strong>-less</strong></td>
+<td><strong>sem</strong></td>
+<td><em>jobless, careless</em></td>
+</tr>
+<tr>
+<td><strong>-ful</strong></td>
+<td><strong>cheio de</strong></td>
+<td><em>hopeful, powerful</em></td>
+</tr>
+<tr>
+<td><strong>-able / -ible</strong></td>
+<td><strong>que pode</strong></td>
+<td><em>affordable, flexible</em></td>
+</tr>
+<tr>
+<td><strong>-ness, -ment, -tion, -ity</strong></td>
+<td><strong>substantivo</strong></td>
+<td><em>weakness, payment, inflation, stability</em></td>
+</tr>
+<tr>
+<td><strong>-ly</strong></td>
+<td><strong>advérbio</strong></td>
+<td><em>sharply, slightly</em></td>
+</tr>
+<tr>
+<td><strong>-er / -or / -ist</strong></td>
+<td><strong>quem faz</strong></td>
+<td><em>lender, investor, economist</em></td>
+</tr>
+<tr>
+<td><strong>-ize / -ise, -ify</strong></td>
+<td><strong>verbo</strong></td>
+<td><em>modernise, simplify</em></td>
+</tr>
+</tbody></table></div>
+<h2 id="4-8-falsos-amigos-de-estrutura">4.8 Falsos amigos de estrutura</h2>
+<ul>
+<li><em><strong>Used to + verbo</strong></em> = <strong>costumava</strong>. <em><strong>Be used to + -ing</strong></em> = <strong>estar acostumado</strong>.</li>
+<li><em><strong>Make* x *do</strong></em>: <em>make a decision, make progress</em> x <em>do business, do research</em>.</li>
+<li><em><strong>Say* x *tell</strong></em>: <em>say that...</em> x <em>tell someone that...</em>.</li>
+<li><em><strong>Lend* x *borrow</strong></em>: <strong>emprestar</strong> (a alguém) x <strong>pegar emprestado</strong>.</li>
+<li><strong><em>Rise</em> (intransitivo)</strong> x <strong><em>raise</em> (transitivo)</strong>: <em>Prices rise.</em> x <em>The bank raises rates.</em></li>
+<li><strong><em>Affect</em> (verbo)</strong> x <strong><em>effect</em> (substantivo)</strong>.</li>
+<li><strong><em>Fewer</em> (contável)</strong> x <strong><em>less</em> (incontável)</strong>.</li>
+</ul>
+<hr>
+<h1 id="5-padroes-de-texto-do-bacen-e-do-bb">5. Padrões de texto do BACEN e do BB</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Padrão</th>
+<th>O que o texto faz</th>
+<th>O que a questão pede</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Notícia econômica</strong></td>
+<td><strong>Relata</strong> um <strong>dado</strong> e <strong>explica a causa</strong></td>
+<td><strong>Causa e consequência</strong>, <strong>números</strong>, <strong>referência</strong></td>
+</tr>
+<tr>
+<td><strong>Análise com opinião</strong></td>
+<td><strong>Dois lados</strong> (<em>on the one hand... on the other</em>)</td>
+<td><strong>Posição do autor</strong> e <strong>ressalvas</strong></td>
+</tr>
+<tr>
+<td><strong>Previsão</strong></td>
+<td><strong>Verbos modais</strong> (<em>may, could, is expected to</em>)</td>
+<td><strong>Grau de certeza</strong></td>
+</tr>
+<tr>
+<td><strong>Artigo sobre IA</strong></td>
+<td><strong>Benefícios e riscos</strong></td>
+<td><strong>Tom</strong> (cauteloso, otimista), <strong>ideia principal</strong>, <strong>vocabulário</strong></td>
+</tr>
+<tr>
+<td><strong>Texto técnico (TI)</strong></td>
+<td><strong>Definição e exemplos</strong></td>
+<td><strong>Detalhe</strong>, <strong>propósito</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>Grau de certeza:</strong> <em>will, is certain to</em> (<strong>certo</strong>) &gt; <em>is likely to, probably</em> &gt; <em><strong>may, might, could*, *possibly</strong></em> (<strong>possível</strong>) &gt; <em><strong>unlikely</strong></em> (<strong>improvável</strong>).</p>
+<hr>
+<h1 id="6-plano-de-estudo-de-30-minutos-aproveitando-sua-rotina">6. Plano de estudo de 30 minutos (aproveitando sua rotina)</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Dia</th>
+<th>Atividade (30 min)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Seg</strong></td>
+<td><strong>1 texto</strong> curto (<strong>BBC News</strong>, <strong>The Guardian</strong>, <strong>Reuters</strong>), <strong>skimming</strong> e <strong>scanning</strong>, <strong>5 palavras novas</strong></td>
+</tr>
+<tr>
+<td><strong>Ter</strong></td>
+<td><strong>Vocabulário</strong> (seção 3), <strong>10 palavras</strong> em <strong>cartões</strong> (Anki é gratuito)</td>
+</tr>
+<tr>
+<td><strong>Qua</strong></td>
+<td><strong>1 texto econômico</strong> (<strong>BCB em inglês</strong>: <strong>Monetary Policy Report</strong>, <strong>press releases do Copom</strong>, <strong>Reuters Business</strong>)</td>
+</tr>
+<tr>
+<td><strong>Qui</strong></td>
+<td><strong>Gramática</strong>: <strong>conectivos</strong> e <strong>tempos</strong> (seções 4.3 e 4.5), <strong>5 questões</strong></td>
+</tr>
+<tr>
+<td><strong>Sex</strong></td>
+<td><strong>Simulado de leitura</strong>: <strong>1 texto + 4 questões</strong> cronometrado (<strong>12 min</strong>)</td>
+</tr>
+</tbody></table></div>
+<p><strong>Fontes gratuitas:</strong> <strong>BBC Learning English</strong> (6 Minute English, textos), <strong>BBC News</strong> e <strong>Reuters</strong> (notícias), <strong>Banco Central do Brasil em inglês</strong> (<strong>Copom</strong> statements), <strong>The Economist</strong> (alguns artigos grátis), <strong>Anki</strong> (cartões), <strong>provas anteriores da FGV</strong> (no site da banca) <strong>(confira disponibilidade)</strong>.</p>
+<p><strong>Sobre sua dificuldade de produção:</strong> <strong>concurso não cobra fala nem escrita</strong>. Mantenha a rotina de produção se quiser, mas <strong>o que dá nota</strong> é <strong>ler rápido com técnica</strong>.</p>
+<hr>
+<h1 id="7-pegadinhas">7. Pegadinhas</h1>
+<ol>
+<li><strong>Falsos cognatos</strong> (<em>actually, eventually, pretend, push, realize, support, sensible</em>).</li>
+<li><strong>Referência de pronome:</strong> o <strong>it</strong> nem sempre se refere ao <strong>substantivo mais próximo</strong>.</li>
+<li><strong>Conectivo mudando o sentido:</strong> <em>while</em> e <em>since</em>.</li>
+<li><strong>Alternativa com <em>always, never, all, only</em></strong> costuma estar <strong>errada</strong>.</li>
+<li><strong>Voz passiva</strong> esconde <strong>quem agiu</strong>: <em>Rates were raised</em> (por quem?).</li>
+<li><strong>&quot;Might&quot; e &quot;may&quot; indicam possibilidade, não certeza.</strong></li>
+<li><strong>Ordem das palavras:</strong> o substantivo composto <strong>lê-se de trás para frente</strong>.</li>
+<li><strong>Dados do texto x conhecimento seu:</strong> responda <strong>só</strong> com o texto.</li>
+<li><em><strong>Hardly, barely</strong></em> <strong>são negativas</strong>.</li>
+<li><strong>Hawkish</strong> = <strong>mais duro com inflação</strong> (juros altos), <strong>dovish</strong> = <strong>mais brando</strong>.</li>
+</ol>
+<h1 id="8-como-estudar">8. Como estudar</h1>
+<ol>
+<li>Faça <strong>1 texto por dia</strong> pela técnica da seção 2 (<strong>perguntas primeiro</strong>).</li>
+<li>Cada palavra nova vai para <strong>cartões</strong>.</li>
+<li><strong>Leia 3 relatórios do BCB em inglês</strong> antes da prova (<strong>vocabulário do BACEN</strong>).</li>
+<li><strong>Meça tempo</strong> nos simulados: 12 a 15 minutos para 8 questões.</li>
+</ol>
+</article>
+<div class="pn"><a href="/docs/ia-e-ciencia-de-dados.html"><span>Anterior</span>1. Visão geral: IA, aprendizado de máquina e ciência de dados</a><a href="/docs/java.html" style="text-align:right"><span>Próximo</span>1. Java: fundamentos que caem em prova</a></div></div>
+<script>
+(function(){var K='bib-fs',P='bib-pos:ingles-para-concursos',fs=parseInt(localStorage.getItem(K)||'18',10),r=document.documentElement;
+function set(n){fs=Math.min(26,Math.max(14,n));r.style.setProperty('--fs',fs+'px');try{localStorage.setItem(K,fs)}catch(e){}}
+set(fs);document.getElementById('am').onclick=function(){set(fs-1)};document.getElementById('ap').onclick=function(){set(fs+1)};
+try{localStorage.setItem('bib-last',JSON.stringify({u:'/docs/ingles-para-concursos.html',t:"Inglês para concursos de TI: estratégia de leitura, vocabulário técnico e gramática essencial"}));var y=parseInt(localStorage.getItem(P)||'0',10);if(y&&!location.hash)setTimeout(function(){scrollTo(0,y)},50)}catch(e){}
+var tm;addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){try{localStorage.setItem(P,Math.round(scrollY))}catch(e){}},300)});
+document.querySelectorAll('details.toc a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('details.toc').open=false})});
+// busca dentro do documento (o app instalado na tela inicial não tem Ctrl+F)
+var art=document.getElementById('art'),bar=document.getElementById('sbar'),si=document.getElementById('si'),sn=document.getElementById('sn'),hits=[],cur=-1,t2;
+function nz(c){return c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function clear(){art.querySelectorAll('mark.f').forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()});hits=[];cur=-1}
+function show(i){if(!hits.length){sn.textContent='0/0';return}if(cur>=0)hits[cur].classList.remove('cur');cur=(i+hits.length)%hits.length;hits[cur].classList.add('cur');sn.textContent=(cur+1)+'/'+hits.length;var r=hits[cur].getBoundingClientRect();scrollTo(0,scrollY+r.top-window.innerHeight/3)}
+function find(){clear();var q=si.value.trim();if(q.length<2){sn.textContent='0/0';return}var nq=nz(q),w=document.createTreeWalker(art,NodeFilter.SHOW_TEXT),nodes=[],n;while(n=w.nextNode())nodes.push(n);
+nodes.forEach(function(node){var txt=node.nodeValue,map=[],ns='';for(var i=0;i<txt.length;i++){var c=nz(txt[i]);for(var j=0;j<c.length;j++){ns+=c[j];map.push(i)}}
+var pos=[],k=-1;while((k=ns.indexOf(nq,k+1))>=0)pos.push(k);if(!pos.length)return;
+var frag=document.createDocumentFragment(),last=0;pos.forEach(function(s){var a=map[s],b=map[s+nq.length-1]+1;if(a<last)return;frag.appendChild(document.createTextNode(txt.slice(last,a)));var m=document.createElement('mark');m.className='f';m.textContent=txt.slice(a,b);frag.appendChild(m);hits.push(m);last=b});
+frag.appendChild(document.createTextNode(txt.slice(last)));node.parentNode.replaceChild(frag,node)});show(0)}
+function open(){bar.classList.add('on');si.focus();si.select()}
+function close(){bar.classList.remove('on');clear();si.value='';sn.textContent='0/0'}
+document.getElementById('sb').onclick=function(){bar.classList.contains('on')?close():open()};
+document.getElementById('sc').onclick=close;
+document.getElementById('sx').onclick=function(){show(cur+1)};document.getElementById('sp').onclick=function(){show(cur-1)};
+si.addEventListener('input',function(){clearTimeout(t2);t2=setTimeout(find,250)});
+si.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();show(e.shiftKey?cur-1:cur+1)}else if(e.key==='Escape')close()});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('/sw.js').catch(function(){});})();
+</script></body></html>

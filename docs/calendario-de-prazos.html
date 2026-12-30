@@ -1,0 +1,914 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0b6b82"><link rel="manifest" href="/manifest.webmanifest"><title>Calendário de prazos dos concursos</title><style>
+:root{--bg:#f6f7f9;--surface:#fff;--ink:#1b2430;--muted:#5b6675;--line:#dfe3e9;--accent:#0b6b82;--soft:#e3f1f5;--code:#eef1f4;--fs:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#12161b;--surface:#1a2027;--ink:#e6eaf0;--muted:#9aa6b4;--line:#2b343e;--accent:#58b6cf;--soft:#173038;--code:#222a33}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;padding:8px 12px}
+.bar a.b,.bar button{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;text-decoration:none;cursor:pointer}
+.bar .sp{flex:1;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+h1.t{font-size:24px;margin:8px 0 4px}p.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+article{font-size:var(--fs);line-height:1.65;overflow-wrap:anywhere}
+article h1{font-size:1.5em;line-height:1.25;margin:1.2em 0 .5em}article h2{font-size:1.28em;margin:1.8em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}
+article h3{font-size:1.1em;margin:1.4em 0 .4em}article h4{font-size:1em;margin:1.2em 0 .3em}
+article p,article li{text-wrap:pretty}article img{max-width:100%}
+article code{font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:.1em .35em;border-radius:4px}
+article pre{background:var(--code);border-radius:8px;padding:12px 14px;overflow-x:auto;line-height:1.5}
+article pre code{background:none;padding:0;font-size:.82em;white-space:pre}
+article blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+.tw{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;font-size:.88em;min-width:100%}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--code)}
+details.toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0 6px}
+details.toc summary{cursor:pointer;font-weight:600;font-size:15px}details.toc ol{margin:8px 0 2px;padding-left:0;list-style:none;font-size:15px}
+details.toc li.l3{padding-left:16px;font-size:14px}details.toc li{padding:3px 0}
+.sbar{position:sticky;top:49px;z-index:4;display:none;gap:6px;align-items:center;background:var(--surface);border-bottom:1px solid var(--line);padding:8px 12px}
+.sbar.on{display:flex}.sbar input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.sbar button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}
+.sbar .n{font-size:13px;color:var(--muted);min-width:42px;text-align:center;white-space:nowrap}
+mark.f{background:#ffe38a;color:#000;border-radius:2px}mark.f.cur{background:#ff9f43;outline:2px solid #ff9f43}
+@media(max-width:480px){.bar .sp{font-size:0}}
+.pn{display:flex;gap:10px;justify-content:space-between;margin-top:34px;font-size:15px}.pn a{flex:1;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;text-decoration:none}
+.pn span{display:block;font-size:12px;color:var(--muted)}
+input[type=search]{width:100%;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.g{margin:22px 0 6px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.li{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:7px 0;text-decoration:none;color:var(--ink)}
+.li small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.li mark,.sn mark{background:#ffe38a;color:#000;border-radius:2px}
+.sn{font-size:14px;color:var(--muted);margin-top:4px}
+.cont{display:block;background:var(--soft);border:1px solid var(--accent);border-radius:10px;padding:11px 14px;margin:12px 0;text-decoration:none;color:var(--ink)}
+</style></head><body>
+<div class="bar"><a class="b" href="/docs/">Biblioteca</a><a class="b" href="/">Caderno</a><span class="sp">Calendário de prazos dos concursos</span><button id="sb" aria-label="Buscar neste documento">Buscar</button><button id="am" aria-label="Diminuir letra">A-</button><button id="ap" aria-label="Aumentar letra">A+</button></div>
+<div class="sbar" id="sbar"><input id="si" type="search" placeholder="Buscar neste documento" autocomplete="off"><span class="n" id="sn">0/0</span><button id="sp" aria-label="Anterior">&#8249;</button><button id="sx" aria-label="Próximo">&#8250;</button><button id="sc" aria-label="Fechar">&#215;</button></div>
+<div class="wrap"><details class="toc"><summary>Sumário (9)</summary><ol><li class="l2"><a href="#onde-voce-esta-hoje">Onde você está hoje</a></li><li class="l2"><a href="#esta-semana-e-o-inicio-de-janeiro">Esta semana e o início de janeiro</a></li><li class="l2"><a href="#so-as-acoes-suas-e-as-provas-em-ordem">Só as ações suas e as provas, em ordem</a></li><li class="l2"><a href="#sarah-analista-de-ti-desenvolvimento-edital-13-2026">SARAH, Analista de TI, Desenvolvimento (Edital 13/2026)</a></li><li class="l2"><a href="#dpdf-analista-de-apoio-a-assistencia-judiciaria-desenvolvimento-de-sistemas-edital-1-2026-access">DPDF, Analista de Apoio à Assistência Judiciária, Desenvolvimento de Sistemas (Edital 1/2026, ACCESS)</a></li><li class="l2"><a href="#ses-df-analista-de-sistemas-edital-1-2026-cebraspe">SES-DF, Analista de Sistemas (Edital 1/2026, Cebraspe)</a></li><li class="l2"><a href="#bacen-auditor-e-tecnico-edital-publicado-em-28-12-2026-fgv">BACEN, Auditor e Técnico (Edital publicado em 28/12/2026, FGV)</a></li><li class="l2"><a href="#banco-do-brasil-sem-edital">Banco do Brasil (sem edital)</a></li><li class="l2"><a href="#arquivo-para-o-google-agenda">Arquivo para o Google Agenda</a></li></ol></details><article id="art"><h1 id="calendario-de-prazos-dos-concursos">Calendário de prazos dos concursos</h1>
+<p>Atualizado em 30/12/2026 (quarta-feira). Datas tiradas dos editais do SARAH, da DPDF, da SES-DF e do BACEN. Todas podem mudar por retificação: antes de qualquer ação importante, confirme no site oficial. Itens marcados com (confira) eu não consegui conferir direito.</p>
+<p>Legenda da coluna Tipo: <strong>AÇÃO SUA</strong> é algo que só você faz. <strong>PROVA</strong> é o dia da prova. <strong>só acompanhar</strong> é data em que algo é publicado e você apenas confere. <strong>feito</strong> já foi ou já passou.</p>
+<h2 id="onde-voce-esta-hoje">Onde você está hoje</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Concurso</th>
+<th>Situação</th>
+<th>Próxima data que importa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SARAH (prova 31/01/2027)</td>
+<td>Inscrição e boleto pagos em 17/12. Não existe portal do candidato, então a confirmação só aparece no site <a href="http://www.sarah.br/rh">www.sarah.br/rh</a></td>
+<td>17/01/2027: consulta de local e horário (faltam 18 dias)</td>
+</tr>
+<tr>
+<td>DPDF (prova 21/02/2027)</td>
+<td>Inscrição 6165 paga e confirmada por você</td>
+<td>15/01/2027: resultado preliminar das inscrições (faltam 16 dias)</td>
+</tr>
+<tr>
+<td>SES-DF (prova 02/05/2027)</td>
+<td>Edital publicado em 15/12/2026. Inscrição ainda não abriu</td>
+<td>17/02/2027: abre a inscrição (faltam 49 dias)</td>
+</tr>
+<tr>
+<td>BACEN (prova provável 11/04/2027)</td>
+<td>Edital publicado em 28/12/2026 (FGV). Você ainda não se inscreveu e precisa decidir o perfil</td>
+<td><strong>04/01/2027 (segunda): abre a inscrição às 16h</strong> (faltam 5 dias)</td>
+</tr>
+<tr>
+<td>Banco do Brasil</td>
+<td>Sem edital e sem data oficial</td>
+<td>Nenhuma. Só acompanhar</td>
+</tr>
+</tbody></table></div>
+<p>Dias até cada prova, contando de hoje:</p>
+<ul>
+<li>SARAH: 32 dias (4 semanas e 4 dias), domingo 31/01/2027</li>
+<li>DPDF: 53 dias (7 semanas e 4 dias), domingo 21/02/2027</li>
+<li>BACEN: 102 dias (14 semanas e 4 dias), domingo 11/04/2027 (data provável)</li>
+<li>SES-DF: 123 dias (17 semanas e 4 dias), domingo 02/05/2027</li>
+</ul>
+<h2 id="esta-semana-e-o-inicio-de-janeiro">Esta semana e o início de janeiro</h2>
+<ul>
+<li><strong>Se você ainda não mandou</strong> o e-mail para <a href="mailto:rh.enviodedocumento@sarah.br">rh.enviodedocumento@sarah.br</a> perguntando se o pagamento do boleto de 17/12 foi reconhecido, mande agora. Não espere o dia 17/01 para descobrir um problema.</li>
+<li><strong>Até 03/01/2027:</strong> decida se vai se inscrever no BACEN e em qual perfil (3 Inteligência de Dados ou 4 Segurança Cibernética). A decisão está no <code>Guia BACEN</code>.</li>
+<li><strong>04/01/2027 (segunda):</strong> abre a inscrição do BACEN às 16h. O prazo vai até 04/02/2027, 18h, e a GRU de R$ 100 vence em 05/02/2027.</li>
+<li><strong>15/01/2027 (sexta):</strong> DPDF publica o resultado preliminar das inscrições. Entre na Área do Candidato e confirme que a sua está deferida.</li>
+<li><strong>17/01/2027 (domingo):</strong> SARAH libera a consulta de local e horário. Se aparecer algum problema, é aqui que você descobre.</li>
+</ul>
+<h2 id="so-as-acoes-suas-e-as-provas-em-ordem">Só as ações suas e as provas, em ordem</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Dia</th>
+<th>Concurso</th>
+<th>O que fazer</th>
+<th>Tipo</th>
+<th>Nota</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>04/01/2027</td>
+<td>seg</td>
+<td>BACEN</td>
+<td>ABRE a inscrição (a partir das 16h)</td>
+<td>AÇÃO SUA</td>
+<td>Só se você decidir se inscrever</td>
+</tr>
+<tr>
+<td>15/01/2027</td>
+<td>sex</td>
+<td>DPDF</td>
+<td>Resultado preliminar das inscrições. Conferir na Área do Candidato se a sua foi deferida</td>
+<td>AÇÃO SUA</td>
+<td></td>
+</tr>
+<tr>
+<td>17/01/2027</td>
+<td>dom</td>
+<td>SARAH</td>
+<td>Consulta individual de local e horário da prova. Confirmar também atendimento diferenciado, se for o caso</td>
+<td>AÇÃO SUA</td>
+<td>Data provável do edital. Consulte em <a href="http://www.sarah.br/rh">www.sarah.br/rh</a></td>
+</tr>
+<tr>
+<td>18 a 22/01/2027</td>
+<td>seg a sex</td>
+<td>DPDF</td>
+<td>Recurso contra indeferimento de inscrição, atendimento especializado ou mudança de modalidade</td>
+<td>AÇÃO SUA</td>
+<td>Só se algo estiver errado</td>
+</tr>
+<tr>
+<td>31/01/2027</td>
+<td>dom</td>
+<td>SARAH</td>
+<td>PROVAS objetiva e discursiva</td>
+<td>PROVA</td>
+<td>Data provável do edital</td>
+</tr>
+<tr>
+<td>03 a 04/02/2027</td>
+<td>qua a qui</td>
+<td>SARAH</td>
+<td>Recursos contra o gabarito preliminar</td>
+<td>AÇÃO SUA</td>
+<td>Só se discordar de alguma questão</td>
+</tr>
+<tr>
+<td>04/02/2027</td>
+<td>qui</td>
+<td>BACEN</td>
+<td>ÚLTIMO DIA de inscrição (até 18h)</td>
+<td>AÇÃO SUA</td>
+<td>Não deixe para o último dia</td>
+</tr>
+<tr>
+<td>05/02/2027</td>
+<td>sex</td>
+<td>BACEN</td>
+<td>ÚLTIMO DIA para pagar a GRU de R$ 100</td>
+<td>AÇÃO SUA</td>
+<td>Confira o valor no edital antes de pagar</td>
+</tr>
+<tr>
+<td>15/02/2027</td>
+<td>seg</td>
+<td>DPDF</td>
+<td>Edital de convocação e Cartão de Confirmação (local da prova). Baixar e imprimir ou salvar no celular</td>
+<td>AÇÃO SUA</td>
+<td></td>
+</tr>
+<tr>
+<td>17/02/2027</td>
+<td>qua</td>
+<td>SES-DF</td>
+<td>ABRE a inscrição (a partir das 10h)</td>
+<td>AÇÃO SUA</td>
+<td></td>
+</tr>
+<tr>
+<td>21/02/2027</td>
+<td>dom</td>
+<td>DPDF</td>
+<td>PROVAS objetiva e discursiva (dois turnos)</td>
+<td>PROVA</td>
+<td>Confira no cartão o turno e o local</td>
+</tr>
+<tr>
+<td>23/02 a 01/03/2027</td>
+<td>ter a seg</td>
+<td>DPDF</td>
+<td>Recursos contra gabarito e padrão preliminares</td>
+<td>AÇÃO SUA</td>
+<td>Só se discordar de alguma questão</td>
+</tr>
+<tr>
+<td>09/03/2027</td>
+<td>ter</td>
+<td>SES-DF</td>
+<td>ÚLTIMO DIA de inscrição (até 18h)</td>
+<td>AÇÃO SUA</td>
+<td>Não deixe para o último dia. O ideal é se inscrever na primeira semana</td>
+</tr>
+<tr>
+<td>10 a 11/03/2027</td>
+<td>qua a qui</td>
+<td>SES-DF</td>
+<td>Verificação da foto enviada na inscrição</td>
+<td>AÇÃO SUA</td>
+<td>Entre na Área do Candidato para ver se a foto foi aceita</td>
+</tr>
+<tr>
+<td>11/03/2027</td>
+<td>qui</td>
+<td>SES-DF</td>
+<td>ÚLTIMO DIA para pagar a taxa de R$ 108,00</td>
+<td>AÇÃO SUA</td>
+<td>Confira o valor no edital antes de pagar</td>
+</tr>
+<tr>
+<td>19/03/2027</td>
+<td>sex</td>
+<td>SARAH</td>
+<td>Pedido de vistas da folha de resposta e do espelho (envio do pedido até 29/03/2027)</td>
+<td>AÇÃO SUA</td>
+<td>Só se quiser ver a correção</td>
+</tr>
+<tr>
+<td>24 a 31/03/2027</td>
+<td>qua a qua</td>
+<td>DPDF</td>
+<td>Recurso contra o resultado preliminar da objetiva</td>
+<td>AÇÃO SUA</td>
+<td></td>
+</tr>
+<tr>
+<td>30 a 31/03/2027</td>
+<td>ter a qua</td>
+<td>SARAH</td>
+<td>Recursos contra o resultado preliminar da discursiva</td>
+<td>AÇÃO SUA</td>
+<td></td>
+</tr>
+<tr>
+<td>11/04/2027</td>
+<td>dom</td>
+<td>BACEN</td>
+<td>PROVAS objetiva e discursiva</td>
+<td>PROVA</td>
+<td>Data provável. Confirme no edital e no site da FGV</td>
+</tr>
+<tr>
+<td>19/04/2027</td>
+<td>seg</td>
+<td>SES-DF</td>
+<td>Edital de consulta dos locais de prova</td>
+<td>AÇÃO SUA</td>
+<td></td>
+</tr>
+<tr>
+<td>02/05/2027</td>
+<td>dom</td>
+<td>SES-DF</td>
+<td>PROVAS objetivas e discursiva (tarde, 4h30, horário de Brasília)</td>
+<td>PROVA</td>
+<td></td>
+</tr>
+<tr>
+<td>05 a 11/05/2027</td>
+<td>qua a ter</td>
+<td>SES-DF</td>
+<td>Recursos contra gabarito e padrão preliminares</td>
+<td>AÇÃO SUA</td>
+<td>Só se discordar de alguma questão</td>
+</tr>
+<tr>
+<td>06 a 12/05/2027</td>
+<td>qui a qua</td>
+<td>DPDF</td>
+<td>Recurso contra o resultado preliminar da discursiva</td>
+<td>AÇÃO SUA</td>
+<td></td>
+</tr>
+<tr>
+<td>01 a 04/06/2027</td>
+<td>ter a sex</td>
+<td>DPDF</td>
+<td>Envio dos títulos</td>
+<td>AÇÃO SUA</td>
+<td>Confira no edital quais títulos valem e como enviar</td>
+</tr>
+<tr>
+<td>07 a 11/06/2027</td>
+<td>seg a sex</td>
+<td>SES-DF</td>
+<td>Recursos contra o resultado provisório da objetiva</td>
+<td>AÇÃO SUA</td>
+<td></td>
+</tr>
+<tr>
+<td>21 a 25/06/2027</td>
+<td>seg a sex</td>
+<td>DPDF</td>
+<td>Recursos contra o resultado de títulos</td>
+<td>AÇÃO SUA</td>
+<td></td>
+</tr>
+<tr>
+<td>08 a 14/07/2027</td>
+<td>qui a qua</td>
+<td>DPDF</td>
+<td>Recurso e envio de documentos de desempate</td>
+<td>AÇÃO SUA</td>
+<td></td>
+</tr>
+<tr>
+<td>06 a 12/08/2027</td>
+<td>sex a qui</td>
+<td>SES-DF</td>
+<td>Recursos contra o resultado da discursiva</td>
+<td>AÇÃO SUA</td>
+<td></td>
+</tr>
+<tr>
+<td>01 a 08/09/2027</td>
+<td>qua a qua</td>
+<td>SES-DF</td>
+<td>Envio dos documentos da vida pregressa</td>
+<td>AÇÃO SUA</td>
+<td>Confira no edital quais documentos pedir com antecedência</td>
+</tr>
+</tbody></table></div>
+<h2 id="sarah-analista-de-ti-desenvolvimento-edital-13-2026">SARAH, Analista de TI, Desenvolvimento (Edital 13/2026)</h2>
+<p>Datas do Anexo II do edital, todas marcadas como <strong>data provável</strong>. Taxa não é devolvida. A comunicação oficial é só em <a href="http://www.sarah.br/rh">www.sarah.br/rh</a>. Depois da aprovação, a documentação é pedida por e-mail.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Dia</th>
+<th>O que acontece</th>
+<th>Tipo</th>
+<th>Nota</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>17/12/2026</td>
+<td>qui</td>
+<td>Inscrição feita e boleto de R$ 120 pago (pré-inscrição 241894)</td>
+<td>feito</td>
+<td></td>
+</tr>
+<tr>
+<td>17/01/2027</td>
+<td>dom</td>
+<td>Consulta individual de local e horário da prova. Confirmar também atendimento diferenciado, se for o caso</td>
+<td>AÇÃO SUA</td>
+<td>Data provável do edital. Consulte em <a href="http://www.sarah.br/rh">www.sarah.br/rh</a></td>
+</tr>
+<tr>
+<td>31/01/2027</td>
+<td>dom</td>
+<td>PROVAS objetiva e discursiva</td>
+<td>PROVA</td>
+<td>Data provável do edital</td>
+</tr>
+<tr>
+<td>02/02/2027</td>
+<td>ter</td>
+<td>Gabarito preliminar e padrão preliminar da discursiva</td>
+<td>só acompanhar</td>
+<td></td>
+</tr>
+<tr>
+<td>03 a 04/02/2027</td>
+<td>qua a qui</td>
+<td>Recursos contra o gabarito preliminar</td>
+<td>AÇÃO SUA</td>
+<td>Só se discordar de alguma questão</td>
+</tr>
+<tr>
+<td>05/03/2027</td>
+<td>sex</td>
+<td>Gabarito e resultado definitivos da objetiva</td>
+<td>só acompanhar</td>
+<td></td>
+</tr>
+<tr>
+<td>12/03/2027</td>
+<td>sex</td>
+<td>Resultado preliminar da discursiva</td>
+<td>só acompanhar</td>
+<td></td>
+</tr>
+<tr>
+<td>19/03/2027</td>
+<td>sex</td>
+<td>Pedido de vistas da folha de resposta e do espelho (envio do pedido até 29/03/2027)</td>
+<td>AÇÃO SUA</td>
+<td>Só se quiser ver a correção</td>
+</tr>
+<tr>
+<td>30 a 31/03/2027</td>
+<td>ter a qua</td>
+<td>Recursos contra o resultado preliminar da discursiva</td>
+<td>AÇÃO SUA</td>
+<td></td>
+</tr>
+<tr>
+<td>30/04/2027</td>
+<td>sex</td>
+<td>Resultado e padrão definitivos da discursiva</td>
+<td>só acompanhar</td>
+<td></td>
+</tr>
+<tr>
+<td>07/05/2027</td>
+<td>sex</td>
+<td>Resultado da habilitação e classificação</td>
+<td>só acompanhar</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<h2 id="dpdf-analista-de-apoio-a-assistencia-judiciaria-desenvolvimento-de-sistemas-edital-1-2026-access">DPDF, Analista de Apoio à Assistência Judiciária, Desenvolvimento de Sistemas (Edital 1/2026, ACCESS)</h2>
+<p>Datas do Anexo II do edital 1 de 26/10/2026. A retificação do Edital 2 (10/11/2026) não alterou as datas. Datas passíveis de alteração. Área do Candidato: concursos.access.org.br/painel. Contato: <a href="mailto:contato@access.org.br">contato@access.org.br</a>, <a href="mailto:atendimento@access.org.br">atendimento@access.org.br</a>, WhatsApp (61) 99155-9112, telefones (61) 3030-3441 e 0800 000 5799, em dias úteis das 8h às 11h e das 13h às 17h.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Dia</th>
+<th>O que acontece</th>
+<th>Tipo</th>
+<th>Nota</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>17/12/2026</td>
+<td>qui</td>
+<td>Inscrição 6165 feita e Pix de R$ 110 pago (você confirmou que deu certo)</td>
+<td>feito</td>
+<td></td>
+</tr>
+<tr>
+<td>15/01/2027</td>
+<td>sex</td>
+<td>Resultado preliminar das inscrições. Conferir na Área do Candidato se a sua foi deferida</td>
+<td>AÇÃO SUA</td>
+<td></td>
+</tr>
+<tr>
+<td>18 a 22/01/2027</td>
+<td>seg a sex</td>
+<td>Recurso contra indeferimento de inscrição, atendimento especializado ou mudança de modalidade</td>
+<td>AÇÃO SUA</td>
+<td>Só se algo estiver errado</td>
+</tr>
+<tr>
+<td>27/01/2027</td>
+<td>qua</td>
+<td>Resultado definitivo das inscrições e consulta do atendimento especializado</td>
+<td>só acompanhar</td>
+<td></td>
+</tr>
+<tr>
+<td>15/02/2027</td>
+<td>seg</td>
+<td>Edital de convocação e Cartão de Confirmação (local da prova). Baixar e imprimir ou salvar no celular</td>
+<td>AÇÃO SUA</td>
+<td></td>
+</tr>
+<tr>
+<td>21/02/2027</td>
+<td>dom</td>
+<td>PROVAS objetiva e discursiva (dois turnos)</td>
+<td>PROVA</td>
+<td>Confira no cartão o turno e o local</td>
+</tr>
+<tr>
+<td>22/02/2027</td>
+<td>seg</td>
+<td>Gabaritos preliminares e padrão preliminar da discursiva</td>
+<td>só acompanhar</td>
+<td></td>
+</tr>
+<tr>
+<td>23/02 a 01/03/2027</td>
+<td>ter a seg</td>
+<td>Recursos contra gabarito e padrão preliminares</td>
+<td>AÇÃO SUA</td>
+<td>Só se discordar de alguma questão</td>
+</tr>
+<tr>
+<td>23/03/2027</td>
+<td>ter</td>
+<td>Gabaritos definitivos, padrão definitivo da discursiva e resultado preliminar da objetiva</td>
+<td>só acompanhar</td>
+<td></td>
+</tr>
+<tr>
+<td>24 a 31/03/2027</td>
+<td>qua a qua</td>
+<td>Recurso contra o resultado preliminar da objetiva</td>
+<td>AÇÃO SUA</td>
+<td></td>
+</tr>
+<tr>
+<td>06/04/2027</td>
+<td>ter</td>
+<td>Resultado definitivo da objetiva e convocação para avaliação biopsicossocial e heteroidentificação</td>
+<td>só acompanhar</td>
+<td>Biopsicossocial e heteroidentificação só se aplicam a quem concorre por cota. Confira no edital</td>
+</tr>
+<tr>
+<td>10 a 11/04/2027</td>
+<td>sáb a dom</td>
+<td>Avaliação biopsicossocial e heteroidentificação</td>
+<td>só acompanhar</td>
+<td>Só se aplicável</td>
+</tr>
+<tr>
+<td>15/04/2027</td>
+<td>qui</td>
+<td>Resultado preliminar dessas avaliações</td>
+<td>só acompanhar</td>
+<td></td>
+</tr>
+<tr>
+<td>16 a 23/04/2027</td>
+<td>sex a sex</td>
+<td>Recurso contra esse resultado</td>
+<td>só acompanhar</td>
+<td></td>
+</tr>
+<tr>
+<td>29/04/2027</td>
+<td>qui</td>
+<td>Resultado final dessas avaliações</td>
+<td>só acompanhar</td>
+<td></td>
+</tr>
+<tr>
+<td>05/05/2027</td>
+<td>qua</td>
+<td>Resultado preliminar da discursiva</td>
+<td>só acompanhar</td>
+<td></td>
+</tr>
+<tr>
+<td>06 a 12/05/2027</td>
+<td>qui a qua</td>
+<td>Recurso contra o resultado preliminar da discursiva</td>
+<td>AÇÃO SUA</td>
+<td></td>
+</tr>
+<tr>
+<td>31/05/2027</td>
+<td>seg</td>
+<td>Resultado definitivo da discursiva e convocação para avaliação de títulos</td>
+<td>só acompanhar</td>
+<td></td>
+</tr>
+<tr>
+<td>01 a 04/06/2027</td>
+<td>ter a sex</td>
+<td>Envio dos títulos</td>
+<td>AÇÃO SUA</td>
+<td>Confira no edital quais títulos valem e como enviar</td>
+</tr>
+<tr>
+<td>18/06/2027</td>
+<td>sex</td>
+<td>Resultado preliminar da avaliação de títulos</td>
+<td>só acompanhar</td>
+<td></td>
+</tr>
+<tr>
+<td>21 a 25/06/2027</td>
+<td>seg a sex</td>
+<td>Recursos contra o resultado de títulos</td>
+<td>AÇÃO SUA</td>
+<td></td>
+</tr>
+<tr>
+<td>07/07/2027</td>
+<td>qua</td>
+<td>Resultado definitivo de títulos e resultado geral consolidado</td>
+<td>só acompanhar</td>
+<td></td>
+</tr>
+<tr>
+<td>08 a 14/07/2027</td>
+<td>qui a qua</td>
+<td>Recurso e envio de documentos de desempate</td>
+<td>AÇÃO SUA</td>
+<td></td>
+</tr>
+<tr>
+<td>23/07/2027</td>
+<td>sex</td>
+<td>Resultado definitivo do concurso</td>
+<td>só acompanhar</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<h2 id="ses-df-analista-de-sistemas-edital-1-2026-cebraspe">SES-DF, Analista de Sistemas (Edital 1/2026, Cebraspe)</h2>
+<p>Datas do Anexo I do edital. Requisito do cargo: graduação em Informática, ou qualquer graduação com especialização em Análise de Sistemas. Confira se o seu curso de Engenharia de Software se enquadra, lendo o requisito no edital. A isenção provavelmente não se aplica a você, mas confira.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Dia</th>
+<th>O que acontece</th>
+<th>Tipo</th>
+<th>Nota</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>17 a 23/12/2026</td>
+<td>qui a qua</td>
+<td>Prazo de impugnação do edital</td>
+<td>feito</td>
+<td>Já passou. Você não precisava fazer nada</td>
+</tr>
+<tr>
+<td>15/01/2027</td>
+<td>sex</td>
+<td>Respostas às impugnações</td>
+<td>só acompanhar</td>
+<td></td>
+</tr>
+<tr>
+<td>18 a 25/01/2027</td>
+<td>seg a seg</td>
+<td>Pedido de isenção da taxa</td>
+<td>só acompanhar</td>
+<td>(confira) Provavelmente não se aplica a você. Confira as regras de isenção no edital</td>
+</tr>
+<tr>
+<td>02 a 04/02/2027</td>
+<td>ter a qui</td>
+<td>Consulta provisória e recursos da isenção</td>
+<td>só acompanhar</td>
+<td>(confira) Só se tiver pedido isenção</td>
+</tr>
+<tr>
+<td>16/02/2027</td>
+<td>ter</td>
+<td>Resultado final da isenção</td>
+<td>só acompanhar</td>
+<td>(confira) Só se tiver pedido isenção</td>
+</tr>
+<tr>
+<td>17/02/2027</td>
+<td>qua</td>
+<td>ABRE a inscrição (a partir das 10h)</td>
+<td>AÇÃO SUA</td>
+<td></td>
+</tr>
+<tr>
+<td>09/03/2027</td>
+<td>ter</td>
+<td>ÚLTIMO DIA de inscrição (até 18h)</td>
+<td>AÇÃO SUA</td>
+<td>Não deixe para o último dia. O ideal é se inscrever na primeira semana</td>
+</tr>
+<tr>
+<td>10 a 11/03/2027</td>
+<td>qua a qui</td>
+<td>Verificação da foto enviada na inscrição</td>
+<td>AÇÃO SUA</td>
+<td>Entre na Área do Candidato para ver se a foto foi aceita</td>
+</tr>
+<tr>
+<td>11/03/2027</td>
+<td>qui</td>
+<td>ÚLTIMO DIA para pagar a taxa de R$ 108,00</td>
+<td>AÇÃO SUA</td>
+<td>Confira o valor no edital antes de pagar</td>
+</tr>
+<tr>
+<td>25/03/2027</td>
+<td>qui</td>
+<td>Lista provisória de inscrições</td>
+<td>só acompanhar</td>
+<td></td>
+</tr>
+<tr>
+<td>14/04/2027</td>
+<td>qua</td>
+<td>Resultado definitivo das inscrições e do atendimento especializado</td>
+<td>só acompanhar</td>
+<td>(confira) Conferir no edital: a extração do texto trouxe outras datas para esse item</td>
+</tr>
+<tr>
+<td>19/04/2027</td>
+<td>seg</td>
+<td>Edital de consulta dos locais de prova</td>
+<td>AÇÃO SUA</td>
+<td></td>
+</tr>
+<tr>
+<td>02/05/2027</td>
+<td>dom</td>
+<td>PROVAS objetivas e discursiva (tarde, 4h30, horário de Brasília)</td>
+<td>PROVA</td>
+<td></td>
+</tr>
+<tr>
+<td>04/05/2027</td>
+<td>ter</td>
+<td>Gabarito preliminar e padrão preliminar da discursiva</td>
+<td>só acompanhar</td>
+<td></td>
+</tr>
+<tr>
+<td>05 a 11/05/2027</td>
+<td>qua a ter</td>
+<td>Recursos contra gabarito e padrão preliminares</td>
+<td>AÇÃO SUA</td>
+<td>Só se discordar de alguma questão</td>
+</tr>
+<tr>
+<td>04/06/2027</td>
+<td>sex</td>
+<td>Resultado provisório da objetiva</td>
+<td>só acompanhar</td>
+<td></td>
+</tr>
+<tr>
+<td>07 a 11/06/2027</td>
+<td>seg a sex</td>
+<td>Recursos contra o resultado provisório da objetiva</td>
+<td>AÇÃO SUA</td>
+<td></td>
+</tr>
+<tr>
+<td>24/06/2027</td>
+<td>qui</td>
+<td>Resultado final da objetiva</td>
+<td>só acompanhar</td>
+<td></td>
+</tr>
+<tr>
+<td>04/07/2027</td>
+<td>dom</td>
+<td>Avaliação biopsicossocial e heteroidentificação</td>
+<td>só acompanhar</td>
+<td>(confira) Só se aplicável. Resultados em 16/07 e recursos de 19 a 23/07</td>
+</tr>
+<tr>
+<td>05/08/2027</td>
+<td>qui</td>
+<td>Resultado provisório da discursiva</td>
+<td>só acompanhar</td>
+<td></td>
+</tr>
+<tr>
+<td>06 a 12/08/2027</td>
+<td>sex a qui</td>
+<td>Recursos contra o resultado da discursiva</td>
+<td>AÇÃO SUA</td>
+<td></td>
+</tr>
+<tr>
+<td>31/08/2027</td>
+<td>ter</td>
+<td>Resultado final da discursiva e convocação para a fase de vida pregressa</td>
+<td>só acompanhar</td>
+<td></td>
+</tr>
+<tr>
+<td>01 a 08/09/2027</td>
+<td>qua a qua</td>
+<td>Envio dos documentos da vida pregressa</td>
+<td>AÇÃO SUA</td>
+<td>Confira no edital quais documentos pedir com antecedência</td>
+</tr>
+<tr>
+<td>24/09/2027</td>
+<td>sex</td>
+<td>Resultado provisório da vida pregressa (confira o nome exato da fase no edital)</td>
+<td>só acompanhar</td>
+<td>(confira) Recursos de 27/09 a 01/10 e resultado final em 19/10</td>
+</tr>
+<tr>
+<td>12/11/2027</td>
+<td>sex</td>
+<td>Classificação final (desempates em 20 e 21/10, 28/10 e de 29/10 a 05/11)</td>
+<td>só acompanhar</td>
+<td>(confira) Confira no edital</td>
+</tr>
+<tr>
+<td>03/12/2027</td>
+<td>sex</td>
+<td>Resultado final do concurso</td>
+<td>só acompanhar</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<h2 id="bacen-auditor-e-tecnico-edital-publicado-em-28-12-2026-fgv">BACEN, Auditor e Técnico (Edital publicado em 28/12/2026, FGV)</h2>
+<p>Datas tiradas do edital, conforme li em notícias e no resumo do edital. <strong>Confira tudo no edital oficial antes de pagar ou enviar qualquer coisa.</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Dia</th>
+<th>O que acontece</th>
+<th>Tipo</th>
+<th>Nota</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>28/12/2026</td>
+<td>seg</td>
+<td>Edital publicado no DOU</td>
+<td>feito</td>
+<td></td>
+</tr>
+<tr>
+<td>04 a 06/01/2027</td>
+<td>seg a qua</td>
+<td>Pedido de isenção da taxa</td>
+<td>só acompanhar</td>
+<td>(confira) Provavelmente não se aplica a você</td>
+</tr>
+<tr>
+<td>04/01/2027</td>
+<td>seg</td>
+<td>ABRE a inscrição (a partir das 16h)</td>
+<td>AÇÃO SUA</td>
+<td>Só se você decidir se inscrever</td>
+</tr>
+<tr>
+<td>04/02/2027</td>
+<td>qui</td>
+<td>ÚLTIMO DIA de inscrição (até 18h)</td>
+<td>AÇÃO SUA</td>
+<td>Não deixe para o último dia</td>
+</tr>
+<tr>
+<td>05/02/2027</td>
+<td>sex</td>
+<td>ÚLTIMO DIA para pagar a GRU de R$ 100 (Auditor)</td>
+<td>AÇÃO SUA</td>
+<td>Confira o valor no edital antes de pagar</td>
+</tr>
+<tr>
+<td>05/04/2027</td>
+<td>seg</td>
+<td>Consulta de local de prova</td>
+<td>só acompanhar</td>
+<td>(confira) Data citada por um site, não confirmada</td>
+</tr>
+<tr>
+<td>11/04/2027</td>
+<td>dom</td>
+<td>PROVAS objetiva e discursiva</td>
+<td>PROVA</td>
+<td>Data provável. Confirme no edital e no site da FGV</td>
+</tr>
+</tbody></table></div>
+<p>Dados do edital que importam para você:</p>
+<ul>
+<li>Auditor tem 100 vagas e Técnico tem 50 (editais separados). Os perfis do Auditor são 1 Supervisão (37 vagas), 2 Política Econômica (10), <strong>3 Inteligência de Dados (38, sendo 26 em Brasília)</strong> e <strong>4 Segurança Cibernética (15, Brasília)</strong>.</li>
+<li>Objetiva com 90 questões (30 gerais e 60 específicas), 5 alternativas, sem desconto por erro. Mínimos de 15 nas gerais e 30 nas específicas.</li>
+<li>Discursiva com 2 questões de até 30 linhas, 20 pontos cada, escrita à mão, mínimo de 10 em cada.</li>
+<li>Taxa do Auditor: R$ 100 <strong>(confira o valor do Técnico)</strong>.</li>
+</ul>
+<h2 id="banco-do-brasil-sem-edital">Banco do Brasil (sem edital)</h2>
+<p>Tudo aqui vem de notícias, não de edital. Trate tudo como (confira).</p>
+<ul>
+<li>Sem edital em 2026. A expectativa é o primeiro semestre de 2027, sem data oficial.</li>
+<li>Banca ainda não definida. O contrato com a Cesgranrio terminou em dezembro de 2025, e Cesgranrio, FGV e Cebraspe aparecem como possibilidades.</li>
+<li>O último concurso foi em 2022 (Cesgranrio) e a validade acabou em 14/07/2025.</li>
+<li>Cargo esperado: Escriturário, com as áreas Agente Comercial e Agente de Tecnologia.</li>
+</ul>
+<p>Como acompanhar: a cada semana, uma busca por &quot;concurso Banco do Brasil edital&quot; nos sites de notícias de concurso resolve. Quando o edital sair, me mande o PDF que eu atualizo este calendário e o guia.</p>
+<p>Fontes das notícias: folha.qconcursos.com/n/concurso-bacen-banca-edital-2026, direcaoconcursos.com.br/noticias/concurso-bacen-fgv-banca-organizadora, aprovaconcursos.com.br/noticias/prova-do-banco-do-brasil-2023/, querobolsa.com.br/revista/quando-sera-proximo-concurso-do-banco-do-brasil, novaconcursos.com.br/portal/noticias/concurso-banco-do-brasil.</p>
+<h2 id="arquivo-para-o-google-agenda">Arquivo para o Google Agenda</h2>
+<p>O arquivo Calendario de prazos.ics tem as provas, as ações suas e as datas principais de SARAH, DPDF, SES-DF e BACEN (sem os itens marcados com confira). Cada evento avisa às 9h do dia anterior, e as provas avisam também uma semana antes. No Google Agenda: Configurações, Importar e exportar, Importar, escolha o arquivo.</p>
+</article>
+<div class="pn"><a href="/docs/banco-de-dados-e-sql.html"><span>Anterior</span>1. Fundamentos de banco de dados</a><a href="/docs/conhecimentos-bancarios-e-mercado-financeiro.html" style="text-align:right"><span>Próximo</span>Conhecimentos bancários e mercado financeiro</a></div></div>
+<script>
+(function(){var K='bib-fs',P='bib-pos:calendario-de-prazos',fs=parseInt(localStorage.getItem(K)||'18',10),r=document.documentElement;
+function set(n){fs=Math.min(26,Math.max(14,n));r.style.setProperty('--fs',fs+'px');try{localStorage.setItem(K,fs)}catch(e){}}
+set(fs);document.getElementById('am').onclick=function(){set(fs-1)};document.getElementById('ap').onclick=function(){set(fs+1)};
+try{localStorage.setItem('bib-last',JSON.stringify({u:'/docs/calendario-de-prazos.html',t:"Calendário de prazos dos concursos"}));var y=parseInt(localStorage.getItem(P)||'0',10);if(y&&!location.hash)setTimeout(function(){scrollTo(0,y)},50)}catch(e){}
+var tm;addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){try{localStorage.setItem(P,Math.round(scrollY))}catch(e){}},300)});
+document.querySelectorAll('details.toc a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('details.toc').open=false})});
+// busca dentro do documento (o app instalado na tela inicial não tem Ctrl+F)
+var art=document.getElementById('art'),bar=document.getElementById('sbar'),si=document.getElementById('si'),sn=document.getElementById('sn'),hits=[],cur=-1,t2;
+function nz(c){return c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function clear(){art.querySelectorAll('mark.f').forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()});hits=[];cur=-1}
+function show(i){if(!hits.length){sn.textContent='0/0';return}if(cur>=0)hits[cur].classList.remove('cur');cur=(i+hits.length)%hits.length;hits[cur].classList.add('cur');sn.textContent=(cur+1)+'/'+hits.length;var r=hits[cur].getBoundingClientRect();scrollTo(0,scrollY+r.top-window.innerHeight/3)}
+function find(){clear();var q=si.value.trim();if(q.length<2){sn.textContent='0/0';return}var nq=nz(q),w=document.createTreeWalker(art,NodeFilter.SHOW_TEXT),nodes=[],n;while(n=w.nextNode())nodes.push(n);
+nodes.forEach(function(node){var txt=node.nodeValue,map=[],ns='';for(var i=0;i<txt.length;i++){var c=nz(txt[i]);for(var j=0;j<c.length;j++){ns+=c[j];map.push(i)}}
+var pos=[],k=-1;while((k=ns.indexOf(nq,k+1))>=0)pos.push(k);if(!pos.length)return;
+var frag=document.createDocumentFragment(),last=0;pos.forEach(function(s){var a=map[s],b=map[s+nq.length-1]+1;if(a<last)return;frag.appendChild(document.createTextNode(txt.slice(last,a)));var m=document.createElement('mark');m.className='f';m.textContent=txt.slice(a,b);frag.appendChild(m);hits.push(m);last=b});
+frag.appendChild(document.createTextNode(txt.slice(last)));node.parentNode.replaceChild(frag,node)});show(0)}
+function open(){bar.classList.add('on');si.focus();si.select()}
+function close(){bar.classList.remove('on');clear();si.value='';sn.textContent='0/0'}
+document.getElementById('sb').onclick=function(){bar.classList.contains('on')?close():open()};
+document.getElementById('sc').onclick=close;
+document.getElementById('sx').onclick=function(){show(cur+1)};document.getElementById('sp').onclick=function(){show(cur-1)};
+si.addEventListener('input',function(){clearTimeout(t2);t2=setTimeout(find,250)});
+si.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();show(e.shiftKey?cur-1:cur+1)}else if(e.key==='Escape')close()});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('/sw.js').catch(function(){});})();
+</script></body></html>

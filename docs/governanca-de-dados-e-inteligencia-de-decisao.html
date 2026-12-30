@@ -1,0 +1,966 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0b6b82"><link rel="manifest" href="/manifest.webmanifest"><title>Governança de dados e inteligência de decisão: DAMA-DMBOK, qualidade de dados, pesquisa operacional, simulação, decisão multicritério, governo digital e dados na supervisão financeira</title><style>
+:root{--bg:#f6f7f9;--surface:#fff;--ink:#1b2430;--muted:#5b6675;--line:#dfe3e9;--accent:#0b6b82;--soft:#e3f1f5;--code:#eef1f4;--fs:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#12161b;--surface:#1a2027;--ink:#e6eaf0;--muted:#9aa6b4;--line:#2b343e;--accent:#58b6cf;--soft:#173038;--code:#222a33}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;padding:8px 12px}
+.bar a.b,.bar button{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;text-decoration:none;cursor:pointer}
+.bar .sp{flex:1;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+h1.t{font-size:24px;margin:8px 0 4px}p.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+article{font-size:var(--fs);line-height:1.65;overflow-wrap:anywhere}
+article h1{font-size:1.5em;line-height:1.25;margin:1.2em 0 .5em}article h2{font-size:1.28em;margin:1.8em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}
+article h3{font-size:1.1em;margin:1.4em 0 .4em}article h4{font-size:1em;margin:1.2em 0 .3em}
+article p,article li{text-wrap:pretty}article img{max-width:100%}
+article code{font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:.1em .35em;border-radius:4px}
+article pre{background:var(--code);border-radius:8px;padding:12px 14px;overflow-x:auto;line-height:1.5}
+article pre code{background:none;padding:0;font-size:.82em;white-space:pre}
+article blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+.tw{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;font-size:.88em;min-width:100%}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--code)}
+details.toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0 6px}
+details.toc summary{cursor:pointer;font-weight:600;font-size:15px}details.toc ol{margin:8px 0 2px;padding-left:0;list-style:none;font-size:15px}
+details.toc li.l3{padding-left:16px;font-size:14px}details.toc li{padding:3px 0}
+.sbar{position:sticky;top:49px;z-index:4;display:none;gap:6px;align-items:center;background:var(--surface);border-bottom:1px solid var(--line);padding:8px 12px}
+.sbar.on{display:flex}.sbar input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.sbar button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}
+.sbar .n{font-size:13px;color:var(--muted);min-width:42px;text-align:center;white-space:nowrap}
+mark.f{background:#ffe38a;color:#000;border-radius:2px}mark.f.cur{background:#ff9f43;outline:2px solid #ff9f43}
+@media(max-width:480px){.bar .sp{font-size:0}}
+.pn{display:flex;gap:10px;justify-content:space-between;margin-top:34px;font-size:15px}.pn a{flex:1;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;text-decoration:none}
+.pn span{display:block;font-size:12px;color:var(--muted)}
+input[type=search]{width:100%;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.g{margin:22px 0 6px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.li{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:7px 0;text-decoration:none;color:var(--ink)}
+.li small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.li mark,.sn mark{background:#ffe38a;color:#000;border-radius:2px}
+.sn{font-size:14px;color:var(--muted);margin-top:4px}
+.cont{display:block;background:var(--soft);border:1px solid var(--accent);border-radius:10px;padding:11px 14px;margin:12px 0;text-decoration:none;color:var(--ink)}
+</style></head><body>
+<div class="bar"><a class="b" href="/docs/">Biblioteca</a><a class="b" href="/">Caderno</a><span class="sp">Governança de dados e inteligência de decisão: DAMA-DMBOK, qualidade de dados, pesquisa operacional, simulação, decisão multicritério, governo digital e dados na supervisão financeira</span><button id="sb" aria-label="Buscar neste documento">Buscar</button><button id="am" aria-label="Diminuir letra">A-</button><button id="ap" aria-label="Aumentar letra">A+</button></div>
+<div class="sbar" id="sbar"><input id="si" type="search" placeholder="Buscar neste documento" autocomplete="off"><span class="n" id="sn">0/0</span><button id="sp" aria-label="Anterior">&#8249;</button><button id="sx" aria-label="Próximo">&#8250;</button><button id="sc" aria-label="Fechar">&#215;</button></div>
+<div class="wrap"><details class="toc"><summary>Sumário (17)</summary><ol><li class="l2"><a href="#a-1-conceitos">A.1 Conceitos</a></li><li class="l2"><a href="#a-2-dama-dmbok">A.2 DAMA-DMBOK</a></li><li class="l2"><a href="#a-3-qualidade-de-dados">A.3 Qualidade de dados</a></li><li class="l2"><a href="#a-4-privacidade-seguranca-e-etica">A.4 Privacidade, segurança e ética</a></li><li class="l2"><a href="#a-5-ia-responsavel">A.5 IA responsável</a></li><li class="l2"><a href="#b-1-o-que-e">B.1 O que é</a></li><li class="l2"><a href="#b-2-programacao-linear-pl">B.2 Programação linear (PL)</a></li><li class="l2"><a href="#b-3-outros-tipos-de-modelo">B.3 Outros tipos de modelo</a></li><li class="l2"><a href="#b-4-redes-e-grafos">B.4 Redes e grafos</a></li><li class="l2"><a href="#b-5-teoria-das-filas">B.5 Teoria das filas</a></li><li class="l2"><a href="#b-6-teoria-dos-jogos">B.6 Teoria dos jogos</a></li><li class="l2"><a href="#c-1-simulacao">C.1 Simulação</a></li><li class="l2"><a href="#c-2-arvore-de-decisao-e-valor-esperado">C.2 Árvore de decisão e valor esperado</a></li><li class="l2"><a href="#c-3-decisao-multicriterio-mcda">C.3 Decisão multicritério (MCDA)</a></li><li class="l2"><a href="#d-1-politicas-publicas">D.1 Políticas públicas</a></li><li class="l2"><a href="#d-2-governo-digital">D.2 Governo digital</a></li><li class="l2"><a href="#d-3-o-banco-central-dados-e-supervisao">D.3 O Banco Central, dados e supervisão</a></li></ol></details><article id="art"><h1 id="governanca-de-dados-e-inteligencia-de-decisao-dama-dmbok-qualidade-de-dados-pesquisa-operacional-simulacao-decisao-multicriterio-governo-digital-e-dados-na-supervisao-financeira">Governança de dados e inteligência de decisão: DAMA-DMBOK, qualidade de dados, pesquisa operacional, simulação, decisão multicritério, governo digital e dados na supervisão financeira</h1>
+<blockquote>
+<p>Criado em 30/12/2026. Atende os itens <strong>7</strong> (qualidade, governança, privacidade, segurança, ética e IA responsável) e <strong>8</strong> (inteligência de decisão, setor público e contexto institucional do BC) do <strong>Perfil 3 do BACEN</strong>, que somam <strong>12 das 60 questões específicas</strong>. Nenhuma apostila anterior cobre pesquisa operacional, simulação, decisão multicritério e DAMA-DMBOK. Onde aparecer <strong>(confira)</strong>, vale conferir na fonte.
+Pasta sugerida: <code>Concurso/Governança de dados e inteligência de decisão.md</code>.
+Estratégia: a FGV cobra <strong>conceito e escolha da técnica certa para o problema</strong>. Faça o quadro &quot;problema → técnica&quot; da seção 11.</p>
+</blockquote>
+<hr>
+<h1 id="parte-a-governanca-e-qualidade-de-dados">Parte A. Governança e qualidade de dados</h1>
+<h2 id="a-1-conceitos">A.1 Conceitos</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>Definição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Governança de dados</strong></td>
+<td>Conjunto de <strong>políticas, papéis, processos e métricas</strong> que garante que os dados sejam <strong>gerenciados como ativo</strong>: disponíveis, íntegros, seguros e usados de forma adequada</td>
+</tr>
+<tr>
+<td><strong>Gestão de dados</strong></td>
+<td><strong>Execução</strong> das práticas (arquitetura, modelagem, qualidade, segurança). A <strong>governança</strong> define <strong>o que e quem decide</strong>, a <strong>gestão</strong> faz</td>
+</tr>
+<tr>
+<td><strong>Dado, informação, conhecimento</strong></td>
+<td>Fato bruto → dado <strong>com contexto</strong> → informação <strong>aplicada</strong> à decisão</td>
+</tr>
+<tr>
+<td><strong>Dado mestre (MDM)</strong></td>
+<td>Dados <strong>compartilhados e críticos</strong> (cliente, produto, instituição financeira) mantidos em <strong>versão única e confiável</strong> (<em>golden record</em>)</td>
+</tr>
+<tr>
+<td><strong>Metadados</strong></td>
+<td><strong>Dados sobre dados</strong>: <strong>técnicos</strong> (esquema), <strong>de negócio</strong> (definições), <strong>operacionais</strong> (execução, linhagem)</td>
+</tr>
+<tr>
+<td><strong>Catálogo de dados</strong></td>
+<td><strong>Inventário pesquisável</strong> dos ativos de dados com <strong>definições, donos e linhagem</strong></td>
+</tr>
+<tr>
+<td><strong>Linhagem de dados (lineage)</strong></td>
+<td><strong>Origem, transformações e destino</strong> de um dado</td>
+</tr>
+<tr>
+<td><strong>Glossário de negócio</strong></td>
+<td><strong>Termos e definições</strong> comuns</td>
+</tr>
+</tbody></table></div>
+<h2 id="a-2-dama-dmbok">A.2 DAMA-DMBOK</h2>
+<p><strong>DAMA-DMBOK</strong> é o guia da <strong>DAMA International</strong> (<em>Data Management Association</em>) para <strong>gestão de dados</strong>. A <strong>versão 2</strong> (2017) organiza <strong>11 áreas de conhecimento</strong>, com a <strong>Governança de Dados no centro</strong> (roda do DAMA).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Área de conhecimento</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><strong>Governança de dados</strong> (<strong>centro</strong>)</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Arquitetura de dados</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Modelagem e design de dados</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Armazenamento e operações de dados</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Segurança de dados</strong></td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Integração e interoperabilidade de dados</strong></td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Gestão de documentos e conteúdo</strong></td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Dados mestres e de referência</strong></td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Data warehousing e business intelligence</strong></td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Metadados</strong></td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Qualidade de dados</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>Papéis de governança:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Papel</th>
+<th>Responsabilidade</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Comitê/conselho de governança</strong></td>
+<td><strong>Decide</strong> políticas e prioridades (nível estratégico)</td>
+</tr>
+<tr>
+<td><strong>CDO (Chief Data Officer)</strong></td>
+<td><strong>Liderança executiva</strong> de dados</td>
+</tr>
+<tr>
+<td><strong>Dono do dado (data owner)</strong></td>
+<td><strong>Responsável pelo domínio</strong> de negócio, <strong>aprova acessos e regras</strong></td>
+</tr>
+<tr>
+<td><strong>Curador / Steward (data steward)</strong></td>
+<td><strong>Cuida da qualidade e das definições</strong> no dia a dia</td>
+</tr>
+<tr>
+<td><strong>Custodiante (data custodian)</strong></td>
+<td><strong>TI</strong>: guarda, protege e opera tecnicamente</td>
+</tr>
+<tr>
+<td><strong>Encarregado (DPO)</strong></td>
+<td><strong>Privacidade</strong> (LGPD)</td>
+</tr>
+</tbody></table></div>
+<h2 id="a-3-qualidade-de-dados">A.3 Qualidade de dados</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Dimensão</th>
+<th>Pergunta</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Completude</strong></td>
+<td>Faltam valores?</td>
+</tr>
+<tr>
+<td><strong>Unicidade</strong></td>
+<td>Há duplicatas?</td>
+</tr>
+<tr>
+<td><strong>Validade</strong></td>
+<td>Respeita formato e regras (CPF válido, data real)?</td>
+</tr>
+<tr>
+<td><strong>Consistência</strong></td>
+<td>Os valores <strong>não se contradizem</strong> entre sistemas?</td>
+</tr>
+<tr>
+<td><strong>Acurácia (exatidão)</strong></td>
+<td>Reflete a <strong>realidade</strong>?</td>
+</tr>
+<tr>
+<td><strong>Atualidade (timeliness)</strong></td>
+<td>Está <strong>em dia</strong>?</td>
+</tr>
+<tr>
+<td><strong>Integridade referencial</strong></td>
+<td>Chaves estrangeiras apontam para registros existentes?</td>
+</tr>
+</tbody></table></div>
+<p><strong>Ciclo de melhoria:</strong> <strong>medir (profiling)</strong> → <strong>definir regras</strong> → <strong>limpar e padronizar</strong> → <strong>monitorar</strong> → <strong>prevenir na origem</strong>. <strong>Data profiling</strong> analisa a <strong>estrutura e o conteúdo</strong> dos dados. <strong>Custo da má qualidade</strong> cresce com o <strong>tempo</strong> (corrigir na origem é mais barato).</p>
+<h2 id="a-4-privacidade-seguranca-e-etica">A.4 Privacidade, segurança e ética</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tema</th>
+<th>Pontos</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>LGPD</strong></td>
+<td>Princípios (finalidade, adequação, necessidade, livre acesso, qualidade, transparência, segurança, prevenção, não discriminação, responsabilização), <strong>bases legais (art. 7º)</strong>, <strong>direitos do titular</strong>, <strong>ANPD</strong>, <strong>encarregado</strong> (ver apostila 09)</td>
+</tr>
+<tr>
+<td><strong>Anonimização x pseudonimização</strong></td>
+<td><strong>Anonimização:</strong> o dado <strong>não identifica</strong> mais ninguém, <strong>sai da LGPD</strong>. <strong>Pseudonimização:</strong> identificação <strong>só com informação adicional</strong> guardada à parte, <strong>continua sendo dado pessoal</strong></td>
+</tr>
+<tr>
+<td><strong>Minimização</strong></td>
+<td>Coletar <strong>só o necessário</strong></td>
+</tr>
+<tr>
+<td><strong>Privacidade por design e por padrão</strong></td>
+<td>Privacidade <strong>desde o projeto</strong></td>
+</tr>
+<tr>
+<td><strong>Privacidade diferencial</strong></td>
+<td>Técnica que <strong>adiciona ruído</strong> para proteger indivíduos em estatísticas agregadas</td>
+</tr>
+<tr>
+<td><strong>Controle de acesso</strong></td>
+<td><strong>RBAC</strong> (por <strong>papel</strong>), <strong>ABAC</strong> (por <strong>atributos</strong> e contexto), <strong>ACL</strong>, <strong>princípio do mínimo privilégio</strong>, <strong>segregação de funções</strong></td>
+</tr>
+<tr>
+<td><strong>Zero Trust</strong></td>
+<td><strong>&quot;Nunca confie, sempre verifique&quot;</strong>: <strong>sem confiança implícita</strong>, <strong>autenticação e autorização contínuas</strong>, <strong>microssegmentação</strong>, <strong>menor privilégio</strong>, <strong>assumir violação</strong></td>
+</tr>
+<tr>
+<td><strong>ISO 27001 / 27002</strong></td>
+<td><strong>SGSI certificável</strong> / <strong>controles</strong> (ver apostila 07 e documento de atualizações)</td>
+</tr>
+<tr>
+<td><strong>Mascaramento, tokenização, criptografia</strong></td>
+<td><strong>Máscara</strong> (oculta parte), <strong>tokenização</strong> (substitui por token), <strong>criptografia</strong> (<strong>em repouso e em trânsito</strong>)</td>
+</tr>
+<tr>
+<td><strong>Classificação da informação</strong></td>
+<td><strong>Pública, interna, confidencial, restrita</strong></td>
+</tr>
+<tr>
+<td><strong>Sigilo bancário e dados do BC</strong></td>
+<td><strong>LC 105/2001</strong>. Dados de supervisão são <strong>sigilosos</strong></td>
+</tr>
+<tr>
+<td><strong>Ética em dados e IA</strong></td>
+<td><strong>Viés, explicabilidade, transparência, responsabilização, supervisão humana, auditoria</strong></td>
+</tr>
+</tbody></table></div>
+<h2 id="a-5-ia-responsavel">A.5 IA responsável</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Princípio</th>
+<th>Ideia</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Justiça (fairness)</strong></td>
+<td><strong>Evitar discriminação</strong> (viés nos dados e no modelo)</td>
+</tr>
+<tr>
+<td><strong>Transparência e explicabilidade</strong></td>
+<td>Poder <strong>explicar</strong> a decisão (SHAP, LIME)</td>
+</tr>
+<tr>
+<td><strong>Robustez e segurança</strong></td>
+<td>Resistência a <strong>ataques adversariais</strong> e <strong>falhas</strong></td>
+</tr>
+<tr>
+<td><strong>Privacidade</strong></td>
+<td><strong>Proteção de dados</strong> no treino e no uso</td>
+</tr>
+<tr>
+<td><strong>Responsabilização</strong></td>
+<td><strong>Quem responde</strong> pela decisão</td>
+</tr>
+<tr>
+<td><strong>Supervisão humana (human-in-the-loop)</strong></td>
+<td><strong>Humano</strong> nas decisões de alto impacto</td>
+</tr>
+<tr>
+<td><strong>Gestão de risco de IA</strong></td>
+<td><strong>NIST AI RMF</strong> (<strong>Govern, Map, Measure, Manage</strong>) e a <strong>ISO/IEC 42001</strong> (sistema de gestão de IA) <strong>(confira)</strong></td>
+</tr>
+<tr>
+<td><strong>Regulação</strong></td>
+<td><strong>AI Act</strong> (UE, <strong>abordagem por risco</strong>: inaceitável, alto, limitado, mínimo) e projeto de lei de IA no Brasil <strong>(confira o andamento)</strong></td>
+</tr>
+<tr>
+<td><strong>Resolução do BC sobre IA e dados</strong></td>
+<td>O BC e o CMN têm <strong>normas de segurança cibernética e de gestão de riscos</strong> que se aplicam ao uso de IA <strong>(confira)</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>Tipos de viés:</strong> <strong>de amostragem</strong> (dados não representam a população), <strong>histórico</strong> (reproduz desigualdades), <strong>de medição</strong>, <strong>de confirmação</strong>, <strong>de automação</strong> (confiar demais na máquina).</p>
+<p><strong>Métricas de justiça (conceitos):</strong> <strong>paridade demográfica</strong> (mesma taxa de aprovação entre grupos), <strong>igualdade de oportunidades</strong> (mesma taxa de verdadeiros positivos), <strong>calibração</strong>. <strong>Não é possível satisfazer todas ao mesmo tempo</strong> em geral.</p>
+<hr>
+<h1 id="parte-b-pesquisa-operacional-e-otimizacao">Parte B. Pesquisa operacional e otimização</h1>
+<h2 id="b-1-o-que-e">B.1 O que é</h2>
+<p><strong>Pesquisa Operacional (PO)</strong> aplica <strong>modelos matemáticos</strong> para <strong>apoiar decisões</strong> em problemas de alocação de recursos, planejamento, logística e escolha. Etapas: <strong>formular o problema</strong>, <strong>construir o modelo</strong>, <strong>resolver</strong>, <strong>validar</strong> e <strong>implementar</strong>.</p>
+<h2 id="b-2-programacao-linear-pl">B.2 Programação linear (PL)</h2>
+<p>Maximizar ou minimizar uma <strong>função objetivo linear</strong> sujeita a <strong>restrições lineares</strong>.</p>
+<pre><code>Maximizar   Z = 3x + 5y            (lucro)
+Sujeito a   x + 2y ≤ 14            (recurso 1)
+            3x - y ≥ 0
+            x - y ≤ 2
+            x, y ≥ 0
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Variáveis de decisão</strong></td>
+<td>O que se <strong>controla</strong> (x, y)</td>
+</tr>
+<tr>
+<td><strong>Função objetivo</strong></td>
+<td>O que se <strong>quer maximizar ou minimizar</strong></td>
+</tr>
+<tr>
+<td><strong>Restrições</strong></td>
+<td><strong>Limites</strong> de recursos e regras</td>
+</tr>
+<tr>
+<td><strong>Região viável</strong></td>
+<td><strong>Conjunto</strong> de soluções que satisfazem <strong>todas</strong> as restrições (um <strong>poliedro convexo</strong>)</td>
+</tr>
+<tr>
+<td><strong>Solução ótima</strong></td>
+<td>Está em um <strong>vértice</strong> (ponto extremo) da região viável</td>
+</tr>
+<tr>
+<td><strong>Método gráfico</strong></td>
+<td>Para <strong>2 variáveis</strong></td>
+</tr>
+<tr>
+<td><strong>Simplex</strong></td>
+<td>Algoritmo clássico: <strong>percorre vértices</strong> melhorando a função objetivo</td>
+</tr>
+<tr>
+<td><strong>Folga e excesso</strong></td>
+<td>Variáveis que <strong>transformam desigualdades em igualdades</strong></td>
+</tr>
+<tr>
+<td><strong>Dualidade</strong></td>
+<td>Todo problema de PL tem um <strong>dual</strong>. Valor ótimo <strong>igual</strong> (dualidade forte)</td>
+</tr>
+<tr>
+<td><strong>Preço-sombra (shadow price)</strong></td>
+<td><strong>Variação do objetivo</strong> por <strong>unidade extra</strong> de um recurso (valor do <strong>dual</strong>)</td>
+</tr>
+<tr>
+<td><strong>Análise de sensibilidade</strong></td>
+<td>Quanto os <strong>parâmetros</strong> podem <strong>mudar</strong> sem alterar a solução ótima</td>
+</tr>
+<tr>
+<td><strong>Casos especiais</strong></td>
+<td><strong>Sem solução</strong> (inviável), <strong>ilimitado</strong>, <strong>múltiplas soluções ótimas</strong>, <strong>degenerado</strong></td>
+</tr>
+</tbody></table></div>
+<h2 id="b-3-outros-tipos-de-modelo">B.3 Outros tipos de modelo</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Característica</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Programação inteira (PI)</strong></td>
+<td>Variáveis <strong>inteiras</strong></td>
+<td>Número de caminhões</td>
+</tr>
+<tr>
+<td><strong>Programação binária (0-1)</strong></td>
+<td>Decisão <strong>sim ou não</strong></td>
+<td>Abrir ou não uma agência</td>
+</tr>
+<tr>
+<td><strong>Programação inteira mista (MIP)</strong></td>
+<td>Algumas variáveis inteiras, outras contínuas</td>
+<td>Planejamento de produção</td>
+</tr>
+<tr>
+<td><strong>Programação não linear</strong></td>
+<td>Objetivo ou restrição <strong>não linear</strong></td>
+<td>Otimização de carteira (<strong>Markowitz</strong>)</td>
+</tr>
+<tr>
+<td><strong>Programação dinâmica</strong></td>
+<td><strong>Decomposição em etapas</strong> (princípio da <strong>otimalidade de Bellman</strong>)</td>
+<td>Mochila, menor caminho</td>
+</tr>
+<tr>
+<td><strong>Otimização combinatória</strong></td>
+<td><strong>Escolhas discretas</strong></td>
+<td><strong>Caixeiro viajante</strong>, roteirização</td>
+</tr>
+<tr>
+<td><strong>Otimização estocástica</strong></td>
+<td>Parâmetros <strong>aleatórios</strong></td>
+<td>Estoque sob demanda incerta</td>
+</tr>
+<tr>
+<td><strong>Otimização robusta</strong></td>
+<td><strong>Pior caso</strong> dentro de um conjunto de incertezas</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Otimização convexa</strong></td>
+<td><strong>Mínimo local = mínimo global</strong></td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p><strong>Métodos de resolução:</strong> <strong>exatos</strong> (simplex, <strong>branch and bound</strong>, <strong>branch and cut</strong>), <strong>heurísticas</strong> (<strong>guloso</strong>, busca local), <strong>metaheurísticas</strong> (<strong>algoritmo genético</strong>, <strong>recozimento simulado</strong>, <strong>busca tabu</strong>, <strong>colônia de formigas</strong>, <strong>enxame de partículas</strong>). <strong>Solvers:</strong> CPLEX, Gurobi, OR-Tools, <strong>PuLP</strong>, scipy.optimize.</p>
+<p><strong>Complexidade:</strong> problemas <strong>NP-difíceis</strong> (caixeiro viajante, mochila) <strong>não têm algoritmo polinomial conhecido</strong>; por isso se usam <strong>heurísticas</strong> para instâncias grandes.</p>
+<h2 id="b-4-redes-e-grafos">B.4 Redes e grafos</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Problema</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Caminho mínimo</strong></td>
+<td><strong>Dijkstra</strong> (pesos não negativos), <strong>Bellman-Ford</strong> (aceita negativos)</td>
+</tr>
+<tr>
+<td><strong>Árvore geradora mínima</strong></td>
+<td><strong>Kruskal</strong>, <strong>Prim</strong></td>
+</tr>
+<tr>
+<td><strong>Fluxo máximo</strong></td>
+<td><strong>Ford-Fulkerson</strong>, teorema <strong>fluxo máximo = corte mínimo</strong></td>
+</tr>
+<tr>
+<td><strong>Transporte e designação</strong></td>
+<td><strong>Problema de transporte</strong>, <strong>designação (método húngaro)</strong></td>
+</tr>
+<tr>
+<td><strong>PERT/CPM</strong></td>
+<td><strong>Caminho crítico</strong> em projetos</td>
+</tr>
+</tbody></table></div>
+<h2 id="b-5-teoria-das-filas">B.5 Teoria das filas</h2>
+<p>Estuda <strong>esperas</strong> em sistemas de atendimento (caixa de banco, servidor, call center).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Notação de Kendall</strong></td>
+<td><strong>A/B/c</strong>: <strong>chegadas / atendimento / nº de servidores</strong> (<strong>M</strong> = Markoviano/exponencial). <strong>M/M/1</strong>: <strong>uma fila, um servidor</strong>, chegadas Poisson e atendimento exponencial</td>
+</tr>
+<tr>
+<td><strong>λ (lambda)</strong></td>
+<td><strong>Taxa de chegada</strong></td>
+</tr>
+<tr>
+<td><strong>μ (mu)</strong></td>
+<td><strong>Taxa de atendimento</strong></td>
+</tr>
+<tr>
+<td><strong>ρ = λ/μ</strong></td>
+<td><strong>Utilização</strong>. <strong>Estável só se ρ &lt; 1</strong> (<strong>ρ ≥ 1</strong> a fila <strong>cresce sem limite</strong>)</td>
+</tr>
+<tr>
+<td><strong>Lei de Little</strong></td>
+<td><strong>L = λ·W</strong> (clientes no sistema = taxa de chegada × tempo médio no sistema). Vale em geral</td>
+</tr>
+<tr>
+<td><strong>M/M/1</strong></td>
+<td>L = ρ/(1 − ρ). W = 1/(μ − λ)</td>
+</tr>
+</tbody></table></div>
+<h2 id="b-6-teoria-dos-jogos">B.6 Teoria dos jogos</h2>
+<p><strong>Decisão estratégica</strong> entre agentes que <strong>se influenciam</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Equilíbrio de Nash</strong></td>
+<td><strong>Ninguém ganha mudando sozinho</strong> de estratégia</td>
+</tr>
+<tr>
+<td><strong>Estratégia dominante</strong></td>
+<td><strong>Melhor</strong> <strong>independentemente</strong> do que o outro faz</td>
+</tr>
+<tr>
+<td><strong>Dilema do prisioneiro</strong></td>
+<td><strong>Equilíbrio de Nash</strong> (<strong>ambos traem</strong>) é <strong>pior</strong> para os dois que a cooperação</td>
+</tr>
+<tr>
+<td><strong>Jogos de soma zero x soma não zero</strong></td>
+<td>Ganho de um = perda do outro x ganhos mútuos possíveis</td>
+</tr>
+<tr>
+<td><strong>Simultâneos x sequenciais</strong></td>
+<td>Forma normal (matriz) x <strong>forma extensiva (árvore)</strong>, <strong>indução retroativa</strong></td>
+</tr>
+<tr>
+<td><strong>Jogos repetidos</strong></td>
+<td><strong>Cooperação</strong> pode surgir</td>
+</tr>
+<tr>
+<td><strong>Aplicações</strong></td>
+<td><strong>Leilões</strong>, <strong>regulação</strong>, <strong>política monetária</strong> (credibilidade e <strong>inconsistência temporal</strong>), <strong>oligopólio</strong> (Cournot, Bertrand)</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h1 id="parte-c-simulacao-e-analise-de-decisao">Parte C. Simulação e análise de decisão</h1>
+<h2 id="c-1-simulacao">C.1 Simulação</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Técnica</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Simulação de Monte Carlo</strong></td>
+<td><strong>Repete milhares de vezes</strong> um modelo com <strong>entradas sorteadas</strong> de distribuições, para obter a <strong>distribuição do resultado</strong>. Usos: <strong>risco</strong>, <strong>VaR</strong>, <strong>precificação de derivativos</strong>, <strong>estimativa de projeto</strong></td>
+</tr>
+<tr>
+<td><strong>Simulação de eventos discretos</strong></td>
+<td>Sistema muda em <strong>instantes</strong> (chegadas, atendimentos), usada em <strong>filas e logística</strong></td>
+</tr>
+<tr>
+<td><strong>Simulação baseada em agentes (ABM)</strong></td>
+<td><strong>Agentes autônomos</strong> interagem e geram <strong>comportamento emergente</strong> (epidemias, mercados, trânsito)</td>
+</tr>
+<tr>
+<td><strong>Dinâmica de sistemas</strong></td>
+<td><strong>Estoques, fluxos e realimentação</strong> (feedback), <strong>modelos contínuos</strong></td>
+</tr>
+<tr>
+<td><strong>Gêmeo digital (digital twin)</strong></td>
+<td><strong>Réplica virtual</strong> de um sistema real, <strong>atualizada com dados</strong></td>
+</tr>
+<tr>
+<td><strong>Teste de estresse (stress test)</strong></td>
+<td><strong>Cenários adversos extremos</strong> (supervisão bancária)</td>
+</tr>
+<tr>
+<td><strong>Análise de cenários</strong></td>
+<td>Compara <strong>cenários</strong> (base, otimista, pessimista)</td>
+</tr>
+<tr>
+<td><strong>Análise de sensibilidade</strong></td>
+<td><strong>Varia um parâmetro</strong> por vez. <strong>Diagrama de tornado</strong></td>
+</tr>
+<tr>
+<td><strong>Validação x verificação</strong></td>
+<td><strong>Verificação:</strong> o modelo está <strong>implementado</strong> corretamente. <strong>Validação:</strong> o modelo <strong>representa</strong> a realidade</td>
+</tr>
+</tbody></table></div>
+<p><strong>Gerador de números aleatórios e semente:</strong> com a <strong>mesma semente</strong>, o experimento é <strong>reprodutível</strong>. <strong>Número de replicações</strong> maior reduz o <strong>erro de Monte Carlo</strong> (que cai com <strong>1/√n</strong>).</p>
+<h2 id="c-2-arvore-de-decisao-e-valor-esperado">C.2 Árvore de decisão e valor esperado</h2>
+<ul>
+<li><strong>Valor monetário esperado (VME):</strong> soma de <strong>valor × probabilidade</strong>. Escolha a alternativa de <strong>maior VME</strong> (neutro ao risco).</li>
+<li><strong>Valor esperado da informação perfeita (VEIP):</strong> <strong>ganho máximo</strong> de <strong>saber o futuro</strong> = <strong>VME com informação perfeita − VME sem informação</strong>.</li>
+<li><strong>Teoria da utilidade:</strong> modela a <strong>aversão ao risco</strong> (<strong>utilidade côncava</strong>).</li>
+<li><strong>Regras sem probabilidades:</strong> <strong>maximin (Wald, pessimista)</strong>, <strong>maximax (otimista)</strong>, <strong>Hurwicz</strong>, <strong>arrependimento mínimo (Savage)</strong>, <strong>Laplace (probabilidades iguais)</strong>.</li>
+</ul>
+<h2 id="c-3-decisao-multicriterio-mcda">C.3 Decisão multicritério (MCDA)</h2>
+<p>Quando há <strong>vários critérios conflitantes</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Ideia</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>AHP (Analytic Hierarchy Process, Saaty)</strong></td>
+<td><strong>Hierarquia</strong> (objetivo, critérios, alternativas), <strong>comparações par a par</strong> em escala de <strong>1 a 9</strong>, <strong>pesos</strong> obtidos pelo <strong>autovetor</strong>, <strong>razão de consistência (RC &lt; 0,10)</strong></td>
+</tr>
+<tr>
+<td><strong>TOPSIS</strong></td>
+<td>A melhor alternativa está <strong>mais perto da solução ideal</strong> e <strong>mais longe da pior</strong></td>
+</tr>
+<tr>
+<td><strong>ELECTRE, PROMETHEE</strong></td>
+<td>Métodos de <strong>sobreclassificação</strong> (<em>outranking</em>)</td>
+</tr>
+<tr>
+<td><strong>MAUT / MAVT</strong></td>
+<td><strong>Função de valor ou utilidade</strong> multiatributo</td>
+</tr>
+<tr>
+<td><strong>Soma ponderada (SAW)</strong></td>
+<td><strong>Notas × pesos</strong></td>
+</tr>
+<tr>
+<td><strong>Eficiência de Pareto</strong></td>
+<td>Solução em que <strong>não se melhora um critério sem piorar outro</strong> (<strong>fronteira de Pareto</strong>)</td>
+</tr>
+<tr>
+<td><strong>DEA (análise envoltória de dados)</strong></td>
+<td>Mede <strong>eficiência relativa</strong> de unidades (agências, hospitais) com <strong>múltiplas entradas e saídas</strong></td>
+</tr>
+</tbody></table></div>
+<hr>
+<h1 id="parte-d-setor-publico-governo-digital-e-contexto-do-bc">Parte D. Setor público, governo digital e contexto do BC</h1>
+<h2 id="d-1-politicas-publicas">D.1 Políticas públicas</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Ciclo de políticas públicas</strong></td>
+<td><strong>Agenda → formulação → decisão → implementação → monitoramento e avaliação</strong></td>
+</tr>
+<tr>
+<td><strong>Avaliação</strong></td>
+<td><strong>Ex ante</strong> (antes), <strong>de processos</strong>, <strong>de resultados</strong>, <strong>de impacto</strong> (<strong>causal</strong>, com <strong>grupo de comparação</strong>, ver apostila de estatística)</td>
+</tr>
+<tr>
+<td><strong>Análise de impacto regulatório (AIR)</strong></td>
+<td>Avaliação dos <strong>efeitos</strong> de uma <strong>regulação</strong> antes de adotá-la</td>
+</tr>
+<tr>
+<td><strong>Indicadores</strong></td>
+<td><strong>Eficiência, eficácia, efetividade</strong></td>
+</tr>
+<tr>
+<td><strong>Orçamento por resultados, PPA, LDO e LOA</strong></td>
+<td><strong>Planejamento e orçamento público</strong></td>
+</tr>
+<tr>
+<td><strong>Decisão baseada em evidências</strong></td>
+<td>Uso de <strong>dados e avaliações</strong> para decidir</td>
+</tr>
+</tbody></table></div>
+<h2 id="d-2-governo-digital">D.2 Governo digital</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Lei 14.129/2021 (Lei do Governo Digital)</strong></td>
+<td><strong>Princípios e regras</strong> para <strong>governo digital e eficiência</strong> pública: <strong>foco no cidadão</strong>, <strong>simplificação</strong>, <strong>transparência</strong>, <strong>dados abertos</strong>, <strong>interoperabilidade</strong>, <strong>plataformas digitais</strong></td>
+</tr>
+<tr>
+<td><strong>Estratégia Nacional de Governo Digital</strong></td>
+<td><strong>Diretrizes</strong> (SGD/MGI)</td>
+</tr>
+<tr>
+<td><strong>gov.br</strong></td>
+<td><strong>Plataforma única</strong> de <strong>serviços e identidade</strong> do cidadão</td>
+</tr>
+<tr>
+<td><strong>Dados abertos</strong></td>
+<td><strong>Publicação</strong> em <strong>formato aberto e legível por máquina</strong> (<strong>Lei de Acesso à Informação</strong>, <strong>Decreto 8.777/2016</strong>)</td>
+</tr>
+<tr>
+<td><strong>Interoperabilidade</strong></td>
+<td><strong>Troca de dados entre órgãos</strong> (<strong>Base Nacional de Dados</strong>, <strong>barramento</strong>)</td>
+</tr>
+<tr>
+<td><strong>Estratégia Brasileira de IA (EBIA)</strong></td>
+<td><strong>Diretrizes</strong> de IA no País <strong>(confira)</strong></td>
+</tr>
+<tr>
+<td><strong>Privacidade e segurança no governo</strong></td>
+<td><strong>LGPD</strong>, <strong>PPSI</strong> (<strong>Programa de Privacidade e Segurança da Informação</strong>, MGI) <strong>(confira)</strong></td>
+</tr>
+<tr>
+<td><strong>Nuvem de governo</strong></td>
+<td>Contratação segura de nuvem <strong>(confira)</strong></td>
+</tr>
+</tbody></table></div>
+<h2 id="d-3-o-banco-central-dados-e-supervisao">D.3 O Banco Central, dados e supervisão</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tema</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>SupTech</strong></td>
+<td><strong>Tecnologia aplicada à supervisão</strong> (<strong>BC e reguladores</strong>): <strong>coleta automatizada de dados</strong>, <strong>análise de grandes volumes</strong>, <strong>alertas</strong></td>
+</tr>
+<tr>
+<td><strong>RegTech</strong></td>
+<td><strong>Tecnologia para conformidade</strong> nas <strong>instituições</strong></td>
+</tr>
+<tr>
+<td><strong>Dados da supervisão</strong></td>
+<td><strong>Balancetes, SCR (Sistema de Informações de Crédito), derivativos, câmbio, Pix</strong></td>
+</tr>
+<tr>
+<td><strong>Estabilidade financeira</strong></td>
+<td><strong>Monitorar riscos sistêmicos</strong> (<strong>risco de crédito, liquidez, concentração, contágio</strong>). <strong>Teste de estresse</strong></td>
+</tr>
+<tr>
+<td><strong>Análise de redes</strong></td>
+<td><strong>Interconexões</strong> entre bancos (<strong>contágio</strong>)</td>
+</tr>
+<tr>
+<td><strong>Detecção de anomalias e fraude</strong></td>
+<td><strong>Isolation Forest</strong>, <strong>clusterização</strong>, <strong>modelos supervisionados</strong></td>
+</tr>
+<tr>
+<td><strong>PLN em supervisão</strong></td>
+<td>Análise de <strong>textos</strong> (atas, relatórios, notícias) para <strong>sentimento e risco</strong></td>
+</tr>
+<tr>
+<td><strong>Nowcasting</strong></td>
+<td><strong>Estimar o presente</strong> de uma variável <strong>antes da divulgação oficial</strong>, usando <strong>dados de alta frequência</strong></td>
+</tr>
+<tr>
+<td><strong>Modelos de previsão macroeconômica</strong></td>
+<td><strong>VAR</strong>, <strong>DSGE</strong> (equilíbrio geral dinâmico estocástico), <strong>modelos de séries temporais</strong></td>
+</tr>
+<tr>
+<td><strong>Pix, Open Finance e Drex</strong></td>
+<td><strong>Dados em tempo real</strong> e <strong>infraestrutura de pagamentos</strong>; <strong>Drex</strong> (<strong>moeda digital de banco central (CBDC)</strong>, <strong>plataforma com contratos inteligentes</strong>) <strong>(confira o andamento)</strong></td>
+</tr>
+<tr>
+<td><strong>Gestão de riscos do BC</strong></td>
+<td><strong>Riscos operacionais, cibernéticos e de reputação</strong></td>
+</tr>
+<tr>
+<td><strong>Gestão de projetos e processos</strong></td>
+<td><strong>Ciclo PDCA</strong>, <strong>BPMN</strong>, <strong>portfólio de projetos</strong>, <strong>gestão por indicadores</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>Governança no BC (resumo):</strong> <strong>autonomia</strong> (LC 179/2021), <strong>Diretoria Colegiada</strong>, <strong>Copom</strong>, <strong>Auditoria interna</strong>, <strong>Comitês</strong> (<strong>confira no site do BC</strong>).</p>
+<hr>
+<h1 id="parte-e-quadro-quot-problema-tecnica-quot-para-decorar">Parte E. Quadro &quot;problema → técnica&quot; (para decorar)</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Problema</th>
+<th>Técnica indicada</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Maximizar lucro com recursos limitados</td>
+<td><strong>Programação linear</strong></td>
+</tr>
+<tr>
+<td>Decisão de <strong>abrir ou não</strong> algo</td>
+<td><strong>Programação binária</strong></td>
+</tr>
+<tr>
+<td>Quantidade <strong>inteira</strong></td>
+<td><strong>Programação inteira</strong></td>
+</tr>
+<tr>
+<td>Melhor rota entre pontos</td>
+<td><strong>Caminho mínimo</strong> (Dijkstra)</td>
+</tr>
+<tr>
+<td>Rota passando por <strong>todos</strong> os pontos</td>
+<td><strong>Caixeiro viajante</strong> (NP-difícil, <strong>heurísticas</strong>)</td>
+</tr>
+<tr>
+<td>Quanto passa em uma rede</td>
+<td><strong>Fluxo máximo</strong></td>
+</tr>
+<tr>
+<td>Fila de clientes e tempo de espera</td>
+<td><strong>Teoria das filas</strong> (<strong>Lei de Little</strong>)</td>
+</tr>
+<tr>
+<td>Efeito de <strong>incerteza</strong> sobre o resultado</td>
+<td><strong>Simulação de Monte Carlo</strong></td>
+</tr>
+<tr>
+<td>Comportamento <strong>emergente</strong> de muitas entidades</td>
+<td><strong>Simulação baseada em agentes</strong></td>
+</tr>
+<tr>
+<td><strong>Escolher</strong> entre alternativas com <strong>vários critérios</strong></td>
+<td><strong>AHP, TOPSIS</strong></td>
+</tr>
+<tr>
+<td><strong>Eficiência relativa</strong> entre unidades</td>
+<td><strong>DEA</strong></td>
+</tr>
+<tr>
+<td><strong>Escolha estratégica</strong> entre rivais</td>
+<td><strong>Teoria dos jogos</strong></td>
+</tr>
+<tr>
+<td><strong>Avaliar o efeito</strong> de uma política</td>
+<td><strong>Avaliação de impacto</strong> (diferenças em diferenças, RDD)</td>
+</tr>
+<tr>
+<td><strong>Resiliência</strong> a choques</td>
+<td><strong>Teste de estresse</strong></td>
+</tr>
+<tr>
+<td><strong>Detectar</strong> transações atípicas</td>
+<td><strong>Detecção de anomalias</strong></td>
+</tr>
+<tr>
+<td><strong>Prever</strong> uma variável macroeconômica</td>
+<td><strong>Séries temporais, VAR, nowcasting</strong></td>
+</tr>
+</tbody></table></div>
+<hr>
+<h1 id="parte-f-como-isso-cai-em-prova">Parte F. Como isso cai em prova</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Pergunta típica</th>
+<th>Resposta curta</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Papel do curador de dados</td>
+<td><strong>Qualidade e definições</strong> no dia a dia</td>
+</tr>
+<tr>
+<td>Área central do DAMA-DMBOK</td>
+<td><strong>Governança de dados</strong></td>
+</tr>
+<tr>
+<td>Anonimização x pseudonimização</td>
+<td><strong>Fora da LGPD</strong> x <strong>continua dado pessoal</strong></td>
+</tr>
+<tr>
+<td>RBAC x ABAC</td>
+<td><strong>Papéis</strong> x <strong>atributos</strong></td>
+</tr>
+<tr>
+<td>Zero Trust</td>
+<td><strong>Nunca confiar, sempre verificar</strong></td>
+</tr>
+<tr>
+<td>Onde está a solução ótima de uma PL</td>
+<td><strong>Em um vértice</strong> da região viável</td>
+</tr>
+<tr>
+<td>Preço-sombra</td>
+<td><strong>Valor do dual</strong>, ganho por <strong>unidade extra</strong> de recurso</td>
+</tr>
+<tr>
+<td>Fila estável</td>
+<td><strong>ρ &lt; 1</strong></td>
+</tr>
+<tr>
+<td>Lei de Little</td>
+<td><strong>L = λ·W</strong></td>
+</tr>
+<tr>
+<td>Equilíbrio de Nash</td>
+<td><strong>Ninguém muda sozinho</strong></td>
+</tr>
+<tr>
+<td>Monte Carlo</td>
+<td><strong>Simulação repetida com entradas sorteadas</strong></td>
+</tr>
+<tr>
+<td>AHP: consistência</td>
+<td><strong>RC &lt; 0,10</strong></td>
+</tr>
+<tr>
+<td>VEIP</td>
+<td><strong>VME com informação − VME sem informação</strong></td>
+</tr>
+<tr>
+<td>SupTech</td>
+<td><strong>Tecnologia na supervisão</strong></td>
+</tr>
+<tr>
+<td>Lei do Governo Digital</td>
+<td><strong>Lei 14.129/2021</strong></td>
+</tr>
+</tbody></table></div>
+<h1 id="parte-g-pegadinhas">Parte G. Pegadinhas</h1>
+<ol>
+<li><strong>Governança decide, gestão executa.</strong></li>
+<li><strong>Pseudonimização não anonimiza.</strong></li>
+<li><strong>Restrições de igualdade ou desigualdade:</strong> a região viável é <strong>convexa</strong>.</li>
+<li><strong>PI não se resolve só arredondando o simplex.</strong></li>
+<li><strong>Heurística não garante o ótimo.</strong></li>
+<li><strong>Fila com ρ ≥ 1 não tem estado estável.</strong></li>
+<li><strong>Nash não é necessariamente o melhor para o grupo.</strong></li>
+<li><strong>Monte Carlo não dá a resposta exata</strong>, dá uma <strong>estimativa com erro</strong> que cai com <strong>1/√n</strong>.</li>
+<li><strong>Validar x verificar</strong> modelo.</li>
+<li><strong>AHP pede consistência</strong> dos julgamentos.</li>
+<li><strong>Eficiência de Pareto não é &quot;justiça&quot;.</strong></li>
+<li><strong>Não é possível satisfazer todas as métricas de justiça</strong> ao mesmo tempo.</li>
+</ol>
+<h1 id="parte-h-como-estudar">Parte H. Como estudar</h1>
+<ol>
+<li>Faça as questões do caderno BACEN (itens 7 e 8) quando existirem e as de governança do caderno DPDF.</li>
+<li>Decore a <strong>roda do DAMA</strong> (11 áreas) e o <strong>quadro da Parte E</strong>.</li>
+<li>Resolva à mão <strong>um problema de PL gráfico</strong> e <strong>um M/M/1</strong>.</li>
+<li>Anote cada erro em uma linha.</li>
+</ol>
+</article>
+<div class="pn"><a href="/docs/estrutura-de-dados-e-algoritmo.html"><span>Anterior</span>1. Programação orientada a objetos (POO)</a><a href="/docs/governanca-e-gestao-de-ti.html" style="text-align:right"><span>Próximo</span>1. Governança x gestão e conceitos de base</a></div></div>
+<script>
+(function(){var K='bib-fs',P='bib-pos:governanca-de-dados-e-inteligencia-de-decisao',fs=parseInt(localStorage.getItem(K)||'18',10),r=document.documentElement;
+function set(n){fs=Math.min(26,Math.max(14,n));r.style.setProperty('--fs',fs+'px');try{localStorage.setItem(K,fs)}catch(e){}}
+set(fs);document.getElementById('am').onclick=function(){set(fs-1)};document.getElementById('ap').onclick=function(){set(fs+1)};
+try{localStorage.setItem('bib-last',JSON.stringify({u:'/docs/governanca-de-dados-e-inteligencia-de-decisao.html',t:"Governança de dados e inteligência de decisão: DAMA-DMBOK, qualidade de dados, pesquisa operacional, simulação, decisão multicritério, governo digital e dados na supervisão financeira"}));var y=parseInt(localStorage.getItem(P)||'0',10);if(y&&!location.hash)setTimeout(function(){scrollTo(0,y)},50)}catch(e){}
+var tm;addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){try{localStorage.setItem(P,Math.round(scrollY))}catch(e){}},300)});
+document.querySelectorAll('details.toc a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('details.toc').open=false})});
+// busca dentro do documento (o app instalado na tela inicial não tem Ctrl+F)
+var art=document.getElementById('art'),bar=document.getElementById('sbar'),si=document.getElementById('si'),sn=document.getElementById('sn'),hits=[],cur=-1,t2;
+function nz(c){return c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function clear(){art.querySelectorAll('mark.f').forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()});hits=[];cur=-1}
+function show(i){if(!hits.length){sn.textContent='0/0';return}if(cur>=0)hits[cur].classList.remove('cur');cur=(i+hits.length)%hits.length;hits[cur].classList.add('cur');sn.textContent=(cur+1)+'/'+hits.length;var r=hits[cur].getBoundingClientRect();scrollTo(0,scrollY+r.top-window.innerHeight/3)}
+function find(){clear();var q=si.value.trim();if(q.length<2){sn.textContent='0/0';return}var nq=nz(q),w=document.createTreeWalker(art,NodeFilter.SHOW_TEXT),nodes=[],n;while(n=w.nextNode())nodes.push(n);
+nodes.forEach(function(node){var txt=node.nodeValue,map=[],ns='';for(var i=0;i<txt.length;i++){var c=nz(txt[i]);for(var j=0;j<c.length;j++){ns+=c[j];map.push(i)}}
+var pos=[],k=-1;while((k=ns.indexOf(nq,k+1))>=0)pos.push(k);if(!pos.length)return;
+var frag=document.createDocumentFragment(),last=0;pos.forEach(function(s){var a=map[s],b=map[s+nq.length-1]+1;if(a<last)return;frag.appendChild(document.createTextNode(txt.slice(last,a)));var m=document.createElement('mark');m.className='f';m.textContent=txt.slice(a,b);frag.appendChild(m);hits.push(m);last=b});
+frag.appendChild(document.createTextNode(txt.slice(last)));node.parentNode.replaceChild(frag,node)});show(0)}
+function open(){bar.classList.add('on');si.focus();si.select()}
+function close(){bar.classList.remove('on');clear();si.value='';sn.textContent='0/0'}
+document.getElementById('sb').onclick=function(){bar.classList.contains('on')?close():open()};
+document.getElementById('sc').onclick=close;
+document.getElementById('sx').onclick=function(){show(cur+1)};document.getElementById('sp').onclick=function(){show(cur-1)};
+si.addEventListener('input',function(){clearTimeout(t2);t2=setTimeout(find,250)});
+si.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();show(e.shiftKey?cur-1:cur+1)}else if(e.key==='Escape')close()});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('/sw.js').catch(function(){});})();
+</script></body></html>

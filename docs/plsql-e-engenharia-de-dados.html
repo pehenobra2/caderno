@@ -1,0 +1,1063 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0b6b82"><link rel="manifest" href="/manifest.webmanifest"><title>Oracle PL/SQL e engenharia de dados: modelagem dimensional, ETL/ELT, pipelines, Spark, Hadoop e bancos vetoriais</title><style>
+:root{--bg:#f6f7f9;--surface:#fff;--ink:#1b2430;--muted:#5b6675;--line:#dfe3e9;--accent:#0b6b82;--soft:#e3f1f5;--code:#eef1f4;--fs:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#12161b;--surface:#1a2027;--ink:#e6eaf0;--muted:#9aa6b4;--line:#2b343e;--accent:#58b6cf;--soft:#173038;--code:#222a33}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;padding:8px 12px}
+.bar a.b,.bar button{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;text-decoration:none;cursor:pointer}
+.bar .sp{flex:1;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+h1.t{font-size:24px;margin:8px 0 4px}p.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+article{font-size:var(--fs);line-height:1.65;overflow-wrap:anywhere}
+article h1{font-size:1.5em;line-height:1.25;margin:1.2em 0 .5em}article h2{font-size:1.28em;margin:1.8em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}
+article h3{font-size:1.1em;margin:1.4em 0 .4em}article h4{font-size:1em;margin:1.2em 0 .3em}
+article p,article li{text-wrap:pretty}article img{max-width:100%}
+article code{font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:.1em .35em;border-radius:4px}
+article pre{background:var(--code);border-radius:8px;padding:12px 14px;overflow-x:auto;line-height:1.5}
+article pre code{background:none;padding:0;font-size:.82em;white-space:pre}
+article blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+.tw{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;font-size:.88em;min-width:100%}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--code)}
+details.toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0 6px}
+details.toc summary{cursor:pointer;font-weight:600;font-size:15px}details.toc ol{margin:8px 0 2px;padding-left:0;list-style:none;font-size:15px}
+details.toc li.l3{padding-left:16px;font-size:14px}details.toc li{padding:3px 0}
+.sbar{position:sticky;top:49px;z-index:4;display:none;gap:6px;align-items:center;background:var(--surface);border-bottom:1px solid var(--line);padding:8px 12px}
+.sbar.on{display:flex}.sbar input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.sbar button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}
+.sbar .n{font-size:13px;color:var(--muted);min-width:42px;text-align:center;white-space:nowrap}
+mark.f{background:#ffe38a;color:#000;border-radius:2px}mark.f.cur{background:#ff9f43;outline:2px solid #ff9f43}
+@media(max-width:480px){.bar .sp{font-size:0}}
+.pn{display:flex;gap:10px;justify-content:space-between;margin-top:34px;font-size:15px}.pn a{flex:1;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;text-decoration:none}
+.pn span{display:block;font-size:12px;color:var(--muted)}
+input[type=search]{width:100%;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.g{margin:22px 0 6px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.li{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:7px 0;text-decoration:none;color:var(--ink)}
+.li small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.li mark,.sn mark{background:#ffe38a;color:#000;border-radius:2px}
+.sn{font-size:14px;color:var(--muted);margin-top:4px}
+.cont{display:block;background:var(--soft);border:1px solid var(--accent);border-radius:10px;padding:11px 14px;margin:12px 0;text-decoration:none;color:var(--ink)}
+</style></head><body>
+<div class="bar"><a class="b" href="/docs/">Biblioteca</a><a class="b" href="/">Caderno</a><span class="sp">Oracle PL/SQL e engenharia de dados: modelagem dimensional, ETL/ELT, pipelines, Spark, Hadoop e bancos vetoriais</span><button id="sb" aria-label="Buscar neste documento">Buscar</button><button id="am" aria-label="Diminuir letra">A-</button><button id="ap" aria-label="Aumentar letra">A+</button></div>
+<div class="sbar" id="sbar"><input id="si" type="search" placeholder="Buscar neste documento" autocomplete="off"><span class="n" id="sn">0/0</span><button id="sp" aria-label="Anterior">&#8249;</button><button id="sx" aria-label="Próximo">&#8250;</button><button id="sc" aria-label="Fechar">&#215;</button></div>
+<div class="wrap"><details class="toc"><summary>Sumário (30)</summary><ol><li class="l2"><a href="#a-1-o-que-e">A.1 O que é</a></li><li class="l2"><a href="#a-2-estrutura-de-um-bloco">A.2 Estrutura de um bloco</a></li><li class="l2"><a href="#a-3-variaveis-e-tipos">A.3 Variáveis e tipos</a></li><li class="l2"><a href="#a-4-controle-de-fluxo">A.4 Controle de fluxo</a></li><li class="l2"><a href="#a-5-cursores">A.5 Cursores</a></li><li class="l2"><a href="#a-6-procedures-e-functions">A.6 Procedures e functions</a></li><li class="l2"><a href="#a-7-packages">A.7 Packages</a></li><li class="l2"><a href="#a-8-triggers-gatilhos">A.8 Triggers (gatilhos)</a></li><li class="l2"><a href="#a-9-tratamento-de-excecoes">A.9 Tratamento de exceções</a></li><li class="l2"><a href="#a-10-views-views-materializadas-sequences-e-jobs">A.10 Views, views materializadas, sequences e jobs</a></li><li class="l2"><a href="#a-11-pontos-de-oracle-que-costumam-aparecer">A.11 Pontos de Oracle que costumam aparecer</a></li><li class="l2"><a href="#b-1-oltp-x-olap">B.1 OLTP x OLAP</a></li><li class="l2"><a href="#b-2-conceitos-de-kimball">B.2 Conceitos de Kimball</a></li><li class="l2"><a href="#b-3-esquemas">B.3 Esquemas</a></li><li class="l2"><a href="#b-4-tipos-de-fato">B.4 Tipos de fato</a></li><li class="l2"><a href="#b-5-slowly-changing-dimensions-scd">B.5 Slowly Changing Dimensions (SCD)</a></li><li class="l2"><a href="#b-6-operacoes-olap">B.6 Operações OLAP</a></li><li class="l2"><a href="#c-1-etl-x-elt">C.1 ETL x ELT</a></li><li class="l2"><a href="#c-2-etapas">C.2 Etapas</a></li><li class="l2"><a href="#c-3-cdc-change-data-capture">C.3 CDC (Change Data Capture)</a></li><li class="l2"><a href="#c-4-batch-x-streaming">C.4 Batch x streaming</a></li><li class="l2"><a href="#c-5-orquestracao-e-dataops">C.5 Orquestração e DataOps</a></li><li class="l2"><a href="#c-6-formatos-de-arquivo">C.6 Formatos de arquivo</a></li><li class="l2"><a href="#c-7-apache-kafka">C.7 Apache Kafka</a></li><li class="l2"><a href="#d-1-os-5-vs">D.1 Os 5 Vs</a></li><li class="l2"><a href="#d-2-hadoop">D.2 Hadoop</a></li><li class="l2"><a href="#d-3-spark">D.3 Spark</a></li><li class="l2"><a href="#e-1-armazenamento-analitico">E.1 Armazenamento analítico</a></li><li class="l2"><a href="#e-2-bancos-nosql-revisao-rapida">E.2 Bancos NoSQL (revisão rápida)</a></li><li class="l2"><a href="#e-3-bancos-vetoriais">E.3 Bancos vetoriais</a></li></ol></details><article id="art"><h1 id="oracle-pl-sql-e-engenharia-de-dados-modelagem-dimensional-etl-elt-pipelines-spark-hadoop-e-bancos-vetoriais">Oracle PL/SQL e engenharia de dados: modelagem dimensional, ETL/ELT, pipelines, Spark, Hadoop e bancos vetoriais</h1>
+<blockquote>
+<p>Criado em 30/12/2026. Cobre o que o SARAH (PL/SQL, modelagem dimensional, ETL/ELT, bancos vetoriais), o Perfil 3 do BACEN (itens 1 e 3, engenharia de dados) e a SES-DF (BD, big data, ETL/ELT) pedem e que as apostilas <code>Banco de dados e SQL</code> e <code>IA e ciência de dados</code> cobrem pouco. Onde aparecer <strong>(confira)</strong>, vale conferir na documentação oficial.
+Pasta sugerida: <code>Concurso/PLSQL e engenharia de dados.md</code>.
+Pré-requisito: SQL básico e avançado, transações e índices da apostila 02.</p>
+</blockquote>
+<hr>
+<h1 id="parte-a-oracle-pl-sql">Parte A. Oracle PL/SQL</h1>
+<h2 id="a-1-o-que-e">A.1 O que é</h2>
+<p><strong>PL/SQL</strong> (<em>Procedural Language/SQL</em>) é a extensão <strong>procedural</strong> do SQL da <strong>Oracle</strong>. Roda <strong>dentro do banco</strong>, com SQL embutido de forma nativa, o que reduz viagens de rede entre aplicação e banco.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ponto</th>
+<th>SQL</th>
+<th>PL/SQL</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Natureza</td>
+<td><strong>Declarativa</strong>, uma instrução por vez</td>
+<td><strong>Procedural</strong>, blocos com variáveis, laços e condições</td>
+</tr>
+<tr>
+<td>Execução</td>
+<td>Um comando</td>
+<td>Um <strong>bloco</strong> inteiro enviado de uma vez</td>
+</tr>
+<tr>
+<td>Reuso</td>
+<td>Não guarda lógica</td>
+<td>Guarda <strong>procedures, functions, packages, triggers</strong></td>
+</tr>
+</tbody></table></div>
+<p>Equivalentes em outros bancos: <strong>T-SQL</strong> (SQL Server), <strong>PL/pgSQL</strong> (PostgreSQL), <strong>SQL/PSM</strong> (MySQL).</p>
+<h2 id="a-2-estrutura-de-um-bloco">A.2 Estrutura de um bloco</h2>
+<pre><code class="language-sql">DECLARE                      -- opcional: variáveis, cursores, tipos
+  v_nome   VARCHAR2(100);
+  v_salario NUMBER(10,2);
+BEGIN                        -- obrigatório: comandos
+  SELECT nome, salario INTO v_nome, v_salario
+    FROM funcionarios WHERE id = 10;
+  DBMS_OUTPUT.PUT_LINE(v_nome || &#39; ganha &#39; || v_salario);
+EXCEPTION                    -- opcional: tratamento de erros
+  WHEN NO_DATA_FOUND THEN
+    DBMS_OUTPUT.PUT_LINE(&#39;Não encontrado&#39;);
+  WHEN OTHERS THEN
+    RAISE;
+END;
+/
+</code></pre>
+<p>Só <strong><code>BEGIN ... END</code></strong> é obrigatório. Blocos podem ser <strong>anônimos</strong> (sem nome, não ficam salvos) ou <strong>nomeados</strong> (procedures, functions, packages, triggers).</p>
+<h2 id="a-3-variaveis-e-tipos">A.3 Variáveis e tipos</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Recurso</th>
+<th>Para que serve</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>VARCHAR2</code>, <code>NUMBER</code>, <code>DATE</code>, <code>BOOLEAN</code> (só em PL/SQL), <code>CLOB</code>, <code>BLOB</code></td>
+<td>Tipos básicos</td>
+</tr>
+<tr>
+<td><strong><code>%TYPE</code></strong></td>
+<td>A variável herda o tipo de uma <strong>coluna</strong>: <code>v_nome funcionarios.nome%TYPE;</code></td>
+</tr>
+<tr>
+<td><strong><code>%ROWTYPE</code></strong></td>
+<td>A variável é um <strong>registro</strong> com o formato de uma linha ou cursor</td>
+</tr>
+<tr>
+<td><code>CONSTANT</code></td>
+<td>Valor fixo</td>
+</tr>
+<tr>
+<td><code>RECORD</code></td>
+<td>Registro definido pelo usuário</td>
+</tr>
+<tr>
+<td><strong>Coleções</strong></td>
+<td><code>TABLE</code> (associative array, <code>INDEX BY</code>), <strong>nested table</strong>, <strong>VARRAY</strong> (tamanho máximo fixo)</td>
+</tr>
+</tbody></table></div>
+<p><code>%TYPE</code> e <code>%ROWTYPE</code> <strong>mantêm o código válido</strong> quando a coluna muda.</p>
+<h2 id="a-4-controle-de-fluxo">A.4 Controle de fluxo</h2>
+<p><code>IF ... ELSIF ... ELSE ... END IF;</code> (atenção: <strong><code>ELSIF</code></strong>, não <code>ELSEIF</code>), <code>CASE</code>, <code>LOOP ... EXIT WHEN ... END LOOP;</code>, <code>WHILE ... LOOP</code>, <code>FOR i IN 1..10 LOOP</code>, <code>GOTO</code> (evitar).</p>
+<h2 id="a-5-cursores">A.5 Cursores</h2>
+<p>Cursor é uma <strong>área de memória</strong> que guarda o resultado de uma consulta para processar <strong>linha a linha</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Implícito</strong></td>
+<td>Criado pelo Oracle para cada <code>INSERT/UPDATE/DELETE/SELECT INTO</code>. Atributos: <code>SQL%ROWCOUNT</code>, <code>SQL%FOUND</code>, <code>SQL%NOTFOUND</code></td>
+</tr>
+<tr>
+<td><strong>Explícito</strong></td>
+<td>Declarado pelo programador: <code>OPEN</code>, <code>FETCH</code>, <code>CLOSE</code></td>
+</tr>
+<tr>
+<td><strong>Cursor FOR LOOP</strong></td>
+<td>Abre, busca e fecha <strong>automaticamente</strong>. O mais seguro e simples</td>
+</tr>
+<tr>
+<td><strong>REF CURSOR</strong></td>
+<td>Cursor <strong>dinâmico</strong>, pode ser devolvido a outro programa (comum para retornar resultados a aplicações)</td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-sql">FOR r IN (SELECT id, nome FROM clientes WHERE ativo = &#39;S&#39;) LOOP
+  DBMS_OUTPUT.PUT_LINE(r.id || &#39; - &#39; || r.nome);
+END LOOP;
+</code></pre>
+<p>Atributos do cursor explícito: <code>%FOUND</code>, <code>%NOTFOUND</code>, <code>%ISOPEN</code>, <code>%ROWCOUNT</code>.</p>
+<p><strong><code>BULK COLLECT</code> e <code>FORALL</code>:</strong> processam <strong>em lote</strong>, reduzindo a troca de contexto entre os motores SQL e PL/SQL, o que melhora muito o desempenho. Use <code>LIMIT</code> no <code>BULK COLLECT</code> para não estourar memória.</p>
+<h2 id="a-6-procedures-e-functions">A.6 Procedures e functions</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ponto</th>
+<th><strong>Procedure</strong></th>
+<th><strong>Function</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Retorna valor</td>
+<td>Não obrigatoriamente (pode usar parâmetros <code>OUT</code>)</td>
+<td><strong>Sempre</strong> retorna um valor (<code>RETURN</code>)</td>
+</tr>
+<tr>
+<td>Uso em SQL</td>
+<td>Não</td>
+<td><strong>Pode</strong> ser chamada em <code>SELECT</code>, <code>WHERE</code> (com restrições)</td>
+</tr>
+<tr>
+<td>Chamada</td>
+<td><code>EXECUTE proc(...)</code> ou dentro de um bloco</td>
+<td><code>SELECT func(...) FROM dual</code></td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-sql">CREATE OR REPLACE PROCEDURE reajustar(p_id IN NUMBER, p_pct IN NUMBER) IS
+BEGIN
+  UPDATE funcionarios SET salario = salario * (1 + p_pct/100) WHERE id = p_id;
+  COMMIT;
+END reajustar;
+/
+
+CREATE OR REPLACE FUNCTION bruto_para_liquido(p_bruto NUMBER) RETURN NUMBER IS
+BEGIN
+  RETURN p_bruto * 0.85;
+END;
+/
+</code></pre>
+<p><strong>Modos de parâmetro:</strong> <code>IN</code> (entrada, padrão), <code>OUT</code> (saída), <code>IN OUT</code> (ambos). <code>NOCOPY</code> pede passagem por referência.</p>
+<p><strong>Direitos de execução:</strong> <code>AUTHID DEFINER</code> (padrão, roda com os <strong>privilégios do dono</strong>) x <code>AUTHID CURRENT_USER</code> (privilégios de <strong>quem chama</strong>).</p>
+<h2 id="a-7-packages">A.7 Packages</h2>
+<p>Pacote agrupa <strong>procedures, functions, variáveis, cursores e tipos</strong> relacionados em uma unidade.</p>
+<ul>
+<li><strong>Especificação</strong> (<code>PACKAGE</code>): a parte <strong>pública</strong> (assinaturas).</li>
+<li><strong>Corpo</strong> (<code>PACKAGE BODY</code>): a <strong>implementação</strong>, com itens privados.</li>
+</ul>
+<p><strong>Vantagens:</strong> modularidade, <strong>ocultação de informação</strong>, <strong>carga única na memória</strong> (melhor desempenho), <strong>variáveis de sessão persistentes</strong>, menos recompilações em cascata (mudar o corpo não invalida quem depende só da especificação). Pacotes de sistema comuns: <code>DBMS_OUTPUT</code>, <code>DBMS_SCHEDULER</code>, <code>UTL_FILE</code>, <code>DBMS_LOB</code>.</p>
+<h2 id="a-8-triggers-gatilhos">A.8 Triggers (gatilhos)</h2>
+<p>Bloco PL/SQL <strong>executado automaticamente</strong> em resposta a um evento.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Classificação</th>
+<th>Opções</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Momento</strong></td>
+<td><code>BEFORE</code>, <code>AFTER</code>, <code>INSTEAD OF</code> (em views)</td>
+</tr>
+<tr>
+<td><strong>Evento</strong></td>
+<td><code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code> (DML); <code>CREATE</code>, <code>ALTER</code>, <code>DROP</code> (DDL); <code>LOGON</code>, <code>LOGOFF</code> (sistema)</td>
+</tr>
+<tr>
+<td><strong>Nível</strong></td>
+<td><strong>Por comando</strong> (<code>STATEMENT</code>, uma vez) ou <strong>por linha</strong> (<code>FOR EACH ROW</code>)</td>
+</tr>
+<tr>
+<td><strong>Compound trigger</strong></td>
+<td>Reúne vários momentos em um só trigger, ajuda a evitar o erro de <strong>tabela mutante</strong></td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>Em trigger de linha, <code>:OLD</code> e <code>:NEW</code> dão os valores <strong>antes e depois</strong>.</li>
+<li><strong>Tabela mutante (ORA-04091):</strong> o trigger de linha tenta consultar ou alterar a <strong>mesma tabela</strong> que o disparou. Solução: <em>compound trigger</em> ou reorganizar a lógica.</li>
+<li><strong>Uso típico:</strong> auditoria, preencher chave a partir de sequência, validação complexa. <strong>Cuidado:</strong> muita lógica escondida em trigger dificulta manutenção e desempenho.</li>
+<li><code>PRAGMA AUTONOMOUS_TRANSACTION</code>: o bloco faz <strong>commit independente</strong> da transação principal (útil em logs).</li>
+</ul>
+<h2 id="a-9-tratamento-de-excecoes">A.9 Tratamento de exceções</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Exceção</th>
+<th>Quando ocorre</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>NO_DATA_FOUND</code></td>
+<td><code>SELECT INTO</code> sem linhas</td>
+</tr>
+<tr>
+<td><code>TOO_MANY_ROWS</code></td>
+<td><code>SELECT INTO</code> com mais de uma linha</td>
+</tr>
+<tr>
+<td><code>ZERO_DIVIDE</code></td>
+<td>Divisão por zero</td>
+</tr>
+<tr>
+<td><code>DUP_VAL_ON_INDEX</code></td>
+<td>Violação de unicidade</td>
+</tr>
+<tr>
+<td><code>VALUE_ERROR</code></td>
+<td>Erro de conversão ou tamanho</td>
+</tr>
+<tr>
+<td><code>OTHERS</code></td>
+<td>Qualquer outra (colocar <strong>por último</strong>)</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><code>RAISE</code>: dispara uma exceção (ou relança a atual). <code>RAISE_APPLICATION_ERROR(-20001, &#39;msg&#39;)</code>: erro <strong>definido pelo usuário</strong> (faixa <strong>-20000 a -20999</strong>).</li>
+<li><code>SQLCODE</code> e <code>SQLERRM</code>: código e mensagem do erro.</li>
+<li>Exceção <strong>não tratada</strong> em um bloco <strong>sobe</strong> para o bloco externo.</li>
+</ul>
+<h2 id="a-10-views-views-materializadas-sequences-e-jobs">A.10 Views, views materializadas, sequences e jobs</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Objeto</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>View</strong></td>
+<td>Consulta guardada. <strong>Não armazena dados</strong>, executa a consulta toda vez. Simplifica acesso e restringe colunas</td>
+</tr>
+<tr>
+<td><strong>View materializada</strong></td>
+<td><strong>Armazena o resultado</strong>. Precisa de <strong>refresh</strong> (<code>COMPLETE</code>, <code>FAST</code> com <em>materialized view log</em>; <code>ON DEMAND</code> ou <code>ON COMMIT</code>). Ótima para agregações caras e DW</td>
+</tr>
+<tr>
+<td><strong>Sequence</strong></td>
+<td>Gera números sequenciais: <code>seq.NEXTVAL</code>, <code>seq.CURRVAL</code>. (Em versões recentes também há colunas <code>IDENTITY</code>)</td>
+</tr>
+<tr>
+<td><strong>Sinônimo</strong></td>
+<td>Apelido para um objeto</td>
+</tr>
+<tr>
+<td><strong>DB Link</strong></td>
+<td>Acesso a outro banco</td>
+</tr>
+<tr>
+<td><strong>Job</strong></td>
+<td>Tarefa agendada com <strong><code>DBMS_SCHEDULER</code></strong> (o antigo era <code>DBMS_JOB</code>). Define programa, agenda (<code>FREQ=DAILY;BYHOUR=2</code>) e execução</td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-sql">BEGIN
+  DBMS_SCHEDULER.CREATE_JOB(
+    job_name        =&gt; &#39;JOB_FECHAMENTO&#39;,
+    job_type        =&gt; &#39;PLSQL_BLOCK&#39;,
+    job_action      =&gt; &#39;BEGIN pkg_fech.executar; END;&#39;,
+    repeat_interval =&gt; &#39;FREQ=DAILY;BYHOUR=2;BYMINUTE=0&#39;,
+    enabled         =&gt; TRUE);
+END;
+/
+</code></pre>
+<h2 id="a-11-pontos-de-oracle-que-costumam-aparecer">A.11 Pontos de Oracle que costumam aparecer</h2>
+<ul>
+<li><strong><code>DUAL</code></strong>: tabela de uma linha para testes (<code>SELECT SYSDATE FROM dual</code>).</li>
+<li><strong><code>ROWNUM</code></strong> (aplicado <strong>antes</strong> do <code>ORDER BY</code>) e <code>FETCH FIRST n ROWS ONLY</code> (12c em diante) para limitar linhas.</li>
+<li><strong><code>NVL</code></strong>, <code>NVL2</code>, <code>COALESCE</code>, <code>DECODE</code>, <code>CASE</code>.</li>
+<li><strong><code>&#39;&#39;</code> (string vazia) é tratado como <code>NULL</code></strong> no Oracle.</li>
+<li><strong><code>VARCHAR2</code></strong> é o tipo recomendado (não use <code>VARCHAR</code>).</li>
+<li><strong><code>COMMIT</code> implícito</strong> em comandos <strong>DDL</strong>.</li>
+<li><strong>Plano de execução:</strong> <code>EXPLAIN PLAN</code>, <code>DBMS_XPLAN</code>. Estatísticas: <code>DBMS_STATS</code>.</li>
+<li><strong>Particionamento, índices B-tree e bitmap</strong> (bitmap bom para colunas de <strong>baixa cardinalidade</strong> em DW).</li>
+<li><strong>Arquitetura:</strong> instância (SGA, processos) x banco (arquivos de dados, redo logs, control files). <strong>Tablespace</strong>, <strong>segmento</strong>, <strong>extent</strong>, <strong>bloco</strong>. <strong>RAC</strong> (vários servidores no mesmo banco), <strong>Data Guard</strong> (standby), <strong>RMAN</strong> (backup).</li>
+<li><strong>Multitenant (CDB/PDB)</strong>: um contêiner com bancos plugáveis (12c em diante).</li>
+</ul>
+<hr>
+<h1 id="parte-b-modelagem-dimensional-e-data-warehouse">Parte B. Modelagem dimensional e Data Warehouse</h1>
+<h2 id="b-1-oltp-x-olap">B.1 OLTP x OLAP</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ponto</th>
+<th><strong>OLTP</strong></th>
+<th><strong>OLAP / DW</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Objetivo</td>
+<td>Operação diária</td>
+<td><strong>Análise</strong> e decisão</td>
+</tr>
+<tr>
+<td>Operações</td>
+<td>Muitas leituras e escritas curtas</td>
+<td>Consultas <strong>pesadas de leitura</strong> e agregação</td>
+</tr>
+<tr>
+<td>Modelo</td>
+<td><strong>Normalizado</strong> (3FN)</td>
+<td><strong>Dimensional</strong> (desnormalizado)</td>
+</tr>
+<tr>
+<td>Histórico</td>
+<td>Estado atual</td>
+<td><strong>Histórico longo</strong></td>
+</tr>
+<tr>
+<td>Volume por consulta</td>
+<td>Poucas linhas</td>
+<td>Milhões de linhas</td>
+</tr>
+<tr>
+<td>Otimização</td>
+<td>Transação rápida</td>
+<td>Leitura e agregação</td>
+</tr>
+</tbody></table></div>
+<h2 id="b-2-conceitos-de-kimball">B.2 Conceitos de Kimball</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Fato</strong></td>
+<td>Evento mensurável (venda, atendimento). Guarda <strong>medidas numéricas</strong> e chaves das dimensões</td>
+</tr>
+<tr>
+<td><strong>Dimensão</strong></td>
+<td><strong>Contexto</strong> da análise (tempo, produto, cliente, local). Atributos descritivos</td>
+</tr>
+<tr>
+<td><strong>Granularidade (grão)</strong></td>
+<td>O <strong>nível de detalhe</strong> de uma linha da fato (ex.: um item de nota fiscal). <strong>Defina primeiro</strong></td>
+</tr>
+<tr>
+<td><strong>Medida aditiva</strong></td>
+<td>Pode somar em todas as dimensões (quantidade vendida)</td>
+</tr>
+<tr>
+<td><strong>Semiaditiva</strong></td>
+<td>Soma em algumas, não em todas (saldo, não soma no tempo)</td>
+</tr>
+<tr>
+<td><strong>Não aditiva</strong></td>
+<td>Não soma (razões, percentuais)</td>
+</tr>
+<tr>
+<td><strong>Chave substituta (surrogate key)</strong></td>
+<td>Inteiro sem significado de negócio, criado no DW</td>
+</tr>
+<tr>
+<td><strong>Dimensão degenerada</strong></td>
+<td>Identificador na tabela fato sem tabela de dimensão (número da nota)</td>
+</tr>
+<tr>
+<td><strong>Dimensão conforme</strong></td>
+<td>Compartilhada entre várias fatos, com o mesmo significado</td>
+</tr>
+<tr>
+<td><strong>Role-playing</strong></td>
+<td>Mesma dimensão usada em papéis diferentes (data do pedido, data da entrega)</td>
+</tr>
+<tr>
+<td><strong>Junk dimension</strong></td>
+<td>Reúne indicadores e flags de baixa cardinalidade</td>
+</tr>
+<tr>
+<td><strong>Tabela fato sem fato (factless)</strong></td>
+<td>Registra a ocorrência de eventos sem medida (presença em aula)</td>
+</tr>
+</tbody></table></div>
+<h2 id="b-3-esquemas">B.3 Esquemas</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Esquema</th>
+<th>Estrutura</th>
+<th>Característica</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Estrela (star)</strong></td>
+<td>Fato no centro, dimensões <strong>desnormalizadas</strong> ligadas direto</td>
+<td>Simples, <strong>consultas rápidas</strong>, mais redundância</td>
+</tr>
+<tr>
+<td><strong>Floco de neve (snowflake)</strong></td>
+<td>Dimensões <strong>normalizadas</strong> em subtabelas</td>
+<td>Menos redundância, <strong>mais junções</strong>, mais complexo</td>
+</tr>
+<tr>
+<td><strong>Constelação (galaxy)</strong></td>
+<td>Várias fatos compartilhando dimensões</td>
+<td>DW corporativo</td>
+</tr>
+</tbody></table></div>
+<h2 id="b-4-tipos-de-fato">B.4 Tipos de fato</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Registra</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Transacional</strong></td>
+<td>Um evento por linha</td>
+</tr>
+<tr>
+<td><strong>Snapshot periódico</strong></td>
+<td>Foto em intervalos regulares (saldo diário)</td>
+</tr>
+<tr>
+<td><strong>Snapshot acumulado</strong></td>
+<td>Ciclo de vida com marcos (pedido, envio, entrega)</td>
+</tr>
+</tbody></table></div>
+<h2 id="b-5-slowly-changing-dimensions-scd">B.5 Slowly Changing Dimensions (SCD)</h2>
+<p>Como tratar <strong>mudança</strong> de um atributo da dimensão (ex.: cliente muda de cidade).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Estratégia</th>
+<th>Histórico</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>SCD 0</strong></td>
+<td>Nunca muda</td>
+<td>Preserva o original</td>
+</tr>
+<tr>
+<td><strong>SCD 1</strong></td>
+<td><strong>Sobrescreve</strong></td>
+<td><strong>Não</strong> guarda histórico</td>
+</tr>
+<tr>
+<td><strong>SCD 2</strong></td>
+<td><strong>Nova linha</strong> com vigência (<code>data_inicio</code>, <code>data_fim</code>, <code>atual</code>) e nova chave substituta</td>
+<td><strong>Histórico completo</strong> (o mais cobrado)</td>
+</tr>
+<tr>
+<td><strong>SCD 3</strong></td>
+<td><strong>Nova coluna</strong> (valor anterior)</td>
+<td>Só <strong>um</strong> valor anterior</td>
+</tr>
+<tr>
+<td><strong>SCD 4 e 6</strong></td>
+<td>Tabela histórica separada; 6 combina 1, 2 e 3</td>
+<td>Variantes</td>
+</tr>
+</tbody></table></div>
+<h2 id="b-6-operacoes-olap">B.6 Operações OLAP</h2>
+<p><strong>Roll-up</strong> (subir na hierarquia, agregar), <strong>drill-down</strong> (descer, detalhar), <strong>slice</strong> (fixa uma dimensão, um &quot;corte&quot;), <strong>dice</strong> (filtra várias dimensões, um &quot;subcubo&quot;), <strong>pivot</strong> (rotaciona eixos).</p>
+<p>Arquiteturas: <strong>ROLAP</strong> (sobre relacional), <strong>MOLAP</strong> (cubo multidimensional), <strong>HOLAP</strong> (híbrida).
+<strong>Data mart:</strong> subconjunto temático do DW. Abordagens: <strong>Kimball</strong> (bottom-up, marts dimensionais integrados por dimensões conformes) x <strong>Inmon</strong> (top-down, DW corporativo normalizado e depois marts).</p>
+<hr>
+<h1 id="parte-c-etl-elt-cdc-e-pipelines">Parte C. ETL, ELT, CDC e pipelines</h1>
+<h2 id="c-1-etl-x-elt">C.1 ETL x ELT</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ponto</th>
+<th><strong>ETL</strong> (Extract, Transform, Load)</th>
+<th><strong>ELT</strong> (Extract, Load, Transform)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Onde transforma</td>
+<td><strong>Antes</strong> de carregar, em servidor intermediário</td>
+<td><strong>Depois</strong>, <strong>dentro</strong> do destino</td>
+</tr>
+<tr>
+<td>Destino típico</td>
+<td>DW tradicional</td>
+<td><strong>Data lake, lakehouse, DW em nuvem</strong></td>
+</tr>
+<tr>
+<td>Dados brutos</td>
+<td>Em geral não guarda</td>
+<td><strong>Guarda</strong> os brutos</td>
+</tr>
+<tr>
+<td>Escala</td>
+<td>Limitada pelo servidor de ETL</td>
+<td>Usa o poder do destino</td>
+</tr>
+<tr>
+<td>Ferramentas</td>
+<td>Informatica, Pentaho, SSIS, Talend</td>
+<td><strong>dbt</strong>, Spark, SQL no DW</td>
+</tr>
+</tbody></table></div>
+<h2 id="c-2-etapas">C.2 Etapas</h2>
+<ol>
+<li><strong>Extração</strong> (completa ou <strong>incremental</strong>).</li>
+<li><strong>Limpeza e transformação:</strong> padronização, deduplicação, validação, enriquecimento, conversão de tipos, tratamento de nulos.</li>
+<li><strong>Carga:</strong> <em>full load</em>, <em>incremental</em>, <em><strong>upsert/merge</strong></em>.</li>
+<li><strong>Área de staging</strong>: zona intermediária de dados brutos.</li>
+</ol>
+<h2 id="c-3-cdc-change-data-capture">C.3 CDC (Change Data Capture)</h2>
+<p>Captura <strong>somente as mudanças</strong> (inserções, alterações, exclusões) da origem.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Técnica</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Baseada em log</strong></td>
+<td>Lê o <strong>log de transações</strong> do banco (binlog, WAL, redo). <strong>Baixo impacto</strong>, captura deletes, quase em tempo real. Ex.: <strong>Debezium</strong></td>
+</tr>
+<tr>
+<td><strong>Baseada em trigger</strong></td>
+<td>Gatilhos gravam mudanças. Mais carga na origem</td>
+</tr>
+<tr>
+<td><strong>Baseada em timestamp</strong></td>
+<td>Coluna <code>updated_at</code>. Simples, <strong>não pega delete</strong></td>
+</tr>
+<tr>
+<td><strong>Comparação (diff)</strong></td>
+<td>Compara snapshots. Custosa</td>
+</tr>
+</tbody></table></div>
+<h2 id="c-4-batch-x-streaming">C.4 Batch x streaming</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ponto</th>
+<th><strong>Batch</strong></th>
+<th><strong>Streaming</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Processa</td>
+<td>Blocos de dados em <strong>janelas</strong></td>
+<td>Eventos <strong>continuamente</strong></td>
+</tr>
+<tr>
+<td>Latência</td>
+<td>Minutos a horas</td>
+<td>Milissegundos a segundos</td>
+</tr>
+<tr>
+<td>Exemplos</td>
+<td>Fechamento diário</td>
+<td>Detecção de fraude</td>
+</tr>
+<tr>
+<td>Ferramentas</td>
+<td>Spark, Hadoop MapReduce</td>
+<td><strong>Kafka, Flink, Spark Structured Streaming</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>Arquitetura Lambda:</strong> camada batch + camada de velocidade + camada de serviço (duplica a lógica). <strong>Arquitetura Kappa:</strong> <strong>só streaming</strong>, reprocessando pelo log.</p>
+<p><strong>Idempotência:</strong> rodar o pipeline mais de uma vez dá o <strong>mesmo resultado</strong> (essencial para reprocessar). Semânticas de entrega: <em>at-most-once</em>, <em><strong>at-least-once</strong></em>, <em><strong>exactly-once</strong></em>.</p>
+<h2 id="c-5-orquestracao-e-dataops">C.5 Orquestração e DataOps</h2>
+<ul>
+<li><strong>Apache Airflow:</strong> orquestra pipelines como <strong>DAGs</strong> (grafos acíclicos dirigidos) escritos em <strong>Python</strong>. Conceitos: <strong>DAG</strong>, <strong>task</strong>, <strong>operator</strong>, <strong>sensor</strong>, <strong>scheduler</strong>, <strong>executor</strong>, agendamento por cron, <em>retries</em>, <em>backfill</em>.</li>
+<li><strong>Outros:</strong> Prefect, Dagster, Azure Data Factory, AWS Glue, Luigi.</li>
+<li><strong>DataOps:</strong> aplica ideias de <strong>DevOps</strong> a dados: versionamento, CI/CD de pipelines, <strong>testes de qualidade</strong>, monitoramento, automação e colaboração.</li>
+<li><strong>Qualidade de dados:</strong> completude, unicidade, validade, consistência, atualidade, acurácia. Ferramentas: Great Expectations, dbt tests.</li>
+<li><strong>Linhagem (lineage)</strong> e <strong>catálogo de dados</strong> mostram a origem e o destino dos dados.</li>
+</ul>
+<h2 id="c-6-formatos-de-arquivo">C.6 Formatos de arquivo</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Formato</th>
+<th>Tipo</th>
+<th>Característica</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>CSV, JSON</strong></td>
+<td>Linha, texto</td>
+<td>Simples, sem esquema forte, grande</td>
+</tr>
+<tr>
+<td><strong>Avro</strong></td>
+<td>Linha, binário</td>
+<td><strong>Esquema embutido</strong>, bom para <strong>streaming</strong> e escrita (Kafka)</td>
+</tr>
+<tr>
+<td><strong>Parquet</strong></td>
+<td><strong>Colunar</strong>, binário</td>
+<td><strong>Compressão</strong> e <strong>leitura só das colunas necessárias</strong>, ótimo para <strong>análise</strong></td>
+</tr>
+<tr>
+<td><strong>ORC</strong></td>
+<td>Colunar</td>
+<td>Parecido com Parquet, forte no ecossistema Hive</td>
+</tr>
+</tbody></table></div>
+<p><strong>Colunar x linha:</strong> colunar lê só as colunas da consulta e comprime melhor (ótimo para OLAP). Linha é melhor para ler/escrever registros inteiros (OLTP).</p>
+<h2 id="c-7-apache-kafka">C.7 Apache Kafka</h2>
+<p>Plataforma de <strong>streaming de eventos</strong>, distribuída, tolerante a falhas.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Tópico</strong></td>
+<td>Canal nomeado de eventos</td>
+</tr>
+<tr>
+<td><strong>Partição</strong></td>
+<td>Divisão do tópico, <strong>paralelismo</strong>. A <strong>ordem só é garantida dentro da partição</strong></td>
+</tr>
+<tr>
+<td><strong>Produtor</strong></td>
+<td>Publica eventos</td>
+</tr>
+<tr>
+<td><strong>Consumidor</strong> e <strong>grupo de consumidores</strong></td>
+<td>Leem eventos. Em um grupo, cada partição vai para <strong>um</strong> consumidor</td>
+</tr>
+<tr>
+<td><strong>Broker</strong></td>
+<td>Servidor do cluster</td>
+</tr>
+<tr>
+<td><strong>Offset</strong></td>
+<td>Posição do evento na partição</td>
+</tr>
+<tr>
+<td><strong>Réplica / líder</strong></td>
+<td>Cópias por <strong>tolerância a falhas</strong></td>
+</tr>
+<tr>
+<td><strong>Retenção</strong></td>
+<td>Os eventos <strong>permanecem</strong> por tempo definido (diferente de uma fila comum que remove ao consumir)</td>
+</tr>
+<tr>
+<td><strong>Kafka Connect / Streams</strong></td>
+<td>Integração e processamento</td>
+</tr>
+<tr>
+<td><strong>Coordenação</strong></td>
+<td>Antes ZooKeeper, hoje <strong>KRaft</strong> (próprio Kafka) <strong>(confira)</strong></td>
+</tr>
+</tbody></table></div>
+<hr>
+<h1 id="parte-d-big-data-hadoop-e-spark">Parte D. Big Data: Hadoop e Spark</h1>
+<h2 id="d-1-os-5-vs">D.1 Os 5 Vs</h2>
+<p><strong>Volume, Velocidade, Variedade, Veracidade e Valor.</strong></p>
+<h2 id="d-2-hadoop">D.2 Hadoop</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>HDFS</strong></td>
+<td>Sistema de arquivos <strong>distribuído</strong>. <strong>NameNode</strong> (metadados), <strong>DataNode</strong> (blocos, padrão <strong>128 MB</strong> e <strong>replicação 3</strong>)</td>
+</tr>
+<tr>
+<td><strong>MapReduce</strong></td>
+<td>Modelo de processamento em lote: <strong>Map</strong> (transforma), <strong>Shuffle/Sort</strong>, <strong>Reduce</strong> (agrega). Grava em <strong>disco</strong> entre as etapas</td>
+</tr>
+<tr>
+<td><strong>YARN</strong></td>
+<td><strong>Gerenciador de recursos</strong> do cluster (ResourceManager, NodeManager)</td>
+</tr>
+<tr>
+<td><strong>Hive</strong></td>
+<td>Consultas <strong>SQL (HiveQL)</strong> sobre dados no HDFS, traduzidas para jobs. <strong>Metastore</strong> guarda os esquemas</td>
+</tr>
+<tr>
+<td><strong>HBase</strong></td>
+<td>Banco <strong>NoSQL colunar</strong> de acesso aleatório sobre o HDFS</td>
+</tr>
+<tr>
+<td><strong>Pig, Sqoop, Flume, Oozie</strong></td>
+<td>Script de dados, transferência entre SGBD e Hadoop, ingestão de logs, orquestração</td>
+</tr>
+</tbody></table></div>
+<p><strong>Princípio:</strong> levar o <strong>processamento até onde os dados estão</strong> (localidade de dados).</p>
+<h2 id="d-3-spark">D.3 Spark</h2>
+<p>Motor de processamento <strong>distribuído, em memória</strong>, mais rápido que o MapReduce para algoritmos iterativos.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>RDD</strong></td>
+<td>Coleção distribuída, <strong>imutável</strong> e tolerante a falhas (reconstruída pela <strong>linhagem</strong>). Baixo nível</td>
+</tr>
+<tr>
+<td><strong>DataFrame</strong></td>
+<td>Dados <strong>tabulares</strong> com esquema, otimizados pelo <strong>Catalyst</strong></td>
+</tr>
+<tr>
+<td><strong>Dataset</strong></td>
+<td>Tipado (Scala e Java)</td>
+</tr>
+<tr>
+<td><strong>Transformação</strong></td>
+<td>Cria novo conjunto, <strong>preguiçosa (lazy)</strong>: <code>map</code>, <code>filter</code>, <code>select</code>, <code>join</code>, <code>groupBy</code></td>
+</tr>
+<tr>
+<td><strong>Ação</strong></td>
+<td><strong>Dispara</strong> a execução: <code>collect</code>, <code>count</code>, <code>show</code>, <code>write</code></td>
+</tr>
+<tr>
+<td><strong>Lazy evaluation</strong></td>
+<td>Nada roda até uma <strong>ação</strong>, permitindo otimizar o plano</td>
+</tr>
+<tr>
+<td><strong>Narrow x Wide</strong></td>
+<td>Narrow: sem movimentar dados entre partições (<code>map</code>, <code>filter</code>). <strong>Wide</strong>: exige <strong>shuffle</strong> (<code>groupBy</code>, <code>join</code>, <code>reduceByKey</code>)</td>
+</tr>
+<tr>
+<td><strong>Shuffle</strong></td>
+<td>Redistribuição de dados entre nós pela rede. <strong>Caro</strong>, evitar</td>
+</tr>
+<tr>
+<td><strong>DAG</strong></td>
+<td>Plano de execução dividido em <strong>stages</strong> e <strong>tasks</strong></td>
+</tr>
+<tr>
+<td><strong>Driver e executors</strong></td>
+<td>O driver coordena, os executors executam as tarefas</td>
+</tr>
+<tr>
+<td><strong>Cache/persist</strong></td>
+<td>Mantém dados em memória para reuso</td>
+</tr>
+<tr>
+<td><strong>Módulos</strong></td>
+<td><strong>Spark SQL</strong>, <strong>Structured Streaming</strong>, <strong>MLlib</strong>, <strong>GraphX</strong></td>
+</tr>
+<tr>
+<td><strong>PySpark</strong></td>
+<td>API em Python</td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-python">df = spark.read.parquet(&quot;vendas/&quot;)
+res = (df.filter(df.ano == 2026)
+         .groupBy(&quot;regiao&quot;).sum(&quot;valor&quot;))   # nada executou ainda (lazy)
+res.show()                                  # ação: dispara
+</code></pre>
+<p><strong>Hadoop MapReduce x Spark:</strong> Spark guarda dados <strong>em memória</strong> entre as etapas, tem API mais rica e suporta batch, streaming, SQL e ML. MapReduce grava em disco. O Spark pode rodar <strong>sobre o YARN</strong> e ler do HDFS.</p>
+<hr>
+<h1 id="parte-e-data-lake-lakehouse-bancos-vetoriais">Parte E. Data lake, lakehouse, bancos vetoriais</h1>
+<h2 id="e-1-armazenamento-analitico">E.1 Armazenamento analítico</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Data warehouse</strong></td>
+<td>Dados <strong>estruturados e tratados</strong>, esquema definido <strong>antes</strong> da escrita (<em>schema-on-write</em>)</td>
+</tr>
+<tr>
+<td><strong>Data lake</strong></td>
+<td>Dados <strong>brutos</strong> de qualquer formato, esquema aplicado <strong>na leitura</strong> (<em>schema-on-read</em>). Risco de virar &quot;pântano&quot; (<em>data swamp</em>) sem governança</td>
+</tr>
+<tr>
+<td><strong>Lakehouse</strong></td>
+<td>Lake com recursos de DW (transações <strong>ACID</strong>, esquema, governança). Formatos de tabela: <strong>Delta Lake, Apache Iceberg, Apache Hudi</strong></td>
+</tr>
+<tr>
+<td><strong>Arquitetura medalhão</strong></td>
+<td>Camadas <strong>Bronze</strong> (bruto), <strong>Silver</strong> (limpo), <strong>Gold</strong> (pronto para consumo)</td>
+</tr>
+<tr>
+<td><strong>Data mesh</strong></td>
+<td>Abordagem <strong>descentralizada</strong>: dados como <strong>produto</strong> de cada domínio, com governança federada</td>
+</tr>
+<tr>
+<td><strong>Data fabric</strong></td>
+<td>Camada integradora de dados e metadados</td>
+</tr>
+</tbody></table></div>
+<h2 id="e-2-bancos-nosql-revisao-rapida">E.2 Bancos NoSQL (revisão rápida)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Exemplo</th>
+<th>Quando usar</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Chave-valor</strong></td>
+<td>Redis, DynamoDB</td>
+<td>Cache, sessão</td>
+</tr>
+<tr>
+<td><strong>Documento</strong></td>
+<td>MongoDB</td>
+<td>Dados semiestruturados (JSON)</td>
+</tr>
+<tr>
+<td><strong>Colunar (família de colunas)</strong></td>
+<td>Cassandra, HBase</td>
+<td>Escrita massiva, séries</td>
+</tr>
+<tr>
+<td><strong>Grafo</strong></td>
+<td>Neo4j</td>
+<td>Relacionamentos (redes sociais, fraude)</td>
+</tr>
+</tbody></table></div>
+<p><strong>Teorema CAP:</strong> em partição de rede, escolhe-se entre <strong>consistência</strong> e <strong>disponibilidade</strong> (C, A, P: só dois entre três na prática). <strong>BASE</strong> (basicamente disponível, estado flexível, consistência eventual) x <strong>ACID</strong>.</p>
+<h2 id="e-3-bancos-vetoriais">E.3 Bancos vetoriais</h2>
+<p>Armazenam <strong>embeddings</strong> (vetores de centenas ou milhares de dimensões) e fazem <strong>busca por similaridade</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Embedding</strong></td>
+<td>Vetor que representa o <strong>significado</strong> de um texto, imagem ou áudio</td>
+</tr>
+<tr>
+<td><strong>Métricas de similaridade</strong></td>
+<td><strong>Cosseno</strong> (ângulo), <strong>produto interno</strong>, <strong>distância euclidiana (L2)</strong></td>
+</tr>
+<tr>
+<td><strong>Busca exata (kNN)</strong></td>
+<td>Compara com todos. Precisa, <strong>lenta</strong> em escala</td>
+</tr>
+<tr>
+<td><strong>Busca aproximada (ANN)</strong></td>
+<td>Troca um pouco de precisão por <strong>muita velocidade</strong></td>
+</tr>
+<tr>
+<td><strong>Índices ANN</strong></td>
+<td><strong>HNSW</strong> (grafo hierárquico), <strong>IVF</strong> (agrupamentos), <strong>PQ</strong> (quantização)</td>
+</tr>
+<tr>
+<td><strong>Produtos</strong></td>
+<td>Pinecone, Milvus, Qdrant, Weaviate, Chroma; extensões como <strong>pgvector</strong> (PostgreSQL) e busca vetorial no Oracle (23ai) <strong>(confira)</strong></td>
+</tr>
+<tr>
+<td><strong>Uso principal</strong></td>
+<td><strong>RAG</strong>, busca semântica, recomendação, detecção de duplicatas</td>
+</tr>
+<tr>
+<td><strong>Busca híbrida</strong></td>
+<td>Combina busca <strong>lexical</strong> (palavras-chave, BM25) e <strong>vetorial</strong></td>
+</tr>
+</tbody></table></div>
+<p>Fluxo do RAG: <strong>indexar</strong> (dividir em <em>chunks</em>, gerar embeddings, gravar) → <strong>consultar</strong> (embedding da pergunta, buscar os mais próximos) → <strong>gerar</strong> (enviar os trechos ao LLM como contexto).</p>
+<hr>
+<h1 id="parte-f-como-isso-cai-em-prova">Parte F. Como isso cai em prova</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Pergunta típica</th>
+<th>Resposta curta</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Só <code>BEGIN...END</code> é obrigatório?</td>
+<td>Sim. <code>DECLARE</code> e <code>EXCEPTION</code> são opcionais</td>
+</tr>
+<tr>
+<td>Procedure x function</td>
+<td>Function <strong>sempre retorna</strong> e pode ser usada em SQL</td>
+</tr>
+<tr>
+<td><code>%TYPE</code> x <code>%ROWTYPE</code></td>
+<td>Tipo de <strong>uma coluna</strong> x formato de <strong>uma linha</strong></td>
+</tr>
+<tr>
+<td>Para que serve <code>BULK COLLECT</code></td>
+<td>Reduz trocas de contexto, <strong>processa em lote</strong></td>
+</tr>
+<tr>
+<td>Trigger <code>:OLD</code> e <code>:NEW</code></td>
+<td>Valores <strong>antes</strong> e <strong>depois</strong> (por linha)</td>
+</tr>
+<tr>
+<td>Erro de tabela mutante</td>
+<td>Trigger de linha acessando a <strong>própria tabela</strong></td>
+</tr>
+<tr>
+<td>View x view materializada</td>
+<td>A materializada <strong>armazena</strong> o resultado</td>
+</tr>
+<tr>
+<td>Fato x dimensão</td>
+<td>Medidas x contexto</td>
+</tr>
+<tr>
+<td>Esquema estrela x floco de neve</td>
+<td>Desnormalizado e rápido x normalizado e com mais junções</td>
+</tr>
+<tr>
+<td>SCD tipo 2</td>
+<td><strong>Nova linha</strong> com histórico completo</td>
+</tr>
+<tr>
+<td>ETL x ELT</td>
+<td>Transforma <strong>antes</strong> x <strong>depois</strong> de carregar</td>
+</tr>
+<tr>
+<td>CDC baseado em log</td>
+<td>Lê o <strong>log de transações</strong>, baixo impacto, pega deletes</td>
+</tr>
+<tr>
+<td>Parquet</td>
+<td><strong>Colunar</strong>, bom para análise</td>
+</tr>
+<tr>
+<td>Kafka garante ordem onde?</td>
+<td><strong>Dentro da partição</strong></td>
+</tr>
+<tr>
+<td>Spark: o que é lazy evaluation</td>
+<td>Só executa quando há uma <strong>ação</strong></td>
+</tr>
+<tr>
+<td>Operação que causa shuffle</td>
+<td><code>groupBy</code>, <code>join</code>, <code>reduceByKey</code></td>
+</tr>
+<tr>
+<td>Hadoop: replicação padrão</td>
+<td><strong>3</strong> cópias</td>
+</tr>
+<tr>
+<td>Lakehouse</td>
+<td>Lake + <strong>ACID</strong> e governança</td>
+</tr>
+<tr>
+<td>Para que serve um banco vetorial</td>
+<td><strong>Busca por similaridade</strong> de embeddings, base do RAG</td>
+</tr>
+</tbody></table></div>
+<h1 id="parte-g-pegadinhas">Parte G. Pegadinhas</h1>
+<ol>
+<li><strong><code>ELSIF</code></strong>, não <code>ELSEIF</code>, no PL/SQL.</li>
+<li><strong><code>&#39;&#39;</code> vira <code>NULL</code></strong> no Oracle.</li>
+<li><strong>DDL faz commit implícito.</strong></li>
+<li><strong><code>ROWNUM</code> é aplicado antes do <code>ORDER BY</code>.</strong></li>
+<li><strong>View comum não guarda dados.</strong></li>
+<li><strong>SCD 1 sobrescreve e perde o histórico. SCD 2 guarda.</strong></li>
+<li><strong>Grão é a primeira decisão</strong> da modelagem dimensional.</li>
+<li><strong>Medida semiaditiva (saldo) não soma no tempo.</strong></li>
+<li><strong>ELT não é &quot;ETL mais rápido&quot;</strong>: muda <strong>onde</strong> acontece a transformação.</li>
+<li><strong>Kafka não apaga a mensagem ao consumir.</strong> Retém por período configurado.</li>
+<li><strong>Spark não substitui o HDFS.</strong> É motor de processamento. Pode ler do HDFS.</li>
+<li><strong>Transformação é lazy. Ação executa.</strong></li>
+<li><strong>Banco vetorial não é &quot;banco que guarda gráficos&quot;.</strong> Guarda vetores numéricos.</li>
+<li><strong>Data lake sem governança vira data swamp.</strong></li>
+</ol>
+<h1 id="parte-h-como-estudar">Parte H. Como estudar</h1>
+<ol>
+<li>Faça as questões de banco de dados e de análise de dados dos cadernos SARAH e DPDF.</li>
+<li>Leia as partes A e B primeiro (SARAH cita PL/SQL e dimensional explicitamente).</li>
+<li>Desenhe de memória um <strong>esquema estrela</strong> de vendas (fato e 4 dimensões) e as <strong>linhas do SCD 2</strong> de um cliente que mudou de cidade.</li>
+<li>Anote cada erro em uma linha.</li>
+</ol>
+</article>
+<div class="pn"><a href="/docs/maria-da-penha-politica-para-mulheres-no-df-informatica-basica-e-primeiros-socorros.html"><span>Anterior</span>14b. Lei Maria da Penha, Política para Mulheres no DF, Informática Básica e Primeiros Socorros</a><a href="/docs/portugues.html" style="text-align:right"><span>Próximo</span>1. Interpretação e compreensão de texto</a></div></div>
+<script>
+(function(){var K='bib-fs',P='bib-pos:plsql-e-engenharia-de-dados',fs=parseInt(localStorage.getItem(K)||'18',10),r=document.documentElement;
+function set(n){fs=Math.min(26,Math.max(14,n));r.style.setProperty('--fs',fs+'px');try{localStorage.setItem(K,fs)}catch(e){}}
+set(fs);document.getElementById('am').onclick=function(){set(fs-1)};document.getElementById('ap').onclick=function(){set(fs+1)};
+try{localStorage.setItem('bib-last',JSON.stringify({u:'/docs/plsql-e-engenharia-de-dados.html',t:"Oracle PL/SQL e engenharia de dados: modelagem dimensional, ETL/ELT, pipelines, Spark, Hadoop e bancos vetoriais"}));var y=parseInt(localStorage.getItem(P)||'0',10);if(y&&!location.hash)setTimeout(function(){scrollTo(0,y)},50)}catch(e){}
+var tm;addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){try{localStorage.setItem(P,Math.round(scrollY))}catch(e){}},300)});
+document.querySelectorAll('details.toc a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('details.toc').open=false})});
+// busca dentro do documento (o app instalado na tela inicial não tem Ctrl+F)
+var art=document.getElementById('art'),bar=document.getElementById('sbar'),si=document.getElementById('si'),sn=document.getElementById('sn'),hits=[],cur=-1,t2;
+function nz(c){return c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function clear(){art.querySelectorAll('mark.f').forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()});hits=[];cur=-1}
+function show(i){if(!hits.length){sn.textContent='0/0';return}if(cur>=0)hits[cur].classList.remove('cur');cur=(i+hits.length)%hits.length;hits[cur].classList.add('cur');sn.textContent=(cur+1)+'/'+hits.length;var r=hits[cur].getBoundingClientRect();scrollTo(0,scrollY+r.top-window.innerHeight/3)}
+function find(){clear();var q=si.value.trim();if(q.length<2){sn.textContent='0/0';return}var nq=nz(q),w=document.createTreeWalker(art,NodeFilter.SHOW_TEXT),nodes=[],n;while(n=w.nextNode())nodes.push(n);
+nodes.forEach(function(node){var txt=node.nodeValue,map=[],ns='';for(var i=0;i<txt.length;i++){var c=nz(txt[i]);for(var j=0;j<c.length;j++){ns+=c[j];map.push(i)}}
+var pos=[],k=-1;while((k=ns.indexOf(nq,k+1))>=0)pos.push(k);if(!pos.length)return;
+var frag=document.createDocumentFragment(),last=0;pos.forEach(function(s){var a=map[s],b=map[s+nq.length-1]+1;if(a<last)return;frag.appendChild(document.createTextNode(txt.slice(last,a)));var m=document.createElement('mark');m.className='f';m.textContent=txt.slice(a,b);frag.appendChild(m);hits.push(m);last=b});
+frag.appendChild(document.createTextNode(txt.slice(last)));node.parentNode.replaceChild(frag,node)});show(0)}
+function open(){bar.classList.add('on');si.focus();si.select()}
+function close(){bar.classList.remove('on');clear();si.value='';sn.textContent='0/0'}
+document.getElementById('sb').onclick=function(){bar.classList.contains('on')?close():open()};
+document.getElementById('sc').onclick=close;
+document.getElementById('sx').onclick=function(){show(cur+1)};document.getElementById('sp').onclick=function(){show(cur-1)};
+si.addEventListener('input',function(){clearTimeout(t2);t2=setTimeout(find,250)});
+si.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();show(e.shiftKey?cur-1:cur+1)}else if(e.key==='Escape')close()});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('/sw.js').catch(function(){});})();
+</script></body></html>

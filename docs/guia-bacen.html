@@ -1,0 +1,259 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0b6b82"><link rel="manifest" href="/manifest.webmanifest"><title>Guia BACEN: Auditor, perfis de TI (Edital de 28/12/2026)</title><style>
+:root{--bg:#f6f7f9;--surface:#fff;--ink:#1b2430;--muted:#5b6675;--line:#dfe3e9;--accent:#0b6b82;--soft:#e3f1f5;--code:#eef1f4;--fs:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#12161b;--surface:#1a2027;--ink:#e6eaf0;--muted:#9aa6b4;--line:#2b343e;--accent:#58b6cf;--soft:#173038;--code:#222a33}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;padding:8px 12px}
+.bar a.b,.bar button{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;text-decoration:none;cursor:pointer}
+.bar .sp{flex:1;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+h1.t{font-size:24px;margin:8px 0 4px}p.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+article{font-size:var(--fs);line-height:1.65;overflow-wrap:anywhere}
+article h1{font-size:1.5em;line-height:1.25;margin:1.2em 0 .5em}article h2{font-size:1.28em;margin:1.8em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}
+article h3{font-size:1.1em;margin:1.4em 0 .4em}article h4{font-size:1em;margin:1.2em 0 .3em}
+article p,article li{text-wrap:pretty}article img{max-width:100%}
+article code{font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:.1em .35em;border-radius:4px}
+article pre{background:var(--code);border-radius:8px;padding:12px 14px;overflow-x:auto;line-height:1.5}
+article pre code{background:none;padding:0;font-size:.82em;white-space:pre}
+article blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+.tw{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;font-size:.88em;min-width:100%}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--code)}
+details.toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0 6px}
+details.toc summary{cursor:pointer;font-weight:600;font-size:15px}details.toc ol{margin:8px 0 2px;padding-left:0;list-style:none;font-size:15px}
+details.toc li.l3{padding-left:16px;font-size:14px}details.toc li{padding:3px 0}
+.sbar{position:sticky;top:49px;z-index:4;display:none;gap:6px;align-items:center;background:var(--surface);border-bottom:1px solid var(--line);padding:8px 12px}
+.sbar.on{display:flex}.sbar input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.sbar button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}
+.sbar .n{font-size:13px;color:var(--muted);min-width:42px;text-align:center;white-space:nowrap}
+mark.f{background:#ffe38a;color:#000;border-radius:2px}mark.f.cur{background:#ff9f43;outline:2px solid #ff9f43}
+@media(max-width:480px){.bar .sp{font-size:0}}
+.pn{display:flex;gap:10px;justify-content:space-between;margin-top:34px;font-size:15px}.pn a{flex:1;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;text-decoration:none}
+.pn span{display:block;font-size:12px;color:var(--muted)}
+input[type=search]{width:100%;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.g{margin:22px 0 6px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.li{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:7px 0;text-decoration:none;color:var(--ink)}
+.li small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.li mark,.sn mark{background:#ffe38a;color:#000;border-radius:2px}
+.sn{font-size:14px;color:var(--muted);margin-top:4px}
+.cont{display:block;background:var(--soft);border:1px solid var(--accent);border-radius:10px;padding:11px 14px;margin:12px 0;text-decoration:none;color:var(--ink)}
+</style></head><body>
+<div class="bar"><a class="b" href="/docs/">Biblioteca</a><a class="b" href="/">Caderno</a><span class="sp">Guia BACEN: Auditor, perfis de TI (Edital de 28/12/2026)</span><button id="sb" aria-label="Buscar neste documento">Buscar</button><button id="am" aria-label="Diminuir letra">A-</button><button id="ap" aria-label="Aumentar letra">A+</button></div>
+<div class="sbar" id="sbar"><input id="si" type="search" placeholder="Buscar neste documento" autocomplete="off"><span class="n" id="sn">0/0</span><button id="sp" aria-label="Anterior">&#8249;</button><button id="sx" aria-label="Próximo">&#8250;</button><button id="sc" aria-label="Fechar">&#215;</button></div>
+<div class="wrap"><details class="toc"><summary>Sumário (8)</summary><ol><li class="l2"><a href="#1-o-que-mudou">1. O que mudou</a></li><li class="l2"><a href="#2-os-4-perfis-do-auditor">2. Os 4 perfis do Auditor</a></li><li class="l2"><a href="#3-estrutura-da-prova-objetiva">3. Estrutura da prova objetiva</a></li><li class="l2"><a href="#4-conteudo-especifico-do-perfil-3-e-o-que-estudar">4. Conteúdo específico do Perfil 3 e o que estudar</a></li><li class="l2"><a href="#5-perfil-4-seguranca-cibernetica-alternativa">5. Perfil 4, Segurança Cibernética (alternativa)</a></li><li class="l2"><a href="#6-como-encaixar-no-seu-calendario">6. Como encaixar no seu calendário</a></li><li class="l2"><a href="#7-dicas-de-prova-da-fgv">7. Dicas de prova da FGV</a></li><li class="l2"><a href="#8-resumo-das-acoes">8. Resumo das ações</a></li></ol></details><article id="art"><h1 id="guia-bacen-auditor-perfis-de-ti-edital-de-28-12-2026">Guia BACEN: Auditor, perfis de TI (Edital de 28/12/2026)</h1>
+<p>Atualizado em 30/12/2026. Este guia <strong>substitui</strong> o guia antigo, que partia de uma premissa errada: eu achava que haveria um perfil de TI genérico. O edital saiu e não é assim. Tudo abaixo foi lido do edital e de resumos dele. Itens marcados com <strong>(confira)</strong> eu não consegui verificar direito: confirme no edital oficial (DOU de 28/12/2026 e site da FGV) antes de agir.</p>
+<h2 id="1-o-que-mudou">1. O que mudou</h2>
+<ul>
+<li>Banca: <strong>FGV</strong>. Cargos: <strong>Auditor</strong> (100 vagas, edital 1) e <strong>Técnico</strong> (50 vagas, edital 2).</li>
+<li>Inscrição: <strong>de 04/01/2027 (16h) a 04/02/2027 (18h)</strong>. A GRU de R$ 100 (Auditor) vai até <strong>05/02/2027</strong> <strong>(confira o valor)</strong>. Pedido de isenção de 04 a 06/01.</li>
+<li>Prova objetiva e discursiva: <strong>11/04/2027, data provável</strong> <strong>(confira)</strong>. Um site cita 05/04 como data de consulta de local.</li>
+<li>O Auditor tem 4 perfis. Dois são de TI. Você escolhe <strong>um</strong> perfil na inscrição.</li>
+</ul>
+<h2 id="2-os-4-perfis-do-auditor">2. Os 4 perfis do Auditor</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Perfil</th>
+<th>Vagas</th>
+<th>Serve para você?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 Supervisão</td>
+<td>37</td>
+<td>Não</td>
+</tr>
+<tr>
+<td>2 Política Econômica</td>
+<td>10</td>
+<td>Não</td>
+</tr>
+<tr>
+<td><strong>3 Inteligência de Dados</strong></td>
+<td><strong>38</strong> (Brasília 26, RJ 5, SP 7)</td>
+<td><strong>Sim, é o principal</strong></td>
+</tr>
+<tr>
+<td><strong>4 Segurança Cibernética</strong></td>
+<td><strong>15</strong> (Brasília)</td>
+<td><strong>Alternativa</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>Recomendação: Perfil 3.</strong> Ele cobre banco de dados, engenharia de dados, estatística, Python e BI, que é o que você já faz e estuda. Tem mais que o dobro de vagas do Perfil 4. O Perfil 4 exige uma pilha de segurança (SOC, SIEM, criptografia aplicada, resposta a incidentes) que você teria de montar quase do zero em 14 semanas. A decisão é sua. Se quiser o Perfil 4, me avise que eu escrevo o documento de segurança cibernética e os vídeos dele.</p>
+<h2 id="3-estrutura-da-prova-objetiva">3. Estrutura da prova objetiva</h2>
+<ul>
+<li><strong>90 questões</strong>, 5 alternativas, <strong>sem desconto por erro</strong>. Então marque tudo, mesmo no chute.</li>
+<li><strong>30 gerais:</strong> Português 10, Inglês 8, Raciocínio lógico-matemático 6, Legislação e ética 6.</li>
+<li><strong>60 específicas</strong> do perfil.</li>
+<li><strong>Mínimos para não ser eliminado:</strong> 15 nas gerais e 30 nas específicas.</li>
+<li><strong>Discursiva:</strong> 2 questões de até 30 linhas, 20 pontos cada, <strong>manuscrita</strong>, mínimo de 10 em cada. Treine à mão.</li>
+<li><strong>Títulos:</strong> até 10 pontos <strong>(confira o que vale)</strong>.</li>
+</ul>
+<h2 id="4-conteudo-especifico-do-perfil-3-e-o-que-estudar">4. Conteúdo específico do Perfil 3 e o que estudar</h2>
+<p>Itens do edital, número de questões (peso) e onde estudar. Todos os documentos novos estão na sua pasta <code>Concurso</code>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Bloco do edital</th>
+<th>Peso</th>
+<th>Onde estudar</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Fundamentos, arquitetura, modelagem e banco de dados</td>
+<td>10</td>
+<td>Apostilas 02 e 02b, <code>PLSQL e engenharia de dados</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Programação e engenharia de software aplicada a dados</td>
+<td>6</td>
+<td><code>Python, R e BI</code> (A e B), apostilas 03, 04 e 06</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Engenharia, integração e processamento de dados</td>
+<td>8</td>
+<td><code>PLSQL e engenharia de dados</code> (C a E)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Probabilidade, estatística, econometria e inferência</td>
+<td>10</td>
+<td><code>Estatística e econometria</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Análise, BI e visualização</td>
+<td>6</td>
+<td><code>Python, R e BI</code> (C a E)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Machine learning, ciência de dados e IA</td>
+<td>8</td>
+<td>Apostila 10, <code>Agentes de IA, MCP, A2A e prompts</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Qualidade, governança, privacidade, segurança, ética e IA responsável</td>
+<td>6</td>
+<td><code>Governança de dados e inteligência de decisão</code> (A), <code>Segurança da informação</code> e <code>LGPD</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Inteligência de decisão, setor público e contexto do Banco Central</td>
+<td>6</td>
+<td><code>Governança de dados e inteligência de decisão</code> (B a D)</td>
+</tr>
+</tbody></table></div>
+<p><strong>Onde está o ponto:</strong> os blocos 1 e 4 valem <strong>20 das 60 questões</strong> e o 4 (estatística) é o que você menos domina. Comece por ele.</p>
+<p>Gerais:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Matéria</th>
+<th>Questões</th>
+<th>Onde estudar</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Português</td>
+<td>10</td>
+<td>Apostila de Português e trilha P2 do cronograma</td>
+</tr>
+<tr>
+<td>Inglês</td>
+<td>8</td>
+<td><code>Inglês para concursos</code></td>
+</tr>
+<tr>
+<td>Raciocínio lógico-matemático</td>
+<td>6</td>
+<td><code>Raciocínio lógico e matemática</code></td>
+</tr>
+<tr>
+<td>Legislação e ética</td>
+<td>6</td>
+<td><code>Legislação e ética federal</code></td>
+</tr>
+</tbody></table></div>
+<h2 id="5-perfil-4-seguranca-cibernetica-alternativa">5. Perfil 4, Segurança Cibernética (alternativa)</h2>
+<p>Só vale se você preferir segurança. O que eu <strong>não</strong> tenho coberto ainda, e que o perfil deve pedir <strong>(confira o conteúdo no edital)</strong>: SOC e SIEM, MITRE ATT&amp;CK, resposta a incidentes e forense, HSM e gestão de chaves, PAM, continuidade de negócios e as normas do setor financeiro. O que você já tem serve em parte: <code>Segurança da informação</code>, <code>Redes e SO</code> e <code>Atualizações de versões e normas</code> (NIST CSF 2.0 e ISO 27005).</p>
+<h2 id="6-como-encaixar-no-seu-calendario">6. Como encaixar no seu calendário</h2>
+<ol>
+<li><strong>Até 03/01:</strong> decida se vai se inscrever e em qual perfil.</li>
+<li><strong>04/01 a 04/02:</strong> inscreva-se cedo, não no último dia. Pague a GRU até 05/02.</li>
+<li><strong>Estudo:</strong> o pacote BACEN é o item 15 do <code>Cronograma de estudo</code>. Ele só entra depois do SARAH (31/01) e do DPDF (21/02). Entre 22/02 e 11/04 sobram cerca de 7 semanas, o que é apertado para o bloco de estatística. Por isso o bloco 4 do Perfil 3 (estatística) pode começar já em janeiro, em doses curtas, se você sentir que o SARAH está sob controle.</li>
+<li><strong>Vídeos:</strong> os resumos em vídeo do BACEN estão no <code>Videos NotebookLM restantes</code>, grupo C (EST, DAD, DEN, GOV, DEC, RLM, MAT, LEG e ING).</li>
+<li><strong>Questões:</strong> os cadernos BACEN que existem hoje foram escritos no formato antigo (TI genérico). Eles servem para revisão, mas não imitam a FGV. Se decidir se inscrever, posso refazer o caderno no estilo FGV com o conteúdo do Perfil 3.</li>
+</ol>
+<h2 id="7-dicas-de-prova-da-fgv">7. Dicas de prova da FGV</h2>
+<ul>
+<li>Como não há desconto por erro, <strong>nunca deixe em branco</strong>.</li>
+<li>A FGV gosta de enunciados longos e de alternativas que misturam um termo certo com um detalhe errado. Leia a alternativa até o fim.</li>
+<li>Cuidado com a nota mínima: 15 nas gerais e 30 nas específicas. Não deixe Inglês, lógica e legislação a zero por achar que TI compensa.</li>
+<li>Na discursiva, escreva direto: definição, exemplo, vantagem e limitação, dentro de 30 linhas, sem rascunhar demais.</li>
+</ul>
+<h2 id="8-resumo-das-acoes">8. Resumo das ações</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Quando</th>
+<th>O que fazer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Até 03/01</td>
+<td>Decidir se vai fazer e qual perfil</td>
+</tr>
+<tr>
+<td>04/01 a 04/02</td>
+<td>Fazer a inscrição</td>
+</tr>
+<tr>
+<td>Até 05/02</td>
+<td>Pagar a GRU</td>
+</tr>
+<tr>
+<td>22/02 em diante</td>
+<td>Pacote BACEN do cronograma (e estatística em janeiro, se der)</td>
+</tr>
+<tr>
+<td>Perto de 05/04</td>
+<td>Conferir o local de prova</td>
+</tr>
+<tr>
+<td>11/04</td>
+<td>Prova (data provável)</td>
+</tr>
+</tbody></table></div>
+</article>
+<div class="pn"><a href="/docs/governanca-e-gestao-de-ti.html"><span>Anterior</span>1. Governança x gestão e conceitos de base</a><a href="/docs/ia-e-ciencia-de-dados.html" style="text-align:right"><span>Próximo</span>1. Visão geral: IA, aprendizado de máquina e ciência de dados</a></div></div>
+<script>
+(function(){var K='bib-fs',P='bib-pos:guia-bacen',fs=parseInt(localStorage.getItem(K)||'18',10),r=document.documentElement;
+function set(n){fs=Math.min(26,Math.max(14,n));r.style.setProperty('--fs',fs+'px');try{localStorage.setItem(K,fs)}catch(e){}}
+set(fs);document.getElementById('am').onclick=function(){set(fs-1)};document.getElementById('ap').onclick=function(){set(fs+1)};
+try{localStorage.setItem('bib-last',JSON.stringify({u:'/docs/guia-bacen.html',t:"Guia BACEN: Auditor, perfis de TI (Edital de 28/12/2026)"}));var y=parseInt(localStorage.getItem(P)||'0',10);if(y&&!location.hash)setTimeout(function(){scrollTo(0,y)},50)}catch(e){}
+var tm;addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){try{localStorage.setItem(P,Math.round(scrollY))}catch(e){}},300)});
+document.querySelectorAll('details.toc a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('details.toc').open=false})});
+// busca dentro do documento (o app instalado na tela inicial não tem Ctrl+F)
+var art=document.getElementById('art'),bar=document.getElementById('sbar'),si=document.getElementById('si'),sn=document.getElementById('sn'),hits=[],cur=-1,t2;
+function nz(c){return c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function clear(){art.querySelectorAll('mark.f').forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()});hits=[];cur=-1}
+function show(i){if(!hits.length){sn.textContent='0/0';return}if(cur>=0)hits[cur].classList.remove('cur');cur=(i+hits.length)%hits.length;hits[cur].classList.add('cur');sn.textContent=(cur+1)+'/'+hits.length;var r=hits[cur].getBoundingClientRect();scrollTo(0,scrollY+r.top-window.innerHeight/3)}
+function find(){clear();var q=si.value.trim();if(q.length<2){sn.textContent='0/0';return}var nq=nz(q),w=document.createTreeWalker(art,NodeFilter.SHOW_TEXT),nodes=[],n;while(n=w.nextNode())nodes.push(n);
+nodes.forEach(function(node){var txt=node.nodeValue,map=[],ns='';for(var i=0;i<txt.length;i++){var c=nz(txt[i]);for(var j=0;j<c.length;j++){ns+=c[j];map.push(i)}}
+var pos=[],k=-1;while((k=ns.indexOf(nq,k+1))>=0)pos.push(k);if(!pos.length)return;
+var frag=document.createDocumentFragment(),last=0;pos.forEach(function(s){var a=map[s],b=map[s+nq.length-1]+1;if(a<last)return;frag.appendChild(document.createTextNode(txt.slice(last,a)));var m=document.createElement('mark');m.className='f';m.textContent=txt.slice(a,b);frag.appendChild(m);hits.push(m);last=b});
+frag.appendChild(document.createTextNode(txt.slice(last)));node.parentNode.replaceChild(frag,node)});show(0)}
+function open(){bar.classList.add('on');si.focus();si.select()}
+function close(){bar.classList.remove('on');clear();si.value='';sn.textContent='0/0'}
+document.getElementById('sb').onclick=function(){bar.classList.contains('on')?close():open()};
+document.getElementById('sc').onclick=close;
+document.getElementById('sx').onclick=function(){show(cur+1)};document.getElementById('sp').onclick=function(){show(cur-1)};
+si.addEventListener('input',function(){clearTimeout(t2);t2=setTimeout(find,250)});
+si.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();show(e.shiftKey?cur-1:cur+1)}else if(e.key==='Escape')close()});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('/sw.js').catch(function(){});})();
+</script></body></html>

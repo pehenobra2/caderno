@@ -1,0 +1,1002 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0b6b82"><link rel="manifest" href="/manifest.webmanifest"><title>Atualizações de versões e normas citadas no edital da SES-DF: Java 21, Python 3.12, C# 12 e .NET 8, CMMI V3.0, ITIL 5, PMBOK 8, NIST CSF 2.0, ISO 27005, low-code e no-code, GRASP e SDN</title><style>
+:root{--bg:#f6f7f9;--surface:#fff;--ink:#1b2430;--muted:#5b6675;--line:#dfe3e9;--accent:#0b6b82;--soft:#e3f1f5;--code:#eef1f4;--fs:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#12161b;--surface:#1a2027;--ink:#e6eaf0;--muted:#9aa6b4;--line:#2b343e;--accent:#58b6cf;--soft:#173038;--code:#222a33}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;padding:8px 12px}
+.bar a.b,.bar button{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;text-decoration:none;cursor:pointer}
+.bar .sp{flex:1;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+h1.t{font-size:24px;margin:8px 0 4px}p.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+article{font-size:var(--fs);line-height:1.65;overflow-wrap:anywhere}
+article h1{font-size:1.5em;line-height:1.25;margin:1.2em 0 .5em}article h2{font-size:1.28em;margin:1.8em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}
+article h3{font-size:1.1em;margin:1.4em 0 .4em}article h4{font-size:1em;margin:1.2em 0 .3em}
+article p,article li{text-wrap:pretty}article img{max-width:100%}
+article code{font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:.1em .35em;border-radius:4px}
+article pre{background:var(--code);border-radius:8px;padding:12px 14px;overflow-x:auto;line-height:1.5}
+article pre code{background:none;padding:0;font-size:.82em;white-space:pre}
+article blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+.tw{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;font-size:.88em;min-width:100%}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--code)}
+details.toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0 6px}
+details.toc summary{cursor:pointer;font-weight:600;font-size:15px}details.toc ol{margin:8px 0 2px;padding-left:0;list-style:none;font-size:15px}
+details.toc li.l3{padding-left:16px;font-size:14px}details.toc li{padding:3px 0}
+.sbar{position:sticky;top:49px;z-index:4;display:none;gap:6px;align-items:center;background:var(--surface);border-bottom:1px solid var(--line);padding:8px 12px}
+.sbar.on{display:flex}.sbar input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.sbar button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}
+.sbar .n{font-size:13px;color:var(--muted);min-width:42px;text-align:center;white-space:nowrap}
+mark.f{background:#ffe38a;color:#000;border-radius:2px}mark.f.cur{background:#ff9f43;outline:2px solid #ff9f43}
+@media(max-width:480px){.bar .sp{font-size:0}}
+.pn{display:flex;gap:10px;justify-content:space-between;margin-top:34px;font-size:15px}.pn a{flex:1;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;text-decoration:none}
+.pn span{display:block;font-size:12px;color:var(--muted)}
+input[type=search]{width:100%;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.g{margin:22px 0 6px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.li{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:7px 0;text-decoration:none;color:var(--ink)}
+.li small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.li mark,.sn mark{background:#ffe38a;color:#000;border-radius:2px}
+.sn{font-size:14px;color:var(--muted);margin-top:4px}
+.cont{display:block;background:var(--soft);border:1px solid var(--accent);border-radius:10px;padding:11px 14px;margin:12px 0;text-decoration:none;color:var(--ink)}
+</style></head><body>
+<div class="bar"><a class="b" href="/docs/">Biblioteca</a><a class="b" href="/">Caderno</a><span class="sp">Atualizações de versões e normas citadas no edital da SES-DF: Java 21, Python 3.12, C# 12 e .NET 8, CMMI V3.0, ITIL 5, PMBOK 8, NIST CSF 2.0, ISO 27005, low-code e no-code, GRASP e SDN</span><button id="sb" aria-label="Buscar neste documento">Buscar</button><button id="am" aria-label="Diminuir letra">A-</button><button id="ap" aria-label="Aumentar letra">A+</button></div>
+<div class="sbar" id="sbar"><input id="si" type="search" placeholder="Buscar neste documento" autocomplete="off"><span class="n" id="sn">0/0</span><button id="sp" aria-label="Anterior">&#8249;</button><button id="sx" aria-label="Próximo">&#8250;</button><button id="sc" aria-label="Fechar">&#215;</button></div>
+<div class="wrap"><details class="toc"><summary>Sumário (6)</summary><ol><li class="l2"><a href="#3-1-c-12">3.1 C# 12</a></li><li class="l2"><a href="#3-2-net-8">3.2 .NET 8</a></li><li class="l2"><a href="#10-1-grasp-padroes-de-responsabilidade-craig-larman">10.1 GRASP (padrões de responsabilidade, Craig Larman)</a></li><li class="l2"><a href="#10-2-sdn-redes-definidas-por-software">10.2 SDN (Redes Definidas por Software)</a></li><li class="l2"><a href="#10-3-nac-network-access-control">10.3 NAC (Network Access Control)</a></li><li class="l2"><a href="#10-4-monitoramento-snmp-zabbix-e-grafana">10.4 Monitoramento: SNMP, Zabbix e Grafana</a></li></ol></details><article id="art"><h1 id="atualizacoes-de-versoes-e-normas-citadas-no-edital-da-ses-df-java-21-python-3-12-c-12-e-net-8-cmmi-v3-0-itil-5-pmbok-8-nist-csf-2-0-iso-27005-low-code-e-no-code-grasp-e-sdn">Atualizações de versões e normas citadas no edital da SES-DF: Java 21, Python 3.12, C# 12 e .NET 8, CMMI V3.0, ITIL 5, PMBOK 8, NIST CSF 2.0, ISO 27005, low-code e no-code, GRASP e SDN</h1>
+<blockquote>
+<p>Criado em 30/12/2026. O edital da <strong>SES-DF</strong> (Cebraspe) cita <strong>versões específicas</strong>, e as apostilas anteriores tratam essas matérias na versão antiga. Cada seção diz <strong>o que mudou</strong>, para você responder a questões do tipo &quot;a versão X introduziu...&quot;. Versões e datas mudam, então tudo marcado com <strong>(confira)</strong> precisa ser verificado na fonte oficial. Se o item não aparecer no seu estudo, ele vale <strong>no máximo 1 a 2 questões</strong>: priorize pelo <strong>peso estimado</strong> de cada seção.
+Pasta sugerida: <code>Concurso/Atualizações de versões e normas.md</code>.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tema</th>
+<th>Peso estimado na SES-DF</th>
+<th>Prioridade</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Java 21</td>
+<td>Médio</td>
+<td>Alta (você já conhece Java)</td>
+</tr>
+<tr>
+<td>Python 3.12</td>
+<td>Baixo a médio</td>
+<td>Média</td>
+</tr>
+<tr>
+<td>C# 12 e .NET 8</td>
+<td>Médio</td>
+<td>Alta</td>
+</tr>
+<tr>
+<td>CMMI V3.0</td>
+<td>Médio</td>
+<td>Média</td>
+</tr>
+<tr>
+<td>ITIL 5</td>
+<td>Médio</td>
+<td>Média</td>
+</tr>
+<tr>
+<td>PMBOK 8</td>
+<td>Médio</td>
+<td>Média</td>
+</tr>
+<tr>
+<td>NIST CSF 2.0</td>
+<td>Médio</td>
+<td>Média</td>
+</tr>
+<tr>
+<td>ISO 27005</td>
+<td>Baixo a médio</td>
+<td>Média</td>
+</tr>
+<tr>
+<td>Low-code e no-code</td>
+<td>Baixo</td>
+<td>Baixa</td>
+</tr>
+<tr>
+<td>GRASP, SDN, NAC</td>
+<td>Baixo</td>
+<td>Baixa</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h1 id="1-java-21-lts-setembro-de-2023">1. Java 21 (LTS, setembro de 2023)</h1>
+<p><strong>LTS (<em>Long-Term Support</em>)</strong>: versões com suporte de longo prazo. Sequência de LTS: 8, 11, 17, <strong>21</strong>, 25 <strong>(confira a mais recente)</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Recurso</th>
+<th>O que é</th>
+<th>Versão que o tornou <strong>definitivo</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Virtual threads (Project Loom)</strong></td>
+<td><strong>Threads leves</strong> gerenciadas pela <strong>JVM</strong>, <strong>milhões</strong> possíveis, ótimas para <strong>I/O</strong> e <strong>servidores</strong> com muitas requisições. <code>Thread.ofVirtual().start(...)</code>, <code>Executors.newVirtualThreadPerTaskExecutor()</code></td>
+<td><strong>Java 21</strong> (JEP 444)</td>
+</tr>
+<tr>
+<td><strong>Record patterns</strong></td>
+<td><strong>Desconstruir</strong> um <code>record</code> em <code>if</code> e <code>switch</code></td>
+<td><strong>Java 21</strong> (JEP 440)</td>
+</tr>
+<tr>
+<td><strong>Pattern matching for switch</strong></td>
+<td><code>switch</code> com <strong>tipos</strong> e <strong>guardas</strong> (<code>case Circle c when c.r() &gt; 10</code>)</td>
+<td><strong>Java 21</strong> (JEP 441)</td>
+</tr>
+<tr>
+<td><strong>Sequenced collections</strong></td>
+<td>Interfaces <code>SequencedCollection</code>, <code>SequencedSet</code>, <code>SequencedMap</code> com <strong>ordem de encontro definida</strong>: <code>getFirst()</code>, <code>getLast()</code>, <code>reversed()</code></td>
+<td><strong>Java 21</strong> (JEP 431)</td>
+</tr>
+<tr>
+<td><strong>String templates, unnamed patterns, scoped values, structured concurrency</strong></td>
+<td>Em <strong>preview</strong> no 21</td>
+<td>Preview</td>
+</tr>
+<tr>
+<td><strong>Generational ZGC</strong></td>
+<td><strong>ZGC</strong> com <strong>gerações</strong> (menor pausa de GC)</td>
+<td>Java 21</td>
+</tr>
+</tbody></table></div>
+<p><strong>Evolução anterior (para comparar):</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Versão</th>
+<th>Novidades-chave</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Java 8</strong></td>
+<td><strong>Lambdas, Streams, Optional</strong>, <strong>java.time</strong>, métodos <strong>default</strong> em interfaces</td>
+</tr>
+<tr>
+<td><strong>Java 9</strong></td>
+<td><strong>Módulos (JPMS)</strong>, <strong>JShell</strong></td>
+</tr>
+<tr>
+<td><strong>Java 10</strong></td>
+<td><strong><code>var</code></strong> (inferência de tipo local)</td>
+</tr>
+<tr>
+<td><strong>Java 11 (LTS)</strong></td>
+<td><strong>HttpClient</strong>, <code>String.isBlank()</code>, execução de arquivo <code>.java</code></td>
+</tr>
+<tr>
+<td><strong>Java 14 a 17 (LTS)</strong></td>
+<td><strong><code>switch</code> expressions</strong>, <strong>text blocks</strong> (<code>&quot;&quot;&quot;</code>), <strong><code>record</code></strong>, <strong>sealed classes</strong>, <strong>pattern matching <code>instanceof</code></strong></td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-java">// Records e pattern matching no switch (Java 21)
+sealed interface Forma permits Circulo, Retangulo {}
+record Circulo(double raio) implements Forma {}
+record Retangulo(double l, double a) implements Forma {}
+
+static double area(Forma f) {
+    return switch (f) {
+        case Circulo(double r)        -&gt; Math.PI * r * r;
+        case Retangulo(double l, double a) -&gt; l * a;
+    };
+}
+
+// Virtual threads
+try (var exec = Executors.newVirtualThreadPerTaskExecutor()) {
+    exec.submit(() -&gt; chamarServico());
+}
+</code></pre>
+<p><strong>Pegadinha:</strong> virtual threads <strong>não deixam o código mais rápido</strong> para <strong>cálculo pesado (CPU-bound)</strong>. Elas aumentam a <strong>escala</strong> em <strong>I/O bloqueante</strong>.</p>
+<hr>
+<h1 id="2-python-3-12-outubro-de-2023">2. Python 3.12 (outubro de 2023)</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Recurso</th>
+<th>O que é</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>f-strings mais flexíveis (PEP 701)</strong></td>
+<td>Dentro de uma f-string agora se pode <strong>reutilizar o mesmo tipo de aspas</strong>, <strong>quebras de linha</strong> e <strong>comentários</strong>, e <strong>expressões aninhadas</strong></td>
+</tr>
+<tr>
+<td><strong>Sintaxe de parâmetros de tipo (PEP 695)</strong></td>
+<td><strong>Genéricos</strong> com <strong>sintaxe curta</strong>: <code>def maior[T](a: T, b: T) -&gt; T:</code> e <code>type Lista = list[int]</code> (<strong>instrução <code>type</code></strong>)</td>
+</tr>
+<tr>
+<td><strong>Melhor mensagens de erro</strong></td>
+<td>Sugestões mais claras</td>
+</tr>
+<tr>
+<td><strong>Interpretadores por subinterpretador com GIL próprio (PEP 684)</strong></td>
+<td><strong>GIL por subinterpretador</strong> (base para <strong>paralelismo</strong> no futuro)</td>
+</tr>
+<tr>
+<td><strong><code>@override</code> (PEP 698)</strong></td>
+<td><strong>Decorador</strong> do módulo <code>typing</code> para marcar <strong>sobrescrita</strong> de método</td>
+</tr>
+<tr>
+<td><strong>Perf: suporte ao perf profiler (PEP 669 monitoramento de baixo impacto)</strong></td>
+<td>Depuração e profiling</td>
+</tr>
+<tr>
+<td><strong>Remoção do <code>distutils</code></strong></td>
+<td><strong>Removido</strong> (use <code>setuptools</code>)</td>
+</tr>
+</tbody></table></div>
+<p><strong>Contexto:</strong> <strong>3.10</strong> trouxe <strong><code>match/case</code></strong> (pattern matching estrutural) e <strong>uniões com <code>|</code></strong>. <strong>3.11</strong> ficou <strong>~25% mais rápida</strong> e trouxe <strong><code>ExceptionGroup</code></strong>/<code>except*</code> e <strong><code>tomllib</code></strong>. <strong>3.12</strong> melhorou f-strings e tipos. <strong>3.13</strong> trouxe o <strong>modo sem GIL experimental</strong> e <strong>JIT experimental</strong> <strong>(confira)</strong>.</p>
+<p><strong>GIL (Global Interpreter Lock):</strong> <strong>trava</strong> que permite <strong>uma thread por vez</strong> executar bytecode Python em <strong>CPython</strong>. <strong>Threads ajudam em I/O</strong>, <strong>processos (<code>multiprocessing</code>) ajudam em CPU</strong>.</p>
+<hr>
+<h1 id="3-c-12-e-net-8-novembro-de-2023">3. C# 12 e .NET 8 (novembro de 2023)</h1>
+<p><strong>.NET 8 é LTS</strong> (suporte por <strong>3 anos</strong>). <strong>.NET 6</strong> e <strong>.NET 8</strong> são LTS. <strong>.NET 9</strong> foi <strong>STS</strong> (suporte curto) <strong>(confira)</strong>. <strong>.NET 5 em diante</strong> unifica as plataformas (<strong>.NET Core</strong> + <strong>.NET Framework</strong> → <strong>&quot;.NET&quot;</strong>).</p>
+<h2 id="3-1-c-12">3.1 C# 12</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Recurso</th>
+<th>O que é</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Primary constructors em classes e structs</strong></td>
+<td>Parâmetros do construtor <strong>na declaração da classe</strong>: <code>public class Cliente(string nome, int id) { ... }</code> (os parâmetros ficam <strong>disponíveis no corpo</strong>)</td>
+</tr>
+<tr>
+<td><strong>Collection expressions</strong></td>
+<td><code>int[] a = [1, 2, 3];</code> e o <strong>spread</strong> <code>[..a, 4]</code></td>
+</tr>
+<tr>
+<td><strong>Alias para qualquer tipo</strong></td>
+<td><code>using Ponto = (int X, int Y);</code> (<strong>tuplas</strong> e <strong>ponteiros</strong>)</td>
+</tr>
+<tr>
+<td><strong>Inline arrays</strong></td>
+<td>Arrays de <strong>tamanho fixo</strong> para uso interno</td>
+</tr>
+<tr>
+<td><strong>Default lambda parameters</strong></td>
+<td><strong>Valores padrão</strong> em parâmetros de lambda</td>
+</tr>
+<tr>
+<td><strong>ref readonly parameters</strong></td>
+<td>Passagem <strong>por referência somente leitura</strong></td>
+</tr>
+<tr>
+<td><strong>Interceptors (experimental)</strong></td>
+<td>Intercepta chamadas de método em <strong>tempo de compilação</strong></td>
+</tr>
+</tbody></table></div>
+<p>Evolução: <strong>C# 8</strong> (<strong>nullable reference types</strong>, <strong>switch expressions</strong>, <strong>async streams</strong>), <strong>C# 9</strong> (<strong>records</strong>, <code>init</code>, <strong>top-level statements</strong>), <strong>C# 10</strong> (<strong>file-scoped namespaces</strong>, <strong>global usings</strong>), <strong>C# 11</strong> (<strong>raw string literals</strong>, <strong>required members</strong>, <strong>list patterns</strong>), <strong>C# 12</strong> (acima), <strong>C# 13</strong> <strong>(confira)</strong>.</p>
+<h2 id="3-2-net-8">3.2 .NET 8</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Recurso</th>
+<th>O que é</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Native AOT</strong></td>
+<td><strong>Compilação antecipada</strong> para <strong>código nativo</strong> (início <strong>rápido</strong>, <strong>menos memória</strong>, <strong>sem JIT</strong>), agora também em <strong>ASP.NET Core</strong></td>
+</tr>
+<tr>
+<td><strong>Melhorias de desempenho</strong></td>
+<td><strong>Dynamic PGO</strong> habilitado por padrão, <strong>JIT</strong> melhor</td>
+</tr>
+<tr>
+<td><strong>Blazor &quot;full stack&quot;</strong></td>
+<td><strong>Blazor Web App</strong>: <strong>renderização estática no servidor</strong>, <strong>streaming</strong>, <strong>interatividade</strong> por componente (<strong>Server</strong>, <strong>WebAssembly</strong> ou <strong>Auto</strong>)</td>
+</tr>
+<tr>
+<td><strong>Serialização</strong></td>
+<td><strong>System.Text.Json</strong> com <strong>source generators</strong></td>
+</tr>
+<tr>
+<td><strong>Keyed services</strong></td>
+<td>Injeção de dependência com <strong>chave</strong></td>
+</tr>
+<tr>
+<td><strong><code>TimeProvider</code></strong></td>
+<td>Abstração de <strong>tempo</strong> para testes</td>
+</tr>
+<tr>
+<td><strong>Frozen collections</strong></td>
+<td><strong>Coleções imutáveis</strong> otimizadas para leitura</td>
+</tr>
+<tr>
+<td><strong>.NET Aspire</strong></td>
+<td>Pilha para <strong>aplicações em nuvem</strong> observáveis <strong>(confira, preview/versões)</strong></td>
+</tr>
+<tr>
+<td><strong>MAUI</strong></td>
+<td><strong>Aplicativos multiplataforma</strong> (sucessor do <strong>Xamarin.Forms</strong>)</td>
+</tr>
+<tr>
+<td><strong>Ferramentas</strong></td>
+<td><strong><code>dotnet</code></strong> CLI, <strong>NuGet</strong>, <strong>Visual Studio / VS Code</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>.NET Framework 4.x x .NET 8:</strong> o Framework é <strong>só Windows</strong> e está em <strong>manutenção</strong>. O <strong>.NET moderno</strong> é <strong>multiplataforma, de código aberto e mais rápido</strong>.</p>
+<hr>
+<h1 id="4-cmmi-v3-0-2023">4. CMMI V3.0 (2023)</h1>
+<p><strong>CMMI (Capability Maturity Model Integration)</strong> é um <strong>modelo de melhoria de desempenho de processos</strong>. Hoje é mantido pela <strong>ISACA</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ponto</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Versão 3.0</strong></td>
+<td>Lançada em <strong>2023</strong>. Foco em <strong>desempenho</strong> da organização (não só <strong>processos</strong>)</td>
+</tr>
+<tr>
+<td><strong>Visão</strong></td>
+<td><strong>Modelo de capacidade e maturidade</strong> com <strong>áreas de prática</strong> agrupadas em <strong>áreas de capacidade</strong> e <strong>visões</strong></td>
+</tr>
+<tr>
+<td><strong>Áreas de capacidade</strong></td>
+<td><strong>Fazer, Gerenciar, Habilitar, Melhorar, Viver</strong> (<em>Doing, Managing, Enabling, Improving, Sustaining</em>)</td>
+</tr>
+<tr>
+<td><strong>Visões</strong></td>
+<td>Conjuntos de <strong>áreas de prática</strong> para <strong>objetivos</strong> (Desenvolvimento, <strong>Serviços</strong>, <strong>Segurança</strong>, <strong>Fornecedores</strong>, <strong>Pessoas</strong>, <strong>Dados</strong>, <strong>Planejamento e Gerenciamento</strong>, <strong>Virtual</strong>, <strong>Segurança de dados</strong> etc.)</td>
+</tr>
+<tr>
+<td><strong>Níveis</strong></td>
+<td>Mantém <strong>níveis de capacidade e de maturidade de 1 a 5</strong> (veja a tabela clássica abaixo) <strong>(confira os detalhes da V3.0 no site da ISACA)</strong></td>
+</tr>
+<tr>
+<td><strong>Avaliação</strong></td>
+<td><strong>Appraisal</strong> com método <strong>SCAMPI</strong> (<em>Standard CMMI Appraisal Method for Process Improvement</em>). Em V2/V3, o <strong>CMMI Performance Report</strong></td>
+</tr>
+<tr>
+<td><strong>Plataforma</strong></td>
+<td><strong>CMMI Model Viewer</strong>, <strong>Adoption Guide</strong></td>
+</tr>
+<tr>
+<td><strong>Novidades da V3.0</strong></td>
+<td><strong>Melhor integração de dados</strong>, <strong>IA e inovação</strong>, <strong>Equipes virtuais</strong>, <strong>Segurança</strong>, <strong>Agilidade e DevOps</strong> reconhecidos, <strong>mais rapidez</strong> na adoção, <strong>prática-centrada</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>Níveis clássicos (CMMI v1.3, ainda caem em prova):</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Nível</th>
+<th>Nome</th>
+<th>Característica</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1</strong></td>
+<td><strong>Inicial</strong></td>
+<td><strong>Caótico</strong>, ad hoc</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td><strong>Gerenciado</strong></td>
+<td><strong>Projetos planejados e acompanhados</strong></td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td><strong>Definido</strong></td>
+<td><strong>Processos padronizados</strong> na <strong>organização</strong></td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td><strong>Quantitativamente gerenciado</strong></td>
+<td><strong>Métricas e controle estatístico</strong></td>
+</tr>
+<tr>
+<td><strong>5</strong></td>
+<td><strong>Em otimização</strong></td>
+<td><strong>Melhoria contínua</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>Brasil:</strong> o <strong>MPS.BR</strong> (hoje <strong>MPS</strong> e <strong>MR-MPS-SW</strong>) é o <strong>modelo brasileiro</strong> (níveis <strong>G a A</strong>), compatível com o CMMI <strong>(confira o status atual)</strong>.</p>
+<hr>
+<h1 id="5-itil-5-2026">5. ITIL 5 (2026)</h1>
+<p><strong>ITIL</strong> é um <strong>conjunto de boas práticas de gerenciamento de serviços de TI (ITSM)</strong>, hoje mantido pela <strong>PeopleCert</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Versão</th>
+<th>Características</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>ITIL v3 (2007/2011)</strong></td>
+<td><strong>Ciclo de vida do serviço</strong>: <strong>Estratégia, Desenho, Transição, Operação, Melhoria Contínua</strong></td>
+</tr>
+<tr>
+<td><strong>ITIL 4 (2019)</strong></td>
+<td><strong>Sistema de valor de serviço (SVS)</strong>, <strong>cadeia de valor</strong>, <strong>4 dimensões</strong>, <strong>7 princípios</strong>, <strong>34 práticas</strong>, <strong>melhoria contínua</strong></td>
+</tr>
+<tr>
+<td><strong>ITIL 5 (2026)</strong></td>
+<td><strong>Versão mais recente</strong>, lançada pela <strong>PeopleCert</strong> em <strong>fevereiro de 2026</strong> <strong>(confira a data)</strong>. Foco em <strong>produtos e serviços digitais</strong>, <strong>governança de IA</strong> e <strong>gestão do ciclo de vida de produtos e serviços</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>Pontos que aparecem sobre o ITIL 5 (confira na fonte oficial):</strong></p>
+<ul>
+<li><strong>Produtos e serviços digitais</strong> e <strong>valor</strong> como centro.</li>
+<li><strong>Governança de IA</strong> e <strong>uso responsável</strong> da IA.</li>
+<li><strong>Gerenciamento do ciclo de vida de produtos e serviços (PSLM)</strong>, com <strong>atividades</strong> que reúnem <strong>planejamento, desenho, construção, entrega e melhoria</strong> <strong>(confira: 8 atividades)</strong>.</li>
+<li><strong>34 práticas</strong> mantidas e <strong>atualizadas</strong> <strong>(confira)</strong>.</li>
+<li><strong>Continuidade com o ITIL 4</strong>: o <strong>SVS</strong>, a <strong>cadeia de valor</strong> e os <strong>princípios</strong> <strong>permanecem como base</strong> <strong>(confira)</strong>.</li>
+</ul>
+<p><strong>ITIL 4 (base mais provável de cobrança):</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Detalhe</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>SVS</strong></td>
+<td><strong>Oportunidade/demanda → valor</strong>. Componentes: <strong>princípios, governança, cadeia de valor, práticas, melhoria contínua</strong></td>
+</tr>
+<tr>
+<td><strong>Cadeia de valor</strong></td>
+<td><strong>Planejar, Melhorar, Engajar, Desenhar e fazer a transição, Obter/construir, Entregar e suportar</strong></td>
+</tr>
+<tr>
+<td><strong>7 princípios</strong></td>
+<td><strong>Foque no valor</strong>, <strong>comece de onde você está</strong>, <strong>progrida iterativamente com feedback</strong>, <strong>colabore e promova visibilidade</strong>, <strong>pense e trabalhe de forma holística</strong>, <strong>mantenha simples e prático</strong>, <strong>otimize e automatize</strong></td>
+</tr>
+<tr>
+<td><strong>4 dimensões</strong></td>
+<td><strong>Organizações e pessoas</strong>, <strong>informação e tecnologia</strong>, <strong>parceiros e fornecedores</strong>, <strong>fluxos de valor e processos</strong></td>
+</tr>
+<tr>
+<td><strong>Práticas-chave</strong></td>
+<td><strong>Gerenciamento de incidentes</strong>, <strong>de problemas</strong>, <strong>de mudanças (habilitação de mudanças)</strong>, <strong>de nível de serviço (SLM)</strong>, <strong>central de serviços</strong>, <strong>de requisição de serviço</strong>, <strong>de configuração de serviço (CMDB)</strong>, <strong>de ativos de TI</strong>, <strong>de liberação</strong>, <strong>de continuidade</strong>, <strong>monitoramento e gerenciamento de eventos</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>Conceitos operacionais (cobrados por <strong>incidentes, problemas, mudanças e SLAs</strong> no edital):</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>Definição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Incidente</strong></td>
+<td><strong>Interrupção não planejada</strong> ou <strong>redução da qualidade</strong> de um serviço. <strong>Objetivo:</strong> <strong>restaurar</strong> o serviço <strong>o mais rápido possível</strong></td>
+</tr>
+<tr>
+<td><strong>Problema</strong></td>
+<td><strong>Causa raiz</strong> (ou potencial) de <strong>um ou mais incidentes</strong>. <strong>Objetivo:</strong> <strong>encontrar e eliminar</strong> a causa. <strong>Erro conhecido</strong> + <strong>solução de contorno (workaround)</strong></td>
+</tr>
+<tr>
+<td><strong>Mudança</strong></td>
+<td><strong>Adição, modificação ou remoção</strong> de algo que possa afetar os serviços. Tipos: <strong>padrão</strong> (<strong>pré-autorizada</strong>, baixo risco), <strong>normal</strong> (<strong>avaliada e autorizada</strong>), <strong>emergencial</strong></td>
+</tr>
+<tr>
+<td><strong>Requisição de serviço</strong></td>
+<td><strong>Solicitação</strong> de algo <strong>previsto e aprovado</strong> (acesso, equipamento)</td>
+</tr>
+<tr>
+<td><strong>SLA</strong></td>
+<td><strong>Acordo de nível de serviço</strong> <strong>com o cliente</strong>. <strong>OLA</strong> (<strong>acordo operacional</strong>, <strong>interno</strong>) e <strong>UC</strong> (<strong>contrato de apoio</strong>, <strong>com fornecedores externos</strong>)</td>
+</tr>
+<tr>
+<td><strong>Prioridade</strong></td>
+<td><strong>Impacto × urgência</strong></td>
+</tr>
+<tr>
+<td><strong>CMDB</strong></td>
+<td><strong>Banco de dados de itens de configuração (CIs)</strong> e seus <strong>relacionamentos</strong></td>
+</tr>
+<tr>
+<td><strong>Central de serviços (service desk)</strong></td>
+<td><strong>Ponto único de contato</strong></td>
+</tr>
+</tbody></table></div>
+<hr>
+<h1 id="6-pmbok-8-2025">6. PMBOK 8 (2025)</h1>
+<p><strong>PMBOK Guide</strong>, do <strong>PMI</strong>, é o guia de <strong>gerenciamento de projetos</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Edição</th>
+<th>Estrutura</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>6ª (2017)</strong></td>
+<td><strong>5 grupos de processos</strong> (<strong>iniciação, planejamento, execução, monitoramento e controle, encerramento</strong>) × <strong>10 áreas de conhecimento</strong> (integração, escopo, cronograma, custos, qualidade, recursos, comunicações, riscos, aquisições, partes interessadas), <strong>49 processos</strong></td>
+</tr>
+<tr>
+<td><strong>7ª (2021)</strong></td>
+<td><strong>Baseada em princípios</strong> (<strong>12 princípios</strong>) e <strong>8 domínios de desempenho</strong> (partes interessadas, equipe, abordagem de desenvolvimento e ciclo de vida, planejamento, trabalho do projeto, entrega, medição, incerteza), <strong>tailoring</strong> (<strong>adaptação</strong>), <strong>modelos, métodos e artefatos</strong></td>
+</tr>
+<tr>
+<td><strong>8ª (final de 2025)</strong></td>
+<td><strong>Reorganização:</strong> <strong>6 princípios</strong> (no lugar de 12), <strong>7 domínios de desempenho</strong> (<strong>governança, escopo, cronograma, finanças, partes interessadas, recursos e riscos</strong>, conforme a fonte <strong>(confira)</strong>), <strong>processos reintroduzidos</strong> como <strong>áreas de foco (Focus Areas)</strong>, <strong>mais atenção a IA, PMO e aquisições</strong>. A <strong>prova PMP</strong> passou a se basear no <strong>PMBOK 8</strong> a partir de <strong>julho de 2026</strong> <strong>(confira)</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>Conceitos de base (que valem em qualquer edição):</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>Definição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Projeto</strong></td>
+<td><strong>Esforço temporário</strong> que gera <strong>produto, serviço ou resultado único</strong></td>
+</tr>
+<tr>
+<td><strong>Programa e portfólio</strong></td>
+<td><strong>Conjunto de projetos relacionados</strong> / <strong>conjunto alinhado à estratégia</strong></td>
+</tr>
+<tr>
+<td><strong>Tripla restrição</strong></td>
+<td><strong>Escopo, prazo e custo</strong> (<strong>qualidade</strong> no centro)</td>
+</tr>
+<tr>
+<td><strong>Partes interessadas (stakeholders)</strong></td>
+<td>Quem <strong>afeta ou é afetado</strong></td>
+</tr>
+<tr>
+<td><strong>Ciclo de vida</strong></td>
+<td><strong>Preditivo (cascata)</strong>, <strong>iterativo, incremental, adaptativo (ágil)</strong> e <strong>híbrido</strong></td>
+</tr>
+<tr>
+<td><strong>EAP (WBS)</strong></td>
+<td><strong>Estrutura analítica do projeto</strong>: <strong>decomposição hierárquica</strong> do <strong>escopo</strong> em <strong>pacotes de trabalho</strong></td>
+</tr>
+<tr>
+<td><strong>Caminho crítico</strong></td>
+<td><strong>Maior sequência</strong> de atividades dependentes, <strong>define a duração mínima</strong> do projeto</td>
+</tr>
+<tr>
+<td><strong>Folga (float)</strong></td>
+<td><strong>Atraso possível</strong> sem afetar o <strong>prazo</strong></td>
+</tr>
+<tr>
+<td><strong>EVM (valor agregado)</strong></td>
+<td><strong>PV</strong> (valor planejado), <strong>EV</strong> (valor agregado), <strong>AC</strong> (custo real), <strong>CPI = EV/AC</strong>, <strong>SPI = EV/PV</strong>, <strong>CV = EV − AC</strong>, <strong>SV = EV − PV</strong>. <strong>Índice &lt; 1</strong> = <strong>ruim</strong></td>
+</tr>
+<tr>
+<td><strong>Riscos</strong></td>
+<td><strong>Identificar, analisar (qualitativa e quantitativa), planejar respostas</strong> (<strong>ameaças:</strong> evitar, mitigar, transferir, aceitar; <strong>oportunidades:</strong> explorar, melhorar, compartilhar, aceitar)</td>
+</tr>
+<tr>
+<td><strong>Termo de abertura (TAP)</strong></td>
+<td><strong>Autoriza formalmente</strong> o projeto e <strong>nomeia o gerente</strong></td>
+</tr>
+<tr>
+<td><strong>Gestão de mudanças</strong></td>
+<td><strong>CCB</strong> (comitê de controle de mudanças)</td>
+</tr>
+<tr>
+<td><strong>Lições aprendidas</strong></td>
+<td><strong>Registro de aprendizado</strong></td>
+</tr>
+</tbody></table></div>
+<hr>
+<h1 id="7-nist-cybersecurity-framework-2-0-fevereiro-de-2024">7. NIST Cybersecurity Framework 2.0 (fevereiro de 2024)</h1>
+<p><strong>NIST CSF</strong>: <strong>estrutura voluntária</strong> para <strong>gerenciar riscos de segurança cibernética</strong>. A <strong>versão 2.0</strong> foi lançada em <strong>26/02/2024</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Novidade da 2.0</th>
+<th>Detalhe</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Nova função: GOVERN (GV, Governar)</strong></td>
+<td><strong>Estratégia, expectativas e política</strong> de cibersegurança. <strong>Cadeia de suprimentos</strong> (<strong>C-SCRM</strong>) incluída aqui</td>
+</tr>
+<tr>
+<td><strong>Escopo ampliado</strong></td>
+<td><strong>Todas as organizações</strong>, <strong>não só infraestrutura crítica</strong></td>
+</tr>
+<tr>
+<td><strong>Mais guias</strong></td>
+<td><strong>Perfis, exemplos de implementação, referências</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>Funções do CSF 2.0 (6):</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Função</th>
+<th>Pergunta</th>
+<th>Exemplos de categorias</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>GOVERN (Governar)</strong></td>
+<td><strong>Como a segurança é governada?</strong></td>
+<td><strong>Contexto organizacional, estratégia de gestão de risco, papéis, políticas, supervisão, cadeia de suprimentos</strong></td>
+</tr>
+<tr>
+<td><strong>IDENTIFY (Identificar)</strong></td>
+<td><strong>O que precisamos proteger?</strong></td>
+<td><strong>Gestão de ativos, avaliação de riscos, melhoria</strong></td>
+</tr>
+<tr>
+<td><strong>PROTECT (Proteger)</strong></td>
+<td><strong>Como protegemos?</strong></td>
+<td><strong>Gestão de identidade e acesso, conscientização e treinamento, segurança de dados, segurança de plataformas, resiliência da infraestrutura</strong></td>
+</tr>
+<tr>
+<td><strong>DETECT (Detectar)</strong></td>
+<td><strong>Como descobrimos ataques?</strong></td>
+<td><strong>Monitoramento contínuo, análise de eventos adversos</strong></td>
+</tr>
+<tr>
+<td><strong>RESPOND (Responder)</strong></td>
+<td><strong>O que fazer durante um incidente?</strong></td>
+<td><strong>Gestão, análise, comunicação e mitigação de incidentes</strong></td>
+</tr>
+<tr>
+<td><strong>RECOVER (Recuperar)</strong></td>
+<td><strong>Como voltar ao normal?</strong></td>
+<td><strong>Execução do plano de recuperação, comunicação</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>Como decorar:</strong> <strong>GV</strong> no centro, <strong>Identificar → Proteger → Detectar → Responder → Recuperar</strong> em volta (<strong>Identificar, Proteger e Detectar</strong> antes do incidente, <strong>Responder e Recuperar</strong> depois).</p>
+<p><strong>Outros elementos:</strong> <strong>Níveis (Tiers)</strong> de implementação (<strong>1 Parcial, 2 Ciente de risco, 3 Repetível, 4 Adaptativo</strong>), <strong>Perfis</strong> (<strong>atual</strong> e <strong>alvo</strong>), <strong>Categorias e subcategorias</strong>.</p>
+<p><strong>NIST CSF x ISO 27001:</strong> <strong>CSF</strong> é um <strong>framework voluntário</strong> de <strong>riscos e resultados</strong> (não <strong>certifica</strong>). <strong>ISO 27001</strong> é <strong>norma certificável</strong> de <strong>SGSI</strong> (<strong>sistema de gestão</strong>).</p>
+<hr>
+<h1 id="8-iso-iec-27005-gestao-de-riscos-de-seguranca-da-informacao">8. ISO/IEC 27005 (gestão de riscos de segurança da informação)</h1>
+<p>Complementa a <strong>ISO 27001</strong> (SGSI) e a <strong>27002</strong> (controles) com <strong>a gestão de riscos</strong>. Versão atual: <strong>ISO/IEC 27005:2022</strong> (<strong>revisão alinhada à 27001:2022</strong>) <strong>(confira)</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Detalhe</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Processo</strong></td>
+<td><strong>Estabelecer o contexto</strong> → <strong>Avaliação de riscos</strong> (<strong>identificar, analisar, avaliar</strong>) → <strong>Tratamento</strong> → <strong>Aceitação</strong> → <strong>Comunicação e consulta</strong> e <strong>monitoramento e análise crítica</strong> (<strong>contínuos</strong>)</td>
+</tr>
+<tr>
+<td><strong>Identificação</strong></td>
+<td><strong>Ativos, ameaças, vulnerabilidades, controles existentes, consequências</strong></td>
+</tr>
+<tr>
+<td><strong>Análise</strong></td>
+<td><strong>Qualitativa</strong> (<strong>alto, médio, baixo</strong>) ou <strong>quantitativa</strong> (<strong>valores</strong>, <strong>ALE = SLE × ARO</strong>)</td>
+</tr>
+<tr>
+<td><strong>Avaliação</strong></td>
+<td><strong>Compara</strong> com <strong>critérios de aceitação</strong> de risco</td>
+</tr>
+<tr>
+<td><strong>Tratamento (4 opções)</strong></td>
+<td><strong>Modificar (mitigar, reduzir)</strong>, <strong>reter (aceitar)</strong>, <strong>evitar</strong>, <strong>compartilhar (transferir)</strong></td>
+</tr>
+<tr>
+<td><strong>Risco residual</strong></td>
+<td><strong>O que sobra após o tratamento</strong></td>
+</tr>
+<tr>
+<td><strong>Abordagens (2022)</strong></td>
+<td><strong>Baseada em eventos</strong> (cenários de risco) e <strong>baseada em ativos</strong></td>
+</tr>
+<tr>
+<td><strong>Declaração de aplicabilidade (SoA)</strong></td>
+<td><strong>Documento da ISO 27001</strong>: quais <strong>controles</strong> do <strong>Anexo A</strong> se aplicam e <strong>por quê</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>Família ISO 27000:</strong> <strong>27000</strong> (<strong>vocabulário</strong>), <strong>27001</strong> (<strong>requisitos do SGSI</strong>, <strong>certificável</strong>), <strong>27002</strong> (<strong>controles</strong>; <strong>93 controles em 4 temas</strong> na versão de <strong>2022</strong>: <strong>Organizacionais, Pessoas, Físicos, Tecnológicos</strong>), <strong>27005</strong> (<strong>riscos</strong>), <strong>27701</strong> (<strong>privacidade</strong>), <strong>22301</strong> (<strong>continuidade</strong>), <strong>31000</strong> (<strong>gestão de riscos</strong> geral).</p>
+<p><strong>Fórmulas:</strong> <strong>Risco = Probabilidade × Impacto</strong> (ou <strong>Ameaça × Vulnerabilidade × Impacto</strong>). <strong>SLE = valor do ativo × fator de exposição</strong>. <strong>ALE = SLE × ARO</strong> (<strong>taxa anual de ocorrência</strong>).</p>
+<hr>
+<h1 id="9-low-code-e-no-code">9. Low-code e no-code</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>Definição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Low-code</strong></td>
+<td><strong>Plataformas</strong> que permitem criar aplicativos com <strong>pouco código</strong>, usando <strong>componentes visuais</strong> e <strong>modelos</strong>, com <strong>extensão por código</strong> quando preciso</td>
+</tr>
+<tr>
+<td><strong>No-code</strong></td>
+<td><strong>Sem código</strong>, <strong>para usuários de negócio</strong> (<strong>citizen developers</strong>), <strong>arrastar e soltar</strong></td>
+</tr>
+<tr>
+<td><strong>Exemplos</strong></td>
+<td><strong>Power Apps e Power Automate</strong>, <strong>OutSystems</strong>, <strong>Mendix</strong>, <strong>Appian</strong>, <strong>Airtable</strong>, <strong>Zapier</strong>, <strong>Bubble</strong>, <strong>Retool</strong></td>
+</tr>
+</tbody></table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Vantagens</th>
+<th>Riscos e limites</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Velocidade</strong> de entrega, <strong>menor custo</strong>, <strong>protótipos rápidos</strong>, <strong>envolve o negócio</strong></td>
+<td><strong>Dependência do fornecedor (vendor lock-in)</strong>, <strong>escalabilidade e desempenho</strong> limitados, <strong>segurança e governança</strong> (<strong>shadow IT</strong>), <strong>personalização restrita</strong>, <strong>dívida técnica</strong>, <strong>LGPD</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>Quando usar:</strong> <strong>processos internos</strong>, <strong>formulários e fluxos</strong>, <strong>MVPs</strong>. <strong>Quando evitar:</strong> <strong>alto desempenho</strong>, <strong>regras muito complexas</strong>, <strong>sistemas críticos</strong> com <strong>requisitos especiais de segurança</strong>. <strong>Governança:</strong> <strong>catálogo</strong>, <strong>revisão pela TI</strong>, <strong>controle de acesso</strong>, <strong>integração com identidade</strong>.</p>
+<hr>
+<h1 id="10-grasp-sdn-e-nac-lacunas-pontuais">10. GRASP, SDN e NAC (lacunas pontuais)</h1>
+<h2 id="10-1-grasp-padroes-de-responsabilidade-craig-larman">10.1 GRASP (padrões de responsabilidade, Craig Larman)</h2>
+<p><strong>General Responsibility Assignment Software Patterns</strong>: <strong>princípios</strong> para <strong>atribuir responsabilidades</strong> a classes.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Padrão</th>
+<th>Ideia</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Information Expert (Especialista na informação)</strong></td>
+<td><strong>Atribua a responsabilidade</strong> à classe que <strong>tem a informação</strong> necessária</td>
+</tr>
+<tr>
+<td><strong>Creator (Criador)</strong></td>
+<td><strong>A classe B cria A</strong> se <strong>B contém, agrega, registra, usa de perto</strong> ou <strong>tem os dados de inicialização</strong> de A</td>
+</tr>
+<tr>
+<td><strong>Controller (Controlador)</strong></td>
+<td>Objeto que <strong>recebe e coordena eventos do sistema</strong> (<strong>não é UI</strong>)</td>
+</tr>
+<tr>
+<td><strong>Low Coupling (Baixo acoplamento)</strong></td>
+<td><strong>Poucas dependências</strong> entre classes</td>
+</tr>
+<tr>
+<td><strong>High Cohesion (Alta coesão)</strong></td>
+<td><strong>Responsabilidades focadas</strong> em cada classe</td>
+</tr>
+<tr>
+<td><strong>Polymorphism (Polimorfismo)</strong></td>
+<td>Use <strong>polimorfismo</strong> para <strong>variações de comportamento</strong> (<strong>em vez de <code>if</code>/<code>switch</code> por tipo</strong>)</td>
+</tr>
+<tr>
+<td><strong>Pure Fabrication (Invenção pura)</strong></td>
+<td><strong>Classe artificial</strong> (sem correspondência no domínio) para <strong>manter coesão</strong> (ex.: <strong>Repository</strong>)</td>
+</tr>
+<tr>
+<td><strong>Indirection (Indireção)</strong></td>
+<td><strong>Intermediário</strong> para <strong>reduzir acoplamento</strong></td>
+</tr>
+<tr>
+<td><strong>Protected Variations (Variações protegidas)</strong></td>
+<td><strong>Estabilize pontos</strong> com <strong>interfaces</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>GRASP x SOLID:</strong> <strong>GRASP</strong> orienta <strong>onde colocar responsabilidades</strong> (<strong>atribuição</strong>), <strong>SOLID</strong> orienta <strong>como projetar classes e interfaces</strong>. Ambos buscam <strong>baixo acoplamento e alta coesão</strong>.</p>
+<h2 id="10-2-sdn-redes-definidas-por-software">10.2 SDN (Redes Definidas por Software)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ponto</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Ideia</strong></td>
+<td><strong>Separar o plano de controle</strong> (decide <strong>para onde</strong> o tráfego vai) <strong>do plano de dados</strong> (<strong>encaminha</strong> os pacotes) e <strong>centralizar o controle em um software (controlador)</strong></td>
+</tr>
+<tr>
+<td><strong>Camadas</strong></td>
+<td><strong>Aplicação</strong> (apps de rede) → <strong>Controle</strong> (<strong>controlador SDN</strong>) → <strong>Infraestrutura</strong> (switches e roteadores)</td>
+</tr>
+<tr>
+<td><strong>APIs</strong></td>
+<td><strong>Northbound</strong> (controlador ↔ aplicações, <strong>REST</strong>) e <strong>Southbound</strong> (controlador ↔ dispositivos, <strong>OpenFlow</strong>, NETCONF)</td>
+</tr>
+<tr>
+<td><strong>OpenFlow</strong></td>
+<td><strong>Protocolo</strong> que programa <strong>tabelas de fluxo</strong> nos switches</td>
+</tr>
+<tr>
+<td><strong>Vantagens</strong></td>
+<td><strong>Programabilidade</strong>, <strong>visão global</strong>, <strong>automação</strong>, <strong>segmentação</strong> e <strong>políticas centralizadas</strong></td>
+</tr>
+<tr>
+<td><strong>Riscos</strong></td>
+<td><strong>Controlador como ponto único de falha e alvo</strong></td>
+</tr>
+<tr>
+<td><strong>NFV</strong></td>
+<td><strong>Virtualização de funções de rede</strong> (firewall, roteador <strong>como software</strong>). <strong>Complementa</strong> a SDN</td>
+</tr>
+<tr>
+<td><strong>SD-WAN</strong></td>
+<td><strong>SDN</strong> aplicada à <strong>WAN</strong> (<strong>múltiplos links</strong>, <strong>políticas por aplicação</strong>)</td>
+</tr>
+</tbody></table></div>
+<h2 id="10-3-nac-network-access-control">10.3 NAC (Network Access Control)</h2>
+<p><strong>Controle de acesso à rede</strong>: <strong>decide quem e que dispositivo</strong> pode <strong>entrar na rede</strong>, com <strong>base em identidade, estado de conformidade e política</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Detalhe</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>802.1X</strong></td>
+<td><strong>Padrão de autenticação por porta</strong> (<strong>Supplicant</strong>, <strong>Authenticator</strong> (switch/AP), <strong>Authentication Server</strong> (<strong>RADIUS</strong>))</td>
+</tr>
+<tr>
+<td><strong>Postura (posture assessment)</strong></td>
+<td><strong>Verifica</strong> o <strong>antivírus, patches, criptografia</strong> do dispositivo</td>
+</tr>
+<tr>
+<td><strong>Ações</strong></td>
+<td><strong>Permitir, bloquear, quarentena, VLAN dinâmica</strong></td>
+</tr>
+<tr>
+<td><strong>Uso</strong></td>
+<td><strong>BYOD</strong>, <strong>visitantes</strong>, <strong>segmentação</strong></td>
+</tr>
+<tr>
+<td><strong>Exemplos</strong></td>
+<td><strong>Cisco ISE</strong>, <strong>Aruba ClearPass</strong>, <strong>PacketFence</strong></td>
+</tr>
+</tbody></table></div>
+<h2 id="10-4-monitoramento-snmp-zabbix-e-grafana">10.4 Monitoramento: SNMP, Zabbix e Grafana</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ferramenta</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>SNMP</strong></td>
+<td><strong>Protocolo</strong> de <strong>gerenciamento e monitoramento</strong> de dispositivos. <strong>Gerente (NMS)</strong> × <strong>agente</strong> × <strong>MIB</strong> (base de informações) × <strong>OID</strong>. Operações: <strong>GET, SET, TRAP/INFORM</strong> (<strong>notificação</strong>). <strong>Porta UDP 161 (agente) e 162 (traps)</strong>. <strong>SNMPv3</strong> tem <strong>autenticação e criptografia</strong> (v1 e v2c usam <strong>community string</strong> em <strong>texto claro</strong>)</td>
+</tr>
+<tr>
+<td><strong>Zabbix</strong></td>
+<td><strong>Plataforma de monitoramento de código aberto</strong>: <strong>hosts, itens, triggers (gatilhos), templates, ações e alertas</strong>, <strong>agente</strong> ou <strong>SNMP</strong>, <strong>dashboards</strong>, <strong>descoberta automática</strong></td>
+</tr>
+<tr>
+<td><strong>Grafana</strong></td>
+<td><strong>Visualização</strong> de <strong>métricas e logs</strong> em <strong>dashboards</strong>. <strong>Fontes:</strong> Prometheus, InfluxDB, Elasticsearch, Zabbix e outras. <strong>Não coleta</strong> os dados por si, <strong>mostra</strong></td>
+</tr>
+<tr>
+<td><strong>Prometheus</strong></td>
+<td><strong>Coleta métricas por <em>pull</em></strong> (raspagem), armazena <strong>séries temporais</strong>, <strong>PromQL</strong>, <strong>Alertmanager</strong></td>
+</tr>
+<tr>
+<td><strong>ELK / Elastic</strong></td>
+<td><strong>Elasticsearch, Logstash, Kibana</strong>: <strong>logs</strong></td>
+</tr>
+<tr>
+<td><strong>Observabilidade</strong></td>
+<td><strong>Métricas, logs e traces</strong> (<strong>três pilares</strong>)</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h1 id="11-como-isso-cai-em-prova-cebraspe-certo-ou-errado">11. Como isso cai em prova (Cebraspe: certo ou errado)</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Afirmação típica</th>
+<th>Julgamento</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>&quot;O <strong>Java 21</strong> inclui <strong>virtual threads</strong> como recurso definitivo.&quot;</td>
+<td><strong>Certo</strong></td>
+</tr>
+<tr>
+<td>&quot;<strong>Virtual threads</strong> aceleram <strong>tarefas de CPU intensivas</strong>.&quot;</td>
+<td><strong>Errado</strong> (ajudam em <strong>I/O</strong>)</td>
+</tr>
+<tr>
+<td>&quot;O <strong>Python 3.12</strong> permite usar <strong>o mesmo tipo de aspas</strong> dentro de <strong>f-strings</strong>.&quot;</td>
+<td><strong>Certo</strong></td>
+</tr>
+<tr>
+<td>&quot;<strong>C# 12</strong> introduz <strong>primary constructors</strong> em <strong>classes e structs</strong>.&quot;</td>
+<td><strong>Certo</strong></td>
+</tr>
+<tr>
+<td>&quot;O <strong>.NET 8</strong> é uma versão <strong>LTS</strong>.&quot;</td>
+<td><strong>Certo</strong></td>
+</tr>
+<tr>
+<td>&quot;O <strong>CMMI</strong> está <strong>vinculado à ISACA</strong>.&quot;</td>
+<td><strong>Certo</strong></td>
+</tr>
+<tr>
+<td>&quot;O <strong>ITIL 4</strong> tem <strong>34 práticas</strong>.&quot;</td>
+<td><strong>Certo</strong></td>
+</tr>
+<tr>
+<td>&quot;No <strong>NIST CSF 2.0</strong>, a função <strong>Governar</strong> foi <strong>incluída</strong>.&quot;</td>
+<td><strong>Certo</strong></td>
+</tr>
+<tr>
+<td>&quot;A <strong>ISO 27005</strong> trata de <strong>gestão de riscos</strong>.&quot;</td>
+<td><strong>Certo</strong></td>
+</tr>
+<tr>
+<td>&quot;A <strong>ISO 27001</strong> é <strong>certificável</strong>, o <strong>NIST CSF</strong> não.&quot;</td>
+<td><strong>Certo</strong></td>
+</tr>
+<tr>
+<td>&quot;<strong>Incidente</strong> e <strong>problema</strong> são o <strong>mesmo</strong> conceito no ITIL.&quot;</td>
+<td><strong>Errado</strong></td>
+</tr>
+<tr>
+<td>&quot;<strong>No-code</strong> exige conhecimento avançado de programação.&quot;</td>
+<td><strong>Errado</strong></td>
+</tr>
+<tr>
+<td>&quot;A <strong>SDN</strong> <strong>separa</strong> o plano de <strong>controle</strong> do plano de <strong>dados</strong>.&quot;</td>
+<td><strong>Certo</strong></td>
+</tr>
+<tr>
+<td>&quot;O <strong>SNMPv2c</strong> oferece <strong>criptografia</strong> forte.&quot;</td>
+<td><strong>Errado</strong> (só o <strong>v3</strong>)</td>
+</tr>
+</tbody></table></div>
+<h1 id="12-pegadinhas">12. Pegadinhas</h1>
+<ol>
+<li><strong>LTS ≠ última versão.</strong> O Java 21 e o .NET 8 são LTS, mas existem versões mais novas.</li>
+<li><strong>Virtual threads são para I/O</strong>, não para CPU.</li>
+<li><strong>GIL não é removido no Python 3.12.</strong> Ele fica <strong>por subinterpretador</strong>.</li>
+<li><strong>ITIL 4 e 5 são continuidade</strong>, não ruptura total <strong>(confira)</strong>.</li>
+<li><strong>PMBOK 7 e 8 são baseados em princípios e domínios.</strong> A 6 é por processos.</li>
+<li><strong>NIST CSF 2.0 tem 6 funções</strong> (a 1.1 tinha 5).</li>
+<li><strong>A ISO 27005 trata de riscos</strong>, não de controles. Controles estão na <strong>27002</strong>.</li>
+<li><strong>Low-code não dispensa governança.</strong></li>
+<li><strong>GRASP ≠ SOLID.</strong></li>
+<li><strong>Grafana mostra, Zabbix e Prometheus coletam.</strong></li>
+</ol>
+<h1 id="13-como-estudar">13. Como estudar</h1>
+<ol>
+<li>Faça as questões do caderno SES-DF, bloco de <strong>engenharia de software e gestão de TI</strong>.</li>
+<li>Leia <strong>1, 3, 7</strong> primeiro (mais prováveis e mais cobráveis).</li>
+<li>Para <strong>ITIL 5, PMBOK 8 e CMMI V3.0</strong>, veja o <strong>vídeo correspondente</strong> e <strong>confira o resumo oficial</strong> no site de cada organização.</li>
+<li>Anote cada erro em uma linha.</li>
+</ol>
+</article>
+<div class="pn"><a href="/docs/arquitetura-e-integracao.html"><span>Anterior</span>1. Arquitetura de software: conceitos</a><a href="/docs/banco-de-dados-e-sql.html" style="text-align:right"><span>Próximo</span>1. Fundamentos de banco de dados</a></div></div>
+<script>
+(function(){var K='bib-fs',P='bib-pos:atualizacoes-de-versoes-e-normas',fs=parseInt(localStorage.getItem(K)||'18',10),r=document.documentElement;
+function set(n){fs=Math.min(26,Math.max(14,n));r.style.setProperty('--fs',fs+'px');try{localStorage.setItem(K,fs)}catch(e){}}
+set(fs);document.getElementById('am').onclick=function(){set(fs-1)};document.getElementById('ap').onclick=function(){set(fs+1)};
+try{localStorage.setItem('bib-last',JSON.stringify({u:'/docs/atualizacoes-de-versoes-e-normas.html',t:"Atualizações de versões e normas citadas no edital da SES-DF: Java 21, Python 3.12, C# 12 e .NET 8, CMMI V3.0, ITIL 5, PMBOK 8, NIST CSF 2.0, ISO 27005, low-code e no-code, GRASP e SDN"}));var y=parseInt(localStorage.getItem(P)||'0',10);if(y&&!location.hash)setTimeout(function(){scrollTo(0,y)},50)}catch(e){}
+var tm;addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){try{localStorage.setItem(P,Math.round(scrollY))}catch(e){}},300)});
+document.querySelectorAll('details.toc a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('details.toc').open=false})});
+// busca dentro do documento (o app instalado na tela inicial não tem Ctrl+F)
+var art=document.getElementById('art'),bar=document.getElementById('sbar'),si=document.getElementById('si'),sn=document.getElementById('sn'),hits=[],cur=-1,t2;
+function nz(c){return c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function clear(){art.querySelectorAll('mark.f').forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()});hits=[];cur=-1}
+function show(i){if(!hits.length){sn.textContent='0/0';return}if(cur>=0)hits[cur].classList.remove('cur');cur=(i+hits.length)%hits.length;hits[cur].classList.add('cur');sn.textContent=(cur+1)+'/'+hits.length;var r=hits[cur].getBoundingClientRect();scrollTo(0,scrollY+r.top-window.innerHeight/3)}
+function find(){clear();var q=si.value.trim();if(q.length<2){sn.textContent='0/0';return}var nq=nz(q),w=document.createTreeWalker(art,NodeFilter.SHOW_TEXT),nodes=[],n;while(n=w.nextNode())nodes.push(n);
+nodes.forEach(function(node){var txt=node.nodeValue,map=[],ns='';for(var i=0;i<txt.length;i++){var c=nz(txt[i]);for(var j=0;j<c.length;j++){ns+=c[j];map.push(i)}}
+var pos=[],k=-1;while((k=ns.indexOf(nq,k+1))>=0)pos.push(k);if(!pos.length)return;
+var frag=document.createDocumentFragment(),last=0;pos.forEach(function(s){var a=map[s],b=map[s+nq.length-1]+1;if(a<last)return;frag.appendChild(document.createTextNode(txt.slice(last,a)));var m=document.createElement('mark');m.className='f';m.textContent=txt.slice(a,b);frag.appendChild(m);hits.push(m);last=b});
+frag.appendChild(document.createTextNode(txt.slice(last)));node.parentNode.replaceChild(frag,node)});show(0)}
+function open(){bar.classList.add('on');si.focus();si.select()}
+function close(){bar.classList.remove('on');clear();si.value='';sn.textContent='0/0'}
+document.getElementById('sb').onclick=function(){bar.classList.contains('on')?close():open()};
+document.getElementById('sc').onclick=close;
+document.getElementById('sx').onclick=function(){show(cur+1)};document.getElementById('sp').onclick=function(){show(cur-1)};
+si.addEventListener('input',function(){clearTimeout(t2);t2=setTimeout(find,250)});
+si.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();show(e.shiftKey?cur-1:cur+1)}else if(e.key==='Escape')close()});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('/sw.js').catch(function(){});})();
+</script></body></html>

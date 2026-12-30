@@ -1,0 +1,808 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0b6b82"><link rel="manifest" href="/manifest.webmanifest"><title>Conhecimentos bancários e mercado financeiro</title><style>
+:root{--bg:#f6f7f9;--surface:#fff;--ink:#1b2430;--muted:#5b6675;--line:#dfe3e9;--accent:#0b6b82;--soft:#e3f1f5;--code:#eef1f4;--fs:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#12161b;--surface:#1a2027;--ink:#e6eaf0;--muted:#9aa6b4;--line:#2b343e;--accent:#58b6cf;--soft:#173038;--code:#222a33}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;padding:8px 12px}
+.bar a.b,.bar button{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;text-decoration:none;cursor:pointer}
+.bar .sp{flex:1;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+h1.t{font-size:24px;margin:8px 0 4px}p.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+article{font-size:var(--fs);line-height:1.65;overflow-wrap:anywhere}
+article h1{font-size:1.5em;line-height:1.25;margin:1.2em 0 .5em}article h2{font-size:1.28em;margin:1.8em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}
+article h3{font-size:1.1em;margin:1.4em 0 .4em}article h4{font-size:1em;margin:1.2em 0 .3em}
+article p,article li{text-wrap:pretty}article img{max-width:100%}
+article code{font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:.1em .35em;border-radius:4px}
+article pre{background:var(--code);border-radius:8px;padding:12px 14px;overflow-x:auto;line-height:1.5}
+article pre code{background:none;padding:0;font-size:.82em;white-space:pre}
+article blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+.tw{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;font-size:.88em;min-width:100%}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--code)}
+details.toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0 6px}
+details.toc summary{cursor:pointer;font-weight:600;font-size:15px}details.toc ol{margin:8px 0 2px;padding-left:0;list-style:none;font-size:15px}
+details.toc li.l3{padding-left:16px;font-size:14px}details.toc li{padding:3px 0}
+.sbar{position:sticky;top:49px;z-index:4;display:none;gap:6px;align-items:center;background:var(--surface);border-bottom:1px solid var(--line);padding:8px 12px}
+.sbar.on{display:flex}.sbar input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.sbar button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}
+.sbar .n{font-size:13px;color:var(--muted);min-width:42px;text-align:center;white-space:nowrap}
+mark.f{background:#ffe38a;color:#000;border-radius:2px}mark.f.cur{background:#ff9f43;outline:2px solid #ff9f43}
+@media(max-width:480px){.bar .sp{font-size:0}}
+.pn{display:flex;gap:10px;justify-content:space-between;margin-top:34px;font-size:15px}.pn a{flex:1;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;text-decoration:none}
+.pn span{display:block;font-size:12px;color:var(--muted)}
+input[type=search]{width:100%;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.g{margin:22px 0 6px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.li{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:7px 0;text-decoration:none;color:var(--ink)}
+.li small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.li mark,.sn mark{background:#ffe38a;color:#000;border-radius:2px}
+.sn{font-size:14px;color:var(--muted);margin-top:4px}
+.cont{display:block;background:var(--soft);border:1px solid var(--accent);border-radius:10px;padding:11px 14px;margin:12px 0;text-decoration:none;color:var(--ink)}
+</style></head><body>
+<div class="bar"><a class="b" href="/docs/">Biblioteca</a><a class="b" href="/">Caderno</a><span class="sp">Conhecimentos bancários e mercado financeiro</span><button id="sb" aria-label="Buscar neste documento">Buscar</button><button id="am" aria-label="Diminuir letra">A-</button><button id="ap" aria-label="Aumentar letra">A+</button></div>
+<div class="sbar" id="sbar"><input id="si" type="search" placeholder="Buscar neste documento" autocomplete="off"><span class="n" id="sn">0/0</span><button id="sp" aria-label="Anterior">&#8249;</button><button id="sx" aria-label="Próximo">&#8250;</button><button id="sc" aria-label="Fechar">&#215;</button></div>
+<div class="wrap"><details class="toc"><summary>Sumário (15)</summary><ol><li class="l2"><a href="#1-1-estrutura">1.1 Estrutura</a></li><li class="l2"><a href="#1-2-conselho-monetario-nacional-cmn">1.2 Conselho Monetário Nacional (CMN)</a></li><li class="l2"><a href="#1-3-banco-central-do-brasil-bcb">1.3 Banco Central do Brasil (BCB)</a></li><li class="l2"><a href="#1-4-instituicoes-financeiras">1.4 Instituições financeiras</a></li><li class="l2"><a href="#2-1-conceitos">2.1 Conceitos</a></li><li class="l2"><a href="#2-2-copom-selic-e-cdi">2.2 Copom, Selic e CDI</a></li><li class="l2"><a href="#2-3-cambio">2.3 Câmbio</a></li><li class="l2"><a href="#2-4-estabilidade-financeira-e-prudencial">2.4 Estabilidade financeira e prudencial</a></li><li class="l2"><a href="#3-1-contas">3.1 Contas</a></li><li class="l2"><a href="#3-2-meios-de-pagamento">3.2 Meios de pagamento</a></li><li class="l2"><a href="#3-3-credito">3.3 Crédito</a></li><li class="l2"><a href="#4-1-renda-fixa">4.1 Renda fixa</a></li><li class="l2"><a href="#4-2-renda-variavel">4.2 Renda variável</a></li><li class="l2"><a href="#4-3-fundos-de-investimento">4.3 Fundos de investimento</a></li><li class="l2"><a href="#4-4-perfil-do-investidor-e-risco">4.4 Perfil do investidor e risco</a></li></ol></details><article id="art"><h1 id="conhecimentos-bancarios-e-mercado-financeiro">Conhecimentos bancários e mercado financeiro</h1>
+<blockquote>
+<p>Criado em 30/12/2026. Atende o <strong>Banco do Brasil</strong> (Conhecimentos Bancários, que em edições anteriores teve cerca de 5 questões no cargo de TI) e dá contexto para o <strong>BACEN</strong> (item 8 do Perfil 3, &quot;setor público e contexto institucional do BC&quot;). O edital do BB ainda <strong>não saiu</strong>, então este documento segue o <strong>padrão de editais anteriores</strong> <strong>(confira quando o edital sair)</strong>. Onde aparecer <strong>(confira)</strong>, valores, taxas e regras mudam: conferir no site do Banco Central e do CMN.
+Pasta sugerida: <code>Concurso/Conhecimentos bancários e mercado financeiro.md</code>.</p>
+</blockquote>
+<hr>
+<h1 id="1-sistema-financeiro-nacional-sfn">1. Sistema Financeiro Nacional (SFN)</h1>
+<h2 id="1-1-estrutura">1.1 Estrutura</h2>
+<p>O <strong>SFN</strong> é o conjunto de <strong>instituições e instrumentos</strong> que fazem a <strong>intermediação</strong> entre quem <strong>tem recursos</strong> (poupadores) e quem <strong>precisa</strong> (tomadores). Organizado em <strong>três níveis</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Nível</th>
+<th>Órgãos</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Normativo</strong></td>
+<td><strong>CMN</strong> (Conselho Monetário Nacional), <strong>CNSP</strong> (seguros privados), <strong>CNPC</strong> (previdência complementar)</td>
+<td><strong>Formulam</strong> as <strong>políticas e diretrizes</strong></td>
+</tr>
+<tr>
+<td><strong>Supervisão</strong></td>
+<td><strong>BCB</strong> (Banco Central do Brasil), <strong>CVM</strong> (Comissão de Valores Mobiliários), <strong>SUSEP</strong>, <strong>PREVIC</strong></td>
+<td><strong>Fiscalizam e regulamentam</strong> conforme as normas do nível normativo</td>
+</tr>
+<tr>
+<td><strong>Operadores</strong></td>
+<td>Bancos, cooperativas de crédito, corretoras, seguradoras, bolsa (<strong>B3</strong>), fundos, entidades de previdência</td>
+<td><strong>Executam</strong> as operações</td>
+</tr>
+</tbody></table></div>
+<h2 id="1-2-conselho-monetario-nacional-cmn">1.2 Conselho Monetário Nacional (CMN)</h2>
+<ul>
+<li><strong>Órgão máximo</strong> do SFN, <strong>normativo</strong> (não executa).</li>
+<li><strong>Composição:</strong> <strong>Ministro da Fazenda</strong> (presidente), <strong>Ministro do Planejamento e Orçamento</strong> e <strong>Presidente do Banco Central</strong> <strong>(confira a composição atual)</strong>.</li>
+<li><strong>Funções:</strong> <strong>fixar a meta de inflação</strong> (meta contínua), <strong>diretrizes</strong> do <strong>orçamento monetário</strong>, <strong>normas de crédito</strong>, <strong>regulação de instituições</strong>, <strong>moeda e crédito</strong>.</li>
+<li><strong>Resoluções</strong> do CMN são <strong>cumpridas pelo BCB</strong>.</li>
+</ul>
+<h2 id="1-3-banco-central-do-brasil-bcb">1.3 Banco Central do Brasil (BCB)</h2>
+<p><strong>Autarquia federal</strong> com <strong>autonomia</strong> (<strong>Lei Complementar 179/2021</strong>): <strong>mandatos fixos</strong> do Presidente e dos diretores (<strong>4 anos</strong>, <strong>não coincidentes</strong> com o do Presidente da República), <strong>vedada a exoneração livre</strong>. <strong>Objetivo fundamental:</strong> <strong>assegurar a estabilidade de preços</strong>. <strong>Objetivos complementares:</strong> <strong>zelar pela estabilidade e eficiência do sistema financeiro</strong>, <strong>suavizar as flutuações do nível de atividade econômica</strong> e <strong>fomentar o pleno emprego</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Função</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Executar a política monetária</strong></td>
+<td>Controlar <strong>juros</strong> e <strong>liquidez</strong></td>
+</tr>
+<tr>
+<td><strong>Emitir moeda</strong></td>
+<td><strong>Papel-moeda e moeda metálica</strong> (<strong>monopólio</strong>)</td>
+</tr>
+<tr>
+<td><strong>Banco dos bancos</strong></td>
+<td><strong>Depósitos compulsórios</strong>, <strong>redesconto</strong> (empréstimo de liquidez)</td>
+</tr>
+<tr>
+<td><strong>Supervisão</strong></td>
+<td><strong>Autoriza o funcionamento</strong>, fiscaliza e <strong>liquida</strong> instituições financeiras</td>
+</tr>
+<tr>
+<td><strong>Gestão das reservas internacionais</strong></td>
+<td>Reservas em moeda estrangeira</td>
+</tr>
+<tr>
+<td><strong>Regulação do câmbio</strong></td>
+<td><strong>Executar o controle do câmbio</strong></td>
+</tr>
+<tr>
+<td><strong>Sistema de pagamentos</strong></td>
+<td><strong>Pix</strong>, <strong>SPB</strong> (Sistema de Pagamentos Brasileiro), <strong>STR</strong> (Sistema de Transferência de Reservas)</td>
+</tr>
+<tr>
+<td><strong>Cédulas e FGC</strong></td>
+<td>Guarda de <strong>numerário</strong>; relação com o <strong>FGC</strong></td>
+</tr>
+<tr>
+<td><strong>Atuar como &quot;banco do governo&quot;</strong></td>
+<td>Agente financeiro do Tesouro (<strong>histórico</strong>, hoje com restrições)</td>
+</tr>
+</tbody></table></div>
+<p><strong>Independência:</strong> <strong>autonomia técnica, operacional, administrativa e financeira</strong>. <strong>Não</strong> emite dinheiro <strong>para financiar o Tesouro</strong> (<strong>vedação</strong>).</p>
+<h2 id="1-4-instituicoes-financeiras">1.4 Instituições financeiras</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Característica</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Bancos comerciais</strong></td>
+<td><strong>Captam depósitos à vista</strong> e <strong>concedem crédito de curto prazo</strong></td>
+</tr>
+<tr>
+<td><strong>Bancos múltiplos</strong></td>
+<td><strong>Reúnem carteiras</strong> (comercial, investimento, crédito imobiliário, etc.). <strong>Mínimo de duas carteiras</strong>, uma delas <strong>comercial ou de investimento</strong></td>
+</tr>
+<tr>
+<td><strong>Bancos de investimento</strong></td>
+<td>Financiam <strong>médio e longo prazo</strong> e <strong>mercado de capitais</strong></td>
+</tr>
+<tr>
+<td><strong>Bancos de desenvolvimento / BNDES</strong></td>
+<td>Crédito de <strong>longo prazo</strong> para <strong>investimento</strong></td>
+</tr>
+<tr>
+<td><strong>Caixas econômicas</strong></td>
+<td><strong>Caixa Econômica Federal</strong></td>
+</tr>
+<tr>
+<td><strong>Cooperativas de crédito</strong></td>
+<td><strong>Sem fins lucrativos</strong>, associados <strong>donos</strong></td>
+</tr>
+<tr>
+<td><strong>Sociedades de crédito, financiamento e investimento (financeiras)</strong></td>
+<td>Crédito ao consumidor</td>
+</tr>
+<tr>
+<td><strong>Corretoras e distribuidoras (CTVM e DTVM)</strong></td>
+<td>Intermediam <strong>títulos e valores mobiliários</strong></td>
+</tr>
+<tr>
+<td><strong>Instituições de pagamento</strong></td>
+<td>Emissoras de <strong>moeda eletrônica</strong>, <strong>arranjos de pagamento</strong> (carteiras digitais)</td>
+</tr>
+<tr>
+<td><strong>Fintechs</strong></td>
+<td><strong>SCD</strong> (Sociedade de Crédito Direto) e <strong>SEP</strong> (Sociedade de Empréstimo entre Pessoas)</td>
+</tr>
+<tr>
+<td><strong>Bancos digitais</strong></td>
+<td>Operam por <strong>canais digitais</strong></td>
+</tr>
+</tbody></table></div>
+<hr>
+<h1 id="2-politica-monetaria">2. Política monetária</h1>
+<h2 id="2-1-conceitos">2.1 Conceitos</h2>
+<p><strong>Política monetária:</strong> ações do BCB para controlar <strong>moeda, crédito e juros</strong> e manter a <strong>inflação</strong> na <strong>meta</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Instrumento</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Taxa Selic Meta</strong></td>
+<td>Definida pelo <strong>Copom</strong> (8 reuniões por ano, <strong>a cada ~45 dias</strong>). <strong>Alta</strong> da Selic <strong>encarece o crédito e reduz a demanda</strong> (<strong>combate a inflação</strong>). <strong>Queda</strong> estimula a economia</td>
+</tr>
+<tr>
+<td><strong>Depósito compulsório</strong></td>
+<td>Parcela dos <strong>depósitos</strong> que os bancos <strong>devem manter no BCB</strong>. <strong>Aumento</strong> reduz o <strong>crédito disponível</strong></td>
+</tr>
+<tr>
+<td><strong>Operações de mercado aberto (open market)</strong></td>
+<td><strong>Compra e venda de títulos públicos</strong> (<strong>operações compromissadas</strong>) para <strong>ajustar a liquidez</strong> e levar a <strong>Selic</strong> à meta</td>
+</tr>
+<tr>
+<td><strong>Redesconto</strong></td>
+<td><strong>Empréstimo do BCB</strong> aos bancos para <strong>liquidez de curtíssimo prazo</strong></td>
+</tr>
+</tbody></table></div>
+<h2 id="2-2-copom-selic-e-cdi">2.2 Copom, Selic e CDI</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>Definição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Copom</strong></td>
+<td><strong>Comitê de Política Monetária</strong> (Presidente e diretores do BCB). <strong>Define a meta da Selic</strong></td>
+</tr>
+<tr>
+<td><strong>Selic Meta</strong></td>
+<td>Taxa-<strong>alvo</strong> definida pelo Copom</td>
+</tr>
+<tr>
+<td><strong>Selic Over</strong></td>
+<td><strong>Taxa média efetiva</strong> das operações <strong>compromissadas</strong> com títulos públicos (<strong>lastro em títulos</strong>), <strong>muito próxima à meta</strong></td>
+</tr>
+<tr>
+<td><strong>CDI</strong></td>
+<td><strong>Certificado de Depósito Interbancário</strong>: taxa dos <strong>empréstimos entre bancos</strong> (sem lastro em títulos públicos). <strong>Referência</strong> de <strong>renda fixa</strong> e <strong>fundos</strong>. <strong>Muito próximo da Selic</strong></td>
+</tr>
+<tr>
+<td><strong>Taxa básica</strong></td>
+<td>Selic, referência para <strong>juros da economia</strong></td>
+</tr>
+<tr>
+<td><strong>Juros reais</strong></td>
+<td><strong>Juros nominais descontada a inflação</strong></td>
+</tr>
+<tr>
+<td><strong>Meta de inflação</strong></td>
+<td>Definida pelo <strong>CMN</strong>, medida pelo <strong>IPCA</strong> (<strong>3% com tolerância de 1,5 ponto</strong>, <strong>meta contínua</strong> desde 2025) <strong>(confira)</strong></td>
+</tr>
+<tr>
+<td><strong>Regime de metas</strong></td>
+<td><strong>BCB</strong> persegue a meta com a <strong>Selic</strong>. <strong>Não cumprir</strong> exige <strong>carta aberta</strong> do Presidente do BCB ao Ministro da Fazenda</td>
+</tr>
+</tbody></table></div>
+<p><strong>Transmissão da política monetária:</strong> a Selic afeta <strong>juros de mercado</strong>, <strong>crédito</strong>, <strong>consumo e investimento</strong>, <strong>câmbio</strong>, <strong>expectativas</strong> e, por fim, a <strong>inflação</strong>. <strong>Canais</strong>: crédito, taxa de juros, câmbio, expectativas.</p>
+<p><strong>Inflação:</strong> <strong>IPCA</strong> (oficial, IBGE), <strong>INPC</strong>, <strong>IGP-M</strong> (FGV), <strong>IPCA-15</strong>. <strong>Causas:</strong> <strong>demanda</strong> (excesso de demanda), <strong>custos</strong> (choque de custos e câmbio), <strong>inercial</strong>, <strong>expectativas</strong>.</p>
+<h2 id="2-3-cambio">2.3 Câmbio</h2>
+<ul>
+<li><strong>Regime atual:</strong> <strong>câmbio flutuante</strong> (com <strong>intervenções</strong> pontuais do BCB).</li>
+<li><strong>Valorização do real</strong> (<strong>câmbio cai</strong>): importar fica <strong>mais barato</strong>, exportar <strong>menos competitivo</strong>. <strong>Desvalorização</strong>: o oposto, <strong>pressiona a inflação</strong>.</li>
+<li><strong>Reservas internacionais:</strong> <strong>proteção</strong> contra choques.</li>
+<li><strong>PTAX:</strong> taxa de câmbio <strong>média calculada pelo BCB</strong>, referência para contratos.</li>
+</ul>
+<h2 id="2-4-estabilidade-financeira-e-prudencial">2.4 Estabilidade financeira e prudencial</h2>
+<ul>
+<li><strong>Basileia III:</strong> <strong>requisitos de capital</strong> (<strong>capital principal</strong>, <strong>nível 1</strong>, <strong>índice de Basileia</strong>), <strong>liquidez</strong> (<strong>LCR</strong>) e <strong>alavancagem</strong>. <strong>Índice de Basileia mínimo: 8%</strong> (<strong>mais adicionais</strong>) <strong>(confira)</strong>. <strong>Pilares:</strong> (1) <strong>capital mínimo</strong>, (2) <strong>supervisão</strong>, (3) <strong>disciplina de mercado</strong> (transparência).</li>
+<li><strong>Risco de crédito, de mercado, de liquidez, operacional, de conformidade (compliance), de imagem, socioambiental e cibernético.</strong></li>
+<li><strong>Sistemicamente importantes:</strong> <strong>bancos &quot;grandes demais para quebrar&quot;</strong>, com regras mais rígidas.</li>
+<li><strong>Resolução bancária:</strong> <strong>intervenção</strong>, <strong>liquidação extrajudicial</strong>, <strong>regime de administração especial temporária (RAET)</strong>.</li>
+<li><strong>FGC (Fundo Garantidor de Créditos):</strong> <strong>associação privada sem fins lucrativos</strong>, <strong>protege depositantes</strong> até <strong>R$ 250 mil por CPF e por instituição</strong> (<strong>limite global de R$ 1 milhão a cada 4 anos</strong>) <strong>(confira)</strong>. Cobre <strong>depósitos à vista, poupança, CDB, RDB, LCI, LCA, LC</strong> e outros. <strong>Não cobre</strong> **fundos de investimento, ações, debêntures, COE, títulos públicos e cotas de capital de cooperativa.</li>
+</ul>
+<hr>
+<h1 id="3-produtos-e-servicos-bancarios">3. Produtos e serviços bancários</h1>
+<h2 id="3-1-contas">3.1 Contas</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Produto</th>
+<th>Característica</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Conta corrente (depósito à vista)</strong></td>
+<td>Movimentação livre, <strong>cheque</strong>, cartão, <strong>tarifas</strong></td>
+</tr>
+<tr>
+<td><strong>Conta poupança</strong></td>
+<td>Rendimento <strong>simples e protegido</strong>: <strong>0,5% ao mês + TR</strong> (Selic &gt; 8,5% a.a.) ou <strong>70% da Selic + TR</strong> (Selic ≤ 8,5%) <strong>(confira)</strong>. <strong>Isenta de IR</strong> para <strong>pessoa física</strong></td>
+</tr>
+<tr>
+<td><strong>Conta salário</strong></td>
+<td><strong>Recebimento do salário</strong>, <strong>sem tarifa</strong> para <strong>saque e transferência</strong>, <strong>portabilidade</strong> livre</td>
+</tr>
+<tr>
+<td><strong>Conta de pagamento</strong></td>
+<td>Em <strong>instituição de pagamento</strong> (<strong>carteira digital</strong>), <strong>sem crédito próprio</strong></td>
+</tr>
+<tr>
+<td><strong>Conta universitária, digital e conjunta</strong></td>
+<td>Variações</td>
+</tr>
+<tr>
+<td><strong>Cadastro Positivo</strong></td>
+<td><strong>Histórico</strong> de adimplência para <strong>score</strong></td>
+</tr>
+<tr>
+<td><strong>Tarifas</strong></td>
+<td>Pacote de serviços <strong>padronizados</strong>. <strong>Serviços essenciais</strong> gratuitos <strong>(confira)</strong></td>
+</tr>
+</tbody></table></div>
+<h2 id="3-2-meios-de-pagamento">3.2 Meios de pagamento</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Meio</th>
+<th>Característica</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Pix</strong></td>
+<td><strong>Pagamento instantâneo</strong> (24h por dia, <strong>todos os dias</strong>), criado pelo <strong>BCB</strong> em <strong>2020</strong>. <strong>Chaves:</strong> <strong>CPF/CNPJ, telefone, e-mail, chave aleatória (EVP)</strong>. <strong>QR Code estático e dinâmico</strong>. <strong>Pix Saque e Pix Troco</strong>. <strong>Pix Agendado</strong>. <strong>Pix Automático</strong> (recorrência). <strong>Mecanismo Especial de Devolução (MED)</strong> contra fraude</td>
+</tr>
+<tr>
+<td><strong>TED</strong></td>
+<td><strong>Transferência eletrônica disponível</strong> (hoje também em <strong>qualquer horário</strong>), <strong>mesma titularidade ou não</strong>. <strong>Liquidação em tempo real</strong> no <strong>SPB</strong></td>
+</tr>
+<tr>
+<td><strong>DOC</strong></td>
+<td><strong>Extinto</strong> em <strong>2024</strong></td>
+</tr>
+<tr>
+<td><strong>Boleto</strong></td>
+<td>Documento de <strong>cobrança</strong>. <strong>Código de barras</strong> e <strong>linha digitável</strong>. Hoje existe a <strong>Nova Plataforma da Cobrança</strong> (<strong>registro obrigatório</strong>)</td>
+</tr>
+<tr>
+<td><strong>Cartões</strong></td>
+<td><strong>Débito</strong> (conta), <strong>crédito</strong> (linha de crédito, <strong>fatura</strong>), <strong>pré-pago</strong>. <strong>Rotativo</strong>: <strong>encargos altos</strong>. <strong>Parcelado com ou sem juros</strong>. <strong>Limite de juros do rotativo</strong>: <strong>100% do valor da dívida</strong> (<strong>Lei 14.690/2023</strong>) <strong>(confira)</strong></td>
+</tr>
+<tr>
+<td><strong>Cheque</strong></td>
+<td><strong>Ordem de pagamento à vista</strong>. <strong>Prazo de apresentação: 30 dias</strong> (mesma praça) e <strong>60 dias</strong> (outra praça). <strong>Cheque pré-datado</strong> (cheque &quot;<strong>pós-datado</strong>&quot;)</td>
+</tr>
+<tr>
+<td><strong>Câmbio e remessas</strong></td>
+<td>Operações com <strong>moeda estrangeira</strong></td>
+</tr>
+<tr>
+<td><strong>Compensação</strong></td>
+<td><strong>Centralizada</strong> pela <strong>CIP</strong></td>
+</tr>
+</tbody></table></div>
+<h2 id="3-3-credito">3.3 Crédito</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Modalidade</th>
+<th>Característica</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Crédito pessoal</strong></td>
+<td>Sem destinação, <strong>juros altos</strong></td>
+</tr>
+<tr>
+<td><strong>Crédito consignado</strong></td>
+<td><strong>Desconto em folha</strong>, <strong>juros mais baixos</strong> (menor risco). Servidor, aposentado, <strong>trabalhador privado</strong></td>
+</tr>
+<tr>
+<td><strong>Cheque especial</strong></td>
+<td><strong>Limite pré-aprovado</strong>, <strong>juros limitados a 8% ao mês</strong> (<strong>Lei 14.690/2023</strong>) <strong>(confira)</strong>. <strong>Tarifa para limites maiores</strong></td>
+</tr>
+<tr>
+<td><strong>Cartão rotativo</strong></td>
+<td>Pagamento <strong>mínimo da fatura</strong></td>
+</tr>
+<tr>
+<td><strong>Financiamento imobiliário</strong></td>
+<td><strong>SFH</strong> (<strong>Sistema Financeiro da Habitação</strong>, limites de valor e <strong>FGTS</strong>) e <strong>SFI</strong>. <strong>Alienação fiduciária</strong> (<strong>garantia</strong>). <strong>SAC e Price</strong></td>
+</tr>
+<tr>
+<td><strong>Financiamento de veículos</strong></td>
+<td><strong>Alienação fiduciária</strong>, <strong>CDC</strong></td>
+</tr>
+<tr>
+<td><strong>Crédito rural</strong></td>
+<td><strong>Safra</strong> e <strong>investimento rural</strong> (<strong>Plano Safra</strong>)</td>
+</tr>
+<tr>
+<td><strong>Microcrédito</strong></td>
+<td>Para pequenos empreendedores</td>
+</tr>
+<tr>
+<td><strong>Capital de giro</strong></td>
+<td><strong>Operação das empresas</strong>, <strong>desconto de duplicatas e recebíveis</strong></td>
+</tr>
+<tr>
+<td><strong>Crédito direcionado</strong></td>
+<td><strong>BNDES, Pronampe</strong>, <strong>crédito rural</strong>, <strong>habitacional</strong></td>
+</tr>
+<tr>
+<td><strong>Open finance (Sistema Financeiro Aberto)</strong></td>
+<td><strong>Compartilhamento padronizado de dados e serviços</strong> com <strong>consentimento do cliente</strong>. <strong>APIs</strong> abertas</td>
+</tr>
+</tbody></table></div>
+<p><strong>Custo efetivo total (CET):</strong> soma <strong>juros, tarifas, tributos e seguros</strong>. <strong>Taxa efetiva</strong> x <strong>nominal</strong>. <strong>Spread bancário:</strong> <strong>diferença</strong> entre a <strong>taxa de aplicação</strong> e o <strong>custo de captação</strong>. <strong>Inadimplência</strong> e <strong>risco</strong> formam o spread.</p>
+<p><strong>Garantias:</strong> <strong>real</strong> (<strong>hipoteca, alienação fiduciária, penhor</strong>) e <strong>pessoal</strong> (<strong>fiança, aval</strong>). <strong>Aval:</strong> garantia <strong>em título de crédito</strong>, <strong>autônoma</strong>. <strong>Fiança:</strong> garantia <strong>em contrato</strong>, <strong>acessória</strong>, <strong>com benefício de ordem</strong>, <strong>salvo renúncia</strong>.</p>
+<hr>
+<h1 id="4-investimentos">4. Investimentos</h1>
+<h2 id="4-1-renda-fixa">4.1 Renda fixa</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Título</th>
+<th>Emissor</th>
+<th>Características</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Tesouro Selic (LFT)</strong></td>
+<td><strong>Governo</strong></td>
+<td><strong>Pós-fixado</strong> na <strong>Selic</strong>. <strong>Menor risco</strong>, <strong>liquidez diária</strong></td>
+</tr>
+<tr>
+<td><strong>Tesouro Prefixado (LTN)</strong></td>
+<td>Governo</td>
+<td><strong>Taxa fixa</strong>, <strong>sem cupom</strong></td>
+</tr>
+<tr>
+<td><strong>Tesouro Prefixado com juros semestrais (NTN-F)</strong></td>
+<td>Governo</td>
+<td><strong>Cupons semestrais</strong></td>
+</tr>
+<tr>
+<td><strong>Tesouro IPCA+ (NTN-B Principal)</strong></td>
+<td>Governo</td>
+<td><strong>IPCA + taxa fixa</strong> (<strong>proteção contra a inflação</strong>)</td>
+</tr>
+<tr>
+<td><strong>Tesouro IPCA+ com juros semestrais (NTN-B)</strong></td>
+<td>Governo</td>
+<td><strong>Cupons semestrais</strong></td>
+</tr>
+<tr>
+<td><strong>Tesouro Direto</strong></td>
+<td>Plataforma do <strong>Tesouro Nacional</strong> para <strong>pessoas físicas</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>CDB</strong></td>
+<td><strong>Banco</strong></td>
+<td><strong>Certificado de Depósito Bancário</strong>. <strong>FGC</strong>. <strong>Pré, pós (% do CDI) ou híbrido</strong></td>
+</tr>
+<tr>
+<td><strong>RDB</strong></td>
+<td>Banco</td>
+<td>Parecido com CDB, <strong>não negociável</strong></td>
+</tr>
+<tr>
+<td><strong>LCI / LCA</strong></td>
+<td>Banco</td>
+<td><strong>Isentas de IR</strong> para <strong>PF</strong>, <strong>lastro</strong> em <strong>crédito imobiliário/do agronegócio</strong>. <strong>FGC</strong>. <strong>Carência</strong></td>
+</tr>
+<tr>
+<td><strong>LC</strong></td>
+<td>Banco</td>
+<td><strong>Letra de Câmbio</strong> (financeiras)</td>
+</tr>
+<tr>
+<td><strong>LIG</strong></td>
+<td>Banco</td>
+<td><strong>Letra Imobiliária Garantida</strong></td>
+</tr>
+<tr>
+<td><strong>Debêntures</strong></td>
+<td><strong>Empresas</strong></td>
+<td><strong>Títulos de dívida</strong>. <strong>Sem FGC</strong>. <strong>Debêntures incentivadas</strong> isentas de IR</td>
+</tr>
+<tr>
+<td><strong>CRI / CRA</strong></td>
+<td><strong>Securitizadoras</strong></td>
+<td><strong>Recebíveis</strong> imobiliários e do agro. <strong>Isentos de IR</strong> para PF. <strong>Sem FGC</strong></td>
+</tr>
+<tr>
+<td><strong>Poupança</strong></td>
+<td>Banco</td>
+<td>Simples, <strong>isenta</strong>, <strong>liquidez diária</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>Tributação da renda fixa (PF):</strong> <strong>IR regressivo sobre os rendimentos</strong>: <strong>22,5%</strong> (até 180 dias), <strong>20%</strong> (181 a 360), <strong>17,5%</strong> (361 a 720) e <strong>15%</strong> (acima de 720 dias). <strong>IOF regressivo</strong> nos <strong>primeiros 30 dias</strong>. <strong>Come-cotas</strong> em fundos (<strong>maio e novembro</strong>). <strong>Isentos</strong> (PF): <strong>poupança, LCI, LCA, CRI, CRA, debêntures incentivadas</strong> <strong>(confira, regras mudaram em 2025/2026)</strong>.</p>
+<p><strong>Marcação a mercado:</strong> <strong>preço do título</strong> varia com a <strong>taxa de mercado</strong>. <strong>Taxa sobe → preço cai</strong> (e vice-versa). Efeito <strong>maior</strong> em títulos <strong>mais longos</strong>. <strong>Resgate antecipado</strong> de prefixados e IPCA+ pode <strong>gerar perda</strong>.</p>
+<p><strong>Tipos de remuneração:</strong> <strong>prefixada</strong> (taxa conhecida), <strong>pós-fixada</strong> (indexador), <strong>híbrida</strong> (<strong>inflação + taxa</strong>).</p>
+<h2 id="4-2-renda-variavel">4.2 Renda variável</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Produto</th>
+<th>Característica</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Ações</strong></td>
+<td><strong>Parcela do capital</strong> de uma empresa. <strong>ON</strong> (ordinárias, <strong>voto</strong>), <strong>PN</strong> (preferenciais, <strong>prioridade</strong> em dividendos)</td>
+</tr>
+<tr>
+<td><strong>Dividendos e JCP</strong></td>
+<td><strong>Distribuição de lucros</strong> / <strong>juros sobre capital próprio</strong></td>
+</tr>
+<tr>
+<td><strong>ETFs</strong></td>
+<td><strong>Fundos de índice</strong> negociados em <strong>bolsa</strong></td>
+</tr>
+<tr>
+<td><strong>FIIs</strong></td>
+<td><strong>Fundos imobiliários</strong> (<strong>rendimentos mensais</strong>, <strong>isentos</strong> para PF em certas condições)</td>
+</tr>
+<tr>
+<td><strong>BDRs</strong></td>
+<td><strong>Recibos de ações estrangeiras</strong></td>
+</tr>
+<tr>
+<td><strong>Derivativos</strong></td>
+<td><strong>Contratos</strong> cujo valor <strong>deriva</strong> de outro ativo: <strong>futuros, termo, opções, swaps</strong>. <strong>Hedge</strong> (proteção), <strong>especulação</strong>, <strong>arbitragem</strong></td>
+</tr>
+<tr>
+<td><strong>Criptoativos</strong></td>
+<td>Regulação em evolução <strong>(confira)</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>B3 (Brasil, Bolsa, Balcão):</strong> <strong>bolsa de valores</strong> e <strong>mercadorias e futuros</strong>. <strong>Ibovespa:</strong> <strong>índice</strong> de <strong>desempenho médio</strong> das <strong>ações mais negociadas</strong>. <strong>Circuit breaker:</strong> <strong>suspensão</strong> de negociações em <strong>quedas fortes</strong>.</p>
+<h2 id="4-3-fundos-de-investimento">4.3 Fundos de investimento</h2>
+<p><strong>Condomínio de investidores</strong> com <strong>gestão profissional</strong>. <strong>Cotas</strong>. <strong>Administrador</strong> e <strong>gestor</strong>. <strong>Custos:</strong> <strong>taxa de administração, de performance, de custódia</strong>. <strong>Classes:</strong> <strong>renda fixa, multimercado, ações, cambial</strong>. <strong>Come-cotas</strong> (antecipação de IR). <strong>CVM</strong> regula e fiscaliza.</p>
+<h2 id="4-4-perfil-do-investidor-e-risco">4.4 Perfil do investidor e risco</h2>
+<p><strong>Suitability:</strong> adequação do <strong>produto</strong> ao <strong>perfil do investidor</strong> (<strong>conservador, moderado, arrojado</strong>). <strong>Princípios:</strong> <strong>diversificação</strong>, <strong>relação entre risco e retorno</strong> (mais retorno esperado, <strong>mais risco</strong>), <strong>liquidez</strong>, <strong>prazo</strong>, <strong>rentabilidade</strong>, <strong>segurança</strong>. <strong>Risco de crédito, de mercado, de liquidez, de reinvestimento, de inflação</strong>.</p>
+<hr>
+<h1 id="5-seguros-previdencia-e-capitalizacao">5. Seguros, previdência e capitalização</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Produto</th>
+<th>Característica</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Seguro</strong></td>
+<td><strong>Contrato</strong> em que a seguradora <strong>assume o risco</strong> mediante <strong>prêmio</strong>. <strong>SUSEP</strong> fiscaliza. <strong>Apólice, sinistro, franquia, indenização</strong></td>
+</tr>
+<tr>
+<td><strong>Previdência privada</strong></td>
+<td><strong>PGBL</strong> (<strong>dedução</strong> de até <strong>12%</strong> da renda bruta <strong>na declaração completa</strong>, <strong>IR</strong> sobre o <strong>valor total</strong> no resgate) e <strong>VGBL</strong> (<strong>sem dedução</strong>, IR só sobre os <strong>rendimentos</strong>). <strong>Tabelas regressiva e progressiva</strong></td>
+</tr>
+<tr>
+<td><strong>Capitalização</strong></td>
+<td><strong>Títulos</strong> com <strong>sorteios</strong>, <strong>reserva parcial</strong></td>
+</tr>
+<tr>
+<td><strong>Consórcio</strong></td>
+<td><strong>Grupo</strong> de pessoas que compõem <strong>fundo comum</strong> para <strong>aquisição de bens</strong>. <strong>Sem juros</strong>, <strong>taxa de administração</strong>. <strong>Contemplação</strong> por <strong>sorteio ou lance</strong>. Regulado pelo <strong>BCB</strong> (<strong>Lei 11.795/2008</strong>)</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h1 id="6-prevencao-a-lavagem-de-dinheiro-e-ao-financiamento-do-terrorismo-pld-ftp">6. Prevenção à lavagem de dinheiro e ao financiamento do terrorismo (PLD/FTP)</h1>
+<p><strong>Lei 9.613/1998:</strong> <strong>lavagem de dinheiro</strong> é <strong>ocultar ou dissimular</strong> a <strong>origem, natureza, localização, movimentação ou propriedade</strong> de bens provenientes, <strong>direta ou indiretamente</strong>, de <strong>infração penal</strong>. Alterada pela <strong>Lei 12.683/2012</strong> (<strong>qualquer infração penal</strong> como <strong>antecedente</strong>).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Colocação</strong></td>
+<td><strong>Introduzir</strong> o dinheiro ilícito no <strong>sistema</strong> (<strong>depósitos fracionados</strong>, <em>smurfing</em>)</td>
+</tr>
+<tr>
+<td><strong>Ocultação (dissimulação)</strong></td>
+<td><strong>Operações sucessivas</strong> para <strong>apagar o rastro</strong></td>
+</tr>
+<tr>
+<td><strong>Integração</strong></td>
+<td><strong>Reinserir</strong> o dinheiro <strong>aparentemente lícito</strong> na economia</td>
+</tr>
+</tbody></table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tema</th>
+<th>Pontos</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>COAF</strong></td>
+<td><strong>Conselho de Controle de Atividades Financeiras</strong>: <strong>Unidade de Inteligência Financeira (UIF)</strong>, <strong>recebe comunicações</strong> e <strong>produz inteligência</strong>. Hoje <strong>vinculado ao BCB</strong></td>
+</tr>
+<tr>
+<td><strong>Pessoas obrigadas</strong></td>
+<td><strong>Bancos, seguradoras, corretoras, factorings, imobiliárias, joias, advogados</strong> em certas atividades</td>
+</tr>
+<tr>
+<td><strong>Obrigações</strong></td>
+<td><strong>Identificar clientes (KYC, &quot;conheça seu cliente&quot;)</strong>, <strong>manter cadastros e registros</strong>, <strong>comunicar operações suspeitas ao COAF</strong>, <strong>adotar políticas, procedimentos e controles internos</strong>, <strong>avaliar risco</strong></td>
+</tr>
+<tr>
+<td><strong>Operações suspeitas</strong></td>
+<td><strong>Incompatíveis</strong> com a <strong>capacidade financeira</strong>, <strong>fracionamento</strong>, <strong>sem fundamento econômico</strong></td>
+</tr>
+<tr>
+<td><strong>PEP (Pessoa Exposta Politicamente)</strong></td>
+<td><strong>Maior risco</strong>, <strong>monitoramento reforçado</strong> (<strong>diligência reforçada</strong>). Vale <strong>por 5 anos</strong> após deixar o cargo <strong>(confira)</strong></td>
+</tr>
+<tr>
+<td><strong>Beneficiário final</strong></td>
+<td><strong>Pessoa natural</strong> que <strong>controla</strong> a entidade (<strong>≥ 25%</strong>)</td>
+</tr>
+<tr>
+<td><strong>Comunicação de operações em espécie</strong></td>
+<td><strong>Saques e depósitos</strong> a partir de <strong>R$ 50 mil</strong> <strong>(confira)</strong></td>
+</tr>
+<tr>
+<td><strong>Sigilo bancário</strong></td>
+<td><strong>LC 105/2001</strong>: <strong>instituições financeiras conservarão sigilo</strong>. <strong>Exceções:</strong> troca de <strong>informações entre instituições</strong>, <strong>ordem judicial</strong>, <strong>comunicação ao COAF</strong>, <strong>Receita Federal</strong> (em certas hipóteses, <strong>STF</strong>)</td>
+</tr>
+<tr>
+<td><strong>Conheça seu cliente, funcionário, fornecedor e parceiro (KYC, KYE, KYS, KYP)</strong></td>
+<td><strong>Políticas de integridade</strong></td>
+</tr>
+<tr>
+<td><strong>GAFI/FATF</strong></td>
+<td><strong>Padrões internacionais</strong> de <strong>PLD/FTP</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>Lei 7.492/1986</strong> define os <strong>crimes contra o sistema financeiro nacional</strong> (<strong>gestão fraudulenta e temerária</strong>, <strong>evasão de divisas</strong>). <strong>Lei 4.595/1964</strong> é a <strong>lei do sistema financeiro</strong>, que <strong>criou o CMN e o BCB</strong>.</p>
+<hr>
+<h1 id="7-protecao-do-consumidor-e-etica-bancaria">7. Proteção do consumidor e ética bancária</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tema</th>
+<th>Pontos</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>CDC aplica-se aos bancos</strong></td>
+<td><strong>Súmula 297 do STJ</strong>: o <strong>CDC é aplicável às instituições financeiras</strong></td>
+</tr>
+<tr>
+<td><strong>Resolução CMN 4.949/2021</strong></td>
+<td><strong>Princípios de conduta</strong> e <strong>tratamento justo ao cliente</strong>, <strong>ética, responsabilidade, transparência e diligência</strong></td>
+</tr>
+<tr>
+<td><strong>Ouvidoria</strong></td>
+<td><strong>Canal obrigatório</strong> nas instituições (<strong>atendimento de segunda instância</strong>)</td>
+</tr>
+<tr>
+<td><strong>Registrato</strong></td>
+<td><strong>Sistema do BCB</strong> que <strong>mostra ao cidadão</strong> seus <strong>relacionamentos</strong> e <strong>dívidas</strong></td>
+</tr>
+<tr>
+<td><strong>SCR (Sistema de Informações de Crédito)</strong></td>
+<td><strong>Registro</strong> de <strong>operações de crédito</strong> (<strong>BCB</strong>)</td>
+</tr>
+<tr>
+<td><strong>Portabilidade</strong></td>
+<td><strong>Crédito, salário e conta</strong> podem ser <strong>transferidos</strong> entre instituições</td>
+</tr>
+<tr>
+<td><strong>Educação financeira</strong></td>
+<td><strong>Endividamento</strong>, <strong>planejamento</strong>, <strong>juros compostos</strong></td>
+</tr>
+<tr>
+<td><strong>Venda casada</strong></td>
+<td><strong>Prática vedada</strong> (<strong>CDC, art. 39, I</strong>). <strong>Condicionar</strong> um produto a <strong>outro</strong></td>
+</tr>
+<tr>
+<td><strong>Sigilo e LGPD</strong></td>
+<td>Dados <strong>bancários</strong> são <strong>pessoais</strong>. <strong>LGPD</strong> aplica-se</td>
+</tr>
+<tr>
+<td><strong>Segurança</strong></td>
+<td><strong>Golpes</strong> (<strong>engenharia social, phishing, falsa central</strong>), <strong>autenticação forte (2FA)</strong>, <strong>biometria</strong>, <strong>tokens</strong>, <strong>Resolução BCB 142 (limites noturnos Pix)</strong> <strong>(confira)</strong></td>
+</tr>
+</tbody></table></div>
+<hr>
+<h1 id="8-contexto-do-banco-do-brasil">8. Contexto do Banco do Brasil</h1>
+<ul>
+<li><strong>Sociedade de economia mista</strong> de <strong>capital aberto</strong>, <strong>controlada pela União</strong> (<strong>fundado em 1808</strong>), <strong>maior banco</strong> do País em <strong>ativos</strong>. Ações na <strong>B3</strong> (<strong>BBAS3</strong>).</li>
+<li><strong>Agente financeiro</strong> do <strong>Governo</strong> (<strong>crédito rural, Plano Safra</strong>, <strong>programas sociais</strong> em parceria com a <strong>Caixa</strong>).</li>
+<li><strong>Segmentos:</strong> <strong>varejo, atacado, agronegócio, governo, private</strong>, <strong>BB Seguridade</strong>, <strong>BB Investimentos</strong>, <strong>BB Asset</strong> (<strong>gestão de fundos</strong>), <strong>Cielo (parte)</strong>, <strong>Ourocap</strong>.</li>
+<li><strong>Código de ética</strong> e <strong>governança</strong>: <strong>Nível 1 da B3</strong>, <strong>Novo Mercado</strong> <strong>(confira)</strong>.</li>
+<li><strong>Cargo de TI:</strong> <strong>Agente de Tecnologia</strong> (<strong>Escriturário</strong>, <strong>nível médio</strong>). <strong>Conteúdos de TI</strong> no edital passado: <strong>lógica, banco de dados, engenharia de software, redes, segurança, arquitetura</strong>, <strong>POO</strong>, <strong>Java e Python</strong>, <strong>APIs e integração</strong> <strong>(confira no edital novo)</strong>.</li>
+</ul>
+<hr>
+<h1 id="9-como-isso-cai-em-prova">9. Como isso cai em prova</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Pergunta típica</th>
+<th>Resposta curta</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Quem fixa a meta de inflação</td>
+<td><strong>CMN</strong></td>
+</tr>
+<tr>
+<td>Quem executa a política monetária</td>
+<td><strong>BCB</strong> (pelo <strong>Copom</strong>)</td>
+</tr>
+<tr>
+<td>Quem define a meta da Selic</td>
+<td><strong>Copom</strong></td>
+</tr>
+<tr>
+<td>Selic sobe, o que acontece</td>
+<td><strong>Crédito encarece, demanda cai</strong>, <strong>inflação cai</strong></td>
+</tr>
+<tr>
+<td>Objetivo fundamental do BCB</td>
+<td><strong>Estabilidade de preços</strong></td>
+</tr>
+<tr>
+<td>Quem fiscaliza as seguradoras</td>
+<td><strong>SUSEP</strong></td>
+</tr>
+<tr>
+<td>Quem fiscaliza o mercado de capitais</td>
+<td><strong>CVM</strong></td>
+</tr>
+<tr>
+<td>Garantia do FGC</td>
+<td><strong>R$ 250 mil por CPF e por instituição</strong> <strong>(confira)</strong></td>
+</tr>
+<tr>
+<td>Produto isento de IR para PF</td>
+<td><strong>Poupança, LCI, LCA</strong></td>
+</tr>
+<tr>
+<td>PGBL x VGBL</td>
+<td><strong>PGBL</strong> deduz na declaração completa. <strong>VGBL</strong> tributa só o <strong>rendimento</strong></td>
+</tr>
+<tr>
+<td>Pix</td>
+<td><strong>Instantâneo, 24 h por dia, todos os dias</strong></td>
+</tr>
+<tr>
+<td>Aval x fiança</td>
+<td>Título de crédito <strong>autônoma</strong> x contrato <strong>acessória</strong></td>
+</tr>
+<tr>
+<td>Lavagem: fases</td>
+<td><strong>Colocação, ocultação, integração</strong></td>
+</tr>
+<tr>
+<td>COAF</td>
+<td><strong>UIF</strong>, <strong>recebe e analisa comunicações</strong></td>
+</tr>
+<tr>
+<td>CDC e bancos</td>
+<td><strong>Aplica-se</strong> (Súmula 297 STJ)</td>
+</tr>
+<tr>
+<td>Título prefixado: taxa sobe</td>
+<td><strong>Preço cai</strong></td>
+</tr>
+</tbody></table></div>
+<h1 id="10-pegadinhas">10. Pegadinhas</h1>
+<ol>
+<li><strong>CMN é normativo. BCB executa.</strong></li>
+<li><strong>Selic Meta é do Copom. Selic Over e CDI são taxas médias do mercado.</strong></li>
+<li><strong>FGC não cobre fundos, ações, debêntures e títulos públicos.</strong></li>
+<li><strong>Pix não é a mesma coisa que TED.</strong> Pix é instantâneo e 24 h.</li>
+<li><strong>Taxa de juros sobe → preço do título prefixado cai.</strong></li>
+<li><strong>LCI e LCA são isentas de IR para PF, mas têm FGC; CRI e CRA são isentos, mas sem FGC.</strong></li>
+<li><strong>Consórcio não tem juros, tem taxa de administração.</strong></li>
+<li><strong>Operação suspeita deve ser comunicada ao COAF sem avisar o cliente.</strong></li>
+<li><strong>Sigilo bancário tem exceções.</strong></li>
+<li><strong>Regras de IR, FGC e poupança mudam:</strong> confira os valores atuais antes da prova.</li>
+</ol>
+<h1 id="11-como-estudar">11. Como estudar</h1>
+<ol>
+<li>Faça as questões de &quot;Conhecimentos bancários&quot; do caderno BB.</li>
+<li>Leia 1, 2, 3 e 6, que concentram as perguntas.</li>
+<li>Faça uma tabela: <strong>órgão, função, exemplo</strong> para <strong>CMN, BCB, CVM, SUSEP, PREVIC, COAF, FGC</strong>.</li>
+<li>Quando o edital sair, confira o programa e ajuste.</li>
+</ol>
+</article>
+<div class="pn"><a href="/docs/calendario-de-prazos.html"><span>Anterior</span>Calendário de prazos dos concursos</a><a href="/docs/cronograma-de-estudo.html" style="text-align:right"><span>Próximo</span>Cronograma de estudo por conteúdo</a></div></div>
+<script>
+(function(){var K='bib-fs',P='bib-pos:conhecimentos-bancarios-e-mercado-financeiro',fs=parseInt(localStorage.getItem(K)||'18',10),r=document.documentElement;
+function set(n){fs=Math.min(26,Math.max(14,n));r.style.setProperty('--fs',fs+'px');try{localStorage.setItem(K,fs)}catch(e){}}
+set(fs);document.getElementById('am').onclick=function(){set(fs-1)};document.getElementById('ap').onclick=function(){set(fs+1)};
+try{localStorage.setItem('bib-last',JSON.stringify({u:'/docs/conhecimentos-bancarios-e-mercado-financeiro.html',t:"Conhecimentos bancários e mercado financeiro"}));var y=parseInt(localStorage.getItem(P)||'0',10);if(y&&!location.hash)setTimeout(function(){scrollTo(0,y)},50)}catch(e){}
+var tm;addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){try{localStorage.setItem(P,Math.round(scrollY))}catch(e){}},300)});
+document.querySelectorAll('details.toc a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('details.toc').open=false})});
+// busca dentro do documento (o app instalado na tela inicial não tem Ctrl+F)
+var art=document.getElementById('art'),bar=document.getElementById('sbar'),si=document.getElementById('si'),sn=document.getElementById('sn'),hits=[],cur=-1,t2;
+function nz(c){return c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function clear(){art.querySelectorAll('mark.f').forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()});hits=[];cur=-1}
+function show(i){if(!hits.length){sn.textContent='0/0';return}if(cur>=0)hits[cur].classList.remove('cur');cur=(i+hits.length)%hits.length;hits[cur].classList.add('cur');sn.textContent=(cur+1)+'/'+hits.length;var r=hits[cur].getBoundingClientRect();scrollTo(0,scrollY+r.top-window.innerHeight/3)}
+function find(){clear();var q=si.value.trim();if(q.length<2){sn.textContent='0/0';return}var nq=nz(q),w=document.createTreeWalker(art,NodeFilter.SHOW_TEXT),nodes=[],n;while(n=w.nextNode())nodes.push(n);
+nodes.forEach(function(node){var txt=node.nodeValue,map=[],ns='';for(var i=0;i<txt.length;i++){var c=nz(txt[i]);for(var j=0;j<c.length;j++){ns+=c[j];map.push(i)}}
+var pos=[],k=-1;while((k=ns.indexOf(nq,k+1))>=0)pos.push(k);if(!pos.length)return;
+var frag=document.createDocumentFragment(),last=0;pos.forEach(function(s){var a=map[s],b=map[s+nq.length-1]+1;if(a<last)return;frag.appendChild(document.createTextNode(txt.slice(last,a)));var m=document.createElement('mark');m.className='f';m.textContent=txt.slice(a,b);frag.appendChild(m);hits.push(m);last=b});
+frag.appendChild(document.createTextNode(txt.slice(last)));node.parentNode.replaceChild(frag,node)});show(0)}
+function open(){bar.classList.add('on');si.focus();si.select()}
+function close(){bar.classList.remove('on');clear();si.value='';sn.textContent='0/0'}
+document.getElementById('sb').onclick=function(){bar.classList.contains('on')?close():open()};
+document.getElementById('sc').onclick=close;
+document.getElementById('sx').onclick=function(){show(cur+1)};document.getElementById('sp').onclick=function(){show(cur-1)};
+si.addEventListener('input',function(){clearTimeout(t2);t2=setTimeout(find,250)});
+si.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();show(e.shiftKey?cur-1:cur+1)}else if(e.key==='Escape')close()});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('/sw.js').catch(function(){});})();
+</script></body></html>

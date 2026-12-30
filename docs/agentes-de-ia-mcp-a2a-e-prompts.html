@@ -1,0 +1,719 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0b6b82"><link rel="manifest" href="/manifest.webmanifest"><title>Agentes de IA, MCP, A2A e engenharia de prompt</title><style>
+:root{--bg:#f6f7f9;--surface:#fff;--ink:#1b2430;--muted:#5b6675;--line:#dfe3e9;--accent:#0b6b82;--soft:#e3f1f5;--code:#eef1f4;--fs:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#12161b;--surface:#1a2027;--ink:#e6eaf0;--muted:#9aa6b4;--line:#2b343e;--accent:#58b6cf;--soft:#173038;--code:#222a33}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;padding:8px 12px}
+.bar a.b,.bar button{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;text-decoration:none;cursor:pointer}
+.bar .sp{flex:1;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+h1.t{font-size:24px;margin:8px 0 4px}p.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+article{font-size:var(--fs);line-height:1.65;overflow-wrap:anywhere}
+article h1{font-size:1.5em;line-height:1.25;margin:1.2em 0 .5em}article h2{font-size:1.28em;margin:1.8em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}
+article h3{font-size:1.1em;margin:1.4em 0 .4em}article h4{font-size:1em;margin:1.2em 0 .3em}
+article p,article li{text-wrap:pretty}article img{max-width:100%}
+article code{font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:.1em .35em;border-radius:4px}
+article pre{background:var(--code);border-radius:8px;padding:12px 14px;overflow-x:auto;line-height:1.5}
+article pre code{background:none;padding:0;font-size:.82em;white-space:pre}
+article blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0}
+.tw{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;font-size:.88em;min-width:100%}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--code)}
+details.toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0 6px}
+details.toc summary{cursor:pointer;font-weight:600;font-size:15px}details.toc ol{margin:8px 0 2px;padding-left:0;list-style:none;font-size:15px}
+details.toc li.l3{padding-left:16px;font-size:14px}details.toc li{padding:3px 0}
+.sbar{position:sticky;top:49px;z-index:4;display:none;gap:6px;align-items:center;background:var(--surface);border-bottom:1px solid var(--line);padding:8px 12px}
+.sbar.on{display:flex}.sbar input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.sbar button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}
+.sbar .n{font-size:13px;color:var(--muted);min-width:42px;text-align:center;white-space:nowrap}
+mark.f{background:#ffe38a;color:#000;border-radius:2px}mark.f.cur{background:#ff9f43;outline:2px solid #ff9f43}
+@media(max-width:480px){.bar .sp{font-size:0}}
+.pn{display:flex;gap:10px;justify-content:space-between;margin-top:34px;font-size:15px}.pn a{flex:1;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;text-decoration:none}
+.pn span{display:block;font-size:12px;color:var(--muted)}
+input[type=search]{width:100%;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.g{margin:22px 0 6px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.li{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:7px 0;text-decoration:none;color:var(--ink)}
+.li small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.li mark,.sn mark{background:#ffe38a;color:#000;border-radius:2px}
+.sn{font-size:14px;color:var(--muted);margin-top:4px}
+.cont{display:block;background:var(--soft);border:1px solid var(--accent);border-radius:10px;padding:11px 14px;margin:12px 0;text-decoration:none;color:var(--ink)}
+</style></head><body>
+<div class="bar"><a class="b" href="/docs/">Biblioteca</a><a class="b" href="/">Caderno</a><span class="sp">Agentes de IA, MCP, A2A e engenharia de prompt</span><button id="sb" aria-label="Buscar neste documento">Buscar</button><button id="am" aria-label="Diminuir letra">A-</button><button id="ap" aria-label="Aumentar letra">A+</button></div>
+<div class="sbar" id="sbar"><input id="si" type="search" placeholder="Buscar neste documento" autocomplete="off"><span class="n" id="sn">0/0</span><button id="sp" aria-label="Anterior">&#8249;</button><button id="sx" aria-label="Próximo">&#8250;</button><button id="sc" aria-label="Fechar">&#215;</button></div>
+<div class="wrap"><details class="toc"><summary>Sumário (21)</summary><ol><li class="l2"><a href="#2-1-definicao">2.1 Definição</a></li><li class="l2"><a href="#2-2-partes-de-um-bom-prompt">2.2 Partes de um bom prompt</a></li><li class="l2"><a href="#2-3-tecnicas-que-caem-em-prova">2.3 Técnicas que caem em prova</a></li><li class="l2"><a href="#2-4-parametros-de-geracao">2.4 Parâmetros de geração</a></li><li class="l2"><a href="#2-5-prompt-x-fine-tuning-x-rag">2.5 Prompt x fine-tuning x RAG</a></li><li class="l2"><a href="#2-6-alucinacao">2.6 Alucinação</a></li><li class="l2"><a href="#3-1-o-que-e">3.1 O que é</a></li><li class="l2"><a href="#3-2-componentes">3.2 Componentes</a></li><li class="l2"><a href="#3-3-ciclo-tipico">3.3 Ciclo típico</a></li><li class="l2"><a href="#3-4-padroes-de-agente">3.4 Padrões de agente</a></li><li class="l2"><a href="#3-5-riscos">3.5 Riscos</a></li><li class="l2"><a href="#3-6-avaliacao-e-observabilidade">3.6 Avaliação e observabilidade</a></li><li class="l2"><a href="#4-1-o-que-e">4.1 O que é</a></li><li class="l2"><a href="#4-2-arquitetura">4.2 Arquitetura</a></li><li class="l2"><a href="#4-3-o-que-um-servidor-expoe-primitivas">4.3 O que um servidor expõe (primitivas)</a></li><li class="l2"><a href="#4-4-protocolo-e-transporte">4.4 Protocolo e transporte</a></li><li class="l2"><a href="#4-5-mcp-x-function-calling-x-api-comum">4.5 MCP x function calling x API comum</a></li><li class="l2"><a href="#4-6-seguranca-em-mcp">4.6 Segurança em MCP</a></li><li class="l2"><a href="#5-1-o-que-e">5.1 O que é</a></li><li class="l2"><a href="#5-2-conceitos">5.2 Conceitos</a></li><li class="l2"><a href="#5-3-mcp-x-a2a">5.3 MCP x A2A</a></li></ol></details><article id="art"><h1 id="agentes-de-ia-mcp-a2a-e-engenharia-de-prompt">Agentes de IA, MCP, A2A e engenharia de prompt</h1>
+<blockquote>
+<p>Criado em 30/12/2026. Cobre o que o edital do SARAH (tópico de IA), o Perfil 3 do BACEN (engenharia de prompts, agentes, riscos) e a SES-DF (IA e ML em saúde) pedem e que a apostila <code>IA e ciência de dados</code> quase não explica. Onde aparecer <strong>(confira)</strong>, vale conferir na fonte oficial, porque o assunto muda rápido.
+Pasta sugerida: <code>Concurso/Agentes de IA, MCP, A2A e prompts.md</code>.
+Pré-requisito: seções de LLM, RAG e transformers da apostila 10 (seção 7).</p>
+</blockquote>
+<hr>
+<h1 id="1-mapa-rapido">1. Mapa rápido</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Camada</th>
+<th>O que é</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Modelo (LLM)</strong></td>
+<td>Gera texto a partir de texto</td>
+<td>GPT, Claude, Gemini, Llama</td>
+</tr>
+<tr>
+<td><strong>Prompt</strong></td>
+<td>Instrução dada ao modelo</td>
+<td>&quot;Resuma em 3 tópicos&quot;</td>
+</tr>
+<tr>
+<td><strong>RAG</strong></td>
+<td>Busca documentos e entrega ao modelo como contexto</td>
+<td>Perguntas sobre a base interna</td>
+</tr>
+<tr>
+<td><strong>Ferramenta (tool)</strong></td>
+<td>Função que o modelo pode chamar</td>
+<td>Consultar banco, enviar e-mail</td>
+</tr>
+<tr>
+<td><strong>Agente</strong></td>
+<td>LLM que <strong>decide passos</strong> e usa ferramentas em laço até cumprir um objetivo</td>
+<td>Assistente que abre chamado e responde</td>
+</tr>
+<tr>
+<td><strong>MCP</strong></td>
+<td>Protocolo para <strong>conectar agente a ferramentas e dados</strong></td>
+<td>Servidor MCP de banco de dados</td>
+</tr>
+<tr>
+<td><strong>A2A</strong></td>
+<td>Protocolo para <strong>agentes conversarem entre si</strong></td>
+<td>Agente de RH chama agente de TI</td>
+</tr>
+</tbody></table></div>
+<p><strong>Frase de prova:</strong> MCP conecta <strong>agente ↔ ferramenta</strong>. A2A conecta <strong>agente ↔ agente</strong>. São complementares, não concorrentes.</p>
+<hr>
+<h1 id="2-engenharia-de-prompt">2. Engenharia de prompt</h1>
+<h2 id="2-1-definicao">2.1 Definição</h2>
+<p><strong>Engenharia de prompt</strong> é o conjunto de técnicas para escrever instruções que levem o modelo a respostas <strong>corretas, úteis e no formato desejado</strong>, sem alterar os pesos do modelo.</p>
+<h2 id="2-2-partes-de-um-bom-prompt">2.2 Partes de um bom prompt</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Papel (role)</strong></td>
+<td>&quot;Você é um analista de dados sênior&quot;</td>
+</tr>
+<tr>
+<td><strong>Tarefa</strong></td>
+<td>O que fazer, de forma específica</td>
+</tr>
+<tr>
+<td><strong>Contexto</strong></td>
+<td>Dados e restrições relevantes</td>
+</tr>
+<tr>
+<td><strong>Formato de saída</strong></td>
+<td>Tabela, JSON, 5 tópicos</td>
+</tr>
+<tr>
+<td><strong>Exemplos</strong></td>
+<td>Mostram o padrão desejado</td>
+</tr>
+<tr>
+<td><strong>Restrições</strong></td>
+<td>O que <strong>não</strong> fazer, limite de tamanho</td>
+</tr>
+</tbody></table></div>
+<h2 id="2-3-tecnicas-que-caem-em-prova">2.3 Técnicas que caem em prova</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Técnica</th>
+<th>Como funciona</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Zero-shot</strong></td>
+<td>Pede a tarefa <strong>sem exemplos</strong></td>
+</tr>
+<tr>
+<td><strong>One-shot / Few-shot</strong></td>
+<td>Dá <strong>1 ou alguns exemplos</strong> no prompt (aprendizado em contexto)</td>
+</tr>
+<tr>
+<td><strong>Chain-of-thought (CoT)</strong></td>
+<td>Pede para <strong>raciocinar passo a passo</strong> antes de responder; melhora problemas de lógica e matemática</td>
+</tr>
+<tr>
+<td><strong>Self-consistency</strong></td>
+<td>Gera vários raciocínios e escolhe a resposta <strong>mais frequente</strong></td>
+</tr>
+<tr>
+<td><strong>ReAct</strong></td>
+<td>Alterna <strong>raciocínio</strong> e <strong>ação</strong> (usar ferramenta)</td>
+</tr>
+<tr>
+<td><strong>Prompt chaining</strong></td>
+<td>Divide a tarefa em etapas, a saída de uma vira entrada da outra</td>
+</tr>
+<tr>
+<td><strong>Role prompting</strong></td>
+<td>Define um papel para ajustar tom e conhecimento</td>
+</tr>
+<tr>
+<td><strong>Prompt de sistema x de usuário</strong></td>
+<td>O de <strong>sistema</strong> define regras gerais e persona; o de <strong>usuário</strong> traz a tarefa</td>
+</tr>
+<tr>
+<td><strong>Saída estruturada</strong></td>
+<td>Exige JSON ou esquema, facilita automação</td>
+</tr>
+</tbody></table></div>
+<h2 id="2-4-parametros-de-geracao">2.4 Parâmetros de geração</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Parâmetro</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Temperature</strong></td>
+<td>Mais alta = mais criativo e variável. Mais baixa = mais determinístico</td>
+</tr>
+<tr>
+<td><strong>Top-p (nucleus)</strong></td>
+<td>Considera só os tokens mais prováveis até somar a probabilidade p</td>
+</tr>
+<tr>
+<td><strong>Top-k</strong></td>
+<td>Considera só os k tokens mais prováveis</td>
+</tr>
+<tr>
+<td><strong>Max tokens</strong></td>
+<td>Limite de tamanho da resposta</td>
+</tr>
+<tr>
+<td><strong>Janela de contexto</strong></td>
+<td>Máximo de tokens (entrada + saída) que o modelo enxerga</td>
+</tr>
+</tbody></table></div>
+<p><strong>Token:</strong> pedaço de texto (palavra, parte de palavra). Custo e limites são medidos em tokens.</p>
+<h2 id="2-5-prompt-x-fine-tuning-x-rag">2.5 Prompt x fine-tuning x RAG</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Abordagem</th>
+<th>Quando usar</th>
+<th>Custo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Prompt</strong></td>
+<td>Ajustar comportamento rápido</td>
+<td>Baixo</td>
+</tr>
+<tr>
+<td><strong>RAG</strong></td>
+<td>Responder com <strong>dados atuais ou privados</strong>, citar fontes</td>
+<td>Médio</td>
+</tr>
+<tr>
+<td><strong>Fine-tuning</strong></td>
+<td>Mudar <strong>estilo ou tarefa</strong> de forma durável, com muitos exemplos</td>
+<td>Alto</td>
+</tr>
+</tbody></table></div>
+<p>RAG <strong>não altera</strong> o modelo e reduz alucinação por fundamentar a resposta em documentos.</p>
+<h2 id="2-6-alucinacao">2.6 Alucinação</h2>
+<p>Resposta <strong>fluente, porém falsa ou sem fundamento</strong>. Mitigações: RAG, pedir citação da fonte, temperatura baixa, validação humana, restringir o domínio, checagem automática.</p>
+<hr>
+<h1 id="3-agentes-de-ia">3. Agentes de IA</h1>
+<h2 id="3-1-o-que-e">3.1 O que é</h2>
+<p><strong>Agente</strong> é um sistema em que um LLM <strong>percebe</strong>, <strong>planeja</strong>, <strong>age</strong> (com ferramentas) e <strong>observa o resultado</strong>, repetindo o ciclo até atingir o objetivo ou parar. A diferença para um chatbot comum é a <strong>autonomia</strong> para escolher e executar ações.</p>
+<h2 id="3-2-componentes">3.2 Componentes</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Modelo (cérebro)</strong></td>
+<td>Raciocina e decide o próximo passo</td>
+</tr>
+<tr>
+<td><strong>Ferramentas</strong></td>
+<td>APIs, busca, banco de dados, código, navegador</td>
+</tr>
+<tr>
+<td><strong>Memória de curto prazo</strong></td>
+<td>Contexto da conversa e dos passos atuais</td>
+</tr>
+<tr>
+<td><strong>Memória de longo prazo</strong></td>
+<td>Armazenamento persistente (vetorial, banco)</td>
+</tr>
+<tr>
+<td><strong>Planejamento</strong></td>
+<td>Divide o objetivo em subtarefas</td>
+</tr>
+<tr>
+<td><strong>Orquestração</strong></td>
+<td>Controla o laço, limites, erros e custos</td>
+</tr>
+<tr>
+<td><strong>Guardrails</strong></td>
+<td>Regras e filtros de segurança</td>
+</tr>
+</tbody></table></div>
+<h2 id="3-3-ciclo-tipico">3.3 Ciclo típico</h2>
+<ol>
+<li>Recebe o objetivo.</li>
+<li><strong>Planeja</strong> os passos.</li>
+<li><strong>Escolhe uma ferramenta</strong> e monta os argumentos (<em>function calling</em>).</li>
+<li>A aplicação <strong>executa</strong> a ferramenta e devolve o resultado.</li>
+<li>O modelo <strong>observa</strong>, reavalia e decide: continuar ou responder.</li>
+</ol>
+<p><strong>Function calling (tool use):</strong> o modelo não executa a ferramenta. Ele devolve uma <strong>chamada estruturada</strong> (nome e argumentos) e <strong>a aplicação</strong> executa.</p>
+<h2 id="3-4-padroes-de-agente">3.4 Padrões de agente</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Padrão</th>
+<th>Ideia</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>ReAct</strong></td>
+<td>Pensar, agir, observar</td>
+</tr>
+<tr>
+<td><strong>Plan-and-execute</strong></td>
+<td>Primeiro um plano completo, depois execução</td>
+</tr>
+<tr>
+<td><strong>Reflexão</strong></td>
+<td>O agente critica e corrige a própria saída</td>
+</tr>
+<tr>
+<td><strong>Roteamento</strong></td>
+<td>Um classificador envia a tarefa ao especialista certo</td>
+</tr>
+<tr>
+<td><strong>Multiagente</strong></td>
+<td>Vários agentes com papéis (planejador, executor, revisor) cooperam</td>
+</tr>
+<tr>
+<td><strong>Humano no circuito (HITL)</strong></td>
+<td>Pessoa aprova ações sensíveis</td>
+</tr>
+</tbody></table></div>
+<p><strong>Workflow x agente:</strong> em um <strong>workflow</strong>, o caminho é <strong>fixo e definido no código</strong>. Em um <strong>agente</strong>, o <strong>modelo decide</strong> o caminho. Prefira o mais simples que resolva.</p>
+<h2 id="3-5-riscos">3.5 Riscos</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Risco</th>
+<th>Descrição</th>
+<th>Mitigação</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Prompt injection (direta)</strong></td>
+<td>O usuário tenta sobrescrever as instruções</td>
+<td>Separar instruções e dados, filtros</td>
+</tr>
+<tr>
+<td><strong>Prompt injection indireta</strong></td>
+<td>Instruções maliciosas escondidas em página, e-mail ou documento lido pelo agente</td>
+<td>Tratar conteúdo externo como <strong>dado</strong>, não como ordem; confirmar ações</td>
+</tr>
+<tr>
+<td><strong>Jailbreak</strong></td>
+<td>Burlar as regras de segurança do modelo</td>
+<td>Guardrails, avaliação adversarial (<em>red teaming</em>)</td>
+</tr>
+<tr>
+<td><strong>Vazamento de dados</strong></td>
+<td>Agente expõe informação sensível</td>
+<td>Mínimo privilégio, mascaramento, logs</td>
+</tr>
+<tr>
+<td><strong>Excesso de agência</strong></td>
+<td>Agente com poder demais executa ação destrutiva</td>
+<td>Permissões mínimas, aprovação humana</td>
+</tr>
+<tr>
+<td><strong>Alucinação de ferramenta</strong></td>
+<td>Inventa função ou argumento</td>
+<td>Validar esquema antes de executar</td>
+</tr>
+<tr>
+<td><strong>Custo e laços infinitos</strong></td>
+<td>Ciclo sem fim consome tokens</td>
+<td>Limite de passos e orçamento</td>
+</tr>
+<tr>
+<td><strong>Envenenamento de ferramenta</strong></td>
+<td>Descrição de ferramenta maliciosa manipula o modelo</td>
+<td>Usar fontes confiáveis, revisar servidores</td>
+</tr>
+</tbody></table></div>
+<p><strong>Guardrails:</strong> controles de <strong>entrada</strong> (filtrar prompts), <strong>saída</strong> (checar resposta) e <strong>ação</strong> (limitar o que pode ser executado). Exemplos: moderação, validação de esquema, listas de permissão, detecção de dados pessoais.</p>
+<h2 id="3-6-avaliacao-e-observabilidade">3.6 Avaliação e observabilidade</h2>
+<p>Registrar <strong>traces</strong> (cada passo), medir taxa de sucesso por tarefa, custo, latência e segurança. Conjuntos de teste e <em>LLM-as-judge</em> (um modelo avalia outro) são comuns <strong>(confira)</strong>.</p>
+<hr>
+<h1 id="4-mcp-model-context-protocol">4. MCP: Model Context Protocol</h1>
+<h2 id="4-1-o-que-e">4.1 O que é</h2>
+<p>Padrão <strong>aberto</strong> para conectar aplicações de IA (clientes) a <strong>fontes de dados e ferramentas</strong> (servidores) de forma uniforme. Evita criar uma integração diferente para cada par modelo x sistema (problema &quot;N x M&quot; vira &quot;N + M&quot;). É frequentemente descrito como uma &quot;porta USB-C&quot; para IA.</p>
+<ul>
+<li>Criado pela <strong>Anthropic</strong> e publicado como código aberto em <strong>novembro de 2024</strong>.</li>
+<li>Em <strong>dezembro de 2025</strong> foi doado à <strong>Agentic AI Foundation</strong>, da Linux Foundation <strong>(confira)</strong>.</li>
+</ul>
+<h2 id="4-2-arquitetura">4.2 Arquitetura</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Papel</th>
+<th>Quem é</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Host</strong></td>
+<td>Aplicação de IA (assistente, IDE, chat)</td>
+<td>Hospeda o modelo e gerencia os clientes</td>
+</tr>
+<tr>
+<td><strong>Cliente MCP</strong></td>
+<td>Componente dentro do host</td>
+<td>Mantém uma conexão com <strong>um</strong> servidor</td>
+</tr>
+<tr>
+<td><strong>Servidor MCP</strong></td>
+<td>Programa que expõe capacidades</td>
+<td>Fornece ferramentas, recursos e prompts</td>
+</tr>
+</tbody></table></div>
+<h2 id="4-3-o-que-um-servidor-expoe-primitivas">4.3 O que um servidor expõe (primitivas)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Primitiva</th>
+<th>Para que serve</th>
+<th>Quem controla</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Tools</strong> (ferramentas)</td>
+<td><strong>Ações</strong> que o modelo pode chamar (ex.: consultar banco, criar issue)</td>
+<td><strong>Modelo</strong> decide chamar</td>
+</tr>
+<tr>
+<td><strong>Resources</strong> (recursos)</td>
+<td><strong>Dados</strong> para dar contexto (arquivos, linhas de tabela)</td>
+<td><strong>Aplicação</strong> decide incluir</td>
+</tr>
+<tr>
+<td><strong>Prompts</strong></td>
+<td><strong>Modelos de prompt</strong> reutilizáveis</td>
+<td><strong>Usuário</strong> escolhe</td>
+</tr>
+</tbody></table></div>
+<p>O cliente também pode oferecer ao servidor recursos como <strong>sampling</strong> (pedir uma geração ao modelo), <strong>roots</strong> (pastas acessíveis) e <strong>elicitation</strong> (pedir informação ao usuário) <strong>(confira nomes na especificação vigente)</strong>.</p>
+<h2 id="4-4-protocolo-e-transporte">4.4 Protocolo e transporte</h2>
+<ul>
+<li>Mensagens em <strong>JSON-RPC 2.0</strong>.</li>
+<li><strong>Transportes:</strong> <strong>stdio</strong> (servidor local, processo filho) e <strong>HTTP</strong> (servidor remoto, com streaming; o antigo SSE foi substituído por <em>Streamable HTTP</em>) <strong>(confira)</strong>.</li>
+<li>Fluxo: <strong>inicialização</strong> (negociação de versão e capacidades) → <strong>descoberta</strong> (<code>tools/list</code>, <code>resources/list</code>) → <strong>uso</strong> (<code>tools/call</code>, <code>resources/read</code>) → notificações.</li>
+<li><strong>Autorização</strong> para servidores remotos baseada em <strong>OAuth 2.1</strong> <strong>(confira)</strong>.</li>
+<li>Atualização de <strong>28/07/2026</strong>: protocolo passou a ser <strong>sem estado (stateless)</strong> por requisição, com extensões oficiais (interfaces interativas e tarefas assíncronas) e autenticação reforçada <strong>(confira na especificação)</strong>.</li>
+</ul>
+<h2 id="4-5-mcp-x-function-calling-x-api-comum">4.5 MCP x function calling x API comum</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ponto</th>
+<th>Function calling</th>
+<th>MCP</th>
+<th>API REST</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Escopo</td>
+<td>Recurso do modelo para pedir uma função</td>
+<td><strong>Protocolo</strong> entre aplicação e servidor</td>
+<td>Interface de um serviço</td>
+</tr>
+<tr>
+<td>Padronização</td>
+<td>Depende do fornecedor</td>
+<td><strong>Aberta e comum</strong></td>
+<td>Cada API é diferente</td>
+</tr>
+<tr>
+<td>Descoberta de ferramentas</td>
+<td>Manual no código</td>
+<td><strong>Dinâmica</strong> (<code>tools/list</code>)</td>
+<td>Via documentação</td>
+</tr>
+<tr>
+<td>Reuso</td>
+<td>Baixo</td>
+<td><strong>Alto</strong>, um servidor serve vários clientes</td>
+<td>Exige adaptador</td>
+</tr>
+</tbody></table></div>
+<h2 id="4-6-seguranca-em-mcp">4.6 Segurança em MCP</h2>
+<ul>
+<li>Usar só servidores <strong>confiáveis</strong> e revisar as permissões.</li>
+<li><strong>Mínimo privilégio</strong> nas credenciais do servidor.</li>
+<li>Confirmação do usuário para ações destrutivas.</li>
+<li>Atenção a <strong>prompt injection por descrição de ferramenta</strong> e por dados lidos.</li>
+</ul>
+<hr>
+<h1 id="5-a2a-agent2agent">5. A2A: Agent2Agent</h1>
+<h2 id="5-1-o-que-e">5.1 O que é</h2>
+<p>Protocolo <strong>aberto</strong> para que <strong>agentes de sistemas diferentes</strong> descubram uns aos outros, <strong>troquem tarefas e resultados</strong> e colaborem, mesmo sendo de fornecedores e frameworks distintos. Foi apresentado pelo <strong>Google em abril de 2025</strong> e depois passou a ser mantido pela <strong>Linux Foundation</strong> <strong>(confira)</strong>.</p>
+<h2 id="5-2-conceitos">5.2 Conceitos</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Agent Card</strong></td>
+<td>Documento <strong>JSON</strong> que descreve o agente: nome, o que sabe fazer (<em>skills</em>), endpoint, autenticação aceita</td>
+</tr>
+<tr>
+<td><strong>Cliente A2A</strong></td>
+<td>Agente que <strong>delega</strong> a tarefa</td>
+</tr>
+<tr>
+<td><strong>Servidor A2A (agente remoto)</strong></td>
+<td>Agente que <strong>executa</strong> a tarefa</td>
+</tr>
+<tr>
+<td><strong>Task</strong></td>
+<td>Unidade de trabalho com <strong>ciclo de vida</strong> (enviada, em andamento, aguardando entrada, concluída, falha, cancelada)</td>
+</tr>
+<tr>
+<td><strong>Message</strong></td>
+<td>Troca de turnos entre cliente e servidor</td>
+</tr>
+<tr>
+<td><strong>Artifact</strong></td>
+<td><strong>Resultado</strong> produzido pela tarefa</td>
+</tr>
+<tr>
+<td><strong>Part</strong></td>
+<td>Conteúdo dentro de mensagens e artefatos (texto, arquivo, dados estruturados)</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>Transporte sobre <strong>HTTP</strong>, mensagens em <strong>JSON-RPC</strong>, com suporte a <strong>streaming</strong> e a notificações para tarefas longas <strong>(confira)</strong>.</li>
+<li>Princípio: os agentes são <strong>opacos</strong> (um não vê a memória ou as ferramentas internas do outro).</li>
+</ul>
+<h2 id="5-3-mcp-x-a2a">5.3 MCP x A2A</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ponto</th>
+<th>MCP</th>
+<th>A2A</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Liga</td>
+<td><strong>Agente ↔ ferramenta e dados</strong></td>
+<td><strong>Agente ↔ agente</strong></td>
+</tr>
+<tr>
+<td>Natureza do outro lado</td>
+<td>Ferramenta determinística, com entrada e saída bem definidas</td>
+<td>Outro agente, <strong>autônomo</strong>, que pode negociar e pedir mais informação</td>
+</tr>
+<tr>
+<td>Descoberta</td>
+<td><code>tools/list</code> no servidor</td>
+<td><strong>Agent Card</strong></td>
+</tr>
+<tr>
+<td>Unidade</td>
+<td>Chamada de ferramenta</td>
+<td><strong>Task</strong> com ciclo de vida</td>
+</tr>
+<tr>
+<td>Exemplo</td>
+<td>Ler uma tabela do banco</td>
+<td>Agente de compras pede cotação a agente de fornecedores</td>
+</tr>
+</tbody></table></div>
+<p>Analogia: <strong>MCP</strong> é o agente usando a caixa de ferramentas. <strong>A2A</strong> é o agente conversando com um colega.</p>
+<hr>
+<h1 id="6-outros-protocolos-e-termos-que-podem-aparecer">6. Outros protocolos e termos que podem aparecer</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>O que é</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>AGENTS.md</strong></td>
+<td>Arquivo com instruções para agentes de código num repositório</td>
+</tr>
+<tr>
+<td><strong>Embeddings</strong></td>
+<td>Vetores que representam significado; base da busca semântica</td>
+</tr>
+<tr>
+<td><strong>Banco vetorial</strong></td>
+<td>Armazena embeddings e busca por <strong>similaridade</strong> (cosseno, produto interno, distância euclidiana). Ex.: pgvector, Pinecone, Milvus, Qdrant</td>
+</tr>
+<tr>
+<td><strong>Chunking</strong></td>
+<td>Dividir documentos em pedaços para o RAG</td>
+</tr>
+<tr>
+<td><strong>Reranking</strong></td>
+<td>Reordenar os trechos recuperados por relevância</td>
+</tr>
+<tr>
+<td><strong>Multimodal</strong></td>
+<td>Modelo que lida com texto, imagem, áudio</td>
+</tr>
+<tr>
+<td><strong>SLM</strong></td>
+<td><em>Small Language Model</em>, modelo menor, mais barato e local</td>
+</tr>
+<tr>
+<td><strong>Quantização</strong></td>
+<td>Reduzir a precisão dos pesos para diminuir memória e custo</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h1 id="7-como-isso-cai-em-prova">7. Como isso cai em prova</h1>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Pergunta típica</th>
+<th>Resposta curta</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Diferença entre agente e chatbot</td>
+<td>Agente <strong>decide e executa ações</strong> com ferramentas em laço</td>
+</tr>
+<tr>
+<td>Para que serve o MCP</td>
+<td>Padronizar a conexão entre <strong>aplicações de IA e ferramentas/dados</strong></td>
+</tr>
+<tr>
+<td>Primitivas do MCP</td>
+<td><strong>Tools, resources e prompts</strong></td>
+</tr>
+<tr>
+<td>Formato das mensagens do MCP</td>
+<td><strong>JSON-RPC 2.0</strong></td>
+</tr>
+<tr>
+<td>Para que serve o A2A</td>
+<td>Comunicação <strong>entre agentes</strong></td>
+</tr>
+<tr>
+<td>O que é Agent Card</td>
+<td>JSON que <strong>descreve e anuncia</strong> as capacidades do agente</td>
+</tr>
+<tr>
+<td>O que é few-shot</td>
+<td>Exemplos dentro do prompt</td>
+</tr>
+<tr>
+<td>O que faz chain-of-thought</td>
+<td>Induz raciocínio <strong>passo a passo</strong></td>
+</tr>
+<tr>
+<td>Prompt injection indireta</td>
+<td>Instrução maliciosa vinda de <strong>conteúdo externo</strong> lido pelo agente</td>
+</tr>
+<tr>
+<td>Como reduzir alucinação</td>
+<td><strong>RAG</strong>, citação de fonte, temperatura baixa, validação</td>
+</tr>
+<tr>
+<td>RAG altera o modelo?</td>
+<td><strong>Não</strong>, só adiciona contexto na hora da pergunta</td>
+</tr>
+<tr>
+<td>Fine-tuning x RAG</td>
+<td>Fine-tuning muda comportamento. RAG traz <strong>conhecimento atualizado</strong></td>
+</tr>
+<tr>
+<td>Temperatura alta</td>
+<td>Respostas <strong>mais variadas</strong></td>
+</tr>
+</tbody></table></div>
+<h1 id="8-pegadinhas">8. Pegadinhas</h1>
+<ol>
+<li><strong>O modelo não executa a ferramenta.</strong> Quem executa é a aplicação.</li>
+<li><strong>MCP e A2A não competem.</strong> Resolvem problemas diferentes.</li>
+<li><strong>RAG não treina o modelo.</strong></li>
+<li><strong>Janela de contexto soma entrada e saída.</strong></li>
+<li><strong>Tools no MCP são controladas pelo modelo; resources, pela aplicação; prompts, pelo usuário.</strong></li>
+<li><strong>Temperatura 0 reduz a variação, mas não garante resposta correta.</strong></li>
+<li><strong>Prompt injection não é o mesmo que jailbreak</strong>: a injeção explora a mistura entre instrução e dado; o jailbreak tenta quebrar as regras do modelo.</li>
+<li><strong>Agente com mais autonomia é mais risco</strong>, por isso o princípio do <strong>mínimo privilégio</strong>.</li>
+</ol>
+<h1 id="9-aplicacoes-no-servico-publico-e-na-saude-para-a-discursiva">9. Aplicações no serviço público e na saúde (para a discursiva)</h1>
+<ul>
+<li><strong>Atendimento ao cidadão</strong> com assistente baseado em RAG sobre normativos, com citação das fontes.</li>
+<li><strong>Triagem e classificação</strong> de documentos e demandas.</li>
+<li><strong>Apoio à decisão clínica</strong> e codificação, sempre com <strong>supervisão humana</strong>.</li>
+<li><strong>Cuidados:</strong> <strong>LGPD</strong> (dados pessoais e sensíveis de saúde), <strong>viés</strong>, <strong>explicabilidade</strong>, <strong>transparência</strong>, <strong>auditoria</strong> e responsabilização. Em saúde, o dado é <strong>sensível</strong> (art. 5º, II, da LGPD).</li>
+<li><strong>IA responsável:</strong> governança, avaliação contínua, registro das decisões e canal de contestação.</li>
+</ul>
+<h1 id="10-como-estudar">10. Como estudar</h1>
+<ol>
+<li>Leia as seções 1, 4, 5 e 7.</li>
+<li>Faça as questões do caderno SARAH, bloco &quot;Inteligência artificial&quot;.</li>
+<li>Desenhe de memória o quadro <strong>MCP x A2A</strong> e o ciclo do agente.</li>
+<li>Para cada erro, anote em uma linha o motivo.</li>
+</ol>
+</article>
+<div class="pn"><i></i><a href="/docs/arquitetura-e-integracao.html" style="text-align:right"><span>Próximo</span>1. Arquitetura de software: conceitos</a></div></div>
+<script>
+(function(){var K='bib-fs',P='bib-pos:agentes-de-ia-mcp-a2a-e-prompts',fs=parseInt(localStorage.getItem(K)||'18',10),r=document.documentElement;
+function set(n){fs=Math.min(26,Math.max(14,n));r.style.setProperty('--fs',fs+'px');try{localStorage.setItem(K,fs)}catch(e){}}
+set(fs);document.getElementById('am').onclick=function(){set(fs-1)};document.getElementById('ap').onclick=function(){set(fs+1)};
+try{localStorage.setItem('bib-last',JSON.stringify({u:'/docs/agentes-de-ia-mcp-a2a-e-prompts.html',t:"Agentes de IA, MCP, A2A e engenharia de prompt"}));var y=parseInt(localStorage.getItem(P)||'0',10);if(y&&!location.hash)setTimeout(function(){scrollTo(0,y)},50)}catch(e){}
+var tm;addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){try{localStorage.setItem(P,Math.round(scrollY))}catch(e){}},300)});
+document.querySelectorAll('details.toc a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('details.toc').open=false})});
+// busca dentro do documento (o app instalado na tela inicial não tem Ctrl+F)
+var art=document.getElementById('art'),bar=document.getElementById('sbar'),si=document.getElementById('si'),sn=document.getElementById('sn'),hits=[],cur=-1,t2;
+function nz(c){return c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function clear(){art.querySelectorAll('mark.f').forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()});hits=[];cur=-1}
+function show(i){if(!hits.length){sn.textContent='0/0';return}if(cur>=0)hits[cur].classList.remove('cur');cur=(i+hits.length)%hits.length;hits[cur].classList.add('cur');sn.textContent=(cur+1)+'/'+hits.length;var r=hits[cur].getBoundingClientRect();scrollTo(0,scrollY+r.top-window.innerHeight/3)}
+function find(){clear();var q=si.value.trim();if(q.length<2){sn.textContent='0/0';return}var nq=nz(q),w=document.createTreeWalker(art,NodeFilter.SHOW_TEXT),nodes=[],n;while(n=w.nextNode())nodes.push(n);
+nodes.forEach(function(node){var txt=node.nodeValue,map=[],ns='';for(var i=0;i<txt.length;i++){var c=nz(txt[i]);for(var j=0;j<c.length;j++){ns+=c[j];map.push(i)}}
+var pos=[],k=-1;while((k=ns.indexOf(nq,k+1))>=0)pos.push(k);if(!pos.length)return;
+var frag=document.createDocumentFragment(),last=0;pos.forEach(function(s){var a=map[s],b=map[s+nq.length-1]+1;if(a<last)return;frag.appendChild(document.createTextNode(txt.slice(last,a)));var m=document.createElement('mark');m.className='f';m.textContent=txt.slice(a,b);frag.appendChild(m);hits.push(m);last=b});
+frag.appendChild(document.createTextNode(txt.slice(last)));node.parentNode.replaceChild(frag,node)});show(0)}
+function open(){bar.classList.add('on');si.focus();si.select()}
+function close(){bar.classList.remove('on');clear();si.value='';sn.textContent='0/0'}
+document.getElementById('sb').onclick=function(){bar.classList.contains('on')?close():open()};
+document.getElementById('sc').onclick=close;
+document.getElementById('sx').onclick=function(){show(cur+1)};document.getElementById('sp').onclick=function(){show(cur-1)};
+si.addEventListener('input',function(){clearTimeout(t2);t2=setTimeout(find,250)});
+si.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();show(e.shiftKey?cur-1:cur+1)}else if(e.key==='Escape')close()});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('/sw.js').catch(function(){});})();
+</script></body></html>
